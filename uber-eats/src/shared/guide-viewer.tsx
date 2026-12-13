@@ -23,11 +23,11 @@ export function Overlay({ label, close, className, children }:{
 }
 
 export interface GuidePhoto { title:string; src:string; credit:string; description:string }
-export function PhotoViewer({photos,initial=0,close,select}:{
- photos:GuidePhoto[]; initial?:number;close:()=>void;select?:(id:number)=>void;
+export function PhotoViewer({photos,initial=0,close,select,startFit=false}:{
+ photos:GuidePhoto[]; initial?:number;startFit?:boolean;close:()=>void;select?:(id:number)=>void;
 }){
  const [index,setIndex]=useState(initial);
- const [zoom,setZoom]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 760px)').matches);
+ const [zoom,setZoom]=useState(()=>!startFit&&typeof window!=='undefined'&&window.matchMedia('(max-width: 760px)').matches);
  const photo=photos[index];
  const viewport=useRef<HTMLDivElement>(null);
  // Place the relevant controls in view, without modifying the official image.
@@ -53,7 +53,7 @@ export function PhotoViewer({photos,initial=0,close,select}:{
      {photos.map((p,i)=><button key={p.src} aria-pressed={i===index} onClick={()=>flip(i)}>{p.title}</button>)}
    </div>}
    <div className="image-viewport" ref={viewport}>
-     <button data-topic={photo.title} className={'image-enlarge'+(zoom?' zoomed':'')} onClick={()=>setZoom(!zoom)} aria-label={zoom?'點圖顯示全圖':'點圖放大細節'}>
+     <button data-topic={photo.title} className={'image-enlarge'+(startFit?' tutorial-full':'')+(zoom?' zoomed':'')} onClick={()=>setZoom(!zoom)} aria-label={zoom?'點圖顯示全圖':'點圖放大細節'}>
        <img key={photo.src} onLoad={position} src={photo.src} alt={photo.title+'原始截圖'}/>
      </button>
    </div>

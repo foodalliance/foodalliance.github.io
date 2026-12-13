@@ -9,6 +9,9 @@ assert.ok(urls.length>1,'No guide pages in sitemap');
 const base=urls[0];
 const files=new Map();
 const external=new Set(['https://lin.ee/BhAYZtu','tel:0921151220']);
+const support='tel:00801857210';
+const front=base+'frontdesk/',back=base+'backend/';
+for(const address of [front,back])assert.ok(urls.includes(address),address);
 const titles=new Set();
 let anchorCount=0,assetCount=0;
 for(const href of urls){
@@ -26,6 +29,7 @@ for(const href of urls){
 for(const [href,{html}] of files){
  const links=new Set();
  for(const [,path] of html.matchAll(/\s(?:href|src|srcSet|imagesrcset)="([^"]+)"/gi)){
+   if(path===support){assert.equal(href,front);links.add(path);continue}
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
    assert.ok(link.href.startsWith(base),'Unexpected path on '+href+' : '+path);
@@ -38,6 +42,14 @@ for(const [href,{html}] of files){
      assert.ok((await stat(decodeURIComponent(target.slice(base.length)))).isFile(),target);
      assetCount++;
    }
+ }
+ if(href===front){
+   assert.ok(links.has(support)&&html.includes('0080-185-7210'));
+   for(const tag of ['wifi','login','activate','status','first-order'])assert.ok(files.get(front).ids.includes(tag));
+   assert.ok(html.includes('backend/#users')&&html.includes('backend/#setup'));
+ }
+ if(href===back){
+   assert.ok(html.includes('menu/#menu')&&html.includes('frontdesk/#login')&&html.includes('frontdesk/#activate'));
  }
  for(const url of [...urls,...external])assert.ok(links.has(url),href+' must include '+url);
 }

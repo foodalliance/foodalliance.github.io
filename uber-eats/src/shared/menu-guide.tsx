@@ -46,7 +46,7 @@ export function MenuGuide({onHome=false}:{onHome?:boolean}){
      </div>
      <div className="guide-ctas"><div>
       <LineLink>請專員協助上架</LineLink>
-      {onHome&&<a className="text-link" href={url('menu')}>菜單管理圖解</a>}
+      {onHome?<a className="text-link" href={url('menu')}>菜單管理圖解</a>:<a className="text-link" href={url('backend','login')}>第一次登入後台？</a>}
      </div><p className="small">畫面依版本及權限而異。若已串接 POS 或由總部管理，請先確認菜單更新方式。</p></div>
     </div>
   </section>

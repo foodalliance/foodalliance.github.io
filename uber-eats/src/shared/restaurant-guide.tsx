@@ -1,7 +1,7 @@
-import {image} from '../site';
+import {image,url} from '../site';
 'use client';
 import {useRef,useState} from 'react';
-import {Check, ClipboardCheck, Copy, CirclePause, Quote, Timer, Tablet, Utensils, ZoomIn} from 'lucide-react';
+import {ArrowRight,Check, ClipboardCheck, Copy, CirclePause, Quote, Timer, Tablet, Utensils, ZoomIn} from 'lucide-react';
 import {LineLink} from './contact';
 import {PhotoViewer} from './guide-viewer';
 
@@ -22,6 +22,10 @@ export function Operations(){
       <div><t.icon size={22}/>{t.title}</div>
       <h3>{t.action}</h3><p>{t.body}</p>
     </article>)}
+   </div>
+   <div className="operation-guides">
+    <a href={url('frontdesk')}>收到平板？看前台登入與開通<ArrowRight size={19}/></a>
+    <a href={url('backend')}>想改菜單或查帳？看後台教學<ArrowRight size={19}/></a>
    </div>
  </div></section>
 }

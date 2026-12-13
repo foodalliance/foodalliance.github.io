@@ -10,6 +10,8 @@
 | 申辦流程 | [/getting-started/](https://foodalliance.github.io/uber-eats/getting-started/) | [src/pages/getting-started](./src/pages/getting-started/index.tsx) |
 | 免費拍攝 | [/food-photos/](https://foodalliance.github.io/uber-eats/food-photos/) | [src/pages/food-photos](./src/pages/food-photos/index.tsx) |
 | 菜單管理 | [/menu/](https://foodalliance.github.io/uber-eats/menu/) | [src/pages/menu](./src/pages/menu/index.tsx) |
+| 前台教學 | [/frontdesk/](https://foodalliance.github.io/uber-eats/frontdesk/) | [src/pages/frontdesk](./src/pages/frontdesk/index.tsx) |
+| 後台教學 | [/backend/](https://foodalliance.github.io/uber-eats/backend/) | [src/pages/backend](./src/pages/backend/index.tsx) |
 | 常見問題 | [/faq/](https://foodalliance.github.io/uber-eats/faq/) | [src/pages/faq](./src/pages/faq/index.tsx) |
 
 首頁保留接單管理 `#orders`、準備清單 `#prepare`、店家回饋 `#feedback` 與聯絡區 `#line`。從其他頁連到首頁段落可使用 `url('home', 'orders')`。連到後台圖解用 `url('menu', 'menu')`。
@@ -21,11 +23,24 @@
 | [assets/images/hero](./assets/images/hero/) | 首頁桌機與手機主圖 |
 | [assets/images/dishes](./assets/images/dishes/) | 餐點照片，縮圖放在 thumbs |
 | [assets/images/merchants](./assets/images/merchants/) | 店家、廚房、平板與環境照 |
+| [assets/images/frontdesk](./assets/images/frontdesk/) | 平板前台、App 圖示、登入與第一筆訂單圖解 |
+| [assets/images/backend](./assets/images/backend/) | 商家後台首頁、歡迎信、登入、使用者與預設瀏覽器圖解 |
 | [assets/images/menu](./assets/images/menu/) | 商家後台教學截圖 |
 | [assets/images/proof](./assets/images/proof/) | LINE 好友截圖、加好友 QR Code、商家回饋 |
 | [assets/css](./assets/css/) | 共用版面、拍攝區、操作圖解和分頁樣式 |
 | [src/shared](./src/shared/) | 諮詢視窗、問題與解答、後台截圖、店型切換等共用元件 |
 | [src/app.tsx](./src/app.tsx) | 全站導覽、頁尾、相關主題和行動版諮詢列 |
+
+## 可直接傳給店家的教學
+
+- 前台接單用 [平板連 Wi-Fi](https://foodalliance.github.io/uber-eats/frontdesk/#wifi)、[登入前台](https://foodalliance.github.io/uber-eats/frontdesk/#login)、[電話開通](https://foodalliance.github.io/uber-eats/frontdesk/#activate)、[營業狀態](https://foodalliance.github.io/uber-eats/frontdesk/#status)、[第一筆訂單](https://foodalliance.github.io/uber-eats/frontdesk/#first-order)。
+- 後台管理用 [首次登入](https://foodalliance.github.io/uber-eats/backend/#login)、[後續登入](https://foodalliance.github.io/uber-eats/backend/#sign-in)、[開通前檢查](https://foodalliance.github.io/uber-eats/backend/#setup)、[後台功能](https://foodalliance.github.io/uber-eats/backend/#features)、[重設前台密碼](https://foodalliance.github.io/uber-eats/backend/#users)、[登入疑難排解](https://foodalliance.github.io/uber-eats/backend/#help)。
+- 教學目錄會依各分頁的 `lessons` 自動產生。保留既有段落 id，避免從 LINE 傳過的網址失效。更新圖片時請同步檢查 `src/shared/tutorial.tsx` 的圖檔尺寸及說明。
+- `SUPPORT_PHONE` 是既有商家客服電話，僅在前台開通段落顯示撥號按鈕。新店申辦沿用 `CONTACT_PHONE`。網站不收取登入資訊，不連到官方申請表。
+
+### 教學內容維護
+
+圖例取自原站的 [前台教學](https://tw-delivery.com/frontdesk/) 與 [後台教學](https://tw-delivery.com/backend/)。客服電話依 [Uber Eats 台灣商家客服管道](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-contact-us/) 核對，開通前檢查參考 [商家上線流程](https://www.uber.com/tw/zh-tw/blog/merchant-onboarding-process/)。操作請對照 [平板前台](https://www.uber.com/tw/zh-tw/blog/merchant-ueo-tutorial/)、[接單帳號](https://www.uber.com/tw/zh/blog/merchant-ueoaccountandpassword/)、[後台登入](https://www.uber.com/tw/zh-tw/blog/merchant-uem-login/) 和 [後台功能](https://www.uber.com/tw/zh/blog/merchant-uem-overview/)。此處為維護者資料來源，公開教學頁不會轉到官網申請。
 
 ## 日後新增分頁
 

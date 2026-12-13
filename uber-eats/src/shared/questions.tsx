@@ -14,7 +14,9 @@ const faq=[
  ['第一次聯絡就要傳證件嗎？','先傳店名和地區即可，不需要傳證件或銀行資料。進入正式審核後，再依平台指示提交文件。請勿將帳號密碼或簡訊驗證碼傳給他人。'],
  ['要多久才能上線接單？','實際時間會受文件準備、菜單建檔和平台審核進度影響。若希望配合開幕日期，請先告訴專員，方便一起安排送件和拍攝。'],
  ['已經申請過，還要再填一次嗎？','不用重複填寫。請直接透過 LINE 告訴專員店名、地區和先前送件的時間，先確認進度。'],
- ['已是合作商家，遇到帳款或訂單問題怎麼辦？','請從接單 App 的「幫助」聯繫商家客服，並備妥相關訂單編號或帳款期間，方便查詢。']
+ ['已是合作商家，遇到帳款或訂單問題怎麼辦？','請從接單前台的「客服」或後台右下角訊息圖示聯繫商家客服，並備妥相關訂單編號或帳款期間，方便查詢。'],
+ ['平板的接單帳號可以拿來改菜單嗎？','改菜單請用簽約或受邀的信箱登入 Uber Eats Manager。平板手冊上的帳號主要用於前台接單。'],
+ ['已經登入平板，為什麼還顯示「無法使用」？','請先核對後台的上線資料、收款和發票設定。都已完成且準備營業時，請聯繫商家客服確認是否需要開通。']
 ];
 
 export function Questions({showForm,onHome=false}:{showForm:ActionProps['showForm'];onHome?:boolean}){
@@ -29,7 +31,7 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
       </div>
       <div className="questions">
        {(onHome?faq.slice(0,6):faq).map(([question,answer],i)=><details name="faq" key={question} id={'question-'+(i+1)}><summary>{question}<Plus size={23}/></summary>
-        <p>{answer}{i===0&&<a href="#apply" onClick={showForm} className="text-link">請專員說明方案</a>}{i===1&&<a href={url('menu')} className="text-link">查看後台畫面</a>}{i===3&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}{i===9&&<a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="text-link" onClick={()=>event('click_line')}>用 LINE 詢問進度</a>}</p>
+        <p>{answer}{i===0&&<a href="#apply" onClick={showForm} className="text-link">請專員說明方案</a>}{i===1&&<a href={url('menu')} className="text-link">查看後台畫面</a>}{i===2&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}{i===11&&<a href={url('backend')} className="text-link">看後台教學</a>}{i===12&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}{i===3&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}{i===9&&<a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="text-link" onClick={()=>event('click_line')}>用 LINE 詢問進度</a>}</p>
        </details>)}
       </div>
      </section>

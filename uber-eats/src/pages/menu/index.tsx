@@ -13,7 +13,7 @@ export default function MenuPage(actions:ActionProps){
    <div>
     <article><h3>大小份和加購金額</h3><p>例如牛肉麵分大小碗，還可以加麵、加蛋。除了主餐價格，也要確認每個選項的加購金額。</p></article>
     <article><h3>餐點說明與照片</h3><p>套餐如果從附紅茶改成自選飲品，記得同步修改品項說明、可選飲品及照片。</p><a className="text-link" href={url('photos','replace-photo')}>了解換圖方式</a></article>
-    <article><h3>供應時段和售完狀態</h3><p>早午餐分時供應，先確認各份菜單的日期及時間。若當天提早賣完，可以只把該品項標為本日售完。</p><a href={url('home','orders')} className="text-link">看接單平板的用法</a></article>
+    <article><h3>供應時段和售完狀態</h3><p>早午餐分時供應，先確認各份菜單的日期及時間。若當天提早賣完，可以只把該品項標為本日售完。</p><a href={url('frontdesk','status')} className="text-link">確認前台接單狀態</a></article>
    </div>
   </section>
  </>

@@ -16,7 +16,7 @@ const [nodeRender,browser]=await Promise.all([
 const mod={exports:{}};
 new Function('module','exports','require',nodeRender.outputFiles[0].text)(mod,mod.exports,require);
 const {render,ORIGIN,BASE,pages,pageKeys,url,image}=mod.exports;
-const cssFiles=['globals','merchant','guide','pages'].map(name=>'assets/css/'+name+'.css');
+const cssFiles=['globals','merchant','guide','pages','tutorials'].map(name=>'assets/css/'+name+'.css');
 const fingerprint=buf=>createHash('sha256').update(buf).digest('hex').slice(0,10);
 const js=browser.outputFiles[0].contents;
 await mkdir('assets/js',{recursive:true});

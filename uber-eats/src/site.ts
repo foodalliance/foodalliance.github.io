@@ -2,6 +2,8 @@ export const ORIGIN = 'https://foodalliance.github.io';
 export const BASE = '/uber-eats/';
 export const PHONE_TIMES = ['皆可','上午','下午','晚上'] as const;
 export const LINE_URL = 'https://lin.ee/BhAYZtu';
+// Taiwan merchant support handles stores that have already applied.
+export const SUPPORT_PHONE = '0080-185-7210';
 export const CONTACT_PHONE = '0921151220';
 export const normalizePhone = (v:string) => v.trim().normalize('NFKC').replace(/[\s()-]/g,'').replace(/^\+8860?/, '0');
 export const PHONE_RE = /^09\d{8}$/;
@@ -31,6 +33,18 @@ export const pages = {
     title:'如何調整菜單價格與供應時間？｜Uber Eats 商家後台圖解',
     description:'透過 Uber Eats Manager 實際後台畫面，了解餐點售價、照片、加料選項與供應時間的調整方式。',
     cover:'merchants/chef.jpg'
+  },
+  frontdesk: {
+    slug:'frontdesk',label:'前台教學',
+    title:'Uber Eats 接單前台教學｜平板連 Wi-Fi、登入與電話開通',
+    description:'新店家收到接單平板後，從隨箱手冊找帳號、連上 Wi-Fi、登入 Uber Eats Orders。看懂營業狀態，依需要聯絡商家客服開通，準備接第一筆訂單。',
+    cover:'frontdesk/orders.png'
+  },
+  backend: {
+    slug:'backend',label:'後台教學',
+    title:'Uber Eats 商家後台教學｜首次登入、菜單管理與帳號設定',
+    description:'從簽約信箱的歡迎信登入 Uber Eats Manager，確認分店、收款及發票設定，了解調整餐點價格、設定時段、查帳和重設平板密碼的方法。',
+    cover:'backend/dashboard.png'
   },
   faq: {
     slug:'faq',label:'常見問題',

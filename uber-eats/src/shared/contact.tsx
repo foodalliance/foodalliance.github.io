@@ -15,9 +15,9 @@ export function LineLink({children,variant='line'}:{children?:ReactNode;variant?
  return <a href={LINE_URL} target="_blank" rel="noopener noreferrer" onClick={()=>event('click_line')} className={'btn '+variant}><LineIcon/>{children||'加 LINE 免費諮詢'}</a>
 }
 
-export function PhoneLink(){
+export function PhoneLink({signup=false}:{signup?:boolean}){
  return <a className="phone-link" href={'tel:'+CONTACT_PHONE} onClick={()=>event('click_phone')}>
-   <Phone aria-hidden="true" size={20}/>電話諮詢 <strong>{CONTACT_PHONE}</strong>
+   <Phone aria-hidden="true" size={20}/>{signup?'申辦諮詢':'電話諮詢'} <strong>{CONTACT_PHONE}</strong>
  </a>
 }
 
