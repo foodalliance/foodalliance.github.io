@@ -22,7 +22,7 @@ export function Overlay({ label, close, className, children }:{
  </dialog>
 }
 
-export interface GuidePhoto { title:string; src:string; credit:string; description:string }
+export interface GuidePhoto { title:string; src:string; credit:string; description:string; focus?:[number,number] }
 export function PhotoViewer({photos,initial=0,close,select,startFit=false}:{
  photos:GuidePhoto[]; initial?:number;startFit?:boolean;close:()=>void;select?:(id:number)=>void;
 }){
@@ -37,10 +37,15 @@ export function PhotoViewer({photos,initial=0,close,select,startFit=false}:{
    const offsets:Record<string,number[]>={概覽:[0,.065],圖文:[.155,.25],價格:[.164,.2],時段:[.232,.365],客製:[.594,.202],店家回饋:[.288,0]};
    const [x,y]=offsets[photo.title]||[0,0];
    if(!zoom){area.scrollTo(0,0);return}
+   if(photo.focus){
+     const [fx,fy]=photo.focus;
+     area.scrollTo(fx*area.scrollWidth-area.clientWidth/2,fy*area.scrollHeight-area.clientHeight/2);
+     return;
+   }
    const left=Math.min(x*area.scrollWidth, Math.max(0,(x+.185)*area.scrollWidth-area.clientWidth/2));
    const top=Math.min(y*area.scrollHeight, Math.max(0,(y+.22)*area.scrollHeight-area.clientHeight/2));
    area.scrollTo(left,top);
- },[zoom,photo.title]);
+ },[zoom,photo.title,photo.focus]);
  useLayoutEffect(()=>{position()},[position]);
  function flip(i:number){
    setIndex(i);select?.(i);

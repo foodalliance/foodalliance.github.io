@@ -10,8 +10,8 @@ const base=urls[0];
 const files=new Map();
 const external=new Set(['https://lin.ee/BhAYZtu','tel:0921151220']);
 const support='tel:00801857210';
-const front=base+'frontdesk/',back=base+'backend/';
-for(const address of [front,back])assert.ok(urls.includes(address),address);
+const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
+for(const address of [front,back,operations])assert.ok(urls.includes(address),address);
 const titles=new Set();
 let anchorCount=0,assetCount=0;
 for(const href of urls){
@@ -44,11 +44,22 @@ for(const [href,{html}] of files){
    }
  }
  if(href===front){
+   assert.ok(html.includes('order-management/#availability'));
    assert.ok(links.has(support)&&html.includes('0080-185-7210'));
    for(const tag of ['wifi','login','activate','status','first-order'])assert.ok(files.get(front).ids.includes(tag));
    assert.ok(html.includes('backend/#users')&&html.includes('backend/#setup'));
  }
+ if(href===operations){
+   for(const id of ['hours','holiday','availability','history','busy','help']){
+     assert.ok(files.get(operations).ids.includes(id)&&html.includes('href="#'+id+'"'),id);
+   }
+   for(const term of ['菜單時段','假日營業時間','全日未營業','已售完','供應中','所有訂單','暫停接受新訂單']){
+     assert.ok(html.includes(term),term);
+   }
+   for(const link of ['frontdesk/#login','backend/#features','menu/#menu'])assert.ok(html.includes(link),link);
+ }
  if(href===back){
+   assert.ok(html.includes('order-management/#history')&&html.includes('order-management/#holiday'));
    assert.ok(html.includes('menu/#menu')&&html.includes('frontdesk/#login')&&html.includes('frontdesk/#activate'));
  }
  for(const url of [...urls,...external])assert.ok(links.has(url),href+' must include '+url);

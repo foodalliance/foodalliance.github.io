@@ -34,12 +34,17 @@ export function ToolComparison({current}:{current:Tool}){
 // Keep deep links stable even before the screenshots above them have loaded.
 const imageSizes:Record<string,[number,number]>={
  'frontdesk/orders.png':[637,498], 'frontdesk/login.jpg':[824,651], 'frontdesk/first-order.png':[1068,543],
+ 'frontdesk/operations/availability.jpg':[1093,817], 'frontdesk/operations/stock-options.jpg':[1126,781],
+ 'frontdesk/operations/weekly-hours.jpg':[2048,1536], 'frontdesk/operations/holiday-hours.jpg':[2048,1536],
+ 'frontdesk/operations/busy.jpg':[2048,1536], 'frontdesk/operations/pause.jpg':[2048,1536],
+ 'frontdesk/operations/orders-summary.png':[980,235], 'frontdesk/operations/printer.jpg':[960,600],
+ 'frontdesk/operations/settings.png':[1895,907],
  'backend/dashboard.png':[941,744], 'backend/welcome.jpg':[1189,1280], 'backend/login.png':[1056,647],
  'backend/users.jpg':[768,474], 'backend/browser.png':[365,715], 'menu/price.png':[1094,870]
 };
 
 // Use the same viewer for the original tutorial images and the menu walkthrough.
-export function TutorialImage({file,alt,caption,device}:{file:string;alt:string;caption:string;device?:Tool}){
+export function TutorialImage({file,alt,caption,device,focus}:{file:string;alt:string;caption:string;focus?:[number,number];device?:Tool|'operations'}){
  const [open,setOpen]=useState(false);
  const src=image(file);
  const [width,height]=imageSizes[file]||[];
@@ -50,7 +55,7 @@ export function TutorialImage({file,alt,caption,device}:{file:string;alt:string;
     <span className="tutorial-screen"><img alt={alt} src={src} width={width} height={height} loading={device?'eager':'lazy'} fetchPriority={device?'high':'auto'}/></span>
     <span className="tutorial-enlarge"><ZoomIn size={18}/>{!device&&caption}</span>
   </button>
-  {open&&<PhotoViewer startFit photos={[{title:caption,src,credit:caption,description:alt}]} close={()=>setOpen(false)}/>}
+  {open&&<PhotoViewer startFit photos={[{title:caption,src,credit:caption,description:alt,focus}]} close={()=>setOpen(false)}/>}
  </>
 }
 
@@ -101,7 +106,7 @@ function LessonIndex({lessons}:{lessons:Lesson[]}){
 
 export function Tutorial({tool,lead,lessons}:{tool:Tool;lead:string;lessons:Lesson[]}){
  const info=tools[tool];
- const next=tool==='frontdesk'?'backend':'menu';
+
  return <>
   <section className="tutorial-hero">
    <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><span>{pages[tool].label}</span></div>
@@ -122,19 +127,31 @@ export function Tutorial({tool,lead,lessons}:{tool:Tool;lead:string;lessons:Less
    </div>
   </section>
   <ToolComparison current={tool}/>
-  <div className="wrap tutorial-content">
+  <LessonGuide lessons={lessons} next={tool==='frontdesk'?'operations':'menu'}/>
+ </>
+}
+
+const recommendations={
+ operations:['接著看接單操作','怎麼排店休、設定售完、查當日訂單？'],
+ backend:['接著看後台教學','怎麼登入後台、查報表和對帳？'],
+ menu:['接著看菜單管理','怎麼修改餐點、價格和照片？']
+};
+export function LessonGuide({lessons,next,action}:{lessons:Lesson[];next:keyof typeof recommendations;action?:(lesson:Lesson)=>ReactNode}){
+ const [label,heading]=recommendations[next];
+ return <div className="wrap tutorial-content">
    <LessonIndex lessons={lessons}/>
    <div className="lessons">
-    {lessons.map(({id,heading,body},i)=><section className="lesson" id={id} aria-labelledby={id+'-title'} key={id} tabIndex={-1}>
-     <h2 id={id+'-title'}><span aria-hidden="true">{number(i)}</span>{heading}</h2>
-     {body}
+    {lessons.map((lesson,i)=><section className="lesson" id={lesson.id} aria-labelledby={lesson.id+'-title'} key={lesson.id} tabIndex={-1}>
+     <div className="lesson-heading">
+      <h2 id={lesson.id+'-title'}><span aria-hidden="true">{number(i)}</span>{lesson.heading}</h2>
+      {action?.(lesson)}
+     </div>
+     {lesson.body}
     </section>)}
     <a className="next-tutorial" href={url(next,next==='menu'?'menu':'')}>
-     <span><small>{next==='menu'?'接著看菜單管理':'接著看後台教學'}</small>
-      <strong>{next==='menu'?'怎麼修改餐點、價格和照片？':'怎麼登入後台、調整菜單？'}</strong></span>
+     <span><small>{label}</small><strong>{heading}</strong></span>
      <ArrowRight size={26}/>
     </a>
    </div>
   </div>
- </>
 }

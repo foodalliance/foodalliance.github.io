@@ -2,7 +2,7 @@
 @media (min-width:861px){
  .site-header nav{gap:clamp(12px,2.25vw,36px);margin-right:clamp(19px,2.9vw,48px)}
 }
-@media (min-width:861px) and (max-width:1079px){
+@media (min-width:861px) and (max-width:1199px){
  .site-header nav{gap:1.6vw;margin-right:2.1vw}
  .site-header nav a{font-size:.96rem}
 }
@@ -274,4 +274,93 @@
  .tutorial-image,.lesson-split,.lesson-note,.activation-box,.how-to li{break-inside:avoid}
  .activation-box,.activation-box p,.activation-box h3{background:#fff;color:#000}
  .activation-box{border:1px solid}
+}
+
+/* Go straight to the task, even when the previous jump has not finished. */
+html:has(.order-guide){scroll-behavior:auto}
+
+/* Daily tasks in Uber Eats Orders */
+@media(min-width:861px) and (max-width:949px){
+ .site-header .brand-role{display:none}
+}
+@media(min-width:950px) and (max-width:1030px){
+ .site-header nav{gap:1.4vw;margin-right:1.7vw}
+ .site-header .header-cta{padding-inline:16px}
+}
+.device-operations{width:84%;padding:3.1% 3.5%;border-radius:6.7% / 8%;transform:rotate(-3.5deg)}
+.device-operations .tutorial-screen{aspect-ratio:1093/817;border-radius:3% / 4%}
+.order-guide .tutorial-title p{font-size:1rem;line-height:1.6;margin:19px 0 0}
+.order-guide .tutorial-title p a{color:#006d37;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.operation-jumps{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px;max-width:455px;margin-top:25px}
+.operation-jumps a{display:flex;align-items:center;gap:11px;border-radius:12px;background:#fff;min-height:56px;padding:11px 15px;color:#122d1f;font-weight:700;font-size:1.06rem;border:1px solid #c9dece;box-shadow:0 2px 3px #0c3e2006;line-height:1.4}
+.operation-jumps a:hover{background:#e7f7eb;border-color:#67b881}
+.operation-jumps svg{color:#00743b}
+.operation-jumps svg:last-child{margin-left:auto}
+.order-guide .lesson-heading{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.copy-lesson{position:relative;flex:none}
+.copy-lesson button{display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:#286140;font-weight:600;font-size:.9rem;border-radius:8px}
+.copy-lesson button:hover{background:#eff8f2}
+.copy-lesson [role=status]:not(:empty),.copy-lesson label{position:absolute;right:0;z-index:2;border-radius:9px;padding:8px 12px;box-shadow:0 4px 16px #04241426;font-size:.93rem;white-space:nowrap;color:white;background:#0e3826}
+.copy-lesson label{width:min(285px,80vw);padding:14px}
+.copy-lesson input{display:block;width:100%;margin-top:8px;padding:6px;color:#122d1f;border-radius:4px;border:0;font-size:1rem}
+.lesson .operation-path{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#366047;margin-top:9px;font-weight:600}
+.operation-path svg{color:#60806a}
+.operation-path svg:first-child,.lesson .operation-path b{color:#00763c}
+.holiday-key{border-radius:14px;display:flex;align-items:center;padding:19px 23px;gap:17px;color:#fff;background:#103727}
+.holiday-key small{display:block;color:#a5f7c4;font-size:.95rem;font-weight:700;margin-bottom:3px}
+.holiday-key strong{font-size:1.18rem;line-height:1.55;text-wrap:balance}
+.holiday-key svg{color:#a5f7c4}
+.holiday-label{white-space:nowrap}
+.stock-list>div{display:block;padding-block:13px}
+.stock-list>div:last-child{border-bottom:0;padding-bottom:0}
+.stock-list dd{margin-top:6px}
+.mode-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
+.mode-choices>div{display:flex;flex-direction:column}
+.mode-choices p{margin:10px 0 16px}
+.mode-choices p:last-child{margin:14px 0 0}
+.mode-choices .tutorial-image{margin-top:auto}
+.order-guide details .lesson-split{padding-bottom:22px}
+@media(max-width:960px){
+ .operation-jumps{gap:9px}
+ .operation-jumps a{padding:9px 10px;gap:6px;font-size:1rem;min-height:51px}
+ .operation-jumps svg:first-child{width:19px}
+ .order-guide .lesson-index a{padding-right:4px;gap:7px}
+ .device-operations{width:90%}
+}
+@media(max-width:760px){
+ .order-guide .tutorial-top{gap:27px}
+ .order-guide .tutorial-title h1{font-size:clamp(1.8rem,8.45vw,2.65rem)}
+ .order-guide .tutorial-title p{font-size:.94rem;margin-top:14px}
+ .operation-jumps{margin-top:18px}
+ .device-operations{width:88%}
+ .order-guide .lesson-heading{gap:4px}
+ .copy-lesson button{border-radius:50%;background:#eff8f2}
+ .copy-lesson button span{display:none}
+ .order-guide .lesson-heading h2{letter-spacing:-.025em;text-wrap:balance}
+ .order-guide .lesson-heading h2 span{flex-shrink:0}
+ .lesson .operation-path{gap:4px;font-size:.94rem;line-height:1.55}
+ .operation-path svg:first-child{width:16px}
+ .operation-path svg:not(:first-child){width:12px}
+ .holiday-key{padding:16px 17px;gap:12px;align-items:flex-start}
+ .holiday-key svg{margin-top:2px;width:21px}
+ .holiday-key small{font-size:.92rem}
+ .holiday-key strong{font-size:clamp(1rem,4.1vw,1.07rem)}
+ .order-guide .lesson-split .tutorial-image{margin-top:0}
+ .order-guide #history .tutorial-image{max-width:100%}
+ .mode-choices{display:block}
+ .mode-choices>div+div{border-top:1px solid var(--divider);margin-top:24px;padding-top:24px}
+}
+@media(max-width:373px){
+ .order-guide .crumb{gap:6px;font-size:.84rem}
+ .order-guide .lesson-heading h2{font-size:1.24rem;gap:7px}
+ .operation-jumps a{padding-inline:8px;font-size:.93rem;gap:5px}
+ .operation-jumps svg:first-child{width:17px}
+ .operation-jumps svg:last-child{display:none}
+ .lesson .operation-path{font-size:.87rem;gap:3px}
+ .holiday-key svg{display:none}
+}
+@media print{
+ .copy-lesson,.operation-jumps{display:none}
+ .holiday-key,.holiday-key small{background:white;color:black}
+ .order-guide .lesson-heading,.operation-path{break-after:avoid}
 }

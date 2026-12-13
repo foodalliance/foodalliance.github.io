@@ -25,6 +25,7 @@ export function Operations(){
    </div>
    <div className="operation-guides">
     <a href={url('frontdesk')}>收到平板？看前台登入與開通<ArrowRight size={19}/></a>
+    <a href={url('operations')}>排店休、設售完、查當日訂單<ArrowRight size={19}/></a>
     <a href={url('backend')}>想改菜單或查帳？看後台教學<ArrowRight size={19}/></a>
    </div>
  </div></section>

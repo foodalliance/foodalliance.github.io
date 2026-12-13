@@ -51,7 +51,7 @@ const lessons:Lesson[]=[
     <div><dt>已關閉</dt><dd>先比對現在和菜單的供應時段。若還沒到營業時間，等開店後再看。在時段內仍關閉，請檢查網路和門市設定。</dd></div>
     <div><dt>暫停接單</dt><dd>確認店裡已能出餐，再依前台提示恢復接單。先前已接的訂單仍要處理。</dd></div>
    </dl>
-   <p className="lesson-hint">還沒開幕可以先熟悉帳號和設定。若已顯示「營業中」卻無法出餐，請先暫停接單，並核對<a href={url('backend','features')}>後台營業時段</a>。</p>
+   <p className="lesson-hint">還沒開幕可以先熟悉帳號和設定。若已顯示「營業中」卻無法出餐，請先<a href={url('operations','busy')}>暫停接單</a>，並核對<a href={url('operations','hours')}>平板上的營業時段</a>。</p>
   </>},
  {id:'first-order',short:'接第一筆訂單',heading:'第一筆訂單來了',body:<>
    <div className="lesson-split">
@@ -62,7 +62,7 @@ const lessons:Lesson[]=[
     </ul>
     <TutorialImage file="frontdesk/first-order.png" caption="訂單畫面圖解" alt="圖中 ① 是訂單編號，③ 是備餐時間，④ 是餐點明細。請依實際版本的接單提示操作。"/>
    </div>
-   <a className="topic-arrow" href={url('home','orders')}>店裡忙不過來或餐點賣完怎麼辦？<span aria-hidden="true">→</span></a>
+   <a className="topic-arrow" href={url('operations','availability')}>品項賣完了，怎麼暫停供應？<span aria-hidden="true">→</span></a>
   </>}
 ];
 

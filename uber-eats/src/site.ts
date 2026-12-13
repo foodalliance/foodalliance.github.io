@@ -40,6 +40,12 @@ export const pages = {
     description:'新店家收到接單平板後，從隨箱手冊找帳號、連上 Wi-Fi、登入 Uber Eats Orders。看懂營業狀態，依需要聯絡商家客服開通，準備接第一筆訂單。',
     cover:'frontdesk/orders.png'
   },
+  operations: {
+    slug:'order-management',label:'接單操作',
+    title:'Uber Eats 前台接單常用功能圖解｜營業時間、店休、餐點售完與訂單紀錄',
+    description:'台灣商家接單平板教學。從菜單時段調整固定營業時間，用假日營業時間設定全日未營業，切換餐點供應中與已售完，查看當日訂單及銷售額，學會忙碌模式和暫停接單。',
+    cover:'frontdesk/operations/availability.jpg'
+  },
   backend: {
     slug:'backend',label:'後台教學',
     title:'Uber Eats 商家後台教學｜首次登入、菜單管理與帳號設定',
