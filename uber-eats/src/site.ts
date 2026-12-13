@@ -22,6 +22,12 @@ export const pages = {
     description:'從現有菜單到開始接單，整理營業中、籌備中及品牌展店的準備清單，讓專員協助確認適用方案與上架進度。',
     cover:'merchants/kitchen.webp'
   },
+  aml: {
+    slug:'aml-documents',label:'文件驗證',
+    title:'Uber Eats 商家洗錢防制法文件教學｜發票、銀行設定、文件上傳與浮水印',
+    description:'台灣 Uber Eats 新店家依無統編、獨資、合夥、公司或分公司查備件清單。用商家後台實際畫面核對發票、銀行帳戶，認識股東名冊與實質受益人，替照片加上用途浮水印後再上傳。',
+    cover:'aml/preparation.webp'
+  },
   photos: {
     slug:'food-photos',label:'免費拍攝',
     title:'免費餐點與封面拍攝｜Uber Eats 商家照片準備指南',

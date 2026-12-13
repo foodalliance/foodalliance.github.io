@@ -33,6 +33,14 @@ export function ToolComparison({current}:{current:Tool}){
 
 // Keep deep links stable even before the screenshots above them have loaded.
 const imageSizes:Record<string,[number,number]>={
+ 'aml/manager/bank.png':[847,735], 'aml/manager/bank-fields.png':[881,491],
+ 'aml/manager/invoice.png':[1009,681], 'aml/manager/invoice-fields.png':[1009,681],
+ 'aml/manager/documents-1.png':[800,526], 'aml/manager/documents-2.png':[800,526],
+ 'aml/manager/documents-3.png':[800,526], 'aml/examples/etax.png':[2560,1347],
+ 'aml/examples/findbiz.png':[2560,1347], 'aml/examples/identity.png':[1244,454],
+ 'aml/examples/account.png':[1257,455], 'aml/examples/tax.jpg':[550,763],
+ 'aml/examples/business.jpg':[959,1280], 'aml/examples/company.jpg':[867,1236],
+ 'aml/examples/branch.jpg':[904,1280],
  'frontdesk/orders.png':[637,498], 'frontdesk/login.jpg':[824,651], 'frontdesk/first-order.png':[1068,543],
  'frontdesk/operations/availability.jpg':[1093,817], 'frontdesk/operations/stock-options.jpg':[1126,781],
  'frontdesk/operations/weekly-hours.jpg':[2048,1536], 'frontdesk/operations/holiday-hours.jpg':[2048,1536],

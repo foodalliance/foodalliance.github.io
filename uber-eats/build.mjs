@@ -39,6 +39,7 @@ for(const page of pageKeys){
  const head=[
    '<!doctype html>', '<html lang="zh-Hant-TW">', '<head>',
    '<meta charset="utf-8">',
+   ...(page==='aml'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
    '<meta name="viewport" content="width=device-width,initial-scale=1">',
    '<meta name="format-detection" content="telephone=no">',
    '<meta name="theme-color" content="#113728">',
@@ -55,6 +56,7 @@ for(const page of pageKeys){
    '<meta property="og:image" content="'+ORIGIN+image(data.cover)+'">',
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
+   ...(page==='aml'?[await stylesheet('assets/css/aml-documents.css')]:[]),
    ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');

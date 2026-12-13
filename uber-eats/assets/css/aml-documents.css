@@ -1,0 +1,224 @@
+/* Merchant verification. Match the other guides and leave room for the document previews. */
+.aml-guide .tutorial-top{padding-block:clamp(22px,2vw,36px) clamp(40px,4.6vw,70px);gap:4.5%;grid-template-columns:46% 49.5%}
+.aml-guide .tutorial-title .eyebrow{font-family:var(--font)}
+.aml-guide .tutorial-title h1{font-size:clamp(2.45rem,3.84vw,3.8rem);text-wrap:balance}
+.aml-guide .tutorial-title p{font-size:1.075rem;line-height:1.72;margin-top:15px;max-width:26em}
+.aml-guide .operation-jumps{max-width:465px;margin-top:22px}
+.aml-guide .operation-jumps a{min-height:52px;padding-block:11px}
+.aml-visual{position:relative;padding-bottom:27px;isolation:isolate}
+.aml-visual>img{width:100%;height:auto;aspect-ratio:1.36;object-fit:cover;object-position:49% 52%;border-radius:27px;display:block}
+.aml-visual:before{content:"";position:absolute;inset:0 0 28px;background:#b6e5bb;border-radius:26px;transform:rotate(3deg);z-index:-1}
+.aml-visual a{position:absolute;left:5%;bottom:0;display:flex;align-items:center;gap:14px;padding:16px 20px 16px 15px;border-radius:15px;background:#fff;box-shadow:0 9px 28px #123d1e23;font-weight:700;font-size:1.06rem;transition:transform .2s}
+.aml-visual a:hover{transform:translateY(-4px)}
+.aml-visual a>span{background:#e1f7e6;color:#007339;display:grid;place-items:center;width:47px;aspect-ratio:1;border-radius:50%}
+.aml-visual a>svg{margin-left:9px;color:#007339}
+.aml-visual small{display:block;font-size:.86rem;font-weight:550;color:#486053}
+.aml-guide .lesson h3{line-height:1.52;text-wrap:pretty}
+.aml-guide .lesson-note{align-items:start}
+.aml-guide .lesson-note b{display:block;margin-bottom:3px}
+.aml-alert{background:#fff6e7}
+.aml-alert svg{color:#9d5210}
+.aml-guide .aml-alert p,.aml-guide .aml-alert p b{color:#633b14}
+.aml-guide .lesson-split+.lesson-split{margin-top:32px}
+.aml-guide :is(.lesson-split,.aml-forms,.wm-main)>*{min-width:0}
+.aml-guide .lesson h3+ol{margin-top:10px}
+.aml-guide .check-steps a,.doc-result li>a{color:#006d36;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.aml-guide .image-enlarge.tutorial-full.zoomed{width:max(145%,1000px)}
+.aml-guide .image-enlarge.tutorial-full.zoomed:has(img:is([src$="/etax.png"],[src$="/findbiz.png"])){width:max(150%,1790px)}
+.aml-guide .image-enlarge.tutorial-full.zoomed:has(img[src$=".jpg"]){width:max(125%,655px)}
+.aml-guide .tutorial-image .tutorial-enlarge{gap:7px;line-height:1.5}
+.aml-shots{display:grid;gap:16px}
+.aml-aside{border-bottom:1px solid var(--divider);padding-bottom:16px}
+.aml-aside summary{color:#12603a;padding-block:7px}
+.aml-aside[open] summary svg{transform:rotate(45deg)}
+.aml-aside p{margin-top:10px}
+.store-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.store-types button{display:flex;position:relative;flex-direction:column;text-align:left;align-items:start;border-radius:13px;border:1px solid #ceddd2;padding:15px 17px;line-height:1.5;gap:4px}
+.store-types button svg{position:absolute;top:18px;right:13px;color:#458362}
+.store-types button strong{font-size:1.105rem}
+.store-types button small{font-size:.93rem;color:#536559}
+.store-types button:hover{background:#f3faf4;border-color:#6ba984}
+.store-types button[aria-pressed=true]{background:#e7f7ea;border-color:#007e3b;box-shadow:inset 0 0 0 1px #007e3b}
+.store-types button[aria-pressed=true] :is(strong,svg){color:#006432}
+.doc-empty,.doc-result{margin-top:16px;padding:19px 21px;border-radius:13px;background:#f4f8f4}
+.doc-empty{display:flex;align-items:start;gap:13px}
+.doc-empty svg{margin-top:3px;color:#08743f}
+.doc-result{background:#f1faf2;border:1px solid #d6e6d9}
+.doc-result ul{list-style:none;margin:13px 0 5px}
+.doc-result li{display:flex;align-items:center;gap:13px;justify-content:space-between;border-top:1px solid #d4e8d8}
+.doc-result label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding-block:12px;flex:1}
+.doc-result input{width:20px;height:20px;accent-color:#007039;margin:4px 0 0;flex:none}
+.doc-result li a{flex:none;font-size:.93rem;padding-block:10px}
+.doc-progress,.doc-actions,.wm-heading,.wm-input,.wm-pages>div,.wm-controls details>div,.wm-export{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.doc-progress,.wm-heading,.wm-controls details>div{justify-content:space-between}
+.doc-progress span{font-weight:700;color:#006c34;font-size:.96rem}
+.doc-progress+p{margin-top:9px}
+.doc-actions button,.wm-panel button,.wm-controls summary{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:10px;padding:8px 14px;font-weight:650;line-height:1.5}
+.doc-actions button:first-child,.wm-panel .wm-pick,.wm-export button:first-child{color:white;background:#0c3927}
+.doc-actions button:first-child:hover,.wm-panel .wm-pick:hover,.wm-export button:first-child:hover{background:#075732}
+.doc-actions button:last-child,.wm-reset,.wm-pages>div+div button{color:#1e6543}
+.doc-result [role=status]{margin-top:8px;font-size:.9rem}
+.doc-result textarea{width:100%;font:inherit;padding:12px;border:1px solid #a2bcaa;border-radius:9px;margin-top:6px}
+.doc-actions button:disabled,.wm-panel button:disabled{cursor:default;opacity:.58}
+.aml-consult{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:21px 24px;border-radius:16px;background:#103928}
+.aml-consult h3{color:#fff}
+.aml-guide .aml-consult p{color:#e5f4e7;font-size:.97rem;margin-top:7px}
+.aml-guide .btn.line{min-height:46px;padding:10px 19px;font-size:1rem;flex:none;background:#007639}
+.aml-guide .aml-consult .btn.line{background:#b0f4c4;color:#06371d}
+.aml-guide .btn.line:hover{filter:brightness(.95)}
+.aml-pairs{border:1px solid #d9e5db;border-radius:14px;overflow:hidden}
+.aml-pairs>div{display:grid;grid-template-columns:minmax(155px,26%) 1fr}
+.aml-pairs>div+div{border-top:1px solid #dbe8de}
+.aml-pairs dd,.aml-pairs dt{margin:0;padding:15px 19px}
+.aml-pairs dt{font-weight:700;color:#115236;background:#f2f8f2;display:flex;align-items:center}
+.aml-routing>div{grid-template-columns:35% 1fr}
+.aml-forms{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.aml-forms .tutorial-image{background:#f3f6f3}
+.aml-forms .tutorial-screen{background:#f3f6f3;padding:16px}
+.aml-forms .tutorial-image img{height:258px;width:auto;margin:auto;box-shadow:0 2px 9px #1a4d2822}
+.aml-guide .aml-forms h3{margin-top:15px;font-size:1.07rem}
+.aml-guide .aml-forms p{font-size:.98rem;margin-top:5px}
+.aml-math{margin-inline:0;padding:23px 26px;border:1px solid #d7e5da;border-radius:15px}
+.aml-math figcaption,.wm-heading h3{display:flex;align-items:center;gap:9px;font-weight:700}
+.aml-math figcaption{color:#096338;font-size:1.14rem}
+.aml-math dl{margin:12px 0}
+.aml-math dl>div{display:flex;align-items:baseline;gap:14px;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e4ece5}
+.aml-math dd{font-weight:bold;white-space:nowrap;margin:0}
+.aml-math dl>div:last-child{background:#e6f7e9;color:#0b5930;font-weight:700;padding:11px 14px;border:0;border-radius:8px;margin-top:11px}
+.aml-math dl>div:last-child dd{color:inherit}
+.aml-formats{display:flex;align-items:center;gap:10px;list-style:none;flex-wrap:wrap}
+.aml-formats li{background:#eef8f0;color:#006632;font-weight:700;border-radius:8px;padding:5px 15px}
+.aml-contact{padding:23px;border-radius:15px;background:#f1f8f2}
+.aml-contact blockquote{margin:14px 0;padding-left:16px;line-height:1.75;border-left:3px solid #65a37a}
+.aml-contact .btn{margin-top:15px}
+.aml-guide .aml-mail{white-space:normal;overflow-wrap:anywhere;user-select:all}
+/* The local watermark workspace has no upload action. */
+.wm-panel{padding:22px;border:1px solid #c7dfcd;border-radius:18px;box-shadow:0 8px 24px #092f1910;background:#fcfefc}
+.wm-heading{margin-bottom:18px}
+.wm-heading h3 svg{color:#007039}
+.wm-heading span{color:#09653e;font-size:.93rem;font-weight:650}
+.aml-guide .wm-hint{font-size:.918rem;line-height:1.7;margin-top:9px;color:#4a6053}
+.wm-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;margin-top:20px;gap:20px}
+.wm-pages{border-top:1px solid #d6e4da;padding-top:14px;margin-top:16px}
+.wm-pages>div{gap:6px}
+.wm-pages button,.wm-options button,.wm-position button{font-size:.923rem;border:1px solid #d1dfd4;background:white;padding:6px 12px;flex:none}
+.wm-panel button[aria-pressed=true]{border-color:#078044;color:#006330;background:#e7f7eb}
+.wm-reset:hover,.wm-pages button:not(:disabled):hover,.wm-controls button:hover,.wm-controls summary:hover{background:#eaf4ec;color:#06612d}
+.wm-pages>div+div button{border:0;padding:5px 9px;background:transparent}
+.wm-paper{background:#e7f0e9;min-height:214px;display:grid;place-items:center;border-radius:10px;padding:11px}
+.wm-paper canvas{background:white;max-width:100%;width:auto;max-height:440px;height:auto;box-shadow:0 2px 10px #13362216;touch-action:none;cursor:crosshair}
+.wm-controls>label{font-weight:650}
+.wm-controls input[type=text]{display:block;border:1px solid #aec4b3;border-radius:9px;width:100%;padding:10px 11px;margin-top:6px;font-size:1rem;background:white;color:#15281a}
+.wm-options,.wm-position{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.wm-options button,.wm-position button{flex:1;padding:5px 7px;white-space:nowrap}
+.wm-controls summary{width:100%;justify-content:space-between;color:#086036;font-size:.96rem;padding:7px 0;border-radius:0;border-top:1px solid #d6e3d9}
+.wm-controls summary:after{content:"＋";font-size:1.1rem}
+.wm-controls details[open] summary:after{content:"−"}
+.wm-controls details>label{display:grid;grid-template-columns:4.5em minmax(64px,1fr) 3.25em;align-items:center;gap:6px;min-height:40px;font-size:.92rem}
+.wm-controls output{text-align:right;font-variant-numeric:tabular-nums}
+.wm-controls input[type=range]{width:100%;margin:0;height:38px;accent-color:#047947}
+.wm-controls details>div label{display:flex;align-items:center;gap:8px}
+.wm-controls input[type=color]{height:37px;width:48px;padding:0;cursor:pointer;background:transparent;border:0}
+.wm-controls details>div button{font-size:.92rem;color:#066638;padding-inline:8px}
+.wm-export{border-top:1px solid #dce8df;margin-top:18px;padding-top:18px}
+.wm-export button:last-child{border:1px solid #24613e;color:#155230;background:white}
+.wm-export button:last-child:not(:disabled):hover{background:#f0faf1}
+.wm-panel .wm-error{background:#fff1e5;color:#813e14;border-radius:8px;padding:11px 14px;font-size:.95rem;margin-top:10px}
+.wm-hint a{display:inline-flex;align-items:center;gap:5px}
+@media(min-width:861px){
+ .aml-guide .lesson-index a{padding-block:clamp(7px,1.2vh,11px);gap:9px}
+ .aml-guide .lesson-index{scrollbar-width:thin}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .aml-consult{flex-wrap:wrap;gap:15px}
+ .aml-guide .operation-jumps a{min-height:48px;padding-inline:9px;gap:6px}
+ .aml-guide .operation-jumps{gap:9px}
+ .aml-guide .tutorial-title p{font-size:1rem}
+ .aml-visual>img{aspect-ratio:1.02}
+ .aml-visual a{padding:12px;gap:10px;font-size:.97rem}
+ .aml-guide .lesson-index a{font-size:.95rem;gap:7px}
+ .aml-forms .tutorial-image img{height:213px}
+ .store-types button{padding:13px 10px}
+ .store-types button svg{top:14px;right:10px}
+ .aml-pairs dd,.aml-pairs dt{padding:13px 15px}
+ .wm-panel{padding:18px}
+ .wm-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}
+ .wm-options button,.wm-position button{font-size:.87rem}
+}
+@media(min-width:761px) and (max-width:835px){
+ .aml-guide .operation-jumps svg:first-child{width:17px}
+ .aml-guide .operation-jumps a{font-size:.94rem;padding-inline:8px}
+}
+@media(max-width:760px){
+ .aml-guide .tutorial-top{padding-block:21px 31px;gap:24px}
+ .aml-guide .tutorial-title h1{font-size:clamp(1.93rem,8.4vw,2.65rem);line-height:1.22}
+ .aml-guide .tutorial-title p{font-size:1rem;margin-top:12px;line-height:1.65}
+ .aml-guide .operation-jumps{margin-top:16px}
+ .aml-guide .operation-jumps a{min-height:48px;padding-block:8px}
+ .aml-visual{width:min(98%,450px);align-self:center}
+ .aml-visual>img{aspect-ratio:1.93;border-radius:18px;object-position:50% 40%}
+ .aml-visual:before{border-radius:16px;transform:rotate(2.5deg)}
+ .aml-visual a{font-size:.94rem;line-height:1.53;gap:10px;padding:9px 12px;left:6%;border-radius:12px}
+ .aml-visual small{font-size:.81rem}
+ .aml-visual a>span{width:37px}
+ .aml-visual a>span svg{width:20px}
+ .aml-visual a>svg{margin-left:2px}
+ .aml-guide .lesson-split+.lesson-split{margin-top:28px}
+ .store-types{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .store-types button{padding:12px;gap:2px}
+ .store-types button strong{font-size:1.03rem}
+ .store-types button small{font-size:.86rem}
+ .store-types button svg{top:15px;right:9px;width:16px}
+ .doc-empty,.doc-result{padding:14px}
+ .doc-empty{gap:10px}
+ .doc-empty svg{width:18px}
+ .doc-result li{align-items:flex-start;gap:7px}
+ .doc-result label{gap:9px}
+ .doc-result li a{font-size:.877rem;padding-top:14px}
+ .doc-actions button{padding:8px 10px;font-size:.93rem}
+ .aml-consult{align-items:start;flex-direction:column;padding:18px;gap:14px}
+ .aml-aside summary{gap:12px}
+ .aml-pairs>div{display:block}
+ .aml-pairs dd,.aml-pairs dt{padding:11px 15px}
+ .aml-pairs dt{padding-block:8px}
+ .aml-forms{gap:21px;grid-template-columns:1fr}
+ .aml-forms .tutorial-image img{height:223px}
+ .aml-guide .aml-forms h3{margin-top:12px}
+ .aml-guide .aml-forms p{margin-top:5px}
+ .aml-math{padding:15px 16px}
+ .aml-math figcaption{font-size:1.02rem}
+ .aml-math dl>div{flex-wrap:wrap;gap:4px}
+ .aml-math dl>div:last-child{padding:9px 11px}
+ .aml-formats{gap:8px}
+ .aml-formats li{font-size:.953rem;padding:5px 11px}
+ .aml-contact{padding:17px}
+ .wm-panel{padding:16px 13px}
+ .wm-heading{gap:6px;margin-bottom:12px}
+ .wm-heading span{font-size:.84rem}
+ .wm-main{margin-top:16px;grid-template-columns:minmax(0,1fr);gap:15px}
+ .wm-paper{min-height:148px;padding:9px}
+ .wm-paper canvas{max-height:340px}
+ .wm-preview{width:100%}
+ .wm-input button{padding-inline:11px;font-size:.94rem}
+ .wm-export{gap:9px;margin-top:8px;padding-top:14px}
+ .wm-export button{font-size:.93rem;flex:1 1 auto;padding-inline:8px}
+ .wm-panel .wm-hint{font-size:.9rem}
+}
+@media(max-width:364px){
+ .aml-guide .operation-jumps a{font-size:.9rem;gap:4px}
+ .aml-guide .lesson-toggle strong{font-size:.817rem}
+ .store-types button{padding-inline:9px}
+ .store-types button svg{right:7px}
+ .doc-actions{gap:2px}
+ .doc-actions button{font-size:.9rem}
+ .wm-heading span{display:none}
+ .wm-input{gap:5px}
+ .wm-input button{padding-inline:8px}
+ .wm-export button{width:100%}
+ .aml-visual a{left:4%}
+}
+@media print{
+ .wm-panel,.aml-visual a,.doc-actions,.store-types{display:none}
+ .aml-forms article,.aml-pairs>div,.aml-math{break-inside:avoid}
+ .aml-guide details::details-content{content-visibility:visible}
+}

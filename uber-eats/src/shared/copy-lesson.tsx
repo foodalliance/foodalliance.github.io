@@ -3,7 +3,7 @@ import {Check, Link2} from 'lucide-react';
 import {url} from '../site';
 import type {Lesson} from './tutorial';
 
-export function CopyLesson({lesson,page}:{lesson:Lesson;page:'operations'|'editing'}){
+export function CopyLesson({lesson,page}:{lesson:Lesson;page:'operations'|'editing'|'aml'}){
  const [result,show]=useState<'idle'|'copied'|'manual'>('idle');
  const field=useRef<HTMLInputElement>(null);
  const link=()=>new URL(url(page,lesson.id),window.location.origin).href;

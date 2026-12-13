@@ -12,7 +12,8 @@ const external=new Set(['https://lin.ee/BhAYZtu','tel:0921151220']);
 const support='tel:00801857210';
 const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
 const editing=base+'menu-editing/';
-for(const address of [front,back,operations,editing])assert.ok(urls.includes(address),address);
+const aml=base+'aml-documents/';
+for(const address of [front,back,operations,editing,aml])assert.ok(urls.includes(address),address);
 const titles=new Set();
 let anchorCount=0,assetCount=0;
 for(const href of urls){
@@ -63,6 +64,29 @@ for(const [href,{html}] of files){
    assert.doesNotMatch(holiday,/提早打烊|店休時段|不能回填|15:00–20:00/);
    for(const link of ['frontdesk/#login','backend/#features','menu/#menu'])assert.ok(html.includes(link),link);
  }
+ if(href===aml){
+   for(const id of ['checklist','lookup','invoice','bank','identity','registration','ownership','watermark','upload','review','help']){
+     assert.ok(files.get(href).ids.includes(id)&&html.includes('href="#'+id+'"'),'Missing AML guide topic '+id);
+   }
+   for(const word of ['無統編','僅有稅籍','獨資商號','合夥商號','公司','分公司','實質受益人聲明書','25%','PDF','JPG','TIFF','5 MB','僅供申請加入UberEats商家','僅供 Uber Eats 驗證使用']){
+     assert.ok(html.includes(word),'AML missing '+word);
+   }
+   for(const value of ['backend/#login','backend/#sign-in','frontdesk/#activate','backend/#setup'])assert.ok(html.includes(value),value);
+   const images=[...html.matchAll(/<img [^>]*src="[^"]+images\/aml\/[^"]+"[^>]*>/g)].map(m=>m[0]);
+   assert.equal(images.length,16);
+   for(const img of images){
+     for(const attr of ['alt','width','height'])assert.ok(new RegExp(attr+'="[^"]+"').test(img),attr+' missing on '+img);
+   }
+   assert.ok(html.includes("connect-src 'none'")&&html.includes("form-action 'none'"));
+   assert.equal((html.match(/type="file"/g)||[]).length,1,'Only the local tool selects files');
+   for(const file of ['image-export.ts','watermark.tsx']){
+    const tool=await readFile('src/pages/aml-documents/'+file,'utf8');
+    assert.doesNotMatch(tool,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB)\b/);
+   }
+ }
+ if(href===base+'getting-started/')assert.ok(html.includes('aml-documents/#checklist')&&html.includes('aml-documents/#upload'));
+ if(href===back)for(const id of ['upload','invoice','bank'])assert.ok(html.includes('aml-documents/#'+id),id);
+ if(href===base+'faq/')assert.ok(html.includes('aml-documents/#watermark'));
  if(href===editing){
    const ids=files.get(editing).ids;
    for(const id of ['start','hours','categories','items','prices','photos','modifiers','rules','stock','check','help']){

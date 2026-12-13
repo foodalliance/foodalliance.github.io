@@ -31,7 +31,7 @@ const lessons:Lesson[]=[
  {id:'setup',short:'上線前檢查',heading:'登入後，先確認這三件事',body:<>
    <ul className="check-steps">
     <li><Check/><span><b>選對分店。</b>核對店名與地址。有多家店時，先從店家選單切換到要設定的門市。</span></li>
-    <li><Check/><span><b>完成首頁待辦。</b>若看到「尚未完成設定」，依提示補齊上線資料及驗證文件。到「付款」確認銀行帳戶和發票設定都已完成，並留意審核結果。</span></li>
+    <li><Check/><span><b>完成首頁待辦。</b>若看到「尚未完成設定」，依提示補齊上線資料及<a href={url('aml','upload')}>洗錢防制驗證文件</a>。到「付款」確認<a href={url('aml','bank')}>銀行帳戶</a>和<a href={url('aml','invoice')}>發票設定</a>都已完成，並留意審核結果。</span></li>
     <li><Check/><span><b>核對菜單和供應時間。</b>檢查餐點、價格、加購選項及可接單時段。先修正差異，再通知現場同事準備接單。</span></li>
    </ul>
    <a href={url('frontdesk','activate')} className="topic-arrow">已經登入平板，但還不能接單？看開通步驟<span aria-hidden="true">→</span></a>

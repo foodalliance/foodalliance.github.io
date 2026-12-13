@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 首頁 | [/uber-eats/](https://foodalliance.github.io/uber-eats/) | [src/pages/home](./src/pages/home/index.tsx) |
 | 申辦流程 | [/getting-started/](https://foodalliance.github.io/uber-eats/getting-started/) | [src/pages/getting-started](./src/pages/getting-started/index.tsx) |
+| 洗錢防制文件與浮水印 | [/aml-documents/](https://foodalliance.github.io/uber-eats/aml-documents/) | [src/pages/aml-documents](./src/pages/aml-documents/index.tsx) |
 | 免費拍攝 | [/food-photos/](https://foodalliance.github.io/uber-eats/food-photos/) | [src/pages/food-photos](./src/pages/food-photos/index.tsx) |
 | 菜單管理 | [/menu/](https://foodalliance.github.io/uber-eats/menu/) | [src/pages/menu](./src/pages/menu/index.tsx) |
 | 前台教學 | [/frontdesk/](https://foodalliance.github.io/uber-eats/frontdesk/) | [src/pages/frontdesk](./src/pages/frontdesk/index.tsx) |
@@ -27,6 +28,7 @@
 | [assets/images/merchants](./assets/images/merchants/) | 店家、廚房、平板與環境照 |
 | [assets/images/frontdesk](./assets/images/frontdesk/) | 平板前台、App 圖示、登入與第一筆訂單圖解 |
 | [assets/images/frontdesk/operations](./assets/images/frontdesk/operations/) | 接單前台的營業時間、店休、庫存、訂單摘要、忙碌與列印設定 |
+| [assets/images/aml](./assets/images/aml/) | 文件教學照片、manager 後台步驟與 examples 已遮蔽文件範例 |
 | [assets/images/backend](./assets/images/backend/) | 商家後台首頁、歡迎信、登入、使用者與預設瀏覽器圖解 |
 | [assets/images/menu](./assets/images/menu/) | 菜單功能概覽及共用教學截圖 |
 | [assets/images/menu/editing](./assets/images/menu/editing/) | 菜單編輯專用後台原圖，文章重點區域和原圖尺寸由 `src/shared/tutorial.tsx` 管理 |
@@ -41,6 +43,7 @@
 - 前台常用功能可點各段標題右側的連結圖示，複製網址傳給店家。[改營業時間](https://foodalliance.github.io/uber-eats/order-management/#hours)、[設定與取消店休](https://foodalliance.github.io/uber-eats/order-management/#holiday)、[售完與補貨](https://foodalliance.github.io/uber-eats/order-management/#availability)、[當日訂單紀錄](https://foodalliance.github.io/uber-eats/order-management/#history)、[忙碌與暫停接單](https://foodalliance.github.io/uber-eats/order-management/#busy)、[通知與出單機](https://foodalliance.github.io/uber-eats/order-management/#help)。
 - 後台管理用 [首次登入](https://foodalliance.github.io/uber-eats/backend/#login)、[後續登入](https://foodalliance.github.io/uber-eats/backend/#sign-in)、[開通前檢查](https://foodalliance.github.io/uber-eats/backend/#setup)、[後台功能](https://foodalliance.github.io/uber-eats/backend/#features)、[重設前台密碼](https://foodalliance.github.io/uber-eats/backend/#users)、[登入疑難排解](https://foodalliance.github.io/uber-eats/backend/#help)。
 - 菜單編輯各段皆可複製連結。常用段落有 [供應時段](https://foodalliance.github.io/uber-eats/menu-editing/#hours)、[餐點](https://foodalliance.github.io/uber-eats/menu-editing/#items)、[售價](https://foodalliance.github.io/uber-eats/menu-editing/#prices)、[照片](https://foodalliance.github.io/uber-eats/menu-editing/#photos)、[自訂項目](https://foodalliance.github.io/uber-eats/menu-editing/#modifiers)、[數量規則](https://foodalliance.github.io/uber-eats/menu-editing/#rules)、[顧客端檢查](https://foodalliance.github.io/uber-eats/menu-editing/#check)、[問題排查與信件範本](https://foodalliance.github.io/uber-eats/menu-editing/#help)。檢查表只保留在瀏覽器本頁，範本複製到剪貼簿，不會發送信件。
+- 文件驗證常用段落有 [店家清單](https://foodalliance.github.io/uber-eats/aml-documents/#checklist)、[發票資訊](https://foodalliance.github.io/uber-eats/aml-documents/#invoice)、[收款證明](https://foodalliance.github.io/uber-eats/aml-documents/#bank)、[登記文件](https://foodalliance.github.io/uber-eats/aml-documents/#registration)、[實質受益人](https://foodalliance.github.io/uber-eats/aml-documents/#ownership)、[本機浮水印](https://foodalliance.github.io/uber-eats/aml-documents/#watermark)、[後台上傳](https://foodalliance.github.io/uber-eats/aml-documents/#upload)。提醒店家只在正式管道送件。
 - 教學目錄會依各分頁的 `lessons` 自動產生。保留既有段落 id，避免從 LINE 傳過的網址失效。更新圖片時請同步檢查 `src/shared/tutorial.tsx` 的圖檔尺寸及說明。
 - `SUPPORT_PHONE` 是既有商家客服電話，僅在前台開通段落顯示撥號按鈕。新店申辦沿用 `CONTACT_PHONE`。網站不收取登入資訊，不連到官方申請表。
 
@@ -55,6 +58,16 @@
 - [原站菜單編輯指南](https://tw-delivery.com/uber-eats-menu-editing-guide/) 提供設定情境、類別、價格、群組及規則原圖。介面對照 [Uber Eats 台灣價目表教學](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-menu-faq/)、[編輯菜單](https://help.uber.com/zh-TW/merchants-and-restaurants/article/editing-your-uber-eats-menu?nodeId=156909ff-4025-44c7-a200-20b339f9fa93)、[編輯常見問答](https://help.uber.com/zh-TW/merchants-and-restaurants/article/node-title?nodeId=6f92f1ba-26c8-4d67-ada6-f24b295f3c81)。
 - [修改餐點價格](https://help.uber.com/zh-TW/merchants-and-restaurants/article/how-to-change-the-price-of-a-menu-item?nodeId=a9c7b6f1-16c3-4610-ae8a-f705cf281ed7)、[不同訂購方式與分開定價](https://help.uber.com/merchants-and-restaurants/article/customizing-your-menus-for-different-order-types?nodeId=d5b2c9a1-6a88-44aa-a5b8-93bd9dd028e9)、[進階自訂選項](https://help.uber.com/am/merchants-and-restaurants/article/avancerad-menyfunktionalitet-anpassningsalternativ?nodeId=871f01b4-d976-4efe-8c07-5b1ca90b2407)、[變更紀錄](https://help.uber.com/merchants-and-restaurants/article/viewing-your-menu-changes?nodeId=05bc00ed-b297-4b9f-bad5-74331e87b568)。進階功能請比對商家帳號有無開放。甜度、加價和數量均為設定範例。
 - [單品照片指引](https://help.uber.com/zh-TW/merchants-and-restaurants/article/node-title?nodeId=6985355b-0426-4523-94f2-89bb9b0566e9)、[台灣合作商家上線流程與菜單客服信箱](https://www.uber.com/tw/zh-tw/blog/merchant-onboarding-process/)。圖片審核依畫面通知，沒有承諾固定完成時間。
+
+### 洗錢防制文件與本機工具
+
+依 [商家洗錢防制驗證](https://www.uber.com/tw/zh-tw/blog/restaurant-partner-amlinfo/)、[實質受益人規範](https://www.uber.com/tw/zh-tw/blog/restaurant-partner-uboinfo/)、[上線流程](https://www.uber.com/tw/zh-tw/blog/merchant-onboarding-process/)、[收款銀行帳戶](https://www.uber.com/tw/zh/blog/restaurant-partners-bank-info/) 和 [發票設定](https://www.uber.com/tw/zh-tw/blog/restaurant-partner-gui-setup/) 核對介面與一般文件要求。文件上傳三步是官方教學動圖中的靜態畫面，方便逐步放大。證件、存摺樣本與銀行、發票畫面來自上述台灣商家教學，僅供欄位說明。避免以舊截圖中的狀態取代目前後台要求。
+
+[原站商家文件說明](https://tw-delivery.com/uber-eats-merchant-aml-documents/) 提供封面、查詢畫面、四份已遮蔽的登記範例及實務情境。只查得到稅籍、分公司應備兩套等個案請向窗口確認。[財政部稅籍查詢](https://www.etax.nat.gov.tw/etwmain/online-service/publicity-inquiry/taxation-registration)、[經濟部商工登記查詢](https://findbiz.nat.gov.tw/)、[洗錢防制法第 8 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131) 和 [第三方支付防制洗錢辦法第 7 條](https://law.moda.gov.tw/LawContent.aspx?id=FL098120) 供維護時核對。25% 和檔案限制採台灣商家公開教學，網站不判定商家納稅義務或最終審核結果。
+
+浮水印工具參考 [原站工具](https://tw-delivery.com/watermark/)。使用者照片僅供當前分頁的記憶體處理。無遠端轉檔、上傳、資料庫、追蹤像素或持久儲存。此頁透過 `build.mjs` 限制網路連線與送出表單。檔案由本機瀏覽器解碼，以 Canvas 重新編碼並將文字合成到輸出影像中。最多 10 張 JPG、PNG 或 WebP，輸出當頁 JPG 或將照片依序打包成一份 PDF。為符合大小限制，會按需縮小影像並調整品質，超過 5,000,000 bytes 不提供下載。既有 PDF、TIFF 和 HEIC 不支援匯入。處理後應自行放大核對，下載副本由使用者保管。
+
+回歸測試時請用無個資的測試圖。載入頁面後離線選圖，檢查拖曳、角度、頁次切換與重排、清除及超量提示。查看產出的 JPG 與 PDF，逐頁核對文字、長寬和檔案大小。瀏覽器內部的 blob 資源不應產生對外網路流量。
 
 ## 日後新增分頁
 

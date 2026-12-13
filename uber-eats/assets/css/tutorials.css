@@ -279,7 +279,7 @@
 /* Go straight to the task, even when the previous jump has not finished. */
 html:has(.order-guide){scroll-behavior:auto}
 
-/* Eight links fit between the logo and the contact button. */
+/* Leave room for navigation between the logo and the contact button. */
 @media(min-width:861px) and (max-width:1279px){
  .site-header .header-content{width:94%}
 }
@@ -374,4 +374,15 @@ html:has(.order-guide){scroll-behavior:auto}
  .copy-lesson,.operation-jumps{display:none}
  .holiday-key,.holiday-key small{background:white;color:black}
  .order-guide .lesson-heading,.operation-path{break-after:avoid}
+}
+
+/* Document guide is part of the new-merchant flow. */
+.prep-documents{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-size:1rem}
+@media(min-width:861px) and (max-width:1279px){
+ .site-header nav .overview-link{display:none}
+}
+@media(min-width:1280px){
+ .site-header .header-content{width:93%}
+ .site-header nav{gap:clamp(15px,1.43vw,23px);margin-right:clamp(23px,1.95vw,33px)}
+ .site-header nav a{font-size:1rem}
 }

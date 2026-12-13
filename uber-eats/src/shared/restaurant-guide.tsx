@@ -76,6 +76,7 @@ export function Preparation(){
      <h3>{stage.heading}</h3>
      <ul>{stage.notes.map(note=><li key={note}><Check size={18} strokeWidth={2.8}/>{note}</li>)}</ul>
     </div>
+    <a className="text-link prep-documents" href={url('aml')}><ClipboardCheck size={18} aria-hidden="true"/>簽約後要交哪些文件？看驗證教學</a>
     <div className="request-message">
       <label htmlFor={'message-'+active}>第一則 LINE，這樣問就可以</label>
       {stages.map((s,i)=><textarea key={s.name} ref={i===active?area:null} id={'message-'+i} rows={3} hidden={i!==active} maxLength={550} onChange={()=>setMessage('')} defaultValue={s.draft}/>)}

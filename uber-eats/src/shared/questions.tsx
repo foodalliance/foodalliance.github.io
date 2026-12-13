@@ -31,7 +31,7 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
       </div>
       <div className="questions">
        {(onHome?faq.slice(0,6):faq).map(([question,answer],i)=><details name="faq" key={question} id={'question-'+(i+1)}><summary>{question}<Plus size={23}/></summary>
-        <p>{answer}{i===0&&<a href="#apply" onClick={showForm} className="text-link">請專員說明方案</a>}{i===1&&<a href={url('menu')} className="text-link">查看後台畫面</a>}{i===2&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}{i===11&&<a href={url('backend')} className="text-link">看後台教學</a>}{i===12&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}{i===3&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}{i===9&&<a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="text-link" onClick={()=>event('click_line')}>用 LINE 詢問進度</a>}</p>
+        <p>{answer}{i===0&&<a href="#apply" onClick={showForm} className="text-link">請專員說明方案</a>}{i===1&&<a href={url('menu')} className="text-link">查看後台畫面</a>}{i===2&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}{i===11&&<a href={url('backend')} className="text-link">看後台教學</a>}{i===12&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}{i===3&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}{i===7&&<a href={url('aml','watermark')} className="text-link">看文件準備和浮水印教學</a>}{i===9&&<a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="text-link" onClick={()=>event('click_line')}>用 LINE 詢問進度</a>}</p>
        </details>)}
       </div>
      </section>
