@@ -58,20 +58,20 @@ const lessons:Lesson[]=[
    </div>
    <aside className="lesson-note"><Clock3 size={21}/><p><b>午休兩小時怎麼設？</b>午餐填 11:00–14:00，再按「新增菜單供應時段」填 16:00–20:00。只休下週一？改用<a href="#holiday">假日營業時間</a>，就能保留每週固定的營業時間。</p></aside>
   </>},
- {id:'holiday',short:'店休與提早打烊',heading:'指定日期休假或提早打烊',body:<>
+ {id:'holiday',short:'設定與取消店休',heading:'設定與取消全日店休',body:<>
    <HoursPath holiday/>
-   <div className="holiday-key"><CalendarDays size={24}/><div><small>預排整天店休</small><strong>選日期 → 全日未營業 → 儲存</strong></div></div>
+   <div className="holiday-key"><CalendarDays size={24}/><div><small>指定日期整天店休</small><strong>選日期 → 全日未營業 → 儲存</strong></div></div>
    <div className="lesson-split">
     <div>
-     <h3>例如，只休下星期一</h3>
-     <p>點「假日營業時間」下方的「＋新增」，選下星期一的日期，勾選「全日未營業」。圖中的版本叫做<b className="holiday-label">「全天休息」</b>，意思相同。</p>
-     <p>連休幾天就逐日新增，按「儲存」後核對日期。只休一天就填一筆，圖中的第二列示範當天仍有營業的填法。</p>
+     <h3>只休下週一，怎麼設？</h3>
+     <p>點「＋新增」，選下週一的日期，勾選<b className="holiday-label">「全日未營業」</b>，再按「儲存」。圖中第一列的「全天休息」就是這個選項。</p>
+     <p>連休幾天就逐日新增。畫面上的起訖時間代表當天的<b>營業時段</b>。整天店休不用填時間，也不用改每週的<a href="#hours">菜單時段</a>。</p>
     </div>
-    <TutorialImage file={folder+'holiday-hours.jpg'} focus={[.46,.28]} caption="假日營業時間設定" alt="第一列勾選「全天休息」代表整天店休。第二列未勾選，可填當天開店和打烊時間。底部有新增和儲存。"/>
+    <TutorialImage file={folder+'holiday-hours.jpg'} focus={[.76,.28]} caption="設定或取消全日店休" alt="第一列日期旁勾選「全天休息」代表整天店休。要取消時，點該日期那一列最右側的「×」，再按下方的「儲存」。"/>
    </div>
-   <h3>今天已經開店，臨時要早點收呢？</h3>
-   <p>例如原本從上午 11 點營業到晚上 8 點，現在下午 3 點要收店，就從<b>下午 3 點起</b>停止接單。已經過去的時間不能回填，這時別選「全日未營業」。</p>
-   <p className="lesson-hint">畫面問的是「營業時間」，就保留 11:00–15:00。若要填「店休時段」，就填 15:00–20:00。儲存後查看營業狀態，處理完已接的訂單。只想暫停一下可改用<a href="#busy">暫停接單</a>。</p>
+   <h3>中午設了店休，晚上想開店？</h3>
+   <p>準備好接單後，回到「假日營業時間」，找到<b>今天的日期</b>，點那一列最右側的「×」，<b>刪除今天的店休設定</b>，再按「儲存」。其他日期的店休設定保留即可。</p>
+   <aside className="lesson-note"><Clock3 size={21}/><p><b>晚上能不能接單，還要看菜單。</b>回到前台，確認顯示「營業中」，再核對<a href="#hours">菜單供應時段</a>。如果店裡只有 10:00–14:00 的午餐菜單，晚上即使顯示營業中，客人也沒有餐點可選。</p></aside>
   </>},
  {id:'availability',short:'售完與恢復供應',heading:'餐點售完或補貨，怎麼改？',body:<>
    <p className="operation-path"><Utensils size={18}/>價目表<ChevronRight aria-label="接著選" size={15}/>找到餐點<ChevronRight aria-label="接著選" size={15}/><b>點右側供應狀態</b></p>
@@ -130,7 +130,7 @@ const lessons:Lesson[]=[
      </div>
     </details>
     <details><summary>已經到營業時間了，怎麼還沒辦法接單？<Plus/></summary>
-     <p>確認 Wi-Fi、右上角的<a href={url('frontdesk','status')}>營業狀態</a>和今天的<a href="#hours">菜單時段</a>，再看<a href="#holiday">假日營業時間</a>有沒有誤設店休。若由總部或 POS 系統管理菜單，先確認要在哪裡修改。新店還沒開通，可依照<a href={url('frontdesk','activate')}>平板開通教學聯絡客服</a>。</p>
+     <p>確認 Wi-Fi、右上角的<a href={url('frontdesk','status')}>營業狀態</a>和今天的<a href="#hours">菜單時段</a>。若今天誤設了全日店休，請到<a href="#holiday">假日營業時間取消店休</a>。若由總部或 POS 系統管理菜單，先確認要在哪裡修改。新店還沒開通，可依照<a href={url('frontdesk','activate')}>平板開通教學聯絡客服</a>。</p>
     </details>
    </div>
    <p className="lesson-hint">圖例取自 Uber Eats 台灣商家平板教學。按鈕名稱會隨版本和門市設定略有不同，點圖片可以放大查看。</p>

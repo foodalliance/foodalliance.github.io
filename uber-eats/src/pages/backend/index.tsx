@@ -46,7 +46,7 @@ const lessons:Lesson[]=[
     <TutorialImage file="menu/price.png" caption="調整售價的位置" alt="在餐點的「價格及販售方式」調整售價。若由總部或 POS 統一管理菜單，請先確認更新方式。"/>
    </div>
    <ul className="manager-tools">
-    <li><Clock3/><div><h3>設定營業時間</h3><p>在「價目表」選「菜單」設定平日供應時段。臨時店休或連假有變動，可到「設定」找「假日營業時間」，也能<a href={url('operations','holiday')}>用平板設定店休</a>。</p></div></li>
+    <li><Clock3/><div><h3>設定營業時間</h3><p>在「價目表」選「菜單」設定平日供應時段。指定日期要休一整天，可在「設定」的「假日營業時間」選「全日未營業」，也能<a href={url('operations','holiday')}>用平板設定或取消店休</a>。</p></div></li>
     <li><FileText/><div><h3>查訂單與銷售報表</h3><p>首頁可看今日銷售摘要。現場查單可直接看<a href={url('operations','history')}>平板的當日訂單紀錄</a>。想知道上週哪幾天生意最好，在「成效」或「報告」選擇門市和日期區間。</p></div></li>
     <li><Receipt/><div><h3>核對收款和費用</h3><p>選「付款」查詢各期款項、訂單明細與收據。核帳時先對照同一期間，再查個別訂單。</p></div></li>
     <li><Users/><div><h3>管理員工權限</h3><p>在「使用者」邀請店長或同事，依工作需要選角色。每個人用自己的帳號登入，店主不用分享密碼。</p></div></li>

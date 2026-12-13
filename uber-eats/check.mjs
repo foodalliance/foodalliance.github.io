@@ -56,6 +56,10 @@ for(const [href,{html}] of files){
    for(const term of ['菜單時段','假日營業時間','全日未營業','已售完','供應中','所有訂單','暫停接受新訂單']){
      assert.ok(html.includes(term),term);
    }
+   const holiday=html.match(/<section [^>]*id="holiday"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+   assert.ok(holiday,'Missing holiday lesson');
+   for(const text of ['全日未營業','全天休息','刪除今天的店休設定','儲存','菜單供應時段'])assert.ok(holiday.includes(text),text);
+   assert.doesNotMatch(holiday,/提早打烊|店休時段|不能回填|15:00–20:00/);
    for(const link of ['frontdesk/#login','backend/#features','menu/#menu'])assert.ok(html.includes(link),link);
  }
  if(href===back){

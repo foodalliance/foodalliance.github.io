@@ -36,7 +36,7 @@
 ## 可直接傳給店家的教學
 
 - 前台接單用 [平板連 Wi-Fi](https://foodalliance.github.io/uber-eats/frontdesk/#wifi)、[登入前台](https://foodalliance.github.io/uber-eats/frontdesk/#login)、[電話開通](https://foodalliance.github.io/uber-eats/frontdesk/#activate)、[營業狀態](https://foodalliance.github.io/uber-eats/frontdesk/#status)、[第一筆訂單](https://foodalliance.github.io/uber-eats/frontdesk/#first-order)。
-- 前台常用功能可點各段標題右側的連結圖示，複製網址傳給店家。[改營業時間](https://foodalliance.github.io/uber-eats/order-management/#hours)、[店休與提早打烊](https://foodalliance.github.io/uber-eats/order-management/#holiday)、[售完與補貨](https://foodalliance.github.io/uber-eats/order-management/#availability)、[當日訂單紀錄](https://foodalliance.github.io/uber-eats/order-management/#history)、[忙碌與暫停接單](https://foodalliance.github.io/uber-eats/order-management/#busy)、[通知與出單機](https://foodalliance.github.io/uber-eats/order-management/#help)。
+- 前台常用功能可點各段標題右側的連結圖示，複製網址傳給店家。[改營業時間](https://foodalliance.github.io/uber-eats/order-management/#hours)、[設定與取消店休](https://foodalliance.github.io/uber-eats/order-management/#holiday)、[售完與補貨](https://foodalliance.github.io/uber-eats/order-management/#availability)、[當日訂單紀錄](https://foodalliance.github.io/uber-eats/order-management/#history)、[忙碌與暫停接單](https://foodalliance.github.io/uber-eats/order-management/#busy)、[通知與出單機](https://foodalliance.github.io/uber-eats/order-management/#help)。
 - 後台管理用 [首次登入](https://foodalliance.github.io/uber-eats/backend/#login)、[後續登入](https://foodalliance.github.io/uber-eats/backend/#sign-in)、[開通前檢查](https://foodalliance.github.io/uber-eats/backend/#setup)、[後台功能](https://foodalliance.github.io/uber-eats/backend/#features)、[重設前台密碼](https://foodalliance.github.io/uber-eats/backend/#users)、[登入疑難排解](https://foodalliance.github.io/uber-eats/backend/#help)。
 - 教學目錄會依各分頁的 `lessons` 自動產生。保留既有段落 id，避免從 LINE 傳過的網址失效。更新圖片時請同步檢查 `src/shared/tutorial.tsx` 的圖檔尺寸及說明。
 - `SUPPORT_PHONE` 是既有商家客服電話，僅在前台開通段落顯示撥號按鈕。新店申辦沿用 `CONTACT_PHONE`。網站不收取登入資訊，不連到官方申請表。
@@ -45,7 +45,7 @@
 
 圖例取自原站的 [前台教學](https://tw-delivery.com/frontdesk/) 與 [後台教學](https://tw-delivery.com/backend/)。客服電話依 [Uber Eats 台灣商家客服管道](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-contact-us/) 核對，開通前檢查參考 [商家上線流程](https://www.uber.com/tw/zh-tw/blog/merchant-onboarding-process/)。操作請對照 [平板前台](https://www.uber.com/tw/zh-tw/blog/merchant-ueo-tutorial/)、[接單帳號](https://www.uber.com/tw/zh/blog/merchant-ueoaccountandpassword/)、[後台登入](https://www.uber.com/tw/zh-tw/blog/merchant-uem-login/) 和 [後台功能](https://www.uber.com/tw/zh/blog/merchant-uem-overview/)。此處為維護者資料來源，公開教學頁不會轉到官網申請。
 
-接單操作圖例參考 [Uber Eats 台灣新版平板教學手冊](https://t.uber.com/R58Vil) 第 10、11、13、15、18、19、20、22 頁。訂單紀錄僅取日期篩選與當日合計區域，不含顧客清單。「設定」畫面及當天臨時公休限制見 [商家營業時間調整](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-hours/)，舊版餐點供應狀態用語見 [平板設定](https://www.uber.com/tw/zh/blog/tablet_ueo_setting/)。圖例依原教材保留，換圖時可用 TutorialImage 的 focus 指定放大後畫面中心在圖中的相對座標。
+接單操作圖例參考 [Uber Eats 台灣新版平板教學手冊](https://t.uber.com/R58Vil) 第 10、11、13、15、18、19、20、22 頁。訂單紀錄僅取日期篩選與當日合計區域，不含顧客清單。「設定」畫面見 [商家營業時間調整](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-hours/)，舊版餐點供應狀態和指定日期的開店、打烊時間用語見 [平板設定](https://www.uber.com/tw/zh/blog/tablet_ueo_setting/)。前台教學的假日營業時間只示範指定日期整天店休、刪除當日設定與核對菜單供應時段。此處的起訖時間表示當日開放營業的時段，請勿把休息區間填進去。圖例依原教材保留，換圖時可用 TutorialImage 的 focus 指定放大後畫面中心在圖中的相對座標。
 
 ## 日後新增分頁
 
