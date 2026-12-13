@@ -52,6 +52,12 @@ export const pages = {
     description:'從簽約信箱的歡迎信登入 Uber Eats Manager，確認分店、收款及發票設定，了解調整餐點價格、設定時段、查帳和重設平板密碼的方法。',
     cover:'backend/dashboard.png'
   },
+  editing: {
+    slug:'menu-editing',label:'菜單編輯',
+    title:'Uber Eats 菜單編輯教學｜新增餐點、修改價格、加料與供應時段圖解',
+    description:'台灣店家如何使用 Uber Eats Manager 編輯菜單？用實際後台截圖教你設定菜單時段和類別、新增餐點、調整售價、換照片、設甜度冰量與加購規則，並排除客人無法點餐的問題。',
+    cover:'menu/editing/manager.png'
+  },
   faq: {
     slug:'faq',label:'常見問題',
     title:'Uber Eats 商家常見問題｜上架費用、平板、照片與申請進度',

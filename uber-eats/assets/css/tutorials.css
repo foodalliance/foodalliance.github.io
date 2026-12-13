@@ -279,14 +279,25 @@
 /* Go straight to the task, even when the previous jump has not finished. */
 html:has(.order-guide){scroll-behavior:auto}
 
-/* Daily tasks in Uber Eats Orders */
-@media(min-width:861px) and (max-width:949px){
+/* Eight links fit between the logo and the contact button. */
+@media(min-width:861px) and (max-width:1279px){
+ .site-header .header-content{width:94%}
+}
+@media(min-width:861px) and (max-width:1099px){
  .site-header .brand-role{display:none}
 }
-@media(min-width:950px) and (max-width:1030px){
+@media(min-width:861px) and (max-width:1030px){
  .site-header nav{gap:1.4vw;margin-right:1.7vw}
  .site-header .header-cta{padding-inline:16px}
 }
+@media(min-width:861px) and (max-width:899px){
+ .site-header nav{gap:1.15vw;margin-right:1.65vw}
+}
+@media(min-width:1200px) and (max-width:1399px){
+ .site-header nav{gap:1.75vw;margin-right:2.2vw}
+}
+
+/* Daily tasks in Uber Eats Orders */
 .device-operations{width:84%;padding:3.1% 3.5%;border-radius:6.7% / 8%;transform:rotate(-3.5deg)}
 .device-operations .tutorial-screen{aspect-ratio:1093/817;border-radius:3% / 4%}
 .order-guide .tutorial-title p{font-size:1rem;line-height:1.6;margin:19px 0 0}

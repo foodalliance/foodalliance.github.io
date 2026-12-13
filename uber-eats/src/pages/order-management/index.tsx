@@ -1,6 +1,6 @@
-import {useEffect, useRef, useState} from 'react';
+import {CopyLesson} from '../../shared/copy-lesson';
 import {
- CalendarDays, CalendarOff, Check, ChevronDown, ChevronRight, Clock3, History, Link2,
+ CalendarDays, CalendarOff, ChevronDown, ChevronRight, Clock3, History,
  Plus, Settings, ShoppingBag, Tablet, Timer, Utensils
 } from 'lucide-react';
 import {pages,url} from '../../site';
@@ -21,37 +21,13 @@ function HoursPath({holiday=false}:{holiday?:boolean}){
  </p>
 }
 
-function CopyLesson({lesson}:{lesson:Lesson}){
- const [result,show]=useState<'idle'|'copied'|'manual'>('idle');
- const field=useRef<HTMLInputElement>(null);
- const link=()=>new URL(url('operations',lesson.id),window.location.origin).href;
- useEffect(()=>{
-  if(result==='copied'){
-   const timer=window.setTimeout(()=>show('idle'),2200);
-   return ()=>window.clearTimeout(timer);
-  }
-  if(result==='manual'){field.current?.focus();field.current?.select()}
- },[result]);
- async function copy(){
-  try{await navigator.clipboard.writeText(link());show('copied')}
-  catch{show('manual')}
- }
- return <div className="copy-lesson">
-  <button type="button" title="複製這一段的連結" aria-label={'複製「'+lesson.short+'」的連結'} onClick={copy}>
-   {result==='copied'?<Check size={18}/>:<Link2 size={18}/>}<span>複製連結</span>
-  </button>
-  <span role="status">{result==='copied'&&'已複製連結'}</span>
-  {result==='manual'&&<label>請長按複製連結<input ref={field} readOnly value={link()} onFocus={e=>e.target.select()} onBlur={()=>show('idle')} onKeyDown={e=>{if(e.key==='Escape')e.currentTarget.blur()}}/></label>}
- </div>
-}
-
 const lessons:Lesson[]=[
  {id:'hours',short:'修改營業時間',heading:'修改每週營業時間',body:<>
    <HoursPath/>
    <div className="lesson-split">
     <ol className="how-to">
      <li><strong>開啟要修改的菜單</strong><p>點接單畫面左側的齒輪，進入「商店營業時間」。選「菜單時段」，再點要調整的菜單。</p></li>
-     <li><strong>勾選營業日，設定開店和打烊時間</strong><p>每週一固定公休，就把星期一從供應日移除。若有午餐、晚餐兩份菜單，兩份都要核對。</p></li>
+     <li><strong>勾選營業日，設定開店和打烊時間</strong><p>每週一固定公休，就把星期一從供應日移除。若有午餐、晚餐兩份菜單，兩份都要核對。要替單一餐點限時供應，請看<a href={url('editing','hours')}>後台時段設定</a>。</p></li>
      <li><strong>儲存後核對時段</strong><p>回到菜單時段，確認星期和時間都正確。若畫面顯示 AM、PM，記得分清楚上午和下午。</p></li>
     </ol>
     <TutorialImage file={folder+'weekly-hours.jpg'} focus={[.79,.32]} caption="菜單時段與營業日" alt="先在左側選菜單，再到右側選星期、供應時間和結束時間。下方可新增菜單供應時段。"/>
@@ -156,6 +132,6 @@ export default function OrderManagement(){
     </div>
    </div>
   </section>
-  <LessonGuide lessons={lessons} next="backend" action={lesson=><CopyLesson lesson={lesson}/>}/>
+  <LessonGuide lessons={lessons} next="backend" action={lesson=><CopyLesson page="operations" lesson={lesson}/>}/>
  </div>
 }

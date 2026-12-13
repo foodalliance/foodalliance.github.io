@@ -12,8 +12,9 @@ import MenuPage from './pages/menu';
 import Frontdesk from './pages/frontdesk';
 import OrderManagement from './pages/order-management';
 import Backend from './pages/backend';
+import MenuEditing from './pages/menu-editing';
 import FAQ from './pages/faq';
-const screens:Record<Page,ComponentType<ActionProps>>={home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,faq:FAQ};
+const screens:Record<Page,ComponentType<ActionProps>>={home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,faq:FAQ};
 type NavItem={title:string;href:string;extra?:boolean;page?:Page};
 const navigation:NavItem[]=[
  ...pageKeys.filter(key=>key!=='home'&&key!=='faq').map(page=>({page,title:pages[page].label,href:url(page)})),
@@ -24,7 +25,7 @@ const navigation:NavItem[]=[
 
 export function App({page}:{page:Page}){
  const Screen=screens[page];
- const tutorial=page==='frontdesk'||page==='operations'||page==='backend';
+ const tutorial=page==='frontdesk'||page==='operations'||page==='backend'||page==='editing';
  const [mobileNav,setMobileNav]=useState(false);
  const [contact,setContact]=useState<ContactType>(null);
  const [sticky,setSticky]=useState(false);

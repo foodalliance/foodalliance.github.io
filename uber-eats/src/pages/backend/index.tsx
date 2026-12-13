@@ -40,7 +40,7 @@ const lessons:Lesson[]=[
    <div className="lesson-split menu-feature">
     <div>
      <h3>到「價目表」修改菜單</h3>
-     <p>從「概覽」找到餐點，點進「價格及販售方式」即可修改售價，確認後按「儲存」。也能更新說明、照片、加料選項和各份菜單的供應時段。</p>
+     <p>從「概覽」找到餐點，點進「價格及販售方式」即可修改售價，確認後按「儲存」。也能<a href={url('editing','items')}>新增餐點</a>、更新照片，或<a href={url('editing','modifiers')}>設定甜度、冰量和加料選項</a>。</p>
      <a href={url('menu','menu')} className="topic-arrow">看修改菜單與價格的圖解<span aria-hidden="true">→</span></a>
     </div>
     <TutorialImage file="menu/price.png" caption="調整售價的位置" alt="在餐點的「價格及販售方式」調整售價。若由總部或 POS 統一管理菜單，請先確認更新方式。"/>

@@ -27,7 +27,8 @@ const notices=await Promise.all(['react','react-dom','lucide-react','scheduler']
  return pkg+'\n'+(await readFile(join(dirname(loc),'LICENSE'),'utf8')).trim();
 }));
 await writeFile('THIRD-PARTY-NOTICES.txt',notices.join('\n\n')+'\n');
-const styles=(await Promise.all(cssFiles.map(async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerprint(await readFile(f))+'">'))).join('\n');
+const stylesheet=async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerprint(await readFile(f))+'">';
+const styles=(await Promise.all(cssFiles.map(stylesheet))).join('\n');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const siteMap=[];
 for(const page of pageKeys){
@@ -54,6 +55,7 @@ for(const page of pageKeys){
    '<meta property="og:image" content="'+ORIGIN+image(data.cover)+'">',
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
+   ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';

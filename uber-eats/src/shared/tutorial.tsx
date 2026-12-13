@@ -40,19 +40,34 @@ const imageSizes:Record<string,[number,number]>={
  'frontdesk/operations/orders-summary.png':[980,235], 'frontdesk/operations/printer.jpg':[960,600],
  'frontdesk/operations/settings.png':[1895,907],
  'backend/dashboard.png':[941,744], 'backend/welcome.jpg':[1189,1280], 'backend/login.png':[1056,647],
- 'backend/users.jpg':[768,474], 'backend/browser.png':[365,715], 'menu/price.png':[1094,870]
+ 'backend/users.jpg':[768,474], 'backend/browser.png':[365,715], 'menu/price.png':[1094,870],
+ 'menu/hours.png':[945,842], 'menu/dish.png':[1092,601],
+ 'menu/editing/manager.png':[1086,636], 'menu/editing/switch-menu.png':[945,549],
+ 'menu/editing/add-menu.png':[945,549], 'menu/editing/categories.png':[1920,947],
+ 'menu/editing/add-item.png':[1093,594], 'menu/editing/item-actions.png':[1086,636],
+ 'menu/editing/add-group.png':[1094,584], 'menu/editing/group-settings.png':[1088,767],
+ 'menu/editing/price-field.png':[1920,947], 'menu/editing/rules.png':[1920,947], 'menu/editing/attach.png':[1920,908]
 };
 
-// Use the same viewer for the original tutorial images and the menu walkthrough.
+// Show legible controls in the article and keep the complete screenshot in the viewer.
+// Frame coordinates are left, top, width and height in the original image.
+const detailFrames:Record<string,[number,number,number,number]>={
+ 'menu/editing/categories.png':[296,150,540,298],
+ 'menu/editing/price-field.png':[1487,119,430,555],
+ 'menu/editing/rules.png':[1460,128,449,523],
+ 'menu/editing/attach.png':[310,422,585,285]
+};
 export function TutorialImage({file,alt,caption,device,focus}:{file:string;alt:string;caption:string;focus?:[number,number];device?:Tool|'operations'}){
  const [open,setOpen]=useState(false);
  const src=image(file);
  const [width,height]=imageSizes[file]||[];
+ const frame=detailFrames[file];
+ const detail=frame&&{position:'absolute' as const,top:-100*frame[1]/frame[3]+'%',left:-100*frame[0]/frame[2]+'%',width:100*width/frame[2]+'%',maxWidth:'none',maxHeight:'none',height:'auto'};
  return <>
   <button type="button" aria-label={'放大'+caption} aria-haspopup="dialog"
     className={device?'tool-device device-'+device:'tutorial-image'}
     onClick={()=>setOpen(true)}>
-    <span className="tutorial-screen"><img alt={alt} src={src} width={width} height={height} loading={device?'eager':'lazy'} fetchPriority={device?'high':'auto'}/></span>
+    <span className="tutorial-screen" style={frame&&{position:'relative',aspectRatio:frame[2]+'/'+frame[3]}}><img style={detail} alt={alt} src={src} width={width} height={height} loading={device?'eager':'lazy'} fetchPriority={device?'high':'auto'}/></span>
     <span className="tutorial-enlarge"><ZoomIn size={18}/>{!device&&caption}</span>
   </button>
   {open&&<PhotoViewer startFit photos={[{title:caption,src,credit:caption,description:alt,focus}]} close={()=>setOpen(false)}/>}
@@ -88,6 +103,16 @@ function LessonIndex({lessons}:{lessons:Lesson[]}){
      document.removeEventListener('focusin',dismiss);
    };
  },[lessons]);
+ // Follow long outlines on small laptop screens without moving the article.
+ useEffect(()=>{
+   const nav=panel.current;
+   const active=nav?.querySelector('a[aria-current]');
+   if(!nav||!active||window.getComputedStyle(nav).overflowY!=='auto')return;
+   const item=active.getBoundingClientRect(),box=nav.getBoundingClientRect();
+   if(item.bottom>box.bottom)nav.scrollTop+=item.bottom-box.bottom;
+   else if(item.top<box.top)nav.scrollTop=current?nav.scrollTop+item.top-box.top:0;
+   else if(current===0)nav.scrollTop=0;
+ },[current]);
  return <aside className="lesson-index" ref={panel} aria-label="本頁教學目錄"
    onKeyDown={e=>{if(e.key==='Escape'&&expanded){expand(false);trigger.current?.focus()}}}>
    <h2>教學目錄</h2>
@@ -127,14 +152,14 @@ export function Tutorial({tool,lead,lessons}:{tool:Tool;lead:string;lessons:Less
    </div>
   </section>
   <ToolComparison current={tool}/>
-  <LessonGuide lessons={lessons} next={tool==='frontdesk'?'operations':'menu'}/>
+  <LessonGuide lessons={lessons} next={tool==='frontdesk'?'operations':'editing'}/>
  </>
 }
 
 const recommendations={
  operations:['接著看接單操作','怎麼排店休、設定售完、查當日訂單？'],
  backend:['接著看後台教學','怎麼登入後台、查報表和對帳？'],
- menu:['接著看菜單管理','怎麼修改餐點、價格和照片？']
+ editing:['接著看菜單編輯','怎麼改售價、設加料和調整供應時段？']
 };
 export function LessonGuide({lessons,next,action}:{lessons:Lesson[];next:keyof typeof recommendations;action?:(lesson:Lesson)=>ReactNode}){
  const [label,heading]=recommendations[next];
@@ -148,7 +173,7 @@ export function LessonGuide({lessons,next,action}:{lessons:Lesson[];next:keyof t
      </div>
      {lesson.body}
     </section>)}
-    <a className="next-tutorial" href={url(next,next==='menu'?'menu':'')}>
+    <a className="next-tutorial" href={url(next)}>
      <span><small>{label}</small><strong>{heading}</strong></span>
      <ArrowRight size={26}/>
     </a>

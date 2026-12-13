@@ -14,7 +14,7 @@ const topics=[
  {title:'時段',label:'分開設定早午餐時段',file:'hours',icon:CalendarClock,
   description:'到「菜單」選擇供應日期和時間。早餐賣到 11 點，午餐再換一份菜單，顧客就能依時段點餐。'},
  {title:'客製',label:'讓客人自己選甜度、冰量',file:'custom',icon:SlidersHorizontal,
-  description:'在「自訂項目」建立甜度、冰量或加料選項，套用到對應的商品或類別，再設定可選幾項。'}
+  description:'在「自訂項目」建立甜度、冰量或加料選項，套用到對應的餐點，再設定可選幾項。'}
 ];
 const photos:GuidePhoto[]=topics.map(t=>({...t,src:image('menu/'+t.file+'.png'),credit:'Uber Eats 台灣官方教學截圖'}));
 export function MenuGuide({onHome=false}:{onHome?:boolean}){
@@ -47,6 +47,7 @@ export function MenuGuide({onHome=false}:{onHome?:boolean}){
      <div className="guide-ctas"><div>
       <LineLink>請專員協助上架</LineLink>
       {onHome?<a className="text-link" href={url('menu')}>菜單管理圖解</a>:<a className="text-link" href={url('backend','login')}>第一次登入後台？</a>}
+      <a className="text-link" href={url('editing',onHome?'':'prices')}>{onHome?'完整菜單編輯教學':'看售價與加購範例'}</a>
      </div><p className="small">畫面依版本及權限而異。若已串接 POS 或由總部管理，請先確認菜單更新方式。</p></div>
     </div>
   </section>

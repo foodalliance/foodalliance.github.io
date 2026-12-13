@@ -13,9 +13,10 @@
 | 前台教學 | [/frontdesk/](https://foodalliance.github.io/uber-eats/frontdesk/) | [src/pages/frontdesk](./src/pages/frontdesk/index.tsx) |
 | 前台接單常用功能 | [/order-management/](https://foodalliance.github.io/uber-eats/order-management/) | [src/pages/order-management](./src/pages/order-management/index.tsx) |
 | 後台教學 | [/backend/](https://foodalliance.github.io/uber-eats/backend/) | [src/pages/backend](./src/pages/backend/index.tsx) |
+| 菜單編輯教學 | [/menu-editing/](https://foodalliance.github.io/uber-eats/menu-editing/) | [src/pages/menu-editing](./src/pages/menu-editing/index.tsx) |
 | 常見問題 | [/faq/](https://foodalliance.github.io/uber-eats/faq/) | [src/pages/faq](./src/pages/faq/index.tsx) |
 
-首頁保留接單管理 `#orders`、準備清單 `#prepare`、店家回饋 `#feedback` 與聯絡區 `#line`。從其他頁連到首頁段落可使用 `url('home', 'orders')`。連到後台圖解用 `url('menu', 'menu')`。
+首頁保留接單管理 `#orders`、準備清單 `#prepare`、店家回饋 `#feedback` 與聯絡區 `#line`。從其他頁連到首頁段落可使用 `url('home', 'orders')`。連到功能概覽用 `url('menu', 'menu')`，逐步操作教學用 `url('editing')`。
 
 ## 素材歸檔
 
@@ -27,7 +28,8 @@
 | [assets/images/frontdesk](./assets/images/frontdesk/) | 平板前台、App 圖示、登入與第一筆訂單圖解 |
 | [assets/images/frontdesk/operations](./assets/images/frontdesk/operations/) | 接單前台的營業時間、店休、庫存、訂單摘要、忙碌與列印設定 |
 | [assets/images/backend](./assets/images/backend/) | 商家後台首頁、歡迎信、登入、使用者與預設瀏覽器圖解 |
-| [assets/images/menu](./assets/images/menu/) | 商家後台教學截圖 |
+| [assets/images/menu](./assets/images/menu/) | 菜單功能概覽及共用教學截圖 |
+| [assets/images/menu/editing](./assets/images/menu/editing/) | 菜單編輯專用後台原圖，文章重點區域和原圖尺寸由 `src/shared/tutorial.tsx` 管理 |
 | [assets/images/proof](./assets/images/proof/) | LINE 好友截圖、加好友 QR Code、商家回饋 |
 | [assets/css](./assets/css/) | 共用版面、拍攝區、操作圖解和分頁樣式 |
 | [src/shared](./src/shared/) | 諮詢視窗、問題與解答、後台截圖、店型切換等共用元件 |
@@ -38,6 +40,7 @@
 - 前台接單用 [平板連 Wi-Fi](https://foodalliance.github.io/uber-eats/frontdesk/#wifi)、[登入前台](https://foodalliance.github.io/uber-eats/frontdesk/#login)、[電話開通](https://foodalliance.github.io/uber-eats/frontdesk/#activate)、[營業狀態](https://foodalliance.github.io/uber-eats/frontdesk/#status)、[第一筆訂單](https://foodalliance.github.io/uber-eats/frontdesk/#first-order)。
 - 前台常用功能可點各段標題右側的連結圖示，複製網址傳給店家。[改營業時間](https://foodalliance.github.io/uber-eats/order-management/#hours)、[設定與取消店休](https://foodalliance.github.io/uber-eats/order-management/#holiday)、[售完與補貨](https://foodalliance.github.io/uber-eats/order-management/#availability)、[當日訂單紀錄](https://foodalliance.github.io/uber-eats/order-management/#history)、[忙碌與暫停接單](https://foodalliance.github.io/uber-eats/order-management/#busy)、[通知與出單機](https://foodalliance.github.io/uber-eats/order-management/#help)。
 - 後台管理用 [首次登入](https://foodalliance.github.io/uber-eats/backend/#login)、[後續登入](https://foodalliance.github.io/uber-eats/backend/#sign-in)、[開通前檢查](https://foodalliance.github.io/uber-eats/backend/#setup)、[後台功能](https://foodalliance.github.io/uber-eats/backend/#features)、[重設前台密碼](https://foodalliance.github.io/uber-eats/backend/#users)、[登入疑難排解](https://foodalliance.github.io/uber-eats/backend/#help)。
+- 菜單編輯各段皆可複製連結。常用段落有 [供應時段](https://foodalliance.github.io/uber-eats/menu-editing/#hours)、[餐點](https://foodalliance.github.io/uber-eats/menu-editing/#items)、[售價](https://foodalliance.github.io/uber-eats/menu-editing/#prices)、[照片](https://foodalliance.github.io/uber-eats/menu-editing/#photos)、[自訂項目](https://foodalliance.github.io/uber-eats/menu-editing/#modifiers)、[數量規則](https://foodalliance.github.io/uber-eats/menu-editing/#rules)、[顧客端檢查](https://foodalliance.github.io/uber-eats/menu-editing/#check)、[問題排查與信件範本](https://foodalliance.github.io/uber-eats/menu-editing/#help)。檢查表只保留在瀏覽器本頁，範本複製到剪貼簿，不會發送信件。
 - 教學目錄會依各分頁的 `lessons` 自動產生。保留既有段落 id，避免從 LINE 傳過的網址失效。更新圖片時請同步檢查 `src/shared/tutorial.tsx` 的圖檔尺寸及說明。
 - `SUPPORT_PHONE` 是既有商家客服電話，僅在前台開通段落顯示撥號按鈕。新店申辦沿用 `CONTACT_PHONE`。網站不收取登入資訊，不連到官方申請表。
 
@@ -46,6 +49,12 @@
 圖例取自原站的 [前台教學](https://tw-delivery.com/frontdesk/) 與 [後台教學](https://tw-delivery.com/backend/)。客服電話依 [Uber Eats 台灣商家客服管道](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-contact-us/) 核對，開通前檢查參考 [商家上線流程](https://www.uber.com/tw/zh-tw/blog/merchant-onboarding-process/)。操作請對照 [平板前台](https://www.uber.com/tw/zh-tw/blog/merchant-ueo-tutorial/)、[接單帳號](https://www.uber.com/tw/zh/blog/merchant-ueoaccountandpassword/)、[後台登入](https://www.uber.com/tw/zh-tw/blog/merchant-uem-login/) 和 [後台功能](https://www.uber.com/tw/zh/blog/merchant-uem-overview/)。此處為維護者資料來源，公開教學頁不會轉到官網申請。
 
 接單操作圖例參考 [Uber Eats 台灣新版平板教學手冊](https://t.uber.com/R58Vil) 第 10、11、13、15、18、19、20、22 頁。訂單紀錄僅取日期篩選與當日合計區域，不含顧客清單。「設定」畫面見 [商家營業時間調整](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-hours/)，舊版餐點供應狀態和指定日期的開店、打烊時間用語見 [平板設定](https://www.uber.com/tw/zh/blog/tablet_ueo_setting/)。前台教學的假日營業時間只示範指定日期整天店休、刪除當日設定與核對菜單供應時段。此處的起訖時間表示當日開放營業的時段，請勿把休息區間填進去。圖例依原教材保留，換圖時可用 TutorialImage 的 focus 指定放大後畫面中心在圖中的相對座標。
+
+### 菜單編輯參考資料
+
+- [原站菜單編輯指南](https://tw-delivery.com/uber-eats-menu-editing-guide/) 提供設定情境、類別、價格、群組及規則原圖。介面對照 [Uber Eats 台灣價目表教學](https://www.uber.com/tw/zh-tw/blog/restaurant-partners-menu-faq/)、[編輯菜單](https://help.uber.com/zh-TW/merchants-and-restaurants/article/editing-your-uber-eats-menu?nodeId=156909ff-4025-44c7-a200-20b339f9fa93)、[編輯常見問答](https://help.uber.com/zh-TW/merchants-and-restaurants/article/node-title?nodeId=6f92f1ba-26c8-4d67-ada6-f24b295f3c81)。
+- [修改餐點價格](https://help.uber.com/zh-TW/merchants-and-restaurants/article/how-to-change-the-price-of-a-menu-item?nodeId=a9c7b6f1-16c3-4610-ae8a-f705cf281ed7)、[不同訂購方式與分開定價](https://help.uber.com/merchants-and-restaurants/article/customizing-your-menus-for-different-order-types?nodeId=d5b2c9a1-6a88-44aa-a5b8-93bd9dd028e9)、[進階自訂選項](https://help.uber.com/am/merchants-and-restaurants/article/avancerad-menyfunktionalitet-anpassningsalternativ?nodeId=871f01b4-d976-4efe-8c07-5b1ca90b2407)、[變更紀錄](https://help.uber.com/merchants-and-restaurants/article/viewing-your-menu-changes?nodeId=05bc00ed-b297-4b9f-bad5-74331e87b568)。進階功能請比對商家帳號有無開放。甜度、加價和數量均為設定範例。
+- [單品照片指引](https://help.uber.com/zh-TW/merchants-and-restaurants/article/node-title?nodeId=6985355b-0426-4523-94f2-89bb9b0566e9)、[台灣合作商家上線流程與菜單客服信箱](https://www.uber.com/tw/zh-tw/blog/merchant-onboarding-process/)。圖片審核依畫面通知，沒有承諾固定完成時間。
 
 ## 日後新增分頁
 

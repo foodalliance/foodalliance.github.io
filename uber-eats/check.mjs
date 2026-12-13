@@ -11,7 +11,8 @@ const files=new Map();
 const external=new Set(['https://lin.ee/BhAYZtu','tel:0921151220']);
 const support='tel:00801857210';
 const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
-for(const address of [front,back,operations])assert.ok(urls.includes(address),address);
+const editing=base+'menu-editing/';
+for(const address of [front,back,operations,editing])assert.ok(urls.includes(address),address);
 const titles=new Set();
 let anchorCount=0,assetCount=0;
 for(const href of urls){
@@ -62,7 +63,28 @@ for(const [href,{html}] of files){
    assert.doesNotMatch(holiday,/提早打烊|店休時段|不能回填|15:00–20:00/);
    for(const link of ['frontdesk/#login','backend/#features','menu/#menu'])assert.ok(html.includes(link),link);
  }
+ if(href===editing){
+   const ids=files.get(editing).ids;
+   for(const id of ['start','hours','categories','items','prices','photos','modifiers','rules','stock','check','help']){
+     assert.ok(ids.includes(id)&&html.includes('href="#'+id+'"'),'Missing guide topic '+id);
+   }
+   for(const path of ['backend/#login','order-management/#holiday','order-management/#availability','order-management/#busy','food-photos/']){
+     assert.ok(html.includes(path),'Missing tutorial link '+path);
+   }
+   const shots=[...html.matchAll(/<img [^>]*src="[^"]+images\/menu\/[^"]+"[^>]*>/g)].map(m=>m[0]);
+   assert.ok(shots.length>=14,'Missing menu screenshots');
+   for(const img of shots){
+     for(const attr of ['alt','width','height'])assert.ok(new RegExp(attr+'="[^"]+"').test(img),attr+' missing on '+img);
+   }
+   for(const term of ['價格及販售方式','無法切回','新增至商品','數量下限','全日未營業','送審','不用送出訂單','tw-eats-menu@uber.com']){
+     assert.ok(html.includes(term),term);
+   }
+ }
+ if(href===base+'menu/')assert.ok(html.includes('menu-editing/#prices')&&html.includes('menu-editing/#rules'));
+ if(href===base+'food-photos/')assert.ok(html.includes('menu-editing/#photos'));
+ if(href===operations)assert.ok(html.includes('menu-editing/#hours'));
  if(href===back){
+   assert.ok(html.includes('menu-editing/#items')&&html.includes('menu-editing/#modifiers'));
    assert.ok(html.includes('order-management/#history')&&html.includes('order-management/#holiday'));
    assert.ok(html.includes('menu/#menu')&&html.includes('frontdesk/#login')&&html.includes('frontdesk/#activate'));
  }
