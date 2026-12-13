@@ -1,0 +1,67 @@
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {dirname,join} from 'node:path';
+
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const require = createRequire(import.meta.url);
+process.env.NODE_ENV='production';
+const common={bundle:true,write:false,jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'}};
+const [nodeRender,browser]=await Promise.all([
+ build({...common,entryPoints:['src/render.tsx'],platform:'node',format:'cjs',external:['react','react-dom/server']}),
+ build({...common,entryPoints:['src/client.tsx'],target:'es2020',platform:'browser',format:'iife',minify:true,legalComments:'none',charset:'utf8'})
+]);
+const mod={exports:{}};
+new Function('module','exports','require',nodeRender.outputFiles[0].text)(mod,mod.exports,require);
+const {render,ORIGIN,BASE,pages,pageKeys,url,image}=mod.exports;
+const cssFiles=['globals','merchant','guide','pages'].map(name=>'assets/css/'+name+'.css');
+const fingerprint=buf=>createHash('sha256').update(buf).digest('hex').slice(0,10);
+const js=browser.outputFiles[0].contents;
+await mkdir('assets/js',{recursive:true});
+await writeFile('assets/js/site.js',js);
+
+const notices=await Promise.all(['react','react-dom','lucide-react','scheduler'].map(async pkg=>{
+ const loc=require.resolve(pkg+'/package.json');
+ return pkg+'\n'+(await readFile(join(dirname(loc),'LICENSE'),'utf8')).trim();
+}));
+await writeFile('THIRD-PARTY-NOTICES.txt',notices.join('\n\n')+'\n');
+const styles=(await Promise.all(cssFiles.map(async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerprint(await readFile(f))+'">'))).join('\n');
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const siteMap=[];
+for(const page of pageKeys){
+ const data=pages[page], href=ORIGIN+url(page);
+ const markup=render(page);
+ const preloads=markup.match(/^(?:<link [^>]+\/>)+/)?.[0]||'';
+ const title=escape(data.title), description=escape(data.description);
+ const head=[
+   '<!doctype html>', '<html lang="zh-Hant-TW">', '<head>',
+   '<meta charset="utf-8">',
+   '<meta name="viewport" content="width=device-width,initial-scale=1">',
+   '<meta name="format-detection" content="telephone=no">',
+   '<meta name="theme-color" content="#113728">',
+   '<meta name="referrer" content="strict-origin-when-cross-origin">',
+   '<title>'+title+'</title>',
+   '<meta name="description" content="'+description+'">',
+   '<link rel="canonical" href="'+href+'">',
+   '<link rel="icon" href="'+BASE+'assets/favicon.svg">',
+   '<meta property="og:locale" content="zh_TW">',
+   '<meta property="og:type" content="website">',
+   '<meta property="og:title" content="'+title+'">',
+   '<meta property="og:description" content="'+description+'">',
+   '<meta property="og:url" content="'+href+'">',
+   '<meta property="og:image" content="'+ORIGIN+image(data.cover)+'">',
+   '<meta name="twitter:card" content="summary_large_image">',
+   preloads,styles,
+   '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
+   '</head>','<body>'].join('\n');
+ const dir=data.slug||'.';
+ await mkdir(dir,{recursive:true});
+ const html=head+'\n<div id="root" data-page="'+page+'">'+markup.slice(preloads.length)+'</div>\n</body>\n</html>\n';
+ await writeFile(join(dir,'index.html'),html);
+ siteMap.push('  <url><loc>'+href+'</loc></url>');
+ console.log('Built '+url(page));
+}
+const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...siteMap,'</urlset>',''];
+await writeFile('sitemap.xml',xml.join('\n'));

@@ -1,0 +1,55 @@
+# Uber Eats 台灣商家指南
+
+網站根目錄為 `/uber-eats/`。每頁會預先產生完整 HTML，網址可直接分享、重新整理。導覽列、頁尾、相關主題和網站地圖皆共用 `src/site.ts` 的頁面設定。
+
+## 分頁和內容
+
+| 內容 | 網址 | 可編輯的頁面 |
+| --- | --- | --- |
+| 首頁 | [/uber-eats/](https://foodalliance.github.io/uber-eats/) | [src/pages/home](./src/pages/home/index.tsx) |
+| 申辦流程 | [/getting-started/](https://foodalliance.github.io/uber-eats/getting-started/) | [src/pages/getting-started](./src/pages/getting-started/index.tsx) |
+| 免費拍攝 | [/food-photos/](https://foodalliance.github.io/uber-eats/food-photos/) | [src/pages/food-photos](./src/pages/food-photos/index.tsx) |
+| 菜單管理 | [/menu/](https://foodalliance.github.io/uber-eats/menu/) | [src/pages/menu](./src/pages/menu/index.tsx) |
+| 常見問題 | [/faq/](https://foodalliance.github.io/uber-eats/faq/) | [src/pages/faq](./src/pages/faq/index.tsx) |
+
+首頁保留接單管理 `#orders`、準備清單 `#prepare`、店家回饋 `#feedback` 與聯絡區 `#line`。從其他頁連到首頁段落可使用 `url('home', 'orders')`。連到後台圖解用 `url('menu', 'menu')`。
+
+## 素材歸檔
+
+| 目錄 | 內容 |
+| --- | --- |
+| [assets/images/hero](./assets/images/hero/) | 首頁桌機與手機主圖 |
+| [assets/images/dishes](./assets/images/dishes/) | 餐點照片，縮圖放在 thumbs |
+| [assets/images/merchants](./assets/images/merchants/) | 店家、廚房、平板與環境照 |
+| [assets/images/menu](./assets/images/menu/) | 商家後台教學截圖 |
+| [assets/images/proof](./assets/images/proof/) | LINE 好友截圖、加好友 QR Code、商家回饋 |
+| [assets/css](./assets/css/) | 共用版面、拍攝區、操作圖解和分頁樣式 |
+| [src/shared](./src/shared/) | 諮詢視窗、問題與解答、後台截圖、店型切換等共用元件 |
+| [src/app.tsx](./src/app.tsx) | 全站導覽、頁尾、相關主題和行動版諮詢列 |
+
+## 日後新增分頁
+
+1. 在 `src/pages/` 加入以小寫英文和連字號命名的資料夾，例如 `order-tablet`。參考 `src/pages/menu/index.tsx` 製作新頁。
+2. 在 [src/site.ts](./src/site.ts) 的 `pages` 設定中加入對應的頁名、slug、標題、簡介與分享主圖。新圖片存入主題目錄，使用 `image('merchants/kitchen.webp')` 這種寫法。
+3. 在 `src/app.tsx` 匯入分頁，加入 `screens`。桌面主選單若已擁擠，可把次要頁面放在相關主題和頁尾。
+4. 使用 Node.js 22，在含本檔案的 `uber-eats` 目錄執行下列指令。建置會更新所有 HTML、`assets/js/site.js` 及 `sitemap.xml`，並檢查跨頁連結、錨點、圖片和聯絡方式。
+
+```sh
+npm ci
+npm run check
+```
+
+5. 從上一層目錄啟動本機預覽。開啟 [本機首頁](http://127.0.0.1:8000/uber-eats/)，測試手機選單與所有新增連結。提交原始碼、靜態頁面與圖片更新，不要提交 node_modules 或任何顧客資料。
+
+```sh
+python3 -m http.server 8000 --directory .. --bind 127.0.0.1
+```
+
+既有輸出檔由 [build.mjs](./build.mjs) 產生，直接編輯會在下次建置時被覆蓋。更換網址時請同步更新 `ORIGIN` 和 `BASE`。若正式移除舊頁，需另外處理原本的輸出資料夾與既有外部連結。
+
+## 聯絡與隱私
+
+公開頁提供商家資訊及諮詢，沒有線上簽約、收款或收件後台。預約工具只在訪客的裝置上產生回電草稿。店家確認、複製並親自在 LINE 傳送後，專員才會收到內容。聯絡人和手機號碼不寫入網址、GitHub 或分析事件。網站沒有載入外部追蹤碼。電話與 LINE 連結集中在 `src/site.ts`，更新時也請核對 `check.mjs` 的檢查名單和截圖 QR Code。
+
+餐點、店面及主圖用於情境展示。服務條件、照片張數、截圖與聯繫方式若有異動，請一併核對首頁、分頁和常見問題。
+
