@@ -5,6 +5,7 @@ export const LINE_URL = 'https://lin.ee/BhAYZtu';
 // Taiwan merchant support handles stores that have already applied.
 export const SUPPORT_PHONE = '0080-185-7210';
 export const CONTACT_PHONE = '0921151220';
+export const OPERATOR = '餐聯設備顧問企業社';
 export const normalizePhone = (v:string) => v.trim().normalize('NFKC').replace(/[\s()-]/g,'').replace(/^\+8860?/, '0');
 export const PHONE_RE = /^09\d{8}$/;
 export const image = (name:string) => BASE + 'assets/images/' + name;
@@ -68,6 +69,12 @@ export const pages = {
     slug:'faq',label:'常見問題',
     title:'Uber Eats 商家常見問題｜上架費用、平板、照片與申請進度',
     description:'台灣餐廳申辦 Uber Eats 前常見的費用、菜單價格、免費借用接單平板、拍照與申請進度問題。',
+    cover:'merchants/storefront.jpg'
+  },
+  privacy: {
+    slug:'privacy-policy',label:'隱私政策',
+    title:'隱私政策｜'+OPERATOR+'・Uber Eats 商家申辦協助',
+    description:'了解商家諮詢、LINE 回電預約和文件浮水印會使用哪些資料、如何保管，以及向餐聯設備顧問企業社查詢、更正或刪除個人資料的方式。',
     cover:'merchants/storefront.jpg'
   }
 } as const;

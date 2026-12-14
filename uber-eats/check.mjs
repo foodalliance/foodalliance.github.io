@@ -13,7 +13,8 @@ const support='tel:00801857210';
 const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
 const editing=base+'menu-editing/';
 const aml=base+'aml-documents/';
-for(const address of [front,back,operations,editing,aml])assert.ok(urls.includes(address),address);
+const privacy=base+'privacy-policy/';
+for(const address of [front,back,operations,editing,aml,privacy])assert.ok(urls.includes(address),address);
 const titles=new Set();
 let anchorCount=0,assetCount=0;
 for(const href of urls){
@@ -23,6 +24,18 @@ for(const href of urls){
   const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title&&!titles.has(title),'Title: '+href);titles.add(title);
   assert.ok(html.includes('<link rel="canonical" href="'+href+'"'),href);
+  const footer=html.match(/<footer id="footer">([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer,'Missing footer on '+href);
+  assert.match(footer,/© \d{4}.*餐聯設備顧問企業社.*All Rights Reserved/);
+  const policyLink='href="'+new URL(privacy).pathname+'"';
+  assert.equal(footer.split(policyLink).length-1,1,'Privacy link in footer on '+href);
+  assert.ok(footer.includes('>隱私政策</a>'),href);
+  assert.ok(!html.split('<footer')[0].includes(policyLink),'Keep privacy out of the main navigation on '+href);
+  if(href===privacy){
+    assert.ok(html.includes('隱私政策</h1>')&&html.includes('aml-documents/#watermark'));
+    assert.ok(!html.includes('id="line"'),'Keep the policy free of the promotional banner');
+    for(const term of ['GitHub Pages','IP 位址','Cookie','保存期間','複製本','停止蒐集','刪除個人資料','tel:0921151220'])assert.ok(html.includes(term),term);
+  }
   assert.doesNotMatch(html,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+href);

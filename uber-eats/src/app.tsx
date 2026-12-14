@@ -3,7 +3,7 @@ import {useEffect,useState,useRef,type MouseEvent, type ComponentType} from 'rea
 import {Menu,X,Phone,ZoomIn} from 'lucide-react';
 import {Logo} from './shared/art';
 import {ContactDialog, LineLink, PhoneLink, event, type ContactType} from './shared/contact';
-import {LINE_URL, image, pages, pageKeys, url, type Page} from './site';
+import {LINE_URL, OPERATOR, image, pages, pageKeys, url, type Page} from './site';
 import type {ActionProps} from './shared/types';
 import Home from './pages/home';
 import Join from './pages/getting-started';
@@ -15,10 +15,12 @@ import Backend from './pages/backend';
 import MenuEditing from './pages/menu-editing';
 import AMLDocuments from './pages/aml-documents';
 import FAQ from './pages/faq';
-const screens:Record<Page,ComponentType<ActionProps>>={home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ};
+import PrivacyPolicy from './pages/privacy-policy';
+const screens:Record<Page,ComponentType<ActionProps>>={home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy};
+const guidePages=pageKeys.filter(key=>key!=='privacy');
 type NavItem={title:string;href:string;extra?:boolean;page?:Page};
 const navigation:NavItem[]=[
- ...pageKeys.filter(key=>key!=='home'&&key!=='faq').map(page=>({page,title:pages[page].label,href:url(page)})),
+ ...guidePages.filter(key=>key!=='home'&&key!=='faq').map(page=>({page,title:pages[page].label,href:url(page)})),
  {title:'準備清單',href:url('home','prepare'),extra:true},
  {title:'店家回饋',href:url('home','feedback'),extra:true},
  {title:pages.faq.label,href:url('faq'),page:'faq'}
@@ -26,6 +28,7 @@ const navigation:NavItem[]=[
 
 export function App({page}:{page:Page}){
  const Screen=screens[page];
+ const policy=page==='privacy';
  const tutorial=page==='frontdesk'||page==='operations'||page==='backend'||page==='editing'||page==='aml';
  const [mobileNav,setMobileNav]=useState(false);
  const [contact,setContact]=useState<ContactType>(null);
@@ -93,11 +96,11 @@ export function App({page}:{page:Page}){
      <noscript><div id="apply" className="wrap no-script">請直接<a className="text-link" href={LINE_URL}>加入 LINE</a> 或使用 <PhoneLink signup={tutorial}/>。</div></noscript>
      {page!=='home'&&!tutorial&&<div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><span>{pages[page].label}</span></div>}
      <Screen actionBar={actionBar} showForm={showForm} proof={proof}/>
-     {page!=='home'&&<div className="wrap related" role="navigation" aria-label="相關主題">
+     {page!=='home'&&!policy&&<div className="wrap related" role="navigation" aria-label="相關主題">
        <h2>接著了解</h2>
-       <div>{pageKeys.filter(k=>k!==page).map(k=><a key={k} href={url(k)}>{pages[k].label}</a>)}</div>
+       <div>{guidePages.filter(k=>k!==page).map(k=><a key={k} href={url(k)}>{pages[k].label}</a>)}</div>
      </div>}
-     <section id="line" className="closing" aria-labelledby="line-title">
+     {!policy&&<section id="line" className="closing" aria-labelledby="line-title">
        <div className="wrap closing-wrap">
         <div className="closing-content">
          <span className="eyebrow">LINE 好友 12,000+</span>
@@ -117,9 +120,9 @@ export function App({page}:{page:Page}){
           <span className="photo-zoom"><ZoomIn size={20}/></span>
         </button>
        </div>
-     </section>
+     </section>}
    </main>
-   <footer>
+   <footer id="footer">
     <div className="wrap">
      <div className="foot-top">
       <Logo/>
@@ -130,15 +133,19 @@ export function App({page}:{page:Page}){
       </div>
      </div>
      <div className="foot-pages" role="navigation" aria-label="網站分頁">
-      {pageKeys.map(key=><a href={url(key)} key={key} aria-current={key===page?'page':undefined}>{pages[key].label}</a>)}
+      {guidePages.map(key=><a href={url(key)} key={key} aria-current={key===page?'page':undefined}>{pages[key].label}</a>)}
      </div>
      <div className="foot-bottom">
-      <p>本頁由 Uber Eats 合作通路夥伴提供申辦協助。平板借用及拍攝安排請洽專員確認。實際費用、審核結果及上線時間依合約與平台通知為準。</p>
+      <p>本站由 Uber Eats 合作通路夥伴營運，非 Uber Eats 官方網站。平板借用及拍攝安排請洽專員。費用、審核結果及上線時間以合約與平台通知為準。</p>
       <a href="#primary">回到頂端</a>
      </div>
+     <small className="foot-legal">
+      <span>© 2026 {OPERATOR}</span>
+      <span>All Rights Reserved<a href={url('privacy')} aria-current={policy?'page':undefined}>{pages.privacy.label}</a></span>
+     </small>
     </div>
    </footer>
-   {!tutorial&&sticky&&!contact&&<div className="sticky-contact actions"><LineLink>LINE 諮詢</LineLink><button className="btn dark" onClick={apply}><Phone size={18}/>預約回電</button></div>}
+   {!policy&&!tutorial&&sticky&&!contact&&<div className="sticky-contact actions"><LineLink>LINE 諮詢</LineLink><button className="btn dark" onClick={apply}><Phone size={18}/>預約回電</button></div>}
    <ContactDialog type={contact} close={()=>setContact(null)}/>
  </>
 }

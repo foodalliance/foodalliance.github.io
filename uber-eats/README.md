@@ -16,6 +16,7 @@
 | 後台教學 | [/backend/](https://foodalliance.github.io/uber-eats/backend/) | [src/pages/backend](./src/pages/backend/index.tsx) |
 | 菜單編輯教學 | [/menu-editing/](https://foodalliance.github.io/uber-eats/menu-editing/) | [src/pages/menu-editing](./src/pages/menu-editing/index.tsx) |
 | 常見問題 | [/faq/](https://foodalliance.github.io/uber-eats/faq/) | [src/pages/faq](./src/pages/faq/index.tsx) |
+| 隱私政策 | [/privacy-policy/](https://foodalliance.github.io/uber-eats/privacy-policy/) | [src/pages/privacy-policy](./src/pages/privacy-policy/index.tsx) |
 
 首頁保留接單管理 `#orders`、準備清單 `#prepare`、店家回饋 `#feedback` 與聯絡區 `#line`。從其他頁連到首頁段落可使用 `url('home', 'orders')`。連到功能概覽用 `url('menu', 'menu')`，逐步操作教學用 `url('editing')`。
 
@@ -90,6 +91,10 @@ python3 -m http.server 8000 --directory .. --bind 127.0.0.1
 既有輸出檔由 [build.mjs](./build.mjs) 產生，直接編輯會在下次建置時被覆蓋。更換網址時請同步更新 `ORIGIN` 和 `BASE`。若正式移除舊頁，需另外處理原本的輸出資料夾與既有外部連結。
 
 ## 聯絡與隱私
+
+每頁共用 `src/app.tsx` 的版權與隱私連結，可使用 `#footer` 直達。政策頁列入網站地圖，略過主選單、相關主題與大型申辦區塊。預約視窗的政策連結另開分頁，保留使用者尚未送出的輸入。營運名稱集中於 `src/site.ts` 的 `OPERATOR`。
+
+政策參考[原站隱私權政策](https://tw-delivery.com/privacy-policy/)、[個人資料保護法第 3、8、11 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)與 [GitHub Pages 訪客紀錄說明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)。新增表單後台、追蹤工具、外部儲存或更換主機時，請核對資料流、處理地區、保存期間、聯絡窗口與政策更新日。
 
 公開頁提供商家資訊及諮詢，沒有線上簽約、收款或收件後台。預約工具只在訪客的裝置上產生回電草稿。店家確認、複製並親自在 LINE 傳送後，專員才會收到內容。聯絡人和手機號碼不寫入網址、GitHub 或分析事件。網站沒有載入外部追蹤碼。電話與 LINE 連結集中在 `src/site.ts`，更新時也請核對 `check.mjs` 的檢查名單和截圖 QR Code。
 

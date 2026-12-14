@@ -58,6 +58,7 @@ for(const page of pageKeys){
    preloads,styles,
    ...(page==='aml'?[await stylesheet('assets/css/aml-documents.css')]:[]),
    ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),
+   ...(page==='privacy'?[await stylesheet('assets/css/privacy-policy.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';
