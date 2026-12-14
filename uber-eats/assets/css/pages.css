@@ -1,28 +1,28 @@
 /* Shared links and responsive layouts for the merchant guides. */
-.site-header nav a[aria-current=page],.foot-pages a[aria-current=page]{color:#00773b}
+.site-header nav a[aria-current=page]{color:#00773b}
 .site-header nav a[aria-current=page]:after{transform:scaleX(1)}
-.learn-actions,.foot-pages,.crumb,.related,.related>div{display:flex;align-items:center;flex-wrap:wrap}
+.learn-actions,.crumb,.related,.related>div{display:flex;align-items:center;flex-wrap:wrap}
 .learn-actions{gap:14px 24px}
 .learn-actions .text-link,.guide-ctas .text-link{font-size:1rem;line-height:1.55}
 .learn-actions .btn{font-size:1rem;min-height:51px;padding-inline:23px}
 .guide-ctas>div{column-gap:18px}
-#footer{padding-block:34px calc(18px + env(safe-area-inset-bottom))}
-.foot-top .brand-name{font-size:1.32rem}
-.foot-top .brand-role{font-size:.875rem;margin-left:12px;padding-left:12px}
-.foot-links,.foot-pages{font-size:.875rem;font-weight:500;color:#455349}
-.foot-links .phone-link,.foot-links .phone-link strong{font-size:inherit;font-weight:inherit}
-.foot-pages{gap:6px 24px;margin-top:20px}
-.foot-pages a,.foot-links a{display:inline-flex;align-items:center;min-height:30px}
-.foot-pages a:hover,.crumb a:hover,.related a:hover{color:#00753a;text-decoration:underline;text-underline-offset:4px}
-.foot-bottom{margin-top:18px;padding-top:16px;gap:0 18px;align-items:baseline}
-.foot-bottom,.foot-bottom p,.foot-legal{color:#677069;font-size:.75rem;line-height:1.75}
-.foot-bottom p{flex:1;max-width:none}
-.foot-bottom a,.foot-legal a{display:inline-flex;align-items:center;min-height:44px}
-.foot-legal,.foot-legal span{display:flex;align-items:center}
-.foot-legal{flex-wrap:wrap;column-gap:4px;font-family:Arial,var(--font)}
-.foot-legal a{white-space:nowrap;text-decoration:underline;text-decoration-color:#aab5ad;text-underline-offset:3px}
-.foot-legal a:before{content:"";height:1em;border-left:1px solid #c9cfca;margin-inline:6px}
+#footer{padding-block:15px calc(28px + env(safe-area-inset-bottom));background:#fff;text-align:center}
+.foot-legal{font:400 .75rem/1.82 Arial,var(--font);color:#677069}
+.foot-copyright{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:5px}
+.foot-term,.foot-copyright a{white-space:nowrap}
+.foot-legal p{font:inherit;color:inherit;text-wrap:balance}
+.foot-legal p>span{display:inline-block;max-width:100%}
+.foot-legal p+p{margin-top:2px}
+.foot-legal a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:#aab5ad;text-underline-offset:3px}
 .foot-legal a:hover,.foot-legal a:focus-visible{color:#006935;text-decoration-color:currentColor}
+@media(max-width:560px){
+ #footer{padding-block:24px calc(24px + env(safe-area-inset-bottom))}
+ .foot-copyright{flex-direction:column}
+ .foot-divider{display:none}
+ .foot-legal p>span{display:block}
+ .foot-legal p+p{margin-top:7px}
+}
+.crumb a:hover,.related a:hover{color:#00753a;text-decoration:underline;text-underline-offset:4px}
 .crumb{margin-top:30px;gap:10px;color:#5b665e;font-size:.96rem}
 .crumb a{font-weight:600;color:#006e35}
 .no-script{padding:20px 0}
@@ -75,20 +75,8 @@
  .ideas-list img{margin-bottom:12px;border-radius:13px}
  .ideas h2,.topic-list h2{font-size:clamp(1.4rem,6vw,1.94rem)}
  .related>div{gap:12px 22px;font-size:.94rem}
- .foot-top{gap:10px}
- .foot-links,.foot-pages{gap:3px 18px;font-size:.83rem}
- .foot-pages{margin-top:13px}
- .foot-links a,.foot-pages a{min-height:35px}
- .foot-bottom{margin-top:14px;display:block}
- .foot-bottom a{min-height:36px}
  .faq-page-link{margin-top:10px}
  .draft-review textarea{line-height:1.42}
 }
-@media(max-width:520px){
- .foot-links,.foot-pages{font-size:.8125rem;column-gap:clamp(10px,10vw - 25px,18px)}
- .foot-links{font-family:Arial,var(--font)}
- .foot-links .phone-link svg{display:none}
- .foot-links .phone-link strong{letter-spacing:normal}
-}
 @media(max-width:374px){.learn-actions{gap:12px}.learn-actions .btn{padding-inline:14px}.ideas-list h3{font-size:1.05rem}}
-@media print{.site-header,.sticky-contact,.btn,footer .foot-links{display:none}}
+@media print{.site-header,.sticky-contact,.btn{display:none}}

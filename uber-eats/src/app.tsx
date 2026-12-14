@@ -123,26 +123,21 @@ export function App({page}:{page:Page}){
      </section>}
    </main>
    <footer id="footer">
-    <div className="wrap">
-     <div className="foot-top">
-      <Logo/>
-      <div className="foot-links">
-       <a href={LINE_URL} target="_blank" rel="noopener noreferrer" onClick={()=>event('click_line')}>加 LINE 諮詢</a>
-       <a href="#apply" onClick={showForm}>預約專人回電</a>
-       <PhoneLink signup={tutorial}/>
-      </div>
+    <div className="wrap foot-legal">
+     <div className="foot-copyright">
+      <span>© 2025 {OPERATOR} <span className="foot-term">All Rights Reserved</span></span>
+      <span className="foot-divider" aria-hidden="true">｜</span>
+      <a href={url('privacy')} aria-current={policy?'page':undefined}>{pages.privacy.label}（Privacy Policy）</a>
      </div>
-     <div className="foot-pages" role="navigation" aria-label="網站分頁">
-      {guidePages.map(key=><a href={url(key)} key={key} aria-current={key===page?'page':undefined}>{pages[key].label}</a>)}
-     </div>
-     <div className="foot-bottom">
-      <p>本站由 Uber Eats 合作通路夥伴營運，非 Uber Eats 官方網站。平板借用及拍攝安排請洽專員。費用、審核結果及上線時間以合約與平台通知為準。</p>
-      <a href="#primary">回到頂端</a>
-     </div>
-     <small className="foot-legal">
-      <span>© 2026 {OPERATOR}</span>
-      <span>All Rights Reserved<a href={url('privacy')} aria-current={policy?'page':undefined}>{pages.privacy.label}</a></span>
-     </small>
+     <p>
+      <span>本網站由 {OPERATOR} 營運，</span>
+      <span>提供 Uber Eats 商家申請協助與顧問服務，</span>
+      <span>並為 Uber Eats 合作通路夥伴<span className="foot-term">（Channel Partner）</span>。</span>
+     </p>
+     <p>
+      <span>本網站非 Uber Eats 官方網站；</span>
+      <span>Uber Eats 為 <span className="foot-term">Uber Technologies, Inc.</span> 之註冊商標。</span>
+     </p>
     </div>
    </footer>
    {!policy&&!tutorial&&sticky&&!contact&&<div className="sticky-contact actions"><LineLink>LINE 諮詢</LineLink><button className="btn dark" onClick={apply}><Phone size={18}/>預約回電</button></div>}

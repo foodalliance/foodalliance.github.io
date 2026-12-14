@@ -26,13 +26,22 @@ for(const href of urls){
   assert.ok(html.includes('<link rel="canonical" href="'+href+'"'),href);
   const footer=html.match(/<footer id="footer">([\s\S]*?)<\/footer>/)?.[1];
   assert.ok(footer,'Missing footer on '+href);
-  assert.match(footer,/© \d{4}.*餐聯設備顧問企業社.*All Rights Reserved/);
+  const legalText=footer.replace(/<[^>]+>/g,'').replace(/\s+/g,'');
+  assert.equal(legalText,[
+    '© 2025 餐聯設備顧問企業社 All Rights Reserved ｜ 隱私權政策（Privacy Policy）',
+    '本網站由 餐聯設備顧問企業社 營運，提供 Uber Eats 商家申請協助與顧問服務，並為 Uber Eats 合作通路夥伴（Channel Partner）。',
+    '本網站非 Uber Eats 官方網站；Uber Eats 為 Uber Technologies, Inc. 之註冊商標。'
+  ].join('').replace(/\s+/g,''),'Footer text on '+href);
   const policyLink='href="'+new URL(privacy).pathname+'"';
   assert.equal(footer.split(policyLink).length-1,1,'Privacy link in footer on '+href);
-  assert.ok(footer.includes('>隱私政策</a>'),href);
+  assert.match(footer,/<a [^>]*>隱私權政策(?:<!-- -->)?（Privacy Policy）<\/a>/);
   assert.ok(!html.split('<footer')[0].includes(policyLink),'Keep privacy out of the main navigation on '+href);
   if(href===privacy){
-    assert.ok(html.includes('隱私政策</h1>')&&html.includes('aml-documents/#watermark'));
+    assert.ok(html.includes('隱私權政策</h1>')&&html.includes('aml-documents/#watermark'));
+    const topics=['scope','inquiries','tools','external','sharing','cookies','updates'];
+    assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),topics);
+    for(const id of [...topics,'contact'])assert.ok(html.includes('href="#'+id+'"'),id);
+    for(const id of ['rights','browsing','handling'])assert.ok(html.includes('id="'+id+'"'),id);
     assert.ok(!html.includes('id="line"'),'Keep the policy free of the promotional banner');
     for(const term of ['GitHub Pages','IP 位址','Cookie','保存期間','複製本','停止蒐集','刪除個人資料','tel:0921151220'])assert.ok(html.includes(term),term);
   }

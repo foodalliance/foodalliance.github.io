@@ -95,7 +95,7 @@ function RequestForm({done,setDone}:{done:boolean;setDone:(done:boolean)=>void})
     </fieldset>
     {error&&<p role="alert" className="field-error">{error}</p>}
     <button type="submit" className="btn dark wide">產生 LINE 預約訊息</button>
-    <p className="small">本站不儲存預約草稿，詳見<a href={url('privacy')} rel="noopener noreferrer" target="_blank" aria-label="隱私政策（另開分頁）">隱私政策</a>。已申請過可直接<a href={LINE_URL} rel="noopener noreferrer" target="_blank">用 LINE 確認進度</a>。</p>
+    <p className="small">本站不儲存預約草稿，詳見<a href={url('privacy')} rel="noopener noreferrer" target="_blank" aria-label="隱私權政策（另開分頁）">隱私權政策</a>。已申請過可直接<a href={LINE_URL} rel="noopener noreferrer" target="_blank">用 LINE 確認進度</a>。</p>
    </form>
    {done&&<div className="draft-review">
      <p>確認後，請複製到 LINE 貼上傳送。</p>

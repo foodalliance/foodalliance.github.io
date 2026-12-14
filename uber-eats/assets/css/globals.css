@@ -57,7 +57,7 @@ h3{font-size:1.3125rem;letter-spacing:-.02em}
  .icon-btn:hover{background:#ecefec}
 }
 .site-header{height:var(--header);position:sticky;top:0;background:#fff;z-index:40;border-bottom:1px solid #0000000b}
-.header-content,.header-end,.brand,nav,.foot-top,.foot-links,.foot-bottom{display:flex;align-items:center}
+.header-content,.header-end,.brand,nav{display:flex;align-items:center}
 .header-content{height:100%;justify-content:space-between}
 .brand{width:fit-content;line-height:1;white-space:nowrap}
 .brand-name{font-family:Arial,'Helvetica Neue',sans-serif;font-size:clamp(1.78rem,2.28vw,2.16rem);letter-spacing:-.049em;font-weight:800;-webkit-text-stroke:.025em;word-spacing:-.02em;color:#080908}
@@ -125,14 +125,6 @@ details summary svg{transition:transform .22s}
 .questions p{padding:0 24px 25px 0;font-size:1rem}
 .questions .text-link{margin-left:6px;white-space:nowrap}
 .closing{background:#113728;color:white}
-footer{padding-block:48px 34px}
-.foot-top,.foot-bottom{justify-content:space-between;gap:26px;flex-wrap:wrap}
-.foot-top .brand-name{font-size:1.6rem}
-.foot-top .brand-role{font-size:1rem}
-.foot-links{gap:24px;flex-wrap:wrap;font-size:.96rem;font-weight:600}
-.foot-links a:hover,.foot-bottom a:hover{color:#007436}
-.foot-bottom{border-top:1px solid var(--divider);padding-top:23px;margin-top:28px}
-.foot-bottom p,.foot-bottom{color:#646e66;font-size:.885rem}
 .sticky-contact{display:none}
 .contact-dialog{border:none;padding:0;max-height:91dvh;max-width:none;border-radius:26px;width:min(92%,584px);margin:auto;overscroll-behavior:contain;background:#fff;box-shadow:0 12px 80px #041a1026;color:var(--ink)}
 .contact-dialog.compact{width:min(92%,452px)}
@@ -173,8 +165,6 @@ footer{padding-block:48px 34px}
 .form-shortcut{text-align:center;font-size:.9375rem}
 .extra .form-fields{grid-template-columns:1fr}
 .hero-desc b{color:#101b13;font-weight:700;white-space:nowrap}
-.foot-bottom a{white-space:nowrap}
-.foot-bottom p{max-width:89%}
 .callback p.field-error,.field-error{color:#a33a25;margin-top:10px;font-size:.95rem}
 @media(min-width:1680px){
  .hero-photo{width:calc(50% + 288px)}
@@ -192,7 +182,6 @@ footer{padding-block:48px 34px}
  .actions .btn{padding-inline:23px;gap:8px}
  .steps{gap:6%}
  .faq{grid-template-columns:.84fr 1.16fr;gap:5%}
- .foot-links{gap:17px}
 }
 @media(max-width:990px){
  :root{--page:90%;--header:70px;--block:72px}
@@ -226,8 +215,6 @@ footer{padding-block:48px 34px}
  .steps li:not(:last-child):after{left:15px;top:35px;bottom:-14px}
  .steps h3{font-size:1.18rem;margin:2px 0 5px}
  .questions summary{font-size:1.05rem}
- .foot-top{gap:22px}
- .foot-bottom{gap:11px}
 }
 @media(max-width:860px){
  nav{display:none}
@@ -286,9 +273,6 @@ footer{padding-block:48px 34px}
  .faq{gap:24px}
  .questions p{padding-right:7px}
  .questions summary{padding:19px 0;gap:16px}
- .foot-top .brand-name{font-size:1.55rem}
- .foot-links{font-size:.93rem;gap:13px 20px}
- footer{padding-block:38px calc(112px + env(safe-area-inset-bottom))}
  .sticky-contact{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:35;background:white;box-shadow:0 -4px 20px #0000000c;padding:11px 5% calc(11px + env(safe-area-inset-bottom));border-top:1px solid #e3e8e3;animation:show .2s ease-out}
  .sticky-contact .btn{flex:1;min-height:48px;max-width:260px}
 }

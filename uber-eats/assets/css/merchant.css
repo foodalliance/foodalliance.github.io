@@ -135,7 +135,6 @@ button.trust{border-radius:8px;min-height:44px}
 .closing .phone-link strong{border-bottom:1px solid #81d49b}
 .closing .phone-link:hover strong{color:#99f9ba}
 .closing-content p.proof-caption{margin-top:9px}
-.foot-links .phone-link svg{height:17px;width:17px}
 @media(max-width:990px){
  .photo-content{column-gap:4%;grid-template-columns:1.1fr .9fr}
  .photo-title h2{font-size:1.72rem}
@@ -154,7 +153,6 @@ button.trust{border-radius:8px;min-height:44px}
  .photo-copy li{gap:11px}
  .photo-copy p{font-size:1rem}
  .closing .phone-link{margin-top:12px;font-size:1.09rem}
- .foot-bottom p{max-width:100%}
 }
 @media(max-width:390px){
  .hero-desc{font-size:min(1rem,4.35vw);letter-spacing:0}
