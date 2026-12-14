@@ -1,9 +1,9 @@
 import {useEffect, useRef, useState} from 'react';
 import {Check, Link2} from 'lucide-react';
-import {url} from '../site';
+import {url,type Page} from '../site';
 import type {Lesson} from './tutorial';
 
-export function CopyLesson({lesson,page}:{lesson:Lesson;page:'operations'|'editing'|'aml'}){
+export function CopyLesson({lesson,page}:{lesson:Pick<Lesson,'short'|'id'>;page:Page}){
  const [result,show]=useState<'idle'|'copied'|'manual'>('idle');
  const field=useRef<HTMLInputElement>(null);
  const link=()=>new URL(url(page,lesson.id),window.location.origin).href;
@@ -19,7 +19,7 @@ export function CopyLesson({lesson,page}:{lesson:Lesson;page:'operations'|'editi
   catch{show('manual')}
  }
  return <div className="copy-lesson">
-  <button type="button" title="複製這一段的連結" aria-label={'複製「'+lesson.short+'」的連結'} onClick={copy}>
+  <button type="button" title={lesson.id?'複製這一段的連結':'複製文章連結'} aria-label={'複製「'+lesson.short+'」的連結'} onClick={copy}>
    {result==='copied'?<Check size={18}/>:<Link2 size={18}/>}<span>複製連結</span>
   </button>
   <span role="status">{result==='copied'&&'已複製連結'}</span>

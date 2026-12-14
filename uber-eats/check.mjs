@@ -15,6 +15,10 @@ const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-manage
 const editing=base+'menu-editing/';
 const aml=base+'aml-documents/';
 const privacy=base+'privacy-policy/';
+const posts=urls.filter(path=>path.startsWith(base+'articles/'));
+const menuOrder=base+'articles/menu-order/';
+assert.ok(posts.includes(menuOrder),'Missing menu order article');
+const guidePages=urls.filter(path=>!posts.includes(path));
 for(const address of [front,back,operations,editing,aml,privacy])assert.ok(urls.includes(address),address);
 const titles=new Set();
 let anchorCount=0,assetCount=0;
@@ -142,7 +146,29 @@ for(const [href,{html}] of files){
    assert.ok(html.includes('order-management/#history')&&html.includes('order-management/#holiday'));
    assert.ok(html.includes('menu/#menu')&&html.includes('frontdesk/#login')&&html.includes('frontdesk/#activate'));
  }
- for(const url of [...urls,...external])assert.ok(links.has(url),href+' must include '+url);
+ for(const url of [...guidePages,...external])assert.ok(links.has(url),href+' must include '+url);
+ if(href===base+'faq/')for(const post of posts)assert.ok(links.has(post),'Article missing from index '+post);
+ if([base,base+'menu/',editing,back].includes(href))assert.ok(links.has(menuOrder),'Missing menu order link on '+href);
+ if(posts.includes(href)){
+   const json=html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+   assert.ok(json,'Missing article schema on '+href);
+   const [post,crumbs]=JSON.parse(json)['@graph'];
+   assert.equal(post['@type'],'Article');
+   assert.equal(post.mainEntityOfPage,href);
+   assert.ok(html.includes('<h1>'+post.headline+'</h1>')&&html.includes('dateTime="'+post.datePublished+'"'));
+   assert.equal(crumbs['@type'],'BreadcrumbList');
+   assert.deepEqual(crumbs.itemListElement.map(x=>x.item),[base,base+'faq/#articles',href]);
+   assert.ok(html.includes('property="og:image" content="'+post.image[0]+'"'));
+   assert.ok(post.image[0].startsWith(base)&&(await stat(post.image[0].slice(base.length))).size);
+ }
+ if(href===menuOrder){
+   assert.ok(html.includes('自動將菜單調整至最佳狀態')&&html.includes('訂單設定'));
+   for(const name of ['manager','customer','settings']){
+     const tag=[...html.matchAll(/<img [^>]+>/g)].find(m=>m[0].includes('articles/menu-order/'+name+'.webp'))?.[0];
+     assert.ok(tag&&/alt="[^"]+"/.test(tag)&&tag.includes('width=')&&tag.includes('height='),name);
+   }
+   for(const path of ['menu-editing/#categories','backend/#login','menu-editing/#help'])assert.ok(html.includes(path),path);
+ }
 }
 for(const name of ['overview','dish','price','hours','custom'])assert.ok((await stat('assets/images/menu/'+name+'.png')).size);
 const script=await readFile('assets/js/site.js','utf8');

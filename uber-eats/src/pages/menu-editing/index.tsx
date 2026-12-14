@@ -165,6 +165,7 @@ const lessons:Lesson[]=[
    <TutorialImage file={folder+'categories.png'} focus={[.27,.29]} caption="勾選適用的菜單" alt="類別編輯頁中，「應顯示此類別的菜單」下方已勾選全日菜單。"/>
   </div>
   <p><b>讓招牌菜排前面。</b>回到「概覽」，拖曳類別或類別內的餐點到想要的位置，再按「儲存」。類別旁的箭頭可以收合清單，方便移動。</p>
+  <a href={url('menuOrder')} className="topic-arrow">儲存後顧客看到的順序還是不同？查看自動調整設定<span aria-hidden="true">→</span></a>
   <Tip title="新餐點怎麼沒出現？">餐點要加入類別，類別也要勾到正在供應的菜單。想把同一杯飲料也放進「人氣精選」，替原餐點多加一個類別就好，能減少日後漏改售價或庫存的機會。</Tip>
  </>},
  {id:'items',short:'新增與修改餐點',heading:'新增餐點或修改品名',body:<>

@@ -16,9 +16,20 @@
 | 後台教學 | [/backend/](https://foodalliance.github.io/uber-eats/backend/) | [src/pages/backend](./src/pages/backend/index.tsx) |
 | 菜單編輯教學 | [/menu-editing/](https://foodalliance.github.io/uber-eats/menu-editing/) | [src/pages/menu-editing](./src/pages/menu-editing/index.tsx) |
 | 常見問題 | [/faq/](https://foodalliance.github.io/uber-eats/faq/) | [src/pages/faq](./src/pages/faq/index.tsx) |
+| 商家短篇教學・菜單排序 | [/articles/menu-order/](https://foodalliance.github.io/uber-eats/articles/menu-order/) | [src/pages/articles/menu-order](./src/pages/articles/menu-order/index.tsx) |
 | 隱私權政策 | [/privacy-policy/](https://foodalliance.github.io/uber-eats/privacy-policy/) | [src/pages/privacy-policy](./src/pages/privacy-policy/index.tsx) |
 
 首頁保留接單管理 `#orders`、準備清單 `#prepare`、店家回饋 `#feedback` 與聯絡區 `#line`。從其他頁連到首頁段落可使用 `url('home', 'orders')`。連到功能概覽用 `url('menu', 'menu')`，逐步操作教學用 `url('editing')`。
+
+## 商家短篇教學
+
+每篇處理一個店家的實際問題。先回答，再用圖解說明操作位置與檢查方式。內容相近時直接更新原文，保留原網址。
+
+1. 在 `src/site.ts` 的 `articles` 登記網址、標題、描述、分類、發表日期與分享圖。每篇用獨立的 `articles/<slug>/`，分享圖尺寸為 1200 × 630。
+2. 在 `src/pages/articles/<slug>/index.tsx` 使用 `ShortArticle`，將元件加入 `src/app.tsx` 的 `screens`。圖片集中到 `assets/images/articles/<slug>/`。避免留下可識別店家的資訊。
+3. 從相關教學連入文章，內文連回詳細操作。建置時會自動更新[常見問題的短篇列表](https://foodalliance.github.io/uber-eats/faq/#articles)、網站地圖、分享資訊、文章及導覽路徑結構化資料。主選單只列主要教學。
+
+菜單排序的拖曳及儲存步驟參考 [Uber 商家說明](https://help.uber.com/zh-TW/merchants-and-restaurants/article/faq%C2%A0--modifier-votre-menu?nodeId=70064d3b-95a8-4c57-8b2f-45e8f5f3a768)。自動調整選項依台灣商家提供的電腦版畫面核對。三張圖均使用重新繪製的介面、虛構店名、範例品項與生成餐點照，沒有嵌入原始店家畫面。
 
 ## 素材歸檔
 
@@ -33,6 +44,7 @@
 | [assets/images/backend](./assets/images/backend/) | 商家後台首頁、歡迎信、登入、使用者與預設瀏覽器圖解 |
 | [assets/images/menu](./assets/images/menu/) | 菜單功能概覽及共用教學截圖 |
 | [assets/images/menu/editing](./assets/images/menu/editing/) | 菜單編輯專用後台原圖，文章重點區域和原圖尺寸由 `src/shared/tutorial.tsx` 管理 |
+| [assets/images/articles](./assets/images/articles/) | 商家短篇教學的示意圖和分享圖，每篇獨立歸檔 |
 | [assets/images/proof](./assets/images/proof/) | LINE 好友截圖、加好友 QR Code、商家回饋 |
 | [assets/css](./assets/css/) | 共用版面、拍攝區、操作圖解和分頁樣式 |
 | [src/shared](./src/shared/) | 諮詢視窗、問題與解答、後台截圖、店型切換等共用元件 |

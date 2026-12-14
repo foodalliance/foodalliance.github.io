@@ -10,6 +10,18 @@ export const normalizePhone = (v:string) => v.trim().normalize('NFKC').replace(/
 export const PHONE_RE = /^09\d{8}$/;
 export const image = (name:string) => BASE + 'assets/images/' + name;
 export const dishes = ['braised-pork-rice','bubble-tea','egg-sandwich','strawberry-croissant'];
+// Each short article has a permanent URL and an entry in the FAQ collection.
+export const articles = {
+  menuOrder: {
+    slug:'articles/menu-order', label:'菜單排序', category:'菜單管理',
+    title:'Uber Eats 菜單排序跟後台不一樣？3 步驟關閉自動調整',
+    headline:'Uber Eats 菜單排好了，顧客看到的順序卻不同？',
+    description:'Uber Eats 後台已儲存餐點順序，顧客端卻沒有照排？對照兩邊的菜單畫面，跟著 3 步驟到「設定」的「一般」關閉「自動將菜單調整至最佳狀態」，再檢查同一類別的餐點排序。',
+    cover:'articles/menu-order/share.jpg', published:'2026-12-14'
+  }
+} as const;
+export type Article = keyof typeof articles;
+export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const pages = {
   home: {
     slug:'', label:'申辦首頁',
@@ -67,10 +79,11 @@ export const pages = {
   },
   faq: {
     slug:'faq',label:'常見問題',
-    title:'Uber Eats 商家常見問題｜上架費用、平板、照片與申請進度',
-    description:'台灣餐廳申辦 Uber Eats 前常見的費用、菜單價格、免費借用接單平板、拍照與申請進度問題。',
+    title:'Uber Eats 商家常見問題與短篇教學｜申辦、平板與菜單管理',
+    description:'台灣餐廳申辦 Uber Eats 常見的費用、菜單價格、免費借用接單平板、拍照與申請進度問題。已上線的店家也能查閱後台設定與菜單排序圖解。',
     cover:'merchants/storefront.jpg'
   },
+  ...articles,
   privacy: {
     slug:'privacy-policy',label:'隱私權政策',
     title:'隱私權政策（Privacy Policy）｜'+OPERATOR+'・Uber Eats 商家申辦協助',

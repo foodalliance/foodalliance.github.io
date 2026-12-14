@@ -48,7 +48,8 @@ export function MenuGuide({onHome=false}:{onHome?:boolean}){
       <LineLink>請專員協助上架</LineLink>
       {onHome?<a className="text-link" href={url('menu')}>菜單管理圖解</a>:<a className="text-link" href={url('backend','login')}>第一次登入後台？</a>}
       <a className="text-link" href={url('editing',onHome?'':'prices')}>{onHome?'完整菜單編輯教學':'看售價與加購範例'}</a>
-     </div><p className="small">畫面依版本及權限而異。若已串接 POS 或由總部管理，請先確認菜單更新方式。</p></div>
+     </div><p className="small">畫面依版本及權限而異。若已串接 POS 或由總部管理，請先確認菜單更新方式。</p>
+     <p className="small"><a href={url('menuOrder')}>為什麼顧客看到的菜單排序跟後台不同？</a></p></div>
     </div>
   </section>
   {viewer&&<PhotoViewer photos={photos} initial={selected} close={()=>show(false)} select={pick}/>}

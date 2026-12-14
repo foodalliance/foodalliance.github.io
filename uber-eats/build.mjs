@@ -15,7 +15,7 @@ const [nodeRender,browser]=await Promise.all([
 ]);
 const mod={exports:{}};
 new Function('module','exports','require',nodeRender.outputFiles[0].text)(mod,mod.exports,require);
-const {render,ORIGIN,BASE,pages,pageKeys,url,image}=mod.exports;
+const {render,ORIGIN,BASE,OPERATOR,pages,pageKeys,articles,url,image}=mod.exports;
 const cssFiles=['globals','merchant','guide','pages','tutorials'].map(name=>'assets/css/'+name+'.css');
 const fingerprint=buf=>createHash('sha256').update(buf).digest('hex').slice(0,10);
 const js=browser.outputFiles[0].contents;
@@ -31,8 +31,28 @@ const stylesheet=async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerpri
 const styles=(await Promise.all(cssFiles.map(stylesheet))).join('\n');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const siteMap=[];
+function articleMeta(post,href){
+ const cover=ORIGIN+image(post.cover);
+ const publisher={'@type':'Organization',name:OPERATOR,url:ORIGIN+url('home')};
+ const list=[[pages.home.label,ORIGIN+url('home')],['商家短篇教學',ORIGIN+url('faq','articles')],[post.label,href]];
+ const schema={'@context':'https://schema.org','@graph':[
+   {'@type':'Article',headline:post.headline,description:post.description,articleSection:post.category,
+    datePublished:post.published,mainEntityOfPage:href,inLanguage:'zh-Hant-TW',image:[cover],author:publisher,publisher},
+   {'@type':'BreadcrumbList',itemListElement:list.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
+ ]};
+ return [
+   '<meta property="og:type" content="article">',
+   '<meta property="article:published_time" content="'+post.published+'">',
+   '<meta property="article:section" content="'+escape(post.category)+'">',
+   '<meta property="og:image:width" content="1200">',
+   '<meta property="og:image:height" content="630">',
+   '<meta property="og:image:alt" content="'+escape(post.headline)+'">',
+   '<meta name="robots" content="max-image-preview:large">',
+   '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'
+ ];
+}
 for(const page of pageKeys){
- const data=pages[page], href=ORIGIN+url(page);
+ const data=pages[page], href=ORIGIN+url(page), post=articles[page];
  const markup=render(page);
  const preloads=markup.match(/^(?:<link [^>]+\/>)+/)?.[0]||'';
  const title=escape(data.title), description=escape(data.description);
@@ -49,16 +69,17 @@ for(const page of pageKeys){
    '<link rel="canonical" href="'+href+'">',
    '<link rel="icon" href="'+BASE+'assets/favicon.svg">',
    '<meta property="og:locale" content="zh_TW">',
-   '<meta property="og:type" content="website">',
    '<meta property="og:title" content="'+title+'">',
    '<meta property="og:description" content="'+description+'">',
    '<meta property="og:url" content="'+href+'">',
    '<meta property="og:image" content="'+ORIGIN+image(data.cover)+'">',
+   ...(post?articleMeta(post,href):['<meta property="og:type" content="website">']),
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
    ...(page==='aml'?[await stylesheet('assets/css/aml-documents.css')]:[]),
    ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),
    ...(page==='privacy'?[await stylesheet('assets/css/privacy-policy.css')]:[]),
+   ...(post||page==='faq'?[await stylesheet('assets/css/articles.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';

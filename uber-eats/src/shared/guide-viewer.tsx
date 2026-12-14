@@ -22,7 +22,7 @@ export function Overlay({ label, close, className, children }:{
  </dialog>
 }
 
-export interface GuidePhoto { title:string; src:string; credit:string; description:string; focus?:[number,number] }
+export interface GuidePhoto { title:string; src:string; credit:string; description:string; alt?:string; focus?:[number,number] }
 export function PhotoViewer({photos,initial=0,close,select,startFit=false}:{
  photos:GuidePhoto[]; initial?:number;startFit?:boolean;close:()=>void;select?:(id:number)=>void;
 }){
@@ -59,7 +59,7 @@ export function PhotoViewer({photos,initial=0,close,select,startFit=false}:{
    </div>}
    <div className="image-viewport" ref={viewport}>
      <button data-topic={photo.title} className={'image-enlarge'+(startFit?' tutorial-full':'')+(zoom?' zoomed':'')} onClick={()=>setZoom(!zoom)} aria-label={zoom?'點圖顯示全圖':'點圖放大細節'}>
-       <img key={photo.src} onLoad={position} src={photo.src} alt={photo.title+'原始截圖'}/>
+       <img key={photo.src} onLoad={position} src={photo.src} alt={photo.alt??photo.title+'原始截圖'}/>
      </button>
    </div>
    <div className="image-tools">

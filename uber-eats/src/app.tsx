@@ -3,7 +3,7 @@ import {useEffect,useState,useRef,type MouseEvent, type ComponentType} from 'rea
 import {Menu,X,Phone,ZoomIn} from 'lucide-react';
 import {Logo} from './shared/art';
 import {ContactDialog, LineLink, PhoneLink, event, type ContactType} from './shared/contact';
-import {LINE_URL, OPERATOR, image, pages, pageKeys, url, type Page} from './site';
+import {LINE_URL, OPERATOR, articles, image, pages, pageKeys, url, type Page} from './site';
 import type {ActionProps} from './shared/types';
 import Home from './pages/home';
 import Join from './pages/getting-started';
@@ -16,8 +16,9 @@ import MenuEditing from './pages/menu-editing';
 import AMLDocuments from './pages/aml-documents';
 import FAQ from './pages/faq';
 import PrivacyPolicy from './pages/privacy-policy';
-const screens:Record<Page,ComponentType<ActionProps>>={home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy};
-const guidePages=pageKeys.filter(key=>key!=='privacy');
+import MenuOrder from './pages/articles/menu-order';
+const screens:Record<Page,ComponentType<ActionProps>>={home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder};
+const guidePages=pageKeys.filter(key=>key!=='privacy'&&!(key in articles));
 type NavItem={title:string;href:string;extra?:boolean;page?:Page};
 const navigation:NavItem[]=[
  ...guidePages.filter(key=>key!=='home'&&key!=='faq').map(page=>({page,title:pages[page].label,href:url(page)})),
@@ -29,7 +30,7 @@ const navigation:NavItem[]=[
 export function App({page}:{page:Page}){
  const Screen=screens[page];
  const policy=page==='privacy';
- const tutorial=page==='frontdesk'||page==='operations'||page==='backend'||page==='editing'||page==='aml';
+ const tutorial=page==='frontdesk'||page==='operations'||page==='backend'||page==='editing'||page==='aml'||page in articles;
  const [mobileNav,setMobileNav]=useState(false);
  const [contact,setContact]=useState<ContactType>(null);
  const [sticky,setSticky]=useState(false);

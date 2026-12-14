@@ -51,7 +51,7 @@ const lessons:Lesson[]=[
     <li><Receipt/><div><h3>核對收款和費用</h3><p>選「付款」查詢各期款項、訂單明細與收據。核帳時先對照同一期間，再查個別訂單。</p></div></li>
     <li><Users/><div><h3>管理員工權限</h3><p>在「使用者」邀請店長或同事，依工作需要選角色。每個人用自己的帳號登入，店主不用分享密碼。</p></div></li>
    </ul>
-   <p className="lesson-hint">功能名稱會依畫面版本和管理權限而異。已串接 POS 或由總部管理菜單的門市，先確認要在哪個系統更新。</p>
+   <p className="lesson-hint">功能名稱會依畫面版本和管理權限而異。已串接 POS 或由總部管理菜單的門市，先確認要在哪個系統更新。已經排好餐點，顧客看到的順序卻不同？<a href={url('menuOrder')}>檢查菜單自動調整設定</a>。</p>
   </>},
  {id:'users',short:'重設平板密碼',heading:'忘記前台密碼，從後台重設',body:<>
    <div className="lesson-split">
