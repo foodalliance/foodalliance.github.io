@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile,stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 
@@ -37,15 +38,22 @@ for(const href of urls){
   assert.match(footer,/<a [^>]*>隱私權政策(?:<!-- -->)?（Privacy Policy）<\/a>/);
   assert.ok(!html.split('<footer')[0].includes(policyLink),'Keep privacy out of the main navigation on '+href);
   if(href===privacy){
-    assert.ok(html.includes('隱私權政策</h1>')&&html.includes('aml-documents/#watermark'));
+    const article=html.match(/<article class="policy-text"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(article&&article.includes('隱私權政策</h1>'));
+    const copy=article.replace(/<[^>]+>/g,'').replace(/\s+/g,'');
+    assert.equal(createHash('sha256').update(copy).digest('hex'),
+      '6985b29606278abfc678476f39836d123e4f4e5cd5c1094a43431b5cd2043ee8','Original privacy text changed');
     const topics=['scope','inquiries','tools','external','sharing','cookies','updates'];
-    assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),topics);
-    for(const id of [...topics,'contact'])assert.ok(html.includes('href="#'+id+'"'),id);
-    for(const id of ['rights','browsing','handling'])assert.ok(html.includes('id="'+id+'"'),id);
+    assert.deepEqual([...article.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),topics);
+    for(const id of ['contact','rights','browsing','handling'])assert.ok(article.includes('id="'+id+'"'),id);
+    const lists=[...article.matchAll(/<(ol|ul)(?: start="(\d+)")?>([\s\S]*?)<\/\1>/g)];
+    assert.deepEqual(lists.map(([,tag,start,items])=>[tag,start||'',(items.match(/<li\b/g)||[]).length]),
+      [['ol','',3],['ul','',3],['ol','4',2],['ul','',5]]);
+    assert.doesNotMatch(article,/<(?:a|time|nav|form|script|iframe)\b/);
     assert.ok(!html.includes('id="line"'),'Keep the policy free of the promotional banner');
-    for(const term of ['GitHub Pages','IP 位址','Cookie','保存期間','複製本','停止蒐集','刪除個人資料','tel:0921151220'])assert.ok(html.includes(term),term);
   }
-  assert.doesNotMatch(html,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
+  const checked=href===privacy?html.replace('LINE ID（或顯示名稱）',''):html;
+  assert.doesNotMatch(checked,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+href);
   files.set(href,{html,ids});

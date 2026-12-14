@@ -94,7 +94,7 @@ export function App({page}:{page:Page}){
    <main id="primary">
 
      <noscript><div id="apply" className="wrap no-script">請直接<a className="text-link" href={LINE_URL}>加入 LINE</a> 或使用 <PhoneLink signup={tutorial}/>。</div></noscript>
-     {page!=='home'&&!tutorial&&<div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><span>{pages[page].label}</span></div>}
+     {page!=='home'&&!tutorial&&!policy&&<div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><span>{pages[page].label}</span></div>}
      <Screen actionBar={actionBar} showForm={showForm} proof={proof}/>
      {page!=='home'&&!policy&&<div className="wrap related" role="navigation" aria-label="相關主題">
        <h2>接著了解</h2>

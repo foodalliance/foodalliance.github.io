@@ -92,11 +92,11 @@ python3 -m http.server 8000 --directory .. --bind 127.0.0.1
 
 ## 聯絡與隱私
 
-每頁共用 `src/app.tsx` 的版權、隱私權政策連結、通路身分及商標聲明，可使用 `#footer` 直達。版權年份沿用原站的 2025，與政策修訂日期分開。營運名稱集中於 `src/site.ts` 的 `OPERATOR`。營運或合作關係如有變動，請同步核對頁尾與 `check.mjs` 的文字檢查。
+每頁共用 `src/app.tsx` 的版權、隱私權政策連結、通路身分及商標聲明，可使用 `#footer` 直達。版權年份沿用原站的 2025。營運名稱集中於 `src/site.ts` 的 `OPERATOR`。營運或合作關係如有變動，請同步核對頁尾與 `check.mjs` 的文字檢查。
 
-政策頁依原站七節編排，目錄另設「聯絡我們」。政策頁列入網站地圖，略過主選單、相關主題與大型申辦區塊。預約視窗的政策連結另開分頁，保留使用者尚未送出的輸入。
+政策正文及條列直接沿用[原站隱私權政策](https://tw-delivery.com/privacy-policy/)，保留既有段落錨點。政策頁列入網站地圖，略過主選單、相關主題與大型申辦區塊。預約視窗的政策連結另開分頁，保留使用者尚未送出的輸入。
 
-政策參考[原站隱私權政策](https://tw-delivery.com/privacy-policy/)、[個人資料保護法第 3、8、11 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021)與 [GitHub Pages 訪客紀錄說明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)。新增表單後台、追蹤工具、外部儲存或更換主機時，請核對資料流、處理地區、保存期間、聯絡窗口與政策更新日。
+「LINE ID（或顯示名稱）」為原文的欄位名稱。建置檢查會比對正文略去標籤與空白後的 SHA-256。同步新版原文時請重新核對原站內容、條列及 check.mjs 的比對值。
 
 公開頁提供商家資訊及諮詢，沒有線上簽約、收款或收件後台。預約工具只在訪客的裝置上產生回電草稿。店家確認、複製並親自在 LINE 傳送後，專員才會收到內容。聯絡人和手機號碼不寫入網址、GitHub 或分析事件。網站沒有載入外部追蹤碼。電話與 LINE 連結集中在 `src/site.ts`，更新時也請核對 `check.mjs` 的檢查名單和截圖 QR Code。
 

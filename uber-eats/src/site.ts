@@ -74,7 +74,7 @@ export const pages = {
   privacy: {
     slug:'privacy-policy',label:'隱私權政策',
     title:'隱私權政策（Privacy Policy）｜'+OPERATOR+'・Uber Eats 商家申辦協助',
-    description:'了解商家諮詢、LINE 回電預約和文件浮水印會使用哪些資料、如何保管，以及向餐聯設備顧問企業社查詢、更正或刪除個人資料的方式。',
+    description:'隱私權政策（Privacy Policy） | 加入UberEats商家',
     cover:'merchants/storefront.jpg'
   }
 } as const;
