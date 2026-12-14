@@ -88,9 +88,9 @@ function RequestForm({done,setDone}:{done:boolean;setDone:(done:boolean)=>void})
    }
  }
  return <div className="callback">
-   <h2 id="form-title">{done?'把預約訊息傳給專員':'預約專人回電'}</h2>
+   <h2 id="form-title">{done?'把預約訊息傳給專員':'用 LINE 留言請專員回電'}</h2>
    <form onSubmit={prepare} method="dialog" hidden={done}>
-    <p className="intro">填好資料後會產生一則訊息。請在 LINE 貼上並傳送，專員才會收到預約。</p>
+    <p className="intro">我們協助店家申辦與上架，外送平台服務由 Uber Eats 提供。此處只產生草稿，請到 LINE 貼上並傳送。</p>
     <div className="form-fields">
       <label>店家名稱<input name="shop" autoComplete="organization" placeholder="店名或籌備中的品牌" required maxLength={80}/></label>
       <label>店家所在地<input name="district" autoComplete="address-level2" placeholder="例：桃園市中壢區" required minLength={2} maxLength={100}/></label>

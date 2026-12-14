@@ -45,7 +45,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
            <p className="hero-desc">傳張菜單就能開始，接單平板免費借用。<br/>免費拍攝 <b>5 張餐點照＋1 張封面照</b>。</p>
            <div ref={actionBar} className="actions hero-actions">
             <LineLink intent="signup">用 LINE 開始申辦</LineLink>
-            <a href="#apply" className="btn dark" onClick={showForm}><Phone size={21} strokeWidth={2.15}/>預約專人回電</a>
+            <a href="tel:0921151220" className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>
             <span className="bites" aria-hidden="true">{[0,2,1,3].map(i=><img key={i} src={image('dishes/thumbs/'+dishes[i]+'.webp')} alt="" width="42" height="42"/>)}</span>

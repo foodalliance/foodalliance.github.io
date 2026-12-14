@@ -34,14 +34,13 @@ for(const href of urls){
   const footer=html.match(/<footer id="footer">([\s\S]*?)<\/footer>/)?.[1];
   assert.ok(footer,'Missing footer on '+href);
   const legalText=footer.replace(/<[^>]+>/g,'').replace(/\s+/g,'');
-  assert.equal(legalText,[
-    '© 2025 餐聯設備顧問企業社 All Rights Reserved ｜ 隱私權政策（Privacy Policy）',
-    '本網站由 餐聯設備顧問企業社 營運，提供 Uber Eats 商家申請協助與顧問服務，並為 Uber Eats 合作通路夥伴（Channel Partner）。',
-    '本網站非 Uber Eats 官方網站；Uber Eats 為 Uber Technologies, Inc. 之註冊商標。'
-  ].join('').replace(/\s+/g,''),'Footer text on '+href);
+  assert.equal(legalText,'©2025餐聯設備顧問企業社AllRightsReservedUberEats合作通路夥伴網站說明隱私權政策');
+  assert.ok(footer.includes('href="'+new URL(base+'about/').pathname+'"'));
+  assert.ok(html.includes('href="'+new URL(base+'tools/').pathname+'"'));
+  assert.doesNotMatch(html,/forminator|1174_shortcode/i);
   const policyLink='href="'+new URL(privacy).pathname+'"';
   assert.equal(footer.split(policyLink).length-1,1,'Privacy link in footer on '+href);
-  assert.match(footer,/<a [^>]*>隱私權政策(?:<!-- -->)?（Privacy Policy）<\/a>/);
+  assert.match(footer,/<a [^>]*>隱私權政策<\/a>/);
   assert.ok(!html.split('<footer')[0].includes(policyLink),'Keep privacy out of the main navigation on '+href);
   if(href===privacy){
     const article=html.match(/<article class="policy-text"[^>]*>([\s\S]*?)<\/article>/)?.[1];

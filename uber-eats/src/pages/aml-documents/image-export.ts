@@ -78,7 +78,7 @@ function jpeg(canvas:HTMLCanvasElement,quality:number){
 
 // Plain PDF 1.4, one flattened JPEG per page. The byte offsets must reflect the
 // actual binary length of each embedded JPEG, not a decoded string length.
-function makePDF(images:JPEG[]){
+export function makePDF(images:JPEG[]){
  const parts:BlobPart[]=[],offsets:number[]=[];
  const enc=new TextEncoder();
  let offset=0;

@@ -5,6 +5,7 @@ import {SiteHeader, Related, FooterLinks, sectionOf} from './shared/navigation';
 import {ContactDialog, LineLink, PhoneLink, event, type ContactType} from './shared/contact';
 import {LINE_URL, OPERATOR, image, pages, url, type Page} from './site';
 import type {ActionProps} from './shared/types';
+import {Tools,About} from './pages/resources';
 import Home from './pages/home';
 import Join from './pages/getting-started';
 import Photos from './pages/food-photos';
@@ -20,7 +21,7 @@ import MenuOrder from './pages/articles/menu-order';
 import Guides from './pages/guides';
 import Blog from './pages/blog';
 import {LunchRush,TeaOptions} from './pages/blog/columns';
-const screens:Record<Page,ComponentType<ActionProps>>={home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,teaOptions:TeaOptions};
+const screens:Record<Page,ComponentType<ActionProps>>={tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,teaOptions:TeaOptions};
 export function App({page}:{page:Page}){
  const Screen=screens[page];
  const policy=page==='privacy';
@@ -80,7 +81,7 @@ export function App({page}:{page:Page}){
         <p>傳店名和地區給專員，先了解適合的方案。已合作的店家可查閱<a href={url('faq','support')}>商家客服聯繫方式</a>。</p>
         <PhoneLink signup/>
        </div>
-       <div className="reader-buttons"><LineLink intent="signup">加 LINE 找申辦專員</LineLink><a href="#apply" className="text-link" onClick={showForm}>預約專人回電</a></div>
+       <div className="reader-buttons"><LineLink intent="signup">加 LINE 找申辦專員</LineLink><a href="tel:0921151220" className="text-link" onClick={()=>event('click_phone')}>電話諮詢</a></div>
       </div>
      </section>}
      {consultation&&<section id="line" className="closing" aria-labelledby="line-title">
@@ -91,9 +92,9 @@ export function App({page}:{page:Page}){
          <p>不用自己研究每個步驟。先傳店名和地區，專員會協助整理菜單、安排拍攝，陪你準備上線。</p>
          <div ref={footerActions} className="actions">
           <LineLink intent="signup">加 LINE 找專員</LineLink>
-          <a href="#apply" className="btn white" onClick={showForm}><Phone size={21}/>預約專人回電</a>
+          <a href="tel:0921151220" className="btn white" onClick={()=>event('click_phone')}><Phone size={21}/>電話諮詢</a>
          </div>
-         <PhoneLink/>
+         <a href="#apply" className="text-link" style={{color:"white"}} onClick={showForm}>用 LINE 留言請專員回電</a>
          <p className="already-sent">已經送件？<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>，不用重複申請。</p>
          <p className="proof-caption">截圖當時有 12,055 位好友，最新人數及活動以 LINE 頁面為準。</p>
         </div>
@@ -108,24 +109,12 @@ export function App({page}:{page:Page}){
    </main>
    {!policy&&<FooterLinks/>}
    <footer id="footer">
-    <div className="wrap foot-legal">
-     <div className="foot-copyright">
-      <span>© 2025 {OPERATOR} <span className="foot-term">All Rights Reserved</span></span>
-      <span className="foot-divider" aria-hidden="true">｜</span>
-      <a href={url('privacy')} aria-current={policy?'page':undefined}>{pages.privacy.label}（Privacy Policy）</a>
-     </div>
-     <p>
-      <span>本網站由 {OPERATOR} 營運，</span>
-      <span>提供 Uber Eats 商家申請協助與顧問服務，</span>
-      <span>並為 Uber Eats 合作通路夥伴<span className="foot-term">（Channel Partner）</span>。</span>
-     </p>
-     <p>
-      <span>本網站非 Uber Eats 官方網站；</span>
-      <span>Uber Eats 為 <span className="foot-term">Uber Technologies, Inc.</span> 之註冊商標。</span>
-     </p>
+    <div className="legal-mini">
+     <div>© 2025 {OPERATOR} <span>All Rights Reserved</span></div>
+     <div><span>Uber Eats 合作通路夥伴</span><a href={url('about')}>網站說明</a><a href={url('privacy')} aria-current={policy?'page':undefined}>隱私權政策</a></div>
     </div>
    </footer>
-   {consultation&&page!=='aml'&&page!=='faq'&&sticky&&!contact&&<div className="sticky-contact actions"><LineLink intent="signup">LINE 申辦諮詢</LineLink><button className="btn dark" onClick={apply}><Phone size={18}/>預約回電</button></div>}
+   {consultation&&page!=='aml'&&page!=='faq'&&sticky&&!contact&&<div className="sticky-contact actions"><LineLink intent="signup">LINE 申辦諮詢</LineLink><a className="btn dark" href="tel:0921151220" onClick={()=>event("click_phone")}><Phone size={18}/>電話諮詢</a></div>}
    <ContactDialog type={contact} close={()=>setContact(null)}/>
  </>
 }

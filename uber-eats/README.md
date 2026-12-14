@@ -109,7 +109,7 @@ python3 -m http.server 8000 --directory .. --bind 127.0.0.1
 
 ## 聯絡與隱私
 
-每頁共用 `src/app.tsx` 的版權、隱私權政策連結、通路身分及商標聲明，可使用 `#footer` 直達。版權年份沿用原站的 2025。營運名稱集中於 `src/site.ts` 的 `OPERATOR`。營運或合作關係如有變動，請同步核對頁尾與 `check.mjs` 的文字檢查。
+每頁共用 `src/app.tsx` 的版權、隱私權政策連結、通路身分及網站說明連結，商標聲明集中於網站說明頁，可使用 `#footer` 直達。版權年份沿用原站的 2025。營運名稱集中於 `src/site.ts` 的 `OPERATOR`。營運或合作關係如有變動，請同步核對頁尾與 `check.mjs` 的文字檢查。
 
 政策正文及條列直接沿用[原站隱私權政策](https://tw-delivery.com/privacy-policy/)，保留既有段落錨點。政策頁列入網站地圖，略過主選單、相關主題與大型申辦區塊。預約視窗的政策連結另開分頁，保留使用者尚未送出的輸入。
 
@@ -119,3 +119,5 @@ python3 -m http.server 8000 --directory .. --bind 127.0.0.1
 
 餐點、店面及主圖用於情境展示。服務條件、照片張數、截圖與聯繫方式若有異動，請一併核對首頁、分頁和常見問題。
 
+
+GitHub 版以 LINE 和電話為諮詢入口，不依賴 WordPress。搬遷時僅於 WordPress 範本嵌入 Forminator 1174，確認成功送出後才記錄 home_form_submit。/tools/ 的轉檔與 /aml-documents/#watermark 均在本機執行。

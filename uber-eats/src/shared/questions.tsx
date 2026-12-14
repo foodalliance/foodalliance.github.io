@@ -5,7 +5,7 @@ import {url} from '../site';
 import type {ActionProps} from './types';
 
 const faq=[
- ['免上架費，還有哪些費用？','申辦諮詢、菜單建檔和上架都免費。接單會有平台服務費，是否另有月費、優惠適用多久，會由專員在簽約前逐項說明，實際費用以合約為準。'],
+ ['免上架費，還有哪些費用？','申辦諮詢、菜單建檔和上架都免費。接單會有平台服務費，是否另有月費及適用條件，會由專員在簽約前逐項說明，實際費用以合約為準。'],
  ['上線後，餐點價格可以自己改嗎？','可以。從商家後台的「價目表」選擇餐點，在「價格及販售方式」更新售價並儲存。若門市由總部統一管理、已串接 POS 或有特定合作條件，請先確認操作權限和更新方式。'],
  ['接單需要自己買平板嗎？','不用特地購買。申辦時可以向專員提出免費借用接單平板的需求，借用與歸還方式由專員向你說明。'],
  ['免費拍攝包含幾張？之後能換照片嗎？','可免費拍攝 5 張餐點照和 1 張店家封面照。也可以直接提供自己的照片。上線後想換照片，從商家後台上傳新圖，審核通過後就會更新。'],
@@ -76,7 +76,7 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
  return <div className="wrap all-answers" id="faq">
   {groups.map(g=><section key={g.id} id={g.id}>
     <div><h2>{g.title}</h2>
-    {g.id==='fees'&&<a href="#apply" onClick={showForm} className="text-link">預約專員回電說明方案</a>}
+    {g.id==='fees'&&<a href="#apply" onClick={showForm} className="text-link">用 LINE 留言請專員回電</a>}
     {g.id==='new-shop'&&<a href={url('join','prepare')} className="text-link">查看開店準備清單</a>}
     {g.id==='progress'&&<><p>不用重複申請。告訴專員店名、地區和大約送件時間即可，請勿傳送密碼或驗證碼。</p><LineLink intent="progress">用 LINE 詢問進度</LineLink></>}
     {g.id==='support'&&<><p>已開始接單？訂單與帳款請從前台或商家後台聯繫客服。新店收到平板可先查開通步驟。</p><a className="text-link" href={url('frontdesk','activate')}>查看開通電話與步驟</a></>}

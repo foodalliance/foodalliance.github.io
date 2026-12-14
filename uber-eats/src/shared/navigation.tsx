@@ -7,14 +7,14 @@ import {articles,columnTopics,liveTopics,url,type Page} from '../site';
 type Entry=[page:Page,label:string,anchor?:string];
 const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'申辦指南',section:'join',links:[
-   ['home','申辦總覽（首頁）'],['join','申辦流程與準備清單'],['faq','費用與設備','fees'],
+   ['home','申辦總覽（首頁）'],['join','申辦流程與準備清單'],['faq','申辦條件與設備','fees'],
    ['aml','文件驗證與上傳'],['photos','免費餐點拍攝'],['menu','上架後能調整什麼？'],
    ['home','店家回饋','feedback'],['faq','已送件，詢問進度','progress']
  ]},
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
    ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
-   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble']
+   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','商家實用工具'],['faq','商家客服','support']
  ]},
  {label:'商家專欄',section:'blog',links:[
    ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
@@ -23,7 +23,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
 
 export function sectionOf(page:Page){
  if(page in articles)return articles[page as keyof typeof articles].section;
- if(['frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
+ if(['tools','frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
  if(['join','aml','photos','menu'].includes(page))return 'join';
  return page;
 }
@@ -72,7 +72,7 @@ export function SiteHeader({page}:{page:Page}){
     </details>)}
     <a href={url('faq')} aria-current={page==='faq'?'page':undefined}>常見問題</a>
    </nav>
-   <LineLink variant="line header-cta" intent="signup">{section==='guides'||section==='blog'?'申辦諮詢':'免費諮詢'}</LineLink>
+   <LineLink variant="line header-cta" intent="signup">免費諮詢</LineLink>
    <noscript><a className="text-link menu-fallback" href={url('guides')}>操作教學</a></noscript>
   </div>
  </header>
@@ -104,6 +104,6 @@ export function FooterLinks(){
  return <div className="foot-links" role="navigation" aria-label="頁尾導覽">
   <a href={url('home')}>申辦總覽</a><a href={url('join')}>申辦指南</a>
   <a href={url('guides')}>操作教學</a><a href={url('blog')}>商家專欄</a>
-  <a href={url('faq')}>常見問題</a><a href={url('aml','watermark')}>文件浮水印</a>
+  <a href={url('faq')}>常見問題</a><a href={url('aml','watermark')}>文件浮水印</a><a href={url('tools')}>照片縮圖與轉檔</a>
  </div>
 }
