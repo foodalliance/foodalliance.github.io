@@ -10,18 +10,38 @@ export const normalizePhone = (v:string) => v.trim().normalize('NFKC').replace(/
 export const PHONE_RE = /^09\d{8}$/;
 export const image = (name:string) => BASE + 'assets/images/' + name;
 export const dishes = ['braised-pork-rice','bubble-tea','egg-sandwich','strawberry-croissant'];
-// Each short article has a permanent URL and an entry in the FAQ collection.
+// Only categories with published articles are shown in the navigation.
+export const columnTopics = {
+  strategy:'外送經營策略', menu:'菜單設計', stores:'店型與案例', market:'餐飲市場觀察', news:'平台動態'
+} as const;
 export const articles = {
   menuOrder: {
-    slug:'articles/menu-order', label:'菜單排序', category:'菜單管理',
+    slug:'articles/menu-order', label:'菜單排序', category:'菜單與餐點照片', section:'guides', topic:'menu',
     title:'Uber Eats 菜單排序跟後台不一樣？3 步驟關閉自動調整',
     headline:'Uber Eats 菜單排好了，顧客看到的順序卻不同？',
     description:'Uber Eats 後台已儲存餐點順序，顧客端卻沒有照排？對照兩邊的菜單畫面，跟著 3 步驟到「設定」的「一般」關閉「自動將菜單調整至最佳狀態」，再檢查同一類別的餐點排序。',
-    cover:'articles/menu-order/share.jpg', published:'2026-12-14'
+    cover:'articles/menu-order/share.jpg', published:'2026-12-14',width:1200,height:630
+  },
+  lunchRush: {
+    slug:'blog/lunch-rush', label:'午餐尖峰的接單安排', section:'blog', topic:'strategy', category:columnTopics.strategy,
+    title:'午餐尖峰怎麼兼顧內用和外送？先找出廚房最忙的一站｜餐飲商家專欄',
+    headline:'午餐尖峰，怎麼兼顧現場和外送？',
+    description:'從出餐、裝盒到取餐，找出哪一步最容易塞單。用便當店的午餐時段，判斷何時精簡品項、延長備餐或暫停新訂單。',
+    cover:'merchants/kitchen.webp',width:1220,height:915,published:'2026-12-14'
+  },
+  teaOptions: {
+    slug:'blog/drink-options', label:'飲料店點餐選項', section:'blog', topic:'menu', category:columnTopics.menu,
+    title:'飲料店外送菜單怎麼排？甜度、冰量、加料選項設計｜餐飲商家專欄',
+    headline:'飲料店的甜度、冰量和加料，怎麼讓客人好選？',
+    description:'以一杯珍珠鮮奶茶為例，區分客人一定要決定的口味和額外加購，避開重複點料、熱飲選冰量等常見問題。',
+    cover:'dishes/bubble-tea.webp',width:625,height:625,published:'2026-12-14'
   }
 } as const;
 export type Article = keyof typeof articles;
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
+export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
+export const columns=articleKeys.filter(key=>articles[key].section==='blog');
+export const liveTopics=(Object.keys(columnTopics) as (keyof typeof columnTopics)[]).filter(topic=>columns.some(key=>articles[key].topic===topic));
 export const pages = {
   home: {
     slug:'', label:'申辦首頁',
@@ -79,9 +99,21 @@ export const pages = {
   },
   faq: {
     slug:'faq',label:'常見問題',
-    title:'Uber Eats 商家常見問題與短篇教學｜申辦、平板與菜單管理',
-    description:'台灣餐廳申辦 Uber Eats 常見的費用、菜單價格、免費借用接單平板、拍照與申請進度問題。已上線的店家也能查閱後台設定與菜單排序圖解。',
+    title:'Uber Eats 商家常見問題｜申辦費用、申請進度與客服聯繫',
+    description:'申辦 Uber Eats 前了解費用、平板與拍攝。已送件可直接詢問進度，已合作商家可查找接單開通、菜單設定與客服聯繫方式。',
     cover:'merchants/storefront.jpg'
+  },
+  guides:{
+    slug:'guides',label:'操作教學',
+    title:'Uber Eats 商家操作指南｜平板接單、店休、後台登入與菜單設定',
+    description:'台灣店家從收到平板到第一次接單，快速找到登入開通、營業時間與店休、餐點售完、後台帳號、改價與餐點照片等操作圖解。',
+    cover:'frontdesk/orders.png'
+  },
+  blog:{
+    slug:'blog',label:'商家專欄',
+    title:'餐飲商家專欄｜外送經營策略與菜單設計',
+    description:'給台灣餐飲店家的外送經營實務，從午餐尖峰的出餐安排到飲料店的甜度、冰量與加購選項，搭配可直接查閱的操作教學。',
+    cover:'merchants/kitchen.webp'
   },
   ...articles,
   privacy: {

@@ -5,7 +5,7 @@ import {pages,url} from '../../site';
 
 export default function MenuPage(actions:ActionProps){
  return <>
-  <Intro actions={actions} title="餐點價格，自己就能調整" lead="新品上市、換套餐或更改餐點售價，都可以在商家後台處理。先看售價欄位，再了解照片、加料和供應時段的設定。" cover={pages.menu.cover} alt="廚師準備餐點" cta="請專員協助上架">
+  <Intro actions={actions} title="餐點價格，自己就能調整" lead="新品上市、換套餐或更改餐點售價，都可以在商家後台處理。先看售價欄位，再了解照片、加料和供應時段的設定。" cover={pages.menu.cover} alt="廚師準備餐點" intent="signup" cta="加 LINE 請專員協助上架">
    <a href="#menu" className="text-link">直接看售價欄位</a>
    <a href={url('editing')} className="text-link">完整菜單編輯教學</a>
   </Intro>

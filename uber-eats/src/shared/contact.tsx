@@ -5,14 +5,21 @@ import {LineIcon} from './art';
 import {image,LINE_URL,CONTACT_PHONE,PHONE_TIMES,PHONE_RE,normalizePhone,url} from '../site';
 
 // Optional event hooks never contain a name, phone number, or message.
-export function event(name:string){
- const root=window as Window & { dataLayer?: Array<{event:string}> };
- try{(root.dataLayer ||= []).push({event:name})}catch{}
+export function event(name:string,intent?:LineIntent){
+ const root=window as Window & { dataLayer?: Array<{event:string;line_intent?:LineIntent}> };
+ try{(root.dataLayer ||= []).push(intent?{event:name,line_intent:intent}:{event:name})}catch{}
 }
 export type ContactType='form'|'proof'|null;
 
-export function LineLink({children,variant='line'}:{children?:ReactNode;variant?:string}){
- return <a href={LINE_URL} target="_blank" rel="noopener noreferrer" onClick={()=>event('click_line')} className={'btn '+variant}><LineIcon/>{children||'加 LINE 免費諮詢'}</a>
+type LineIntent='signup'|'progress'|'documents'|'photos'|'callback'|'consult';
+export function LineLink({children,variant='line',intent='consult',inline=false}:{
+ children?:ReactNode;variant?:string;intent?:LineIntent;inline?:boolean
+}){
+ return <a href={LINE_URL} target="_blank" rel="noopener noreferrer" data-line={intent}
+   onClick={()=>event('click_line',intent)} className={inline?'text-link line-text':'btn '+variant}>
+   {!inline&&<LineIcon/>}{children||'加 LINE 免費諮詢'}
+   {!inline&&<span className="sr-only">（開啟 LINE）</span>}
+ </a>
 }
 
 export function PhoneLink({signup=false}:{signup?:boolean}){
@@ -95,14 +102,14 @@ function RequestForm({done,setDone}:{done:boolean;setDone:(done:boolean)=>void})
     </fieldset>
     {error&&<p role="alert" className="field-error">{error}</p>}
     <button type="submit" className="btn dark wide">產生 LINE 預約訊息</button>
-    <p className="small">本站不儲存預約草稿，詳見<a href={url('privacy')} rel="noopener noreferrer" target="_blank" aria-label="隱私權政策（另開分頁）">隱私權政策</a>。已申請過可直接<a href={LINE_URL} rel="noopener noreferrer" target="_blank">用 LINE 確認進度</a>。</p>
+    <p className="small">本站不儲存預約草稿，詳見<a href={url('privacy')} rel="noopener noreferrer" target="_blank" aria-label="隱私權政策（另開分頁）">隱私權政策</a>。已申請過可直接<LineLink inline intent="progress">用 LINE 確認進度</LineLink>。</p>
    </form>
    {done&&<div className="draft-review">
      <p>確認後，請複製到 LINE 貼上傳送。</p>
      <textarea aria-label="預約訊息" value={draft} rows={7} readOnly ref={area}/>
      <button className="btn dark wide" onClick={copy}><Copy size={18}/>複製預約訊息</button>
      <p role="status">{status||'尚未傳送。請勿附上證件或銀行資料。'}</p>
-     <LineLink variant="line wide">開啟 LINE 聊天</LineLink>
+     <LineLink variant="line wide" intent="callback">開啟 LINE 聊天</LineLink>
      <button type="button" className="text-link" onClick={()=>setDone(false)}>修改預約資料</button>
    </div>}
  </div>

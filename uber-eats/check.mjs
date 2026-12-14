@@ -15,10 +15,12 @@ const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-manage
 const editing=base+'menu-editing/';
 const aml=base+'aml-documents/';
 const privacy=base+'privacy-policy/';
-const posts=urls.filter(path=>path.startsWith(base+'articles/'));
+const hub=base+'guides/', blog=base+'blog/', faq=base+'faq/';
+const posts=urls.filter(path=>path.startsWith(base+'articles/')||(path.startsWith(blog)&&path!==blog));
+const graph=new Map();
 const menuOrder=base+'articles/menu-order/';
 assert.ok(posts.includes(menuOrder),'Missing menu order article');
-const guidePages=urls.filter(path=>!posts.includes(path));
+
 for(const address of [front,back,operations,editing,aml,privacy])assert.ok(urls.includes(address),address);
 const titles=new Set();
 let anchorCount=0,assetCount=0;
@@ -146,8 +148,22 @@ for(const [href,{html}] of files){
    assert.ok(html.includes('order-management/#history')&&html.includes('order-management/#holiday'));
    assert.ok(html.includes('menu/#menu')&&html.includes('frontdesk/#login')&&html.includes('frontdesk/#activate'));
  }
- for(const url of [...guidePages,...external])assert.ok(links.has(url),href+' must include '+url);
- if(href===base+'faq/')for(const post of posts)assert.ok(links.has(post),'Article missing from index '+post);
+ graph.set(href,links);
+ for(const url of [base,hub,blog,faq,privacy,...external])assert.ok(links.has(url),href+' must include '+url);
+ const nav=html.match(/<nav id="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+ assert.ok(nav&&nav.includes('申辦指南')&&nav.includes('操作教學')&&nav.includes('商家專欄')&&nav.includes('常見問題'));
+ assert.ok(nav.match(/<a href="([^"]+)"/)?.[1]===new URL(base).pathname&&nav.includes('申辦總覽（首頁）'),'Missing overview: '+href);
+ assert.doesNotMatch(html,/商家短篇教學/);
+ if(href===faq)assert.ok(html.includes('操作問題排解')&&html.includes('id="progress"')&&links.has(menuOrder));
+ if(href===hub||href===blog)for(const post of posts){
+   if(href===(post.startsWith(blog)?blog:hub))assert.ok(links.has(post),'Article missing from index '+post);
+ }
+ if([base,base+'menu/',base+'food-photos/',base+'getting-started/',aml,faq].includes(href)){
+   const main=html.split('<main id="primary">')[1].split('</main>')[0];
+   assert.ok(main.includes('data-line="progress"')&&main.includes('href="#apply"'));
+   assert.ok(main.split('id="line"')[0].includes('data-line='),'No contextual LINE CTA on '+href);
+   for(const [tag] of main.matchAll(/<a [^>]*data-line="[^"]+"[^>]*>/g))assert.ok(tag.includes('href="https://lin.ee/BhAYZtu"')&&tag.includes('rel="noopener noreferrer"'),tag);
+ }
  if([base,base+'menu/',editing,back].includes(href))assert.ok(links.has(menuOrder),'Missing menu order link on '+href);
  if(posts.includes(href)){
    const json=html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
@@ -157,7 +173,7 @@ for(const [href,{html}] of files){
    assert.equal(post.mainEntityOfPage,href);
    assert.ok(html.includes('<h1>'+post.headline+'</h1>')&&html.includes('dateTime="'+post.datePublished+'"'));
    assert.equal(crumbs['@type'],'BreadcrumbList');
-   assert.deepEqual(crumbs.itemListElement.map(x=>x.item),[base,base+'faq/#articles',href]);
+   assert.deepEqual(crumbs.itemListElement.map(x=>x.item),[base,href.startsWith(blog)?blog:hub,href]);
    assert.ok(html.includes('property="og:image" content="'+post.image[0]+'"'));
    assert.ok(post.image[0].startsWith(base)&&(await stat(post.image[0].slice(base.length))).size);
  }
@@ -170,6 +186,9 @@ for(const [href,{html}] of files){
    for(const path of ['menu-editing/#categories','backend/#login','menu-editing/#help'])assert.ok(html.includes(path),path);
  }
 }
+const reached=new Set([base]);
+for(const path of reached)for(const other of graph.get(path))if(files.has(other))reached.add(other);
+for(const path of urls)assert.ok(reached.has(path),'Page not reachable from home: '+path);
 for(const name of ['overview','dish','price','hours','custom'])assert.ok((await stat('assets/images/menu/'+name+'.png')).size);
 const script=await readFile('assets/js/site.js','utf8');
 assert.doesNotMatch(script,/\/api\/inquiries|\/api\/count|@uber581|tw-delivery\.com|\.chatgpt\.site/);

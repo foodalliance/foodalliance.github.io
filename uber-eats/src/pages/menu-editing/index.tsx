@@ -347,7 +347,7 @@ const lessons:Lesson[]=[
 export default function MenuEditing(){
  return <div className="order-guide menu-editor">
   <section className="tutorial-hero">
-   <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><a href={url('menu')}>菜單管理</a><span aria-hidden="true">／</span><span>菜單編輯</span></div>
+   <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><a href={url('guides')}>操作教學</a><span aria-hidden="true">／</span><span>菜單編輯</span></div>
    <div className="wrap tutorial-top">
     <div className="tutorial-title">
      <span className="eyebrow"><Laptop size={22} aria-hidden="true"/>Uber Eats Manager</span>

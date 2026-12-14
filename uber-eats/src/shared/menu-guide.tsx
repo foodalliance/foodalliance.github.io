@@ -17,7 +17,7 @@ const topics=[
   description:'在「自訂項目」建立甜度、冰量或加料選項，套用到對應的餐點，再設定可選幾項。'}
 ];
 const photos:GuidePhoto[]=topics.map(t=>({...t,src:image('menu/'+t.file+'.png'),credit:'Uber Eats 台灣官方教學截圖'}));
-export function MenuGuide({onHome=false}:{onHome?:boolean}){
+export function MenuGuide(){
  const [selected,pick]=useState(0);
  const [viewer,show]=useState(false);
  const current=topics[selected];
@@ -45,13 +45,37 @@ export function MenuGuide({onHome=false}:{onHome?:boolean}){
       </figure>
      </div>
      <div className="guide-ctas"><div>
-      <LineLink>請專員協助上架</LineLink>
-      {onHome?<a className="text-link" href={url('menu')}>菜單管理圖解</a>:<a className="text-link" href={url('backend','login')}>第一次登入後台？</a>}
-      <a className="text-link" href={url('editing',onHome?'':'prices')}>{onHome?'完整菜單編輯教學':'看售價與加購範例'}</a>
+      <LineLink intent="signup">加 LINE 請專員協助上架</LineLink>
+      <a className="text-link" href={url('backend','login')}>第一次登入後台？</a>
+      <a className="text-link" href={url('editing','prices')}>看售價與加購範例</a>
      </div><p className="small">畫面依版本及權限而異。若已串接 POS 或由總部管理，請先確認菜單更新方式。</p>
      <p className="small"><a href={url('menuOrder')}>為什麼顧客看到的菜單排序跟後台不同？</a></p></div>
     </div>
   </section>
   {viewer&&<PhotoViewer photos={photos} initial={selected} close={()=>show(false)} select={pick}/>}
  </>
+}
+
+export function PricePreview(){
+ const [expanded,show]=useState(false);
+ return <section className="menu-guide" id="menu">
+  <div className="wrap price-preview">
+   <div><span className="eyebrow"><Tags size={21}/>商家後台</span>
+    <h2>菜單價格，靈活調整</h2>
+    <p>上線後想改售價、換餐點照片，或把早午餐分時段供應？在商家後台就能調整。第一次上架，專員也能幫你整理菜單和加購選項。</p>
+    <div className="learn-actions">
+     <a className="text-link" href={url('menu','menu')}>看後台能調整哪些內容</a>
+     <a className="text-link" href={url('menuOrder')}>顧客看到的餐點順序不同？</a>
+    </div>
+   </div>
+   <figure className="walk-figure">
+    <button type="button" className="walk-image" onClick={()=>show(true)} aria-label="放大後台餐點價格畫面" aria-haspopup="dialog">
+     <img src={photos[0].src} loading="lazy" width="1094" height="870" alt="商家後台的價格及販售方式欄位"/>
+     <span><ZoomIn size={21}/></span>
+    </button>
+    <figcaption><span>Uber Eats 台灣教學截圖</span><button onClick={()=>show(true)} aria-haspopup="dialog">查看原圖</button></figcaption>
+   </figure>
+  </div>
+  {expanded&&<PhotoViewer photos={photos} close={()=>show(false)}/>}
+ </section>
 }

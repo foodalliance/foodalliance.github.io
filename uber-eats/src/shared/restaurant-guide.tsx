@@ -1,35 +1,9 @@
 import {image,url} from '../site';
 'use client';
 import {useRef,useState} from 'react';
-import {ArrowRight,Check, ClipboardCheck, Copy, CirclePause, Quote, Timer, Tablet, Utensils, ZoomIn} from 'lucide-react';
+import {Check, ClipboardCheck, Copy, Quote, ZoomIn} from 'lucide-react';
 import {LineLink} from './contact';
 import {PhotoViewer} from './guide-viewer';
-
-const operationTips=[
- {icon:Timer,title:'內用客人突然變多',action:'開啟忙碌模式',body:'還能接外送，只是需要多一點時間？在接單平板開啟忙碌模式，延長接下來新訂單的備餐時間。'},
- {icon:CirclePause,title:'廚房已經忙不過來',action:'暫停接受新訂單',body:'先把手上的餐點做好。從接單前台暫停新訂單，等出餐順了再恢復接單。已接的訂單仍要完成。'},
- {icon:Utensils,title:'招牌雞腿提早賣完',action:'只把雞腿標為售完',body:'在「餐點供應情況」把雞腿設為本日售完，其他餐點仍可接單。如果明天還缺貨，記得再確認供應狀態。'}
-];
-export function Operations(){
- return <section className="operations" id="orders" aria-labelledby="orders-title"><div className="wrap">
-   <span className="eyebrow"><Tablet size={21}/>免費借用接單平板</span>
-   <div className="operations-head">
-    <h2 id="orders-title">店裡正忙，外送怎麼接？</h2>
-    <a href="#line">詢問平板借用方式</a>
-   </div>
-   <div className="service-tips">
-    {operationTips.map(t=><article key={t.title}>
-      <div><t.icon size={22}/>{t.title}</div>
-      <h3>{t.action}</h3><p>{t.body}</p>
-    </article>)}
-   </div>
-   <div className="operation-guides">
-    <a href={url('frontdesk')}>收到平板？看前台登入與開通<ArrowRight size={19}/></a>
-    <a href={url('operations')}>排店休、設售完、查當日訂單<ArrowRight size={19}/></a>
-    <a href={url('backend')}>想改菜單或查帳？看後台教學<ArrowRight size={19}/></a>
-   </div>
- </div></section>
-}
 
 const stages=[
  {name:'已在營業',image:'storefront',alt:'街邊一家小型咖啡店的門口',
@@ -82,7 +56,7 @@ export function Preparation(){
       {stages.map((s,i)=><textarea key={s.name} ref={i===active?area:null} id={'message-'+i} rows={3} hidden={i!==active} maxLength={550} onChange={()=>setMessage('')} defaultValue={s.draft}/>)}
       <div className="draft-actions">
         <button className="btn dark" onClick={copy}><Copy size={17}/>複製訊息</button>
-        <LineLink>加 LINE 詢問</LineLink>
+        <LineLink intent="signup">加 LINE 詢問</LineLink>
       </div>
       <p role="status" className="draft-result">{message || '可先改寫括號內的資料，再複製貼到 LINE。'}</p>
     </div>

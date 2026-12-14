@@ -34,7 +34,7 @@ const siteMap=[];
 function articleMeta(post,href){
  const cover=ORIGIN+image(post.cover);
  const publisher={'@type':'Organization',name:OPERATOR,url:ORIGIN+url('home')};
- const list=[[pages.home.label,ORIGIN+url('home')],['商家短篇教學',ORIGIN+url('faq','articles')],[post.label,href]];
+ const list=[[pages.home.label,ORIGIN+url('home')],[pages[post.section].label,ORIGIN+url(post.section)],[post.label,href]];
  const schema={'@context':'https://schema.org','@graph':[
    {'@type':'Article',headline:post.headline,description:post.description,articleSection:post.category,
     datePublished:post.published,mainEntityOfPage:href,inLanguage:'zh-Hant-TW',image:[cover],author:publisher,publisher},
@@ -44,8 +44,8 @@ function articleMeta(post,href){
    '<meta property="og:type" content="article">',
    '<meta property="article:published_time" content="'+post.published+'">',
    '<meta property="article:section" content="'+escape(post.category)+'">',
-   '<meta property="og:image:width" content="1200">',
-   '<meta property="og:image:height" content="630">',
+   '<meta property="og:image:width" content="'+post.width+'">',
+   '<meta property="og:image:height" content="'+post.height+'">',
    '<meta property="og:image:alt" content="'+escape(post.headline)+'">',
    '<meta name="robots" content="max-image-preview:large">',
    '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'
@@ -76,10 +76,12 @@ for(const page of pageKeys){
    ...(post?articleMeta(post,href):['<meta property="og:type" content="website">']),
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
+   await stylesheet('assets/css/navigation.css'),
    ...(page==='aml'?[await stylesheet('assets/css/aml-documents.css')]:[]),
    ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),
    ...(page==='privacy'?[await stylesheet('assets/css/privacy-policy.css')]:[]),
    ...(post||page==='faq'?[await stylesheet('assets/css/articles.css')]:[]),
+   ...(page==='guides'||page==='blog'||post?.section==='blog'?[await stylesheet('assets/css/directory.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';

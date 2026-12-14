@@ -10,7 +10,7 @@ const examples=[
 ];
 export default function Photos(actions:ActionProps){
  return <>
-  <Intro actions={actions} title="5 張餐點照＋1 張封面照" lead="申辦時可以請專員安排免費拍攝。已有喜歡的成品照，也能自行提供，讓專員協助上傳。" cover={pages.photos.cover} alt="半熟蛋與青菜搭配滷肉飯" cta="詢問免費拍攝">
+  <Intro actions={actions} title="5 張餐點照＋1 張封面照" lead="申辦時可以請專員安排免費拍攝。已有喜歡的成品照，也能自行提供，讓專員協助上傳。" cover={pages.photos.cover} alt="半熟蛋與青菜搭配滷肉飯" intent="photos" cta="用 LINE 詢問免費拍攝">
    <a className="text-link" href="#replace-photo">已經有照片？</a>
   </Intro>
   <section className="ideas"><div className="wrap">

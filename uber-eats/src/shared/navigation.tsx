@@ -1,0 +1,109 @@
+import {useEffect,useRef,useState} from 'react';
+import {ArrowRight,ChevronDown,Menu,X} from 'lucide-react';
+import {Logo} from './art';
+import {LineLink} from './contact';
+import {articles,columnTopics,liveTopics,url,type Page} from '../site';
+
+type Entry=[page:Page,label:string,anchor?:string];
+const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
+ {label:'申辦指南',section:'join',links:[
+   ['home','申辦總覽（首頁）'],['join','申辦流程與準備清單'],['faq','費用與設備','fees'],
+   ['aml','文件驗證與上傳'],['photos','免費餐點拍攝'],['menu','上架後能調整什麼？'],
+   ['home','店家回饋','feedback'],['faq','已送件，詢問進度','progress']
+ ]},
+ {label:'操作教學',section:'guides',links:[
+   ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
+   ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
+   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble']
+ ]},
+ {label:'商家專欄',section:'blog',links:[
+   ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
+ ]}
+];
+
+export function sectionOf(page:Page){
+ if(page in articles)return articles[page as keyof typeof articles].section;
+ if(['frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
+ if(['join','aml','photos','menu'].includes(page))return 'join';
+ return page;
+}
+
+export function SiteHeader({page}:{page:Page}){
+ const [open,setOpen]=useState(false);
+ const header=useRef<HTMLElement>(null);
+ const toggle=useRef<HTMLButtonElement>(null);
+ const section=sectionOf(page);
+ function close(){
+   header.current?.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
+   setOpen(false);
+ }
+ useEffect(()=>{
+   const away=(e:Event)=>{if(!header.current?.contains(e.target as Node))close()};
+   const escape=(e:KeyboardEvent)=>{
+     if(e.key!=='Escape')return;
+     const current=header.current?.querySelector<HTMLDetailsElement>('details[open]');
+     if(current){current.open=false;current.querySelector('summary')?.focus()}
+     else if(open){close();toggle.current?.focus()}
+   };
+   const width=window.matchMedia('(max-width:860px)');
+   width.addEventListener('change',close);
+   document.addEventListener('pointerdown',away);
+   document.addEventListener('focusin',away);
+   document.addEventListener('keydown',escape);
+   return ()=>{
+     width.removeEventListener('change',close);
+     document.removeEventListener('pointerdown',away);
+     document.removeEventListener('focusin',away);
+     document.removeEventListener('keydown',escape);
+   };
+ },[open]);
+ return <header className="site-header" ref={header} onClick={e=>{if((e.target as Element).closest('a'))close()}}>
+  <div className="wrap header-content">
+   <Logo/>
+   <button type="button" className="icon-btn nav-toggle" aria-expanded={open} aria-label={open?'關閉選單':'開啟選單'} aria-controls="nav" ref={toggle} onClick={()=>open?close():setOpen(true)}>{open?<X/>:<Menu/>}</button>
+   <nav id="nav" aria-label="主要導覽" className={open?'open':''}>
+    {groups.map(g=><details key={g.section} name="site-nav" className={section===g.section?'current':''}>
+     <summary>{g.label}<ChevronDown size={16} aria-hidden="true"/></summary>
+     <div className="nav-links">
+      {g.links.map(([target,label,id])=><a key={url(target,id)} href={url(target,id)} aria-current={!id&&target===page?'page':undefined}>
+       {label}<ArrowRight aria-hidden="true" size={16}/>
+      </a>)}
+     </div>
+    </details>)}
+    <a href={url('faq')} aria-current={page==='faq'?'page':undefined}>常見問題</a>
+   </nav>
+   <LineLink variant="line header-cta" intent="signup">{section==='guides'||section==='blog'?'申辦諮詢':'免費諮詢'}</LineLink>
+   <noscript><a className="text-link menu-fallback" href={url('guides')}>操作教學</a></noscript>
+  </div>
+ </header>
+}
+
+const followUp:Partial<Record<Page,Entry[]>>={
+ join:[['aml','依店家型態準備文件','checklist'],['photos','挑選拍攝餐點'],['faq','查詢送件進度','progress']],
+ aml:[['join','申辦準備清單','prepare'],['backend','上線前檢查','setup'],['faq','補件與進度','progress']],
+ photos:[['join','準備店家資料'],['editing','自己換餐點照片','photos'],['menu','調整餐點與售價']],
+ menu:[['editing','菜單編輯完整教學'],['menuOrder','解決排序問題'],['photos','安排免費拍攝']],
+ frontdesk:[['operations','店休與餐點售完'],['backend','重設平板密碼','users'],['guides','所有操作教學']],
+ operations:[['frontdesk','登入與開通'],['editing','菜單供應時段','hours'],['lunchRush','規劃尖峰接單']],
+ backend:[['editing','開始編輯菜單'],['aml','設定收款資料','bank'],['guides','所有操作教學']],
+ editing:[['menuOrder','解決排序問題'],['teaOptions','設計飲料選項'],['operations','設定餐點售完','availability']],
+ menuOrder:[['editing','調整餐點順序','categories'],['editing','找菜單客服','help'],['guides','其他操作問題','trouble']],
+ faq:[['join','申辦準備清單'],['guides','商家操作指南'],['frontdesk','平板開通電話','activate']],
+ lunchRush:[['operations','忙碌模式與暫停接單','busy'],['editing','設定菜單時段','hours'],['blog','所有專欄']],
+ teaOptions:[['editing','設定甜度與加料','modifiers'],['editing','檢查必選規則','rules'],['blog','所有專欄']]
+};
+export function Related({page}:{page:Page}){
+ const links=followUp[page];
+ if(!links)return null;
+ return <div className="wrap related" role="navigation" aria-label="相關主題">
+  <h2>接著了解</h2>
+  <div>{links.map(([target,label,id])=><a key={url(target,id)} href={url(target,id)}>{label}<ArrowRight aria-hidden="true" size={16}/></a>)}</div>
+ </div>
+}
+export function FooterLinks(){
+ return <div className="foot-links" role="navigation" aria-label="頁尾導覽">
+  <a href={url('home')}>申辦總覽</a><a href={url('join')}>申辦指南</a>
+  <a href={url('guides')}>操作教學</a><a href={url('blog')}>商家專欄</a>
+  <a href={url('faq')}>常見問題</a><a href={url('aml','watermark')}>文件浮水印</a>
+ </div>
+}

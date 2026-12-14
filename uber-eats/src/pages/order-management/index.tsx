@@ -116,7 +116,7 @@ const lessons:Lesson[]=[
 export default function OrderManagement(){
  return <div className="order-guide">
   <section className="tutorial-hero">
-   <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><a href={url('frontdesk')}>前台教學</a><span aria-hidden="true">／</span><span>接單操作</span></div>
+   <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><a href={url('guides')}>操作教學</a><span aria-hidden="true">／</span><span>接單操作</span></div>
    <div className="wrap tutorial-top">
     <div className="tutorial-title">
      <span className="eyebrow"><Tablet size={22}/>Uber Eats Orders</span>

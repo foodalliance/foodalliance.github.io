@@ -1,8 +1,8 @@
-import {Phone,Store, ClipboardList, Camera, Check, ZoomIn} from 'lucide-react';
+import {Phone,Store, ClipboardList, Camera, Check, ZoomIn,ArrowRight,Tablet} from 'lucide-react';
 import {FeatureArt} from '../../shared/art';
 import {LineLink} from '../../shared/contact';
-import {MenuGuide} from '../../shared/menu-guide';
-import {Operations,Preparation,ShopFeedback} from '../../shared/restaurant-guide';
+import {PricePreview} from '../../shared/menu-guide';
+import {ShopFeedback} from '../../shared/restaurant-guide';
 import {Questions} from '../../shared/questions';
 import type {ActionProps} from '../../shared/types';
 import {dishes,image,url} from '../../site';
@@ -44,7 +44,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
             </svg></span></h1>
            <p className="hero-desc">傳張菜單就能開始，接單平板免費借用。<br/>免費拍攝 <b>5 張餐點照＋1 張封面照</b>。</p>
            <div ref={actionBar} className="actions hero-actions">
-            <LineLink/>
+            <LineLink intent="signup">用 LINE 開始申辦</LineLink>
             <a href="#apply" className="btn dark" onClick={showForm}><Phone size={21} strokeWidth={2.15}/>預約專人回電</a>
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>
@@ -68,7 +68,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
          <ol>{steps.map(({headline,copy},i)=><li key={headline}>
            <span aria-hidden="true">{i+1}</span><div><h3>{headline}</h3><p>{copy}</p></div>
          </li>)}</ol>
-         <div className="learn-actions"><LineLink>用 LINE 傳菜單給專員</LineLink><a href={url("join")} className="text-link">看申辦準備清單</a></div>
+         <div className="learn-actions" id="prepare"><LineLink intent="signup">用 LINE 傳菜單給專員</LineLink><a href={url("join","prepare")} className="text-link">看申辦準備清單</a></div>
        </div>
      </section>
      <section id="photos" className="photography" aria-labelledby="photo-title">
@@ -86,13 +86,17 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
         <ul>{photography.map(([heading,caption])=><li key={heading}>
           <span><Check size={17} strokeWidth={3}/></span><div><h3>{heading}</h3><p>{caption}</p></div>
         </li>)}</ul>
-        <div className="learn-actions"><LineLink>詢問免費拍攝</LineLink><a href={url("photos")} className="text-link">看拍攝準備指南</a></div>
+        <div className="learn-actions"><LineLink intent="photos">用 LINE 詢問拍攝</LineLink><a href={url("photos")} className="text-link">看拍攝準備指南</a></div>
        </div>
       </div>
      </section>
-     <MenuGuide onHome/>
-     <Operations/>
-     <Preparation/>
+     <PricePreview/>
+     <div className="wrap quick-guides" id="orders">
+      <h2><Tablet aria-hidden="true"/>已經收到平板了？</h2>
+      <a href={url('frontdesk')}>登入與開通<ArrowRight size={17}/></a>
+      <a href={url('operations')}>接單與店休<ArrowRight size={17}/></a>
+      <a href={url('guides')}>商家操作指南<ArrowRight size={17}/></a>
+     </div>
      <ShopFeedback/>
      <Questions showForm={showForm} onHome/>
  </>

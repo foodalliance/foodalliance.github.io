@@ -56,7 +56,7 @@ const lessons:Lesson[]=[
    <div><h3>新申辦，先讓業務幫你核對</h3>
     <p>告訴業務店名、地區和卡住的步驟，請他協助確認簽約資料、收款帳戶和上傳欄位。第一次詢問不用傳證件或存摺，已送件也不用再申請。</p>
    </div>
-   <LineLink>加 LINE 問專員</LineLink>
+   <LineLink intent="documents">加 LINE 問專員</LineLink>
   </div>
   <details className="aml-aside">
    <summary>為什麼申請外送平台需要這些資料？<Plus/></summary>
@@ -235,7 +235,7 @@ const lessons:Lesson[]=[
    <h3>新申辦商家可以這樣問業務</h3>
    <blockquote>您好，我是【地區／店名】，這次用【獨資、合夥或公司】申請。後台顯示要補【文件欄位名稱】，想請您先幫我確認需要哪份文件、應該傳到哪一欄。</blockquote>
    <p>提供欄位名稱和問題即可。若需畫面協助，請先遮住個資再截圖。完整文件由你在指定的驗證管道提交。</p>
-   <LineLink>LINE 詢問申辦專員</LineLink>
+   <LineLink intent="documents">LINE 詢問申辦專員</LineLink>
   </div>
   <p>已上線店家收到補件通知，可從管理後台聯繫商家客服。台灣商家客服信箱為 <b className="aml-mail">tw-eats@uber.com</b>，收款帳戶更正可洽 <b className="aml-mail">tw-eats-payment@uber.com</b>。先確認處理管道，需要哪些附件依個案指示辦理。</p>
   <p className="lesson-hint">本頁參考 Uber Eats 台灣商家洗錢防制驗證、實質受益人、發票和銀行帳戶教學，以及《洗錢防制法》第 8 條與第三方支付相關規定。後台畫面與證件樣本取自台灣官方教學，登記文件為本站已遮蔽範例。實際要求依商家後台及審核通知為準。</p>
@@ -245,12 +245,12 @@ const lessons:Lesson[]=[
 export default function AMLDocuments(){
  return <div className="order-guide aml-guide">
   <section className="tutorial-hero">
-   <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><a href={url('join')}>申辦流程</a><span aria-hidden="true">／</span><span>文件驗證</span></div>
+   <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦總覽（首頁）</a><span aria-hidden="true">／</span><a href={url('join')}>申辦流程</a><span aria-hidden="true">／</span><span>文件驗證</span></div>
    <div className="wrap tutorial-top">
     <div className="tutorial-title">
      <span className="eyebrow"><ShieldCheck size={22} aria-hidden="true"/>Uber Eats 商家身分驗證</span>
      <h1>洗錢防制文件<br/><span>設定與上傳教學</span></h1>
-     <p>新店可先請業務核對資料。已收到補件通知，請依後台指定欄位處理，不用重複申請。</p>
+     <p>新申辦可先<LineLink inline intent="documents">用 LINE 問專員要備哪些文件</LineLink>，免傳證件。已收到補件通知，請依後台指定欄位處理，不用重複申請。</p>
      <div className="operation-jumps" role="navigation" aria-label="文件教學快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={20} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}
      </div>

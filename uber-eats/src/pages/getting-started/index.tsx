@@ -1,3 +1,4 @@
+import {LineLink} from '../../shared/contact';
 import {Preparation} from '../../shared/restaurant-guide';
 import {Intro} from '../../shared/intro';
 import type {ActionProps} from '../../shared/types';
@@ -5,10 +6,14 @@ import {pages,url} from '../../site';
 
 export default function Join(actions:ActionProps){
  return <>
-  <Intro actions={actions} title="傳張菜單，開始辦外送" lead="先告訴專員店名和營業地區。有紙本菜單就拍照傳過來，還在籌備也可以先聊。" cover={pages.join.cover} alt="餐飲店老闆核對接單平板" cta="傳菜單給專員">
+  <Intro actions={actions} title="傳張菜單，開始辦外送" lead="先告訴專員店名和營業地區。有紙本菜單就拍照傳過來，還在籌備也可以先聊。" cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="用 LINE 開始申辦">
    <a href="#prepare" className="text-link">看我的準備清單</a>
    <a href={url('aml','checklist')} className="text-link">依店家型態查驗證文件</a>
   </Intro>
+  <div className="join-status"><div className="wrap">
+   <div><strong>已送過申請？不用重新填寫。</strong><p>請告訴專員店名、地區和大約送件時間，方便確認進度。</p></div>
+   <LineLink inline intent="progress">用 LINE 詢問進度</LineLink>
+  </div></div>
   <Preparation/>
   <section className="wrap topic-list">
    <h2>接下來，專員會協助哪些事？</h2>

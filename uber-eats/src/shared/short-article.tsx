@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {articles, url, type Article} from '../site';
+import {articles, pages, url, type Article} from '../site';
 import {CopyLesson} from './copy-lesson';
 
 export function ShortArticle({page,lead,visual,children}:{
@@ -10,10 +10,10 @@ export function ShortArticle({page,lead,visual,children}:{
   <div className="short-tools">
    <div className="crumb" role="navigation" aria-label="導覽路徑">
     <a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span>
-    <a href={url('faq','articles')}>商家短篇教學</a><span aria-hidden="true">／</span>
+    <a href={url(post.section)}>{pages[post.section].label}</a><span aria-hidden="true">／</span>
     <span aria-current="page">{post.label}</span>
    </div>
-   <CopyLesson page={page} lesson={{id:'',short:post.label+'教學'}}/>
+   <CopyLesson page={page} lesson={{id:'',short:post.label}}/>
   </div>
   <div className="short-intro">
    <div>

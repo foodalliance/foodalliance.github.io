@@ -1,6 +1,7 @@
 import {CircleHelp,Plus} from 'lucide-react';
-import {LineLink,event} from './contact';
-import {LINE_URL,url} from '../site';
+import {LineLink} from './contact';
+import {useEffect} from 'react';
+import {url} from '../site';
 import type {ActionProps} from './types';
 
 const faq=[
@@ -19,22 +20,68 @@ const faq=[
  ['已經登入平板，為什麼還顯示「無法使用」？','請先核對後台的上線資料、收款和發票設定。都已完成且準備營業時，請聯繫商家客服確認是否需要開通。']
 ];
 
-export function Questions({showForm,onHome=false}:{showForm:ActionProps['showForm'];onHome?:boolean}){
- return (
-     <section className="faq wrap" id="faq">
-      <div className="faq-intro">
-       <span className="eyebrow"><CircleHelp size={21}/>常見問題</span>
-       <h2>申辦前，老闆常問的事</h2>
-       <p>有其他想問的？直接找專員聊聊。</p>
-       <LineLink>用 LINE 提問</LineLink>
-       {onHome&&<a className="text-link faq-page-link" href={url('faq')}>查看全部問題</a>}
-      </div>
-      <div className="questions">
-       {(onHome?faq.slice(0,6):faq).map(([question,answer],i)=><details name="faq" key={question} id={'question-'+(i+1)}><summary>{question}<Plus size={23}/></summary>
-        <p>{answer}{i===0&&<a href="#apply" onClick={showForm} className="text-link">請專員說明方案</a>}{i===1&&<a href={url('menu')} className="text-link">查看後台畫面</a>}{i===2&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}{i===11&&<a href={url('backend')} className="text-link">看後台教學</a>}{i===12&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}{i===3&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}{i===7&&<a href={url('aml','watermark')} className="text-link">看文件準備和浮水印教學</a>}{i===9&&<a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="text-link" onClick={()=>event('click_line')}>用 LINE 詢問進度</a>}</p>
-       </details>)}
-      </div>
-     </section>
+const groups=[
+ {id:'fees',title:'申辦費用與設備',numbers:[1,3,4,2]},
+ {id:'new-shop',title:'開店前要準備什麼？',numbers:[5,6,7,8]},
+ {id:'progress',title:'已送件，想確認進度',numbers:[9,10]},
+ {id:'support',title:'合作商家的客服與操作問題',numbers:[11,12,13]}
+];
 
- )
+function Answers({numbers}:{numbers:number[]}){
+ return <div className="questions">{numbers.map(n=>{
+   const [question,answer]=faq[n-1];
+   return <details name="faq" key={n} id={'question-'+n}><summary>{question}<Plus size={23}/></summary>
+    <p>{answer}
+     {n===1&&<LineLink inline>用 LINE 詢問合作方案</LineLink>}
+     {n===2&&<a href={url('menu')} className="text-link">查看後台畫面</a>}
+     {n===3&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}
+     {n===4&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}
+     {n===5&&<a href={url('join','prepare')} className="text-link">依開店進度準備資料</a>}
+     {n===6&&<LineLink inline intent="signup">用 LINE 詢問展店</LineLink>}
+     {n===7&&<a href={url('editing','hours')} className="text-link">看時段設定</a>}
+     {n===8&&<a href={url('aml','watermark')} className="text-link">看文件準備和浮水印教學</a>}
+     {n===10&&<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>}
+     {n===12&&<a href={url('backend')} className="text-link">看後台教學</a>}
+     {n===13&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}
+    </p>
+   </details>
+  })}</div>;
+}
+
+export function Questions({showForm,onHome=false}:{showForm:ActionProps['showForm'];onHome?:boolean}){
+ useEffect(()=>{
+  function reveal(){
+   const id=location.hash.slice(1);
+   if(!/^question-\d+$/.test(id))return;
+   const panel=document.getElementById(id);
+   if(panel instanceof HTMLDetailsElement){
+    panel.open=true;
+    panel.scrollIntoView({block:'start',behavior:'instant'});
+   }
+  }
+  reveal();
+  window.addEventListener('hashchange',reveal);
+  return ()=>window.removeEventListener('hashchange',reveal);
+ },[]);
+ if(onHome)return <section className="faq wrap" id="faq">
+   <div className="faq-intro">
+    <span className="eyebrow"><CircleHelp size={21}/>常見問題</span>
+    <h2>申辦前，老闆常問的事</h2>
+    <p>有其他想問的？直接找專員聊聊。</p>
+    <LineLink>用 LINE 提問</LineLink>
+    <a className="text-link faq-page-link" href={url('faq')}>查看全部問題</a>
+   </div>
+   <Answers numbers={[1,2,3,4,5,6]}/>
+  </section>;
+ return <div className="wrap all-answers" id="faq">
+  {groups.map(g=><section key={g.id} id={g.id}>
+    <div><h2>{g.title}</h2>
+    {g.id==='fees'&&<a href="#apply" onClick={showForm} className="text-link">預約專員回電說明方案</a>}
+    {g.id==='new-shop'&&<a href={url('join','prepare')} className="text-link">查看開店準備清單</a>}
+    {g.id==='progress'&&<><p>不用重複申請。告訴專員店名、地區和大約送件時間即可，請勿傳送密碼或驗證碼。</p><LineLink intent="progress">用 LINE 詢問進度</LineLink></>}
+    {g.id==='support'&&<><p>已開始接單？訂單與帳款請從前台或商家後台聯繫客服。新店收到平板可先查開通步驟。</p><a className="text-link" href={url('frontdesk','activate')}>查看開通電話與步驟</a></>}
+    </div>
+    <Answers numbers={g.numbers}/>
+  </section>)}
+ </div>
 }
