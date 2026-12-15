@@ -115,3 +115,14 @@
 @media(max-width:860px){.menu-editor :is(.brunch-more,#option-price,#levels,#menu-email){scroll-margin-top:72px}}
 .menu-editor figure:is(.tutorial-image,.tool-device){margin:0;cursor:default}
 .menu-editor .tutorial-image figcaption{padding:9px 12px;background:#f6f9f7;color:#42564a;font-size:.9rem;line-height:1.5;text-align:center;border-top:1px solid #e3ebe5}
+
+.menu-editor .device-backend .tutorial-screen{aspect-ratio:1300 / 892}
+.menu-editor .guide-source{color:#486155;font-size:.94rem;line-height:1.65}
+.menu-editor .tutorial-screen img{display:block}
+.menu-editor #option-tabs .lesson-split{align-items:start}
+.menu-editor #option-tabs figure{align-self:start}
+.menu-editor .egg-price figure.tutorial-image{max-width:380px}
+@media(max-width:760px){
+ .menu-editor .lesson-split figure.tutorial-image{width:100%;max-width:390px;align-self:center}
+ .menu-editor #option-tabs .lesson-split{gap:24px}
+}

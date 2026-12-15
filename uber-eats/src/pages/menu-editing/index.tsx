@@ -50,10 +50,10 @@ const levels=[
 ];
 const lessons:Lesson[]=[
  {id:'start',level:'',short:'早午餐店範例',heading:'用一家早午餐店看懂菜單',body:<>
-  <p>這家店早上賣早餐套餐，中午換成午餐套餐。兩個時段都賣豬排堡，客人可以加蛋，也能單買荷包蛋。</p>
+  <p>這家店早上賣早餐套餐，中午換成午餐套餐。兩個時段都賣豬排堡，客人可以加蛋，也能單買荷包蛋。</p><p className="guide-source">以下是依後台介面重製的教學圖。綠框標出操作重點，欄位名稱可能因版本而異。</p>
   <div role="navigation" className="brunch-map" id="levels" aria-label="菜單五個層級">{levels.map(([id,label,example],i)=><a key={id} href={'#'+id}><b>0{i+1}</b><span><strong>{label}</strong><small>{example}</small></span><ChevronDown aria-hidden="true" size={18}/></a>)}</div>
   <p>想直接查設定？前往<a href="#shared-item">共用或分開管理荷包蛋</a>、<a href="#stock">售完與下架</a>或<a href="#help">問題排查</a>。</p><p>固定套餐只要在「餐點」填好套餐名、總價和類別，再把內容寫進說明，例如「豬排堡一份、紅茶一杯」。要讓客人選加購、甜度或冰量，再接著設定群組與選項。</p>
-  <More title="第一次登入，從哪裡開始？">
+  <More id="switch-menu" title="第一次登入，從哪裡開始？">
    <div className="lesson-split"><p>用電腦<a href={url('backend','login')}>登入商家後台</a>，確認分店，選「價目表」→「概覽」。點菜單名稱旁的箭頭切換菜單。由總部或 POS 管理的店家，先確認菜單從哪裡同步，避免被覆蓋。</p>
    <GuideImage file="start" caption="切換早餐與午餐菜單" alt="概覽上方的菜單切換欄，早餐及午餐各有一份菜單。"/></div>
   </More>
@@ -63,7 +63,7 @@ const lessons:Lesson[]=[
    <p>在「價目表」選「菜單」→「＋新增菜單」。填好名稱、供應日和起訖時間，按「儲存」，再建另一份。</p>
    <div className="brunch-hours"><b>早餐菜單<time>07:00–11:00</time></b><b>午餐菜單<time>11:00–14:00</time></b></div>
    <p>如果當下沒有供應中的菜單，即使店家顯示營業中，客人也可能沒東西可點。</p>
-  </div><GuideImage file="hours" caption="早餐供應到上午 11 點" alt="早餐菜單供應日為週一至週日，開始 07:00、結束 11:00。"/></div>
+  </div><GuideImage file="hours" caption="每天早上 7 點開始，上午 11 點結束" alt="早餐菜單供應日為週一至週日，開始 07:00、結束 11:00。"/></div>
   <More title="整天賣一樣、下午休息，或只有一項限時？">
    <p>品項相同可用一份全日菜單。若午休，可在同一份菜單分兩段供應。只限週五供應的餐點，到該餐點「詳細資訊」調整供應時段，確認落在菜單供應時間內。</p>
    <p>臨時店休請到前台「假日營業時間」設為「全日未營業」。復業前<a href={url('operations','holiday')}>確認店休設定</a>和菜單時段。</p>
@@ -84,7 +84,7 @@ const lessons:Lesson[]=[
    <p>漏選類別，客人無法直接在菜單找到這個品項。也要確認<a href="#categories">類別已放進對應的菜單</a>。</p>
   </div><GuideImage file="item" caption="香煎豬排堡放進漢堡類" alt="編輯品項示意，香煎豬排堡價格 65 元，漢堡類出現在早餐與午餐菜單。"/></div>
   <p className="lesson-hint"><b>讓客人看懂 65 元包含什麼</b>　搭配一張未加蛋的漢堡實拍照，說明寫「香煎豬排搭配生菜、番茄，可加購荷包蛋 15 元」。照片和說明能幫客人選餐。<a href="#photos">看照片規格與上傳方式</a></p>
-  <More title="只供加購，需要選類別嗎？"><div className="lesson-split"><p>不用。先搜尋品名，找不到才按圖中的「＋新增餐點」。例如只供加購的起司片，填好名稱和價格，設為「不單獨販售」。到加購群組加入這個選項，再將群組套用到漢堡即可。</p><GuideImage file="add" caption="先搜尋，再決定是否新增" alt="餐點清單包含香煎豬排堡和荷包蛋，框出新增餐點入口。"/></div></More>
+  <More id="add-item" title="只供加購，需要選類別嗎？"><div className="lesson-split"><p>不用。先搜尋品名，找不到才按圖中的「＋新增餐點」。例如只供加購的起司片，填好名稱和價格，設為「不單獨販售」。到加購群組加入這個選項，再將群組套用到漢堡即可。</p><GuideImage file="add" caption="先搜尋，再決定是否新增" alt="餐點清單包含香煎豬排堡和荷包蛋，框出新增餐點入口。"/></div></More>
   <More id="prices" title="修改單點售價，會改到加購價嗎？">
    <div className="lesson-split"><div><p>打開「荷包蛋」，在「價格」或「價格及販售方式」填入單點價 20 元並儲存。若外送、自取已分開定價，分別確認各欄。</p>
    <p>若只是要讓漢堡加蛋便宜 5 元，保留這裡的 20 元，改到<a href="#option-price">群組的「價格」分頁填 15 元</a>。改了單點價，也要重新核對各群組的金額。</p></div>
@@ -92,7 +92,7 @@ const lessons:Lesson[]=[
   </More>
   <More id="photos" title="換照片、送審與調整排序">
    <div className="lesson-split"><div><p>點餐點名稱，在相片區新增或更換照片。確認裁切、儲存，若出現「送審」請完成送審。被退件時先看原因，再修圖上傳。</p>
-   <p>單品照用清楚的實際份量，避免加字、浮水印與另售配菜。建議橫式 1200 × 960，寬至少 550、高至少 440 像素，長寬各不超過 10,000 像素。JPG、PNG 或 GIF，檔案不超過 10 MB。<a href={url('photos')}>了解餐點拍攝</a>。</p></div><GuideImage file="photo" caption="找到單品相片欄" alt="香煎豬排堡的新增相片入口和說明欄。"/></div>
+   <p>單品照用清楚的實際份量，避免加字、浮水印與另售配菜。建議橫式 1200 × 960，寬至少 550、高至少 440 像素，長寬各不超過 10,000 像素。JPG、PNG 或 GIF，檔案不超過 10 MB。<a href={url('photos')}>了解餐點拍攝</a>。</p></div><GuideImage file="photo" caption="按「瀏覽檔案」選取餐點照片" alt="香煎豬排堡的瀏覽檔案按鈕和餐點說明欄。"/></div>
    <p>要調整同一類別裡的排列順序，回到「概覽」拖曳品項並儲存。</p>
   </More>
  </>},
@@ -102,9 +102,9 @@ const lessons:Lesson[]=[
    <p>想問「要不要加料？」就到「自訂項目」按「＋建立自訂項目」，命名為「漢堡加購」。已有相同群組，可以直接打開。</p>
    <p>用「新增至商品」選取香煎豬排堡。也可以從餐點的「新增自訂項目」加入群組。接著<a href="#options">填入選項</a>，確認規則後儲存。</p>
    <p>群組要套用到餐點，客人點進去才看得到。只有群組名稱，裡面沒有選項，客人還是無法選擇。</p>
-  </div><GuideImage file="group" caption="漢堡加購的三個設定入口" alt="自訂項目群組包含編輯選項、新增至商品、自訂規則。"/></div>
+  </div><GuideImage file="group" caption="按「新增至商品」，選擇可加購的漢堡" alt="自訂項目群組包含編輯選項、新增至商品、自訂規則。"/></div>
   <p>同樣的做法也能用在飲料。冰量、甜度各建一組，各選項設 0 元。<a href="#drinks">看冷熱飲怎麼分組</a></p>
-  <More title="如何確認只有指定的漢堡可以加蛋？"><div className="lesson-split"><p>打開「漢堡加購」→「新增至商品」，只勾需要的漢堡。儲存後逐一確認。如果只想讓其中一款有不同的選擇，可另建群組，避免影響共用設定。</p><GuideImage file="attach" caption="指定套用的漢堡" alt="香煎豬排堡已勾選，田園蔬菜堡未勾選。"/></div></More>
+  <More id="attach" title="如何確認只有指定的漢堡可以加蛋？"><div className="lesson-split"><p>打開「漢堡加購」→「新增至商品」，只勾需要的漢堡。儲存後逐一確認。如果只想讓其中一款有不同的選擇，可另建群組，避免影響共用設定。</p><GuideImage file="attach" caption="指定套用的漢堡" alt="香煎豬排堡已勾選，田園蔬菜堡未勾選。"/></div></More>
  </>},
  {id:'options',level:'05',short:'選項',heading:'自訂項目（選項）',body:<>
   <p>「漢堡加購」是群組，「荷包蛋」是客人能選的品項。打開群組，按「編輯選項」（部分畫面稱「編輯項目」），再切換上方的三個分頁。</p>
@@ -117,14 +117,14 @@ const lessons:Lesson[]=[
     <h3>預設數量｜客人一開始選幾顆</h3>
     <p>這家店讓客人自行決定要不要加蛋，所以填 0。若填 1，客人沒有調整時就會預選 1 顆。可選幾顆要另看<a href="#rules">數量規則</a>。</p>
    </div>
-   <GuideImage file="price" caption="框出價格分頁與荷包蛋加購價" alt="上方為一般、價格、預設數量。選取價格分頁，荷包蛋下方為單點 20 元，右側綠框為群組加購價 15 元。"/>
+   <GuideImage file="price" caption="左側是單點價 20 元，右側填加購價 15 元" alt="上方為一般、價格、預設數量。選取價格分頁，荷包蛋下方為單點 20 元，右側綠框為群組加購價 15 元。"/>
   </div>
   <figure className="price-example"><figcaption><ReceiptText size={22} aria-hidden="true"/>用一份漢堡核對金額</figcaption><dl>
    <div><dt>單買荷包蛋</dt><dd>20 元</dd></div>
    <div><dt>香煎豬排堡</dt><dd>65 元</dd></div>
    <div><dt>漢堡加一顆蛋</dt><dd>65 ＋ 15 ＝ 80 元</dd></div>
   </dl></figure>
-  <More title="看「一般」和「預設數量」分頁對照圖"><div className="lesson-split"><GuideImage file="general" caption="一般｜搜尋已有的荷包蛋" alt="搜尋荷包蛋，確認是單點類 20 元的品項。"/><GuideImage file="qty" caption="預設數量｜不預先加蛋" alt="預設數量分頁中荷包蛋設為零。"/></div></More>
+  <More id="option-tabs" title="看「一般」和「預設數量」分頁對照圖"><div className="lesson-split"><GuideImage file="general" caption="一般｜搜尋已有的荷包蛋" alt="搜尋荷包蛋，選取原價 20 元的品項。"/><GuideImage file="qty" caption="預設數量｜不預先加蛋" alt="預設數量分頁中荷包蛋設為零。"/></div></More>
  </>},
  {id:'extras',level:'',short:'進階設定',heading:'依店裡的做法調整',body:<>
   <More id="shared-item" title="單點蛋和加購蛋，要一起售完還是分開管？">
@@ -141,8 +141,8 @@ const lessons:Lesson[]=[
    <p>找不到這個功能時，用上方的單組做法。不要再把冰量設為整杯紅茶都必選，否則選熱飲也會被問冰量。</p>
   </More>
   <More id="rules" title="必選、選填、預設數量有什麼差別？">
-   <div className="lesson-split"><div><p>到「自訂規則」，用<b>數量下限</b>決定能不能略過，用<b>最大數量</b>限制整組份數。重複選取決定同一選項可否選多次。</p><p>漢堡可不加料，最多選一樣，設 0～1，預設 0。若允許加兩顆蛋，最大數量至少要 2，並允許重複選取。冰量或甜度必選一種，就各設 1～1。</p></div>
-   <GuideImage file="rules" caption="加購可略過，最多選一樣" alt="漢堡加購的數量下限為 0，最大數量 1，重複選取關閉。"/></div>
+   <div className="lesson-split"><div><p>到「自訂規則」，用<b>數量下限</b>決定能不能略過，用<b>最大數量</b>限制整組份數。<b>「選擇多項」</b>決定同一選項能不能重複選，例如加兩顆蛋。</p><p>漢堡可不加料，最多選一樣，設 0～1，預設 0。若允許加兩顆蛋，最大數量至少要 2，並允許重複選取。冰量或甜度必選一種，就各設 1～1。</p></div>
+   <GuideImage file="rules" caption="加購可略過，最多選一樣" alt="漢堡加購的數量下限為 0，最大數量 1，「選擇多項」已關閉。"/></div>
    <p>必選群組如果沒有足夠的可選品項，顧客可能無法點餐。先檢查供應狀態、份數和重複選取規則。</p>
   </More>
   <More title="套餐含紅茶，換鮮奶茶怎麼加價？"><p>例如早餐套餐 95 元已含一杯紅茶。建立「套餐飲料」群組，設為必選一杯。紅茶設 0 元，鮮奶茶設 15 元。選紅茶仍是 95 元，換鮮奶茶才是 110 元。</p><p>想讓單點飲料保留原價，請在這個群組的<a href="#option-price">「價格」分頁</a>調整。若單點飲料和套餐共用同一品項，還要確認售完後有其他飲料可選。<a href={url('combo','upgrade')}>看換飲料的價格設定圖</a>。</p></More>
@@ -231,7 +231,7 @@ export default function MenuEditing(){
      <p><a href="#start">五層圖解</a> ・ <a href="#check">顧客端檢查</a> ・ <a href={url('menuBatch')}>請客服改菜單</a></p>
     </div>
     <div className="device-stage">
-     <TutorialImage staticImage file={pages.editing.cover} device="backend" caption="商家後台的價目表概覽" alt="早午餐店菜單示意，漢堡類裡有香煎豬排堡，單點 65 元、加蛋 15 元。"/>
+     <TutorialImage staticImage file={pages.editing.cover} device="backend" caption="早餐菜單與漢堡類的售價" alt="早午餐店菜單示意，漢堡類裡有香煎豬排堡，每份 65 元，田園蔬菜堡每份 55 元。"/>
      <svg className="device-lines" viewBox="0 0 74 78" fill="none" aria-hidden="true"><path d="M12 31 18 7M32 42 55 18M42 62 68 56" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/></svg>
     </div>
    </div>
