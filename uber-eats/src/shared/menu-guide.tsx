@@ -1,7 +1,7 @@
 import {image, url} from '../site';
 'use client';
 import { useState } from 'react';
-import { BookOpen, SlidersHorizontal, ImageIcon, CalendarClock, ListChecks, Tags, ZoomIn } from 'lucide-react';
+import { ArrowRight, ChevronDown, Sun, Moon, BookOpen, SlidersHorizontal, ImageIcon, CalendarClock, ListChecks, Tags, ZoomIn } from 'lucide-react';
 import { LineLink } from './contact';
 import { PhotoViewer, type GuidePhoto } from './guide-viewer';
 const topics=[
@@ -57,22 +57,43 @@ export function MenuGuide(){
 }
 
 const daily=[
- {title:'菜單和價格自己調',description:'套餐換配菜、飲料想調價？從商家後台改品名、售價和照片，依合作條件設定平台價格。',src:photos[0].src,alt:'商家後台的餐點售價欄位',href:url('menu','menu'),link:'看菜單設定'},
- {title:'單一餐點賣完，其他照賣',description:'雞腿賣完了？在接單平板把雞腿飯設為「本日售完」，其他餐點照常接單。補貨後可改回「供應中」。',src:image('frontdesk/operations/availability.jpg'),alt:'接單前台的個別餐點供應狀態',href:url('operations','availability'),link:'看售完與補貨'},
- {title:'接單時間隨店況調整',description:'午休兩小時，就把午餐、晚餐分開設定。臨時忙不過來也能暫停接單，不必改掉每週的營業時間。',src:image('frontdesk/operations/weekly-hours.jpg'),alt:'接單平板設定每週菜單供應時間',href:url('operations','hours'),link:'看營業時間設定'}
+ {title:'菜單價格自己改',description:'套餐換配菜、飲料想調價？從商家後台改品名、售價和照片，依合作條件設定平台價格。',src:photos[0].src,alt:'商家後台的餐點售價欄位',href:url('menu','menu'),link:'看菜單設定'},
+ {title:'單品售完，其他照賣',description:'滷肉飯賣完了？在接單平板把滷肉飯設為「本日售完」，其他餐點照常接單。補貨後可改回「供應中」。',src:image('frontdesk/operations/availability.jpg'),alt:'接單前台的個別餐點供應狀態',href:url('operations','availability'),link:'看售完與補貨'},
+ {title:'午餐、晚餐分開接單',description:'下午想休息，就把午餐、晚餐分開設定。臨時忙不過來也能暫停接單，不必改掉每週的營業時間。',src:image('frontdesk/operations/weekly-hours.jpg'),alt:'接單平板設定每週菜單供應時間',href:url('operations','hours'),link:'看營業時間設定'}
 ].map(item=>({...item,credit:'Uber Eats 操作教學截圖'}));
+function ShopExample({index}:{index:number}){
+ const dish=(name:string,label:string)=><img src={image('dishes/'+name+'.webp')} alt={label} width="58" height="58" loading="lazy"/>;
+ if(index===0)return <span className="shop-demo demo-price">
+  {dish('bubble-tea','珍珠奶茶')}<span>珍奶</span><s>$55</s><ArrowRight aria-label="改成" size={21}/><strong>$60</strong>
+ </span>;
+ if(index===1)return <span className="shop-demo demo-stock">
+  <span>{dish('braised-pork-rice','滷肉飯')}<b>已售完</b></span>
+  <span>{dish('egg-sandwich','三明治')}<b>供應中</b></span>
+ </span>;
+ return <span className="shop-demo demo-hours">
+  <span><Sun aria-label="午餐" size={20}/>11:00–14:00</span>
+  <span><Moon aria-label="晚餐" size={19}/>17:00–20:00</span>
+ </span>;
+}
 export function PricePreview(){
  const [active,set]=useState<number|null>(null);
  return <section className="menu-guide" id="menu" aria-labelledby="daily-title"><div className="wrap daily-tools">
-  <h2 id="daily-title">接單方式，跟著店況調整</h2>
-  <div>{daily.map((item,i)=><article key={item.title}>
-    <button className="daily-shot" type="button" aria-label={'放大'+item.alt} aria-haspopup="dialog" onClick={()=>set(i)}>
-      <img src={item.src} alt={item.alt} loading="lazy"/><ZoomIn size={20}/>
-    </button>
-    <h3>{item.title}</h3><p>{item.description}</p>
-    <a href={item.href} className="text-link">{item.link}</a>
-  </article>)}</div>
-  <a className="text-link" href={url('menuOrder')}>顧客看到的餐點順序不同？看菜單排序教學</a>
+  <h2 id="daily-title">店裡怎麼賣，自己決定</h2>
+  <p className="demo-note">以下為示例，點開看操作畫面</p>
+  <div className="shop-examples">{daily.map((item,i)=><details key={item.title}>
+    <summary>
+     <span className="demo-heading">{item.title}<ChevronDown size={21} aria-hidden="true"/></span>
+     <ShopExample index={i}/>
+    </summary>
+    <div className="demo-help">
+     <p>{item.description}</p>
+     <button className="daily-shot" type="button" aria-label={'放大'+item.alt} aria-haspopup="dialog" onClick={()=>set(i)}>
+      <img src={item.src} alt={item.alt} loading="lazy"/><span><ZoomIn size={19}/>放大</span>
+     </button>
+     <a href={item.href} className="text-link">{item.link}</a>
+     {i===0&&<a className="text-link" href={url('menuOrder')}>看菜單排序教學</a>}
+    </div>
+  </details>)}</div>
   {active!==null&&<PhotoViewer photos={daily} initial={active} startFit close={()=>set(null)}/>}
  </div></section>
 }
