@@ -29,6 +29,9 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['設定甜度、冰量與加料選項','editing','modifiers','飲料 加購 套餐 必選 選填']
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[
+   ['商家客服專線、線上客服與信箱','merchantHelp','','00801857210 0080 PIN 碼 電話 手機打不通 客服電話 Email 個資'],
+   ['更換收款銀行帳戶','bankChange','','換銀行 帳務 收款帳戶'],
+   ['大量調價與修改菜單','menuBatch','','整批 菜單客服 菜單修改'],
    ...guidePosts.map((k):Task=>[articles[k].headline,k,'',('keywords' in articles[k] ? String(articles[k].keywords) : articles[k].description)]),
    ['營業中，客人卻沒有餐點可點？','editing','help','無法訂購 沒有菜單 不能下單 時間'],
    ['有新訂單，平板卻沒響？','operations','help','音量 音效 靜音 通知 訂單提示音 出單機 列印'],

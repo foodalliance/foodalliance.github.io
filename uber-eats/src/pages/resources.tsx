@@ -11,7 +11,7 @@ export function About(){
    <p>第一次聯絡時，告訴專員店名與所在縣市即可。已經申請過的店家，請先<a href={url('faq','progress')}>查詢申辦進度</a>，避免重複送件。</p>
    <LineLink/> <PhoneLink signup/>
   </section>
-  <h2>營業中的訂單需要協助？</h2><p>請依照<a href={url('faq','support')}>商家客服聯絡說明</a>尋求支援。申辦專員無法代為處理即時訂單。</p>
+  <h2>營業中的訂單需要協助？</h2><p>請依照<a href={url('merchantHelp')}>商家客服聯絡說明</a>尋求支援。申辦專員無法代為處理即時訂單。</p>
   <p>外送平台服務由 Uber Eats 提供。本網站非 Uber Eats 官方網站。Uber Eats 為 Uber Technologies, Inc. 之註冊商標。</p>
  </article>
 }

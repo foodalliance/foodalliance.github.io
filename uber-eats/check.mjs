@@ -58,7 +58,9 @@ for(const href of urls){
     assert.ok(!html.includes('id="line"'),'Keep the policy free of the promotional banner');
   }
   const checked=href===privacy?html.replace('LINE ID（或顯示名稱）',''):html;
-  assert.doesNotMatch(checked,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
+  // Only these help articles can cite official pages. Exact URLs are checked below.
+  const copy=[blog+'merchant-support/',blog+'bank-change/',blog+'menu-update/'].includes(href)?checked.replaceAll('href="https://www.uber.com/tw/', 'href="'):checked;
+  assert.doesNotMatch(copy,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+href);
   files.set(href,{html,ids});
@@ -66,7 +68,12 @@ for(const href of urls){
 for(const [href,{html}] of files){
  const links=new Set();
  for(const [,path] of html.matchAll(/\s(?:href|src|srcSet|imagesrcset)="([^"]+)"/gi)){
-   if(path===support){assert.equal(href,front);links.add(path);continue}
+   if(href===blog+'merchant-support/'&&['tel:0277249362','https://merchants.ubereats.com/','https://restaurant-dashboard.uber.com/','https://www.uber.com/tw/zh/blog/restaurant-partners-info/','https://www.rootlaw.com.tw/Attach/L-Doc/A040110071006100-1051007-1000-002.pdf#page=27'].includes(path))continue;
+   if([blog+'merchant-support/',blog+'bank-change/',blog+'menu-update/'].includes(href)){
+     if(/^mailto:tw-eats(?:-payment|-menu)?@uber\.com\?subject=[^&]+&amp;body=[^&]+$/.test(path))continue;
+     if(['https://www.uber.com/tw/zh-tw/blog/restaurant-partners-contact-us/','https://www.uber.com/tw/zh/blog/merchant-onboarding-process/'].includes(path))continue;
+   }
+   if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
    assert.ok(link.href.startsWith(base),'Unexpected path on '+href+' : '+path);
@@ -254,3 +261,10 @@ for (const [path,count] of [[base,5],[faq,34]]) {
   assert.match(markup,/type="search"/);
  }else assert.ok(markup.includes('查看全部問題'));
 }
+const helpArticle=files.get(blog+'merchant-support/').html;
+for(const address of ['tw-eats','tw-eats-menu','tw-eats-payment']){
+ assert.ok(helpArticle.includes('mailto:'+address+'@uber.com?subject='));
+}
+assert.ok(graph.get(blog+'merchant-support/').has(support));
+assert.ok(graph.get(faq).has(blog+'merchant-support/'));
+for(const anchor of ['featured','latest','service','stores'])assert.ok(files.get(blog).ids.includes(anchor));

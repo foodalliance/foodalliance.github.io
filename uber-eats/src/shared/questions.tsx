@@ -59,7 +59,7 @@ const quick=[
  {n:8,q:'第一次聯絡要準備什麼？',a:'先傳店名和地區就好，有菜單再附照片。第一次詢問不用傳證件或銀行資料。'}
 ];
 const related:Record<number,[string,string]>={
- 18:[url('join','fees'),'查看費用說明'],19:[url('join','process'),'看申辦流程'],
+ 11:[url('merchantHelp'),'查看客服電話、線上客服與信箱'],28:[url('merchantHelp','email'),'查帳務信箱'],18:[url('join','fees'),'查看費用說明'],19:[url('join','process'),'看申辦流程'],
  22:[url('aml','review'),'看補件教學'],23:[url('aml','watermark'),'開啟浮水印工具'],
  24:[url('frontdesk','first-order'),'看接單圖解'],25:[url('operations','availability'),'看售完及補貨設定'],
  26:[url('operations','holiday'),'看店休設定'],27:[url('backend','users'),'看重設密碼步驟'],
@@ -153,13 +153,13 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
   </div>
   {!total&&<div className="faq-empty"><h2>找不到符合的問題</h2><p>換個短一點的詞，例如「月費」或「密碼」。</p>
    <button className="text-link" onClick={()=>{filter('','');input.current?.focus()}}>顯示全部問題</button>
-   <LineLink inline>用 LINE 詢問申辦</LineLink><a href="#support" className="text-link">找商家客服</a></div>}
+   <LineLink inline>用 LINE 詢問申辦</LineLink><a href={url('merchantHelp')} className="text-link">找商家客服</a></div>}
   {results.map(g=><section key={g.id} id={g.id}>
    <div><h2>{g.title}</h2>
     {g.id==='fees'&&<a href="#apply" onClick={showForm} className="text-link">用 LINE 留言請專員回電</a>}
     {g.id==='new-shop'&&<LineLink inline intent="signup">請新店申辦專員協助</LineLink>}
     {g.id==='progress'&&<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>}
-    {g.id==='support'&&<p>已合作店家請在接單前台選「客服」，或使用商家後台右下角的訊息圖示。</p>}
+    {g.id==='support'&&<p><a className="text-link" href={url('merchantHelp')}>商家專線、線上客服與 Email</a></p>}
    </div>
    <Answers numbers={g.numbers}/>
   </section>)}

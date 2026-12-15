@@ -14,7 +14,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
    ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
-   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','商家實用工具'],['faq','商家客服','support']
+   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','商家實用工具'],['merchantHelp','商家客服']
  ]},
  {label:'商家專欄',section:'blog',links:[
    ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
@@ -72,13 +72,17 @@ export function SiteHeader({page}:{page:Page}){
     </details>)}
     <a href={url('faq')} aria-current={page==='faq'?'page':undefined}>常見問題</a>
    </nav>
-   <LineLink variant="line header-cta" intent="signup">免費諮詢</LineLink>
+   <LineLink variant="line header-cta" intent="signup">{page==="merchantHelp"||page==="bankChange"||page==="menuBatch"?"新店申辦":"免費諮詢"}</LineLink>
    <noscript><a className="text-link menu-fallback" href={url('guides')}>操作教學</a></noscript>
   </div>
  </header>
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
+ merchantHelp:[['bankChange','更換收款帳戶'],['menuBatch','整批修改菜單'],['guides','平板操作教學']],
+ bankChange:[['merchantHelp','商家客服'],['aml','首次設定帳戶','bank'],['blog','所有專欄']],
+ menuBatch:[['editing','自己調整菜單'],['merchantHelp','商家客服'],['breakfast','早餐店菜單範例']],
+ breakfast:[['lunchRush','尖峰接單安排'],['teaOptions','飲料選項設計'],['join','專人協助申辦']],
  applicationTime:[['join','聯絡新店專員','prepare'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
  join:[['menu','菜單與售價'],['photos','挑選拍攝餐點'],['faq','查詢送件進度','progress']],
  aml:[['join','專員協助申辦','prepare'],['backend','上線前檢查','setup'],['faq','補件與進度','progress']],

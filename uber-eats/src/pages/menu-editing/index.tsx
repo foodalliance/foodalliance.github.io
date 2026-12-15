@@ -338,6 +338,7 @@ const lessons:Lesson[]=[
    </details>
   </div>
   <h3 className="menu-support"><ClipboardList size={22} aria-hidden="true"/>需要菜單客服協助？</h3>
+  <p><a href={url('menuBatch','draft')}>整批改菜單，使用寄信範本</a></p>
   <p>台灣已上線店家可用商家登記信箱寄到 <strong className="menu-mail">tw-eats-menu@uber.com</strong>。附上要修改的位置與前後差異，多個分店請逐店列明。寄出前遮住顧客資料，勿附密碼或驗證碼。</p>
   <EmailExample/>
   <p className="lesson-hint">圖例取自 Uber Eats 台灣商家教學與實際後台。功能和欄位名稱依地區、帳號權限及版本而異，若由總部或 POS 管理，以店內的更新流程為準。</p>

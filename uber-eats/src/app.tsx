@@ -22,7 +22,8 @@ import Guides from './pages/guides';
 import Blog from './pages/blog';
 import ApplicationTime from './pages/blog/application-time';
 import {LunchRush,TeaOptions} from './pages/blog/columns';
-const screens:Record<Page,ComponentType<ActionProps>>={applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,teaOptions:TeaOptions};
+import {MerchantHelp,MenuBatch,BankChange,Breakfast} from './pages/blog/merchant';
+const screens:Record<Page,ComponentType<ActionProps>>={merchantHelp:MerchantHelp,menuBatch:MenuBatch,bankChange:BankChange,breakfast:Breakfast,applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,teaOptions:TeaOptions};
 export function App({page}:{page:Page}){
  const Screen=screens[page];
  const policy=page==='privacy';
@@ -34,7 +35,7 @@ export function App({page}:{page:Page}){
  const actionBar=useRef<HTMLDivElement>(null);
  const footerActions=useRef<HTMLDivElement>(null);
  const counted=useRef(false);
- useEffect(()=>{if(!counted.current){counted.current=true;if(page==='home')event('page_view')}},[page]);
+ useEffect(()=>{if(!counted.current){counted.current=true;if(page==='home')event('page_view');else if(section==='blog'&&page!=='blog')event('merchant_article_view')}},[page,section]);
  const open=(type:ContactType)=>{setContact(type);if(type==='form')event('open_callback_form')};
  const apply=()=>open('form');
  const proof=()=>open('proof');
@@ -79,7 +80,7 @@ export function App({page}:{page:Page}){
      {tutorial&&<section className="reader-end" id="line">
       <div className="wrap">
        <div><h2>準備申辦新店或新增分店？</h2>
-        <p>傳店名和地區給專員，先了解適合的方案。已合作的店家可查閱<a href={url('faq','support')}>商家客服聯繫方式</a>。</p>
+        <p>傳店名和地區給專員，先了解適合的方案。已合作的店家可查閱<a href={url('merchantHelp')}>商家客服聯繫方式</a>。</p>
         <PhoneLink signup/>
        </div>
        <div className="reader-buttons"><LineLink intent="signup">加 LINE 找申辦專員</LineLink><a href="tel:0921151220" className="text-link" onClick={()=>event('click_phone')}>電話諮詢</a></div>

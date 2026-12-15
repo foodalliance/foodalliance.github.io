@@ -12,9 +12,33 @@ export const image = (name:string) => BASE + 'assets/images/' + name;
 export const dishes = ['braised-pork-rice','bubble-tea','egg-sandwich','strawberry-croissant'];
 // Only categories with published articles are shown in the navigation.
 export const columnTopics = {
-  opening:'開店與申辦', strategy:'外送經營策略', menu:'菜單設計', stores:'店型與案例', market:'餐飲市場觀察', news:'平台動態'
+  service:'客服與帳務', opening:'開店與申辦', strategy:'外送經營策略', menu:'菜單設計', stores:'店型與案例', market:'餐飲市場觀察', news:'平台動態'
 } as const;
 export const articles = {
+  merchantHelp:{
+    slug:'blog/merchant-support',label:'商家客服',section:'blog',topic:'service',category:columnTopics.service,
+    headline:'Uber Eats 商家客服怎麼聯絡？',title:'Uber Eats 台灣商家客服電話、線上客服、Email 與 PIN 碼說明',
+    description:'正在出餐卻遇到問題？直接撥打商家專線、開啟線上客服，或按問題選擇菜單、帳務和營運信箱。附沒有 PIN 碼及手機打不通的處理方式。',
+    cover:'frontdesk/orders.png',width:637,height:498,published:'2026-12-15'
+  },
+  menuBatch:{
+    slug:'blog/menu-update',label:'整批改菜單',section:'blog',topic:'menu',category:columnTopics.menu,
+    headline:'整份菜單要調價，怎麼寄給客服？',title:'Uber Eats 大量修改菜單｜調價、新增與下架的寄信範例',
+    description:'用早餐店換菜單示範如何標示新舊價格、套餐加價和下架品項，附可直接開啟的菜單客服信件草稿及改完後的核對方式。',
+    cover:'merchants/chef.jpg',width:1024,height:683,published:'2026-12-15'
+  },
+  bankChange:{
+    slug:'blog/bank-change',label:'更換收款帳戶',section:'blog',topic:'service',category:columnTopics.service,
+    headline:'換收款帳戶，第一封信怎麼寫？',title:'Uber Eats 商家更換銀行帳戶｜帳務客服信箱與核對資料',
+    description:'分清楚首次設定、原店換銀行和頂讓換負責人。整理聯繫帳務客服前要核對的資料，附信件範本和寄出後的確認步驟。',
+    cover:'merchants/interior.jpg',width:720,height:960,published:'2026-12-15'
+  },
+  breakfast:{
+    slug:'blog/breakfast-menu',label:'早餐店外送',section:'blog',topic:'stores',category:columnTopics.stores,
+    headline:'早餐店第一次做外送，先上哪些餐點？',title:'早餐店加入 Uber Eats｜單點、套餐與早尖峰接單範例',
+    description:'以兩人早餐店為例，從蛋餅、吐司、紅茶設計第一份外送菜單，拆解一張單的備餐步驟，找出尖峰能穩定供應的組合。',
+    cover:'dishes/egg-sandwich.webp',width:625,height:625,published:'2026-12-15'
+  },
   applicationTime: {
     slug:'blog/application-time', label:'申請進度', section:'blog', topic:'opening', category:columnTopics.opening,
     title:'Uber Eats 商家申請要多久？查詢進度、補件與開通準備',
@@ -121,7 +145,7 @@ export const pages = {
   blog:{
     slug:'blog',label:'商家專欄',
     title:'餐飲商家專欄｜Uber Eats 申辦、外送經營與菜單設計',
-    description:'台灣餐飲店家從申辦到接單的實務指南。查詢 Uber Eats 申請進度、安排午餐尖峰出餐，以及設計飲料甜度、冰量與加購選項。',
+    description:'台灣餐飲店家的實務專欄。依主題查找 Uber Eats 商家客服電話與信箱、開店申辦、收款帳戶、菜單調價與接單案例。',
     cover:'merchants/kitchen.webp'
   },
   ...articles,

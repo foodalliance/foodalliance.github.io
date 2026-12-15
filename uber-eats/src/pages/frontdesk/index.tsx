@@ -42,7 +42,7 @@ const lessons:Lesson[]=[
     </div>
    </div>
    <p>撥號後依語音提示轉接商家客服，準備好登記的店名、聯絡電話與信箱。依實際畫面說明狀況，請客服確認是否還要補件，以及何時能開始接單。</p>
-   <aside className="lesson-note"><MessageCircle size={21}/><p><b>電話忙線？</b>若平板左下角有「客服」，點「客服聊天」→「開始對談」。也可從商家後台右下角的訊息圖示聯絡客服。請勿提供密碼或驗證碼。</p></aside>
+   <aside className="lesson-note"><MessageCircle size={21}/><p><b>電話忙線？</b>若平板左下角有「客服」，點「客服聊天」→「開始對談」。也可從商家後台右下角的訊息圖示聯絡客服。請勿提供密碼或驗證碼。<a href={url('merchantHelp','pin')}>找不到 PIN 碼或手機打不通？</a></p></aside>
   </>},
  {id:'status',short:'確認能否接單',heading:'看右上角，確認能不能接單',body:<>
    <dl className="status-list">
