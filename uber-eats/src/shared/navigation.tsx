@@ -72,13 +72,14 @@ export function SiteHeader({page}:{page:Page}){
     </details>)}
     <a href={url('faq')} aria-current={page==='faq'?'page':undefined}>常見問題</a>
    </nav>
-   <LineLink variant="line header-cta" intent="signup">{page==="storeInfo"||page==="paymentTrace"||page==="merchantHelp"||page==="bankChange"||page==="menuBatch"?"新店申辦":"免費諮詢"}</LineLink>
+   <LineLink variant="line header-cta" intent="signup">{page==="generalEmail"||page==="storeInfo"||page==="paymentTrace"||page==="merchantHelp"||page==="bankChange"||page==="menuBatch"?"新店申辦":"免費諮詢"}</LineLink>
    <noscript><a className="text-link menu-fallback" href={url('guides')}>操作教學</a></noscript>
   </div>
  </header>
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
+ generalEmail:[['merchantHelp','商家客服'],['backend','後台登入教學','sign-in'],['menuBatch','整批修改菜單']],
  storeInfo:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['backend','後台登入教學','sign-in']],
  paymentTrace:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['aml','檢查補件','review']],
  merchantHelp:[['bankChange','更換收款帳戶'],['menuBatch','整批修改菜單'],['guides','平板操作教學']],

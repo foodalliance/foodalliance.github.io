@@ -35,7 +35,8 @@ export function MerchantHelp(){
   <h2 id="email">依問題選擇客服信箱</h2>
   <div className="support-index">
    <div><b>一般客服信箱</b><span>tw-eats@uber.com</span>
-    <p>一般營運問題，或不確定該找哪個窗口，都可以寄到這個信箱。</p></div>
+    <p>一般營運問題，或不確定該找哪個窗口，都可以寄到這個信箱。</p>
+    <a href={url('generalEmail')}>寄信教學與一般客服範本 <ChevronRight/></a></div>
    <div><b>帳務與收款</b><span>tw-eats-payment@uber.com</span>
     <a href={url('bankChange')}>更換銀行帳戶 <ChevronRight/></a>
     <a href={url('paymentTrace')}>查詢未入帳的款項 <ChevronRight/></a></div>

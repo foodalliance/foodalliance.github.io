@@ -147,3 +147,16 @@
  .call-tips a{font-size:.94rem}
  .letter{padding:17px}
 }
+
+.letter-guide .mail-template{margin:20px 0}
+.letter-note,.letter-inbox>div{display:flex;gap:14px;align-items:flex-start;padding:clamp(16px,3vw,26px)}
+.letter-note{background:#fff5dc;border-radius:18px;margin:24px 0;color:#543b12}
+.letter-note p{margin:6px 0 0;color:inherit}
+.letter-guide svg{flex-shrink:0}
+.letter-inbox{max-width:560px;margin:24px auto;border:1px solid #d8e6de;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px #153f2110}
+.letter-inbox figcaption{background:#073e31;color:white;padding:13px 20px;font-size:.94rem}
+.letter-inbox>div+div{border-top:1px solid #d8e6de}
+.letter-inbox svg{color:#007449}
+.letter-inbox span{display:block;line-height:1.65;margin:5px 0 10px}
+.letter-inbox mark,.letter-inbox strong{display:inline-block;background:#ffedb1;padding:4px 9px;border-radius:7px;font-weight:700;color:#543b12}
+.letter-inbox strong{background:#def8e8;color:#005f36}

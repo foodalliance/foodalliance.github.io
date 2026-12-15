@@ -3,6 +3,7 @@ import {ArrowRight} from 'lucide-react';
 import {articles,columns,columnTopics,liveTopics,image,url,type Article} from '../../site';
 
 const aliases:Partial<Record<Article,string>>={
+ generalEmail:'寄信 一般客服信箱 tw-eats@uber.com 案件編號 收不到信 回覆 範本 Email',
  storeInfo:'改電話 變更個資 修改聯絡人 換負責人 頂讓',paymentTrace:'沒收到錢 未入帳 查帳 退匯 對帳',
  merchantHelp:'00801857210 客服電話 真人客服 客服信箱 PIN碼 聯絡客服 聯繫客服 電話打不通 個資 更換負責人 平板故障',
  menuBatch:'改菜單 大量調價 批次修改 菜單客服 甜度 加辣 豆干 客服修改菜單',bankChange:'銀行帳號 改銀行 更換帳戶 帳務客服 換銀行'

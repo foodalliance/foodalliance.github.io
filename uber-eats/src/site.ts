@@ -21,6 +21,12 @@ export const articles = {
     description:'正在出餐卻遇到問題？直接撥打商家專線、開啟線上客服，或按問題選擇菜單、帳務和營運信箱。附沒有 PIN 碼及手機打不通的處理方式。',
     cover:'frontdesk/orders.png',width:637,height:498,published:'2026-12-15'
   },
+  generalEmail:{
+    slug:'blog/general-email',label:'一般客服寄信',section:'blog',topic:'service',category:columnTopics.service,
+    headline:'Uber Eats 商家客服，怎麼寫信詢問？',title:'Uber Eats 一般客服寄信教學｜範例信、案件編號與回信方式',
+    description:'複製商家客服信箱和範例信，附上問題截圖。寄出後怎麼找案件編號？沒收到回信或案件已關閉時，教你接著處理。',
+    cover:'merchants/support-email.webp',width:1050,height:700,published:'2026-12-15'
+  },
   storeInfo:{
     slug:'blog/store-info',label:'商家資料變更',section:'blog',topic:'service',category:columnTopics.service,
     headline:'店裡換電話、信箱或地址，怎麼通知客服？',title:'Uber Eats 商家資料變更｜聯絡電話、信箱及地址修改範本',

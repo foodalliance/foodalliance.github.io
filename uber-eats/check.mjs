@@ -267,7 +267,7 @@ assert.ok(graph.get(faq).has(blog+'merchant-support/'));
 assert.ok(files.get(faq).html.includes('backend/#sign-in'));
 assert.ok(files.get(back).html.includes('href="https://restaurant.uber.com"'));
 for(const anchor of ['featured','latest','service','stores'])assert.ok(files.get(blog).ids.includes(anchor));
-for(const slug of ['menu-update','bank-change','store-info','missing-payment']){
+for(const slug of ['menu-update','bank-change','store-info','missing-payment','general-email']){
  const href=blog+slug+'/';
  assert.equal(graph.get(blog+'merchant-support/').has(href),slug!=='store-info');
  assert.match(files.get(href).html,/<pre>主旨：/);
