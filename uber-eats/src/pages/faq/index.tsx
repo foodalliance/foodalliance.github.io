@@ -1,16 +1,15 @@
 import type {ActionProps} from '../../shared/types';
 import {Questions} from '../../shared/questions';
-import {Intro} from '../../shared/intro';
+
 import {ArrowUpRight} from 'lucide-react';
-import {pages,guidePosts,articles,image,url} from '../../site';
+import {guidePosts,articles,image,url} from '../../site';
 
 export default function FAQ(actions:ActionProps){
  return <>
-  <Intro actions={actions} title="商家常見問題" lead="想知道費用怎麼算、設備要不要買，或確認申請進度？已經送件的店家，傳店名和地區給專員就好，免重複申請。" cover={pages.faq.cover} alt="街邊咖啡小店" cta="用 LINE 問專員">
-    <a href="#progress" className="text-link">已送件查進度</a>
-    <a href="#support" className="text-link">商家客服</a>
-    <a href="#articles" className="text-link">操作問題排解</a>
-  </Intro>
+  <div className="wrap faq-top" ref={actions.actionBar}>
+   <h1>商家常見問題</h1>
+   <div><a href="#progress">查申請進度</a><a href="#support">找商家客服</a><a href="#articles">操作問題排解</a></div>
+  </div>
   <div className="faq-page"><Questions showForm={actions.showForm}/></div>
   <section className="wrap short-index" id="articles" aria-labelledby="articles-title">
    <h2 id="articles-title">操作問題排解</h2>

@@ -109,7 +109,7 @@ export const pages = {
   faq: {
     slug:'faq',label:'常見問題',
     title:'Uber Eats 商家常見問題｜申辦費用、申請進度與客服聯繫',
-    description:'申辦 Uber Eats 前了解費用、平板與拍攝。已送件可直接詢問進度，已合作商家可查找接單開通、菜單設定與客服聯繫方式。',
+    description:'搜尋 Uber Eats 商家申請資格、合作費用、申辦進度與合約問題。已合作店家可查詢菜單、平板接單、帳款、發票及客服聯繫方式。',
     cover:'merchants/storefront.jpg'
   },
   guides:{

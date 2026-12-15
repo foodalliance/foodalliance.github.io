@@ -244,3 +244,13 @@ assert.equal((recruitment.match(/<blockquote>/g)||[]).length,3);
 assert.ok(files.get(base+'getting-started/').html.includes('id="process"'));
 const checklist=files.get(aml).html.split('id="checklist"')[1];
 assert.ok(checklist.includes('data-line="documents"') && checklist.indexOf('data-line="documents"')<checklist.indexOf('class="store-types"'));
+for (const [path,count] of [[base,5],[faq,34]]) {
+ const markup=files.get(path).html;
+ const ids=[...markup.matchAll(/id="question-(\d+)"/g)].map(m=>Number(m[1]));
+ assert.equal(ids.length,count);
+ assert.equal(new Set(ids).size,count);
+ if(path===faq){
+  for(let n=1;n<=count;n++)assert.ok(ids.includes(n));
+  assert.match(markup,/type="search"/);
+ }else assert.ok(markup.includes('查看全部問題'));
+}

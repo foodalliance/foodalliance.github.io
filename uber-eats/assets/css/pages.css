@@ -190,3 +190,35 @@
  .demo-hours>span{font-size:.85rem;padding:10px 5px;gap:4px}
  .demo-hours svg{width:16px}
 }
+
+.quick-faq{max-width:840px;padding-block:var(--block)}
+.quick-faq h2{margin-bottom:24px;font-size:clamp(1.65rem,4vw,2.5rem)}
+.quick-more,.faq-top,.faq-top>div,.quick-more .text-link,.faq-search,.faq-filters,.answer-links,.faq-empty{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.quick-more,.faq-top{justify-content:space-between}
+.quick-more{margin-top:28px}
+.quick-more .text-link{gap:3px;min-height:44px}
+.faq-top{padding-block:36px 26px}
+.faq-top h1{font-size:clamp(1.8rem,4vw,3rem)}
+.faq-top a{color:#006737;font-weight:700;line-height:44px;text-decoration:underline;text-underline-offset:5px}
+.faq-search{background:white;border:1px solid #9eb5a7;border-radius:14px;padding-inline:16px 6px;gap:10px;flex-wrap:nowrap;color:#24513b}
+.faq-search:focus-within{outline:2px solid #00763e}
+.faq-search input{border:none;background:none;min-height:54px;flex:1;min-width:0;outline:none;font-size:1.05rem;color:#121b15}
+.faq-search input::-webkit-search-cancel-button{display:none}
+.faq-search button{width:44px;height:44px;display:grid;place-items:center}
+.faq-filters{margin-block:18px;gap:8px}
+.faq-filters button{padding:0 14px;border-radius:24px;min-height:44px;background:white;border:1px solid #d1dfd6;font-weight:700}
+.faq-filters button[aria-pressed=true]{background:#006b39;color:white;border-color:#006b39}
+.faq-filters button:hover{border-color:#006b39}
+.faq-count{color:#476152;font-size:.94rem}
+.answer-links:not(:empty){margin-top:-12px;padding-bottom:22px;gap:10px 24px}
+.answer-links .text-link{margin:0}
+.faq-empty{padding-block:28px}
+.faq-empty h2,.faq-empty p{width:100%;margin:0}
+@media(max-width:760px){
+ .faq-top{padding-block:24px 8px;gap:6px}
+ .faq-top>div{width:100%;justify-content:space-between;gap:0;font-size:clamp(.81rem,3.9vw,1rem)}
+ .faq-filters{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-block:14px}
+ .faq-filters button{padding:0;font-size:clamp(.86rem,3.9vw,1rem)}
+ .quick-more{flex-direction:column;gap:10px;margin-top:14px}
+ .quick-more .btn{display:none}
+}

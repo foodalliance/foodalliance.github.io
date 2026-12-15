@@ -1,6 +1,6 @@
-import {CircleHelp,Plus} from 'lucide-react';
+import {Search,X,Plus,ChevronRight} from 'lucide-react';
 import {LineLink} from './contact';
-import {useEffect} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {url} from '../site';
 import type {ActionProps} from './types';
 
@@ -18,21 +18,66 @@ const faq=[
  ['已是合作商家，遇到帳款或訂單問題怎麼辦？','請從接單前台的「客服」或後台右下角訊息圖示聯繫商家客服，並備妥相關訂單編號或帳款期間，方便查詢。'],
  ['平板的接單帳號可以拿來改菜單嗎？','改菜單請用簽約或受邀的信箱登入 Uber Eats Manager。平板手冊上的帳號主要用於前台接單。'],
  ['已經登入平板，為什麼還顯示「無法使用」？','請先核對後台的上線資料、收款和發票設定。都已完成且準備營業時，請聯繫商家客服確認是否需要開通。'],
- ['沒有統編，也可以申請嗎？','可以先找專員確認是否適用個人名義申辦。告訴專員店名、地區和賣什麼即可，實際資格依店況及平台審核結果而定。']
+ ['沒有統編，也可以申請嗎？','可以先找專員確認是否適用個人名義申辦。告訴專員店名、地區和賣什麼即可，實際資格依店況及平台審核結果而定。'],
+ ['店還沒開幕，可以先談合作嗎？','可以。先提供預計開幕日、營業地區和餐點類型，讓專員確認適合的送件時間。開幕日有變動，記得一起更新。'],
+ ['同一品牌想增加分店，怎麼辦？','先列出分店名稱和地區，告訴專員由總部或各店簽約。各店的菜單、價格或收款方式若不同，請分開說明。'],
+ ['我的店有什麼申辦優惠？','先說明店址所在區域和店型，請專員確認適用方案。簽約前核對優惠起訖日、適用門市及到期後的費率。'],
+ ['外送和外帶自取的抽成一樣嗎？','兩種服務的費率可能不同。挑一道常賣的餐點，請專員按你的方案分別列出服務費與扣費後金額。'],
+ ['電子合約要由誰簽？','專員能協助整理資料與送件。簽約人應親自核對門市、費率、月費和期限，再依合約通知完成電子簽署。'],
+ ['合作有綁約嗎？想終止合作怎麼辦？','請先查看你簽署的合約，確認期限、通知方式及設備歸還條件。已合作店家可聯絡商家客服確認終止流程，暫停接單不等於解約。'],
+ ['留了電話就算正式送件嗎？','留下電話是請專員回覆。若不確定是否已送件，提供店名、地區和大約聯絡日期，請專員核對目前進度即可。'],
+ ['收到補件通知，要全部重傳嗎？','先核對通知上的門市和文件名稱，依指定欄位補交。保留補件日期，查進度時可請專員協助核對。'],
+ ['證件照片可以加浮水印嗎？','請先確認文件要求。如果允許加註用途，請放在空白處，避開姓名、文字和證件邊緣。送出前放大確認資料清晰。'],
+ ['第一筆訂單來了，怎麼接？','打開接單平板的新訂單，先看品項、數量、備註和預計取餐時間。確認能供餐後依畫面接單，備妥餐點再核對訂單編號。'],
+ ['只賣完一道菜，其他餐點還能接單嗎？','可以。在平板的價目表找到該餐點，把供應狀態改為本日售完。補貨後可恢復供應，已接的訂單要另外處理。'],
+ ['臨時公休一天，怎麼設定？','到平板的商店營業時間，選假日營業時間，指定日期並設為全日未營業。若只是暫時忙不過來，可先暫停接單。'],
+ ['忘記平板接單密碼怎麼辦？','請門市管理者登入商家後台，在「使用者」找到對應的平板帳號重設密碼。確認門市正確後，再回平板用新密碼登入。'],
+ ['收到的款項和銷售額不同，怎麼核對？','先在商家後台查看同一門市、同一期間的付款明細，逐筆確認服務費和調整項目。若還有落差，備妥期間及訂單編號聯絡商家客服。'],
+ ['收款帳戶要用誰的名字？','先確認這家店的簽約名義，再依後台要求核對銀行戶名。個人、商號及公司要提供的資料可能不同，不確定時先請專員協助確認。'],
+ ['免用統一發票，代表沒有統編嗎？','兩者不同。填寫發票資訊前請核對實際登記資料。若有統編，請勿只因免用統一發票就選擇無統編。拿不準時請先詢問記帳人員或國稅局。'],
+ ['可以用自己拍的餐點照片嗎？','可以。先把每張照片對應到菜單品名，註明哪張要當封面。新店可請專員協助上傳，已上線可從商家後台更新。'],
+ ['飲料的甜度、冰量和加料怎麼設？','在後台價目表分別建立甜度、冰量及加料選項，設定必選或可選、數量與加價，再套用到需要的飲品。'],
+ ['怎麼查今天接過的訂單？','在接單平板打開「所有訂單」，依時間或訂單編號找到該筆紀錄。要核對銀行入帳金額，請另看商家後台付款明細。'],
+ ['合約上的店名或方案寫錯了怎麼辦？','先不要簽署，告訴專員哪一項需要更正。若收到新版合約，先核對門市與合作條件，再依最新通知簽署。']
 ];
 
 const groups=[
- {id:'fees',title:'申辦費用與設備',numbers:[1,3,4,2]},
- {id:'new-shop',title:'開店前要準備什麼？',numbers:[14,5,6,7,8]},
- {id:'progress',title:'已送件，想確認進度',numbers:[9,10]},
- {id:'support',title:'合作商家的客服與操作問題',numbers:[11,12,13]}
+ {id:'new-shop',title:'申請資格',numbers:[14,6,15,16]},
+ {id:'fees',title:'費用與優惠',numbers:[1,18,17,3,4]},
+ {id:'progress',title:'申辦與進度',numbers:[9,10,21,8,22,23]},
+ {id:'food',title:'菜單與價格',numbers:[2,5,31,32]},
+ {id:'orders',title:'平板與接單',numbers:[7,24,25,26,12,27]},
+ {id:'billing',title:'帳款與發票',numbers:[28,29,30]},
+ {id:'contract',title:'合約與終止',numbers:[19,34,20]},
+ {id:'support',title:'商家客服',numbers:[11,13,33]}
 ];
-
+const quick=[
+ {n:1,q:'加入 Uber Eats 要多少錢？',a:'諮詢、菜單建檔和上架免費。接單會有平台服務費，月費及優惠依合作方案而定。'},
+ {n:14,q:'沒有統編也能申請嗎？',a:'可以先問。告訴專員店名、地區和賣什麼，確認能否用個人名義申辦，資格依平台審核結果而定。'},
+ {n:9,q:'多久可以開始接單？',a:'要看資料是否齊全、菜單建檔及審核進度。趕著開幕，可以先把希望接單的日期告訴專員。'},
+ {n:2,q:'外送菜單可以自己定價嗎？',a:'可以依合作條件在後台調整。若菜單由總部或收銀系統管理，請先確認修改方式。'},
+ {n:8,q:'第一次聯絡要準備什麼？',a:'先傳店名和地區就好，有菜單再附照片。第一次詢問不用傳證件或銀行資料。'}
+];
+const related:Record<number,[string,string]>={
+ 18:[url('join','fees'),'查看費用說明'],19:[url('join','process'),'看申辦流程'],
+ 22:[url('aml','review'),'看補件教學'],23:[url('aml','watermark'),'開啟浮水印工具'],
+ 24:[url('frontdesk','first-order'),'看接單圖解'],25:[url('operations','availability'),'看售完及補貨設定'],
+ 26:[url('operations','holiday'),'看店休設定'],27:[url('backend','users'),'看重設密碼步驟'],
+ 29:[url('aml','bank'),'依店家類型核對帳戶'],30:[url('aml','invoice'),'看發票設定'],
+ 31:[url('editing','photos'),'看換圖教學'],32:[url('editing','modifiers'),'看加料設定'],33:[url('operations','history'),'看訂單紀錄']
+};
+const aliases:Record<number,string>={
+ 1:'抽成 多少錢 費率 成本 維護費',3:'借用 設備',6:'路邊攤 市場 夜市 餐車 早餐店',7:'忙不過來 一個人 營業時間',
+ 9:'申請多久 幾天 上架時間',10:'查進度 查詢進度',11:'沒收到錢 客服電話',13:'平板開通',14:'無統編 沒統編 沒有統一編號 個人戶',15:'籌備 試營運',16:'加盟 展店',
+ 18:'佣金 抽幾趴 抽多少',20:'解約 退租 停用 取消合作 違約金',22:'審核 退件 AML 洗錢防制',25:'賣光 缺貨 下架',26:'休假 放假 店休 關店',27:'忘記密碼 登不進去',28:'撥款 沒收到錢 對帳 匯款 入帳',29:'存摺 銀行',30:'統一編號',33:'歷史訂單'
+};
+const normalize=(v:string)=>v.normalize('NFKC').toLowerCase().replace(/統一編號/g,'統編').replace(/臺/g,'台').replace(/帐号|帳戶號碼/g,'帳號');
 function Answers({numbers}:{numbers:number[]}){
  return <div className="questions">{numbers.map(n=>{
    const [question,answer]=faq[n-1];
-   return <details name="faq" key={n} id={'question-'+n}><summary>{question}<Plus size={23}/></summary>
-    <p>{answer}
+   return <details name="faq" key={n} id={'question-'+n}><summary>{question}<Plus size={22} aria-hidden="true"/></summary>
+    <p>{answer}</p>
+    <div className="answer-links">
      {n===1&&<><a href={url('join','fees')} className="text-link">看簽約前要確認的費用</a><LineLink inline>用 LINE 詢問合作方案</LineLink></>}
      {n===2&&<a href={url('menu')} className="text-link">查看後台畫面</a>}
      {n===3&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}
@@ -45,45 +90,78 @@ function Answers({numbers}:{numbers:number[]}){
      {n===10&&<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>}
      {n===12&&<a href={url('backend')} className="text-link">看後台教學</a>}
      {n===13&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}
-    </p>
+     {related[n]&&<a href={related[n][0]} className="text-link">{related[n][1]}</a>}
+     {[15,16,17,34].includes(n)&&<LineLink inline intent="signup">用 LINE 問申辦專員</LineLink>}
+     {n===21&&<LineLink inline intent="progress">確認是否送件</LineLink>}
+    </div>
    </details>
-  })}</div>;
+ })}</div>
 }
 
 export function Questions({showForm,onHome=false}:{showForm:ActionProps['showForm'];onHome?:boolean}){
+ const [query,setQuery]=useState('');
+ const [category,setCategory]=useState('');
+ const input=useRef<HTMLInputElement>(null);
  useEffect(()=>{
+  let frame=0;
   function reveal(){
    const id=location.hash.slice(1);
-   if(!/^question-\d+$/.test(id))return;
-   const panel=document.getElementById(id);
-   if(panel instanceof HTMLDetailsElement){
-    panel.open=true;
-    panel.scrollIntoView({block:'start',behavior:'instant'});
+   if(!/^question-\d+$/.test(id)&&!groups.some(g=>g.id===id))return;
+   if(onHome&&/^question-\d+$/.test(id)&&!document.getElementById(id)){
+    if([3,4,5].includes(Number(id.slice(9))))location.replace(url('faq',id));
+    return;
    }
+   setQuery('');setCategory('');
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    const target=document.getElementById(id);
+    if(target instanceof HTMLDetailsElement)target.open=true;
+    target?.scrollIntoView({block:'start',behavior:'instant'});
+   });
   }
-  reveal();
-  window.addEventListener('hashchange',reveal);
-  return ()=>window.removeEventListener('hashchange',reveal);
- },[]);
- if(onHome)return <section className="faq wrap" id="faq">
-   <div className="faq-intro">
-    <span className="eyebrow"><CircleHelp size={21}/>常見問題</span>
-    <h2>申辦前，老闆常問的事</h2>
-    <p>有其他想問的？直接找專員聊聊。</p>
-    <LineLink>用 LINE 提問</LineLink>
-    <a className="text-link faq-page-link" href={url('faq')}>查看全部問題</a>
-   </div>
-   <Answers numbers={[14,1,2,3,4,5,9]}/>
-  </section>;
+  reveal();window.addEventListener('hashchange',reveal);
+  return ()=>{cancelAnimationFrame(frame);window.removeEventListener('hashchange',reveal)};
+ },[onHome]);
+ if(onHome)return <section className="wrap quick-faq" id="faq">
+  <h2>老闆們最常問</h2>
+  <div className="questions">{quick.map(({n,q,a})=><details name="faq" id={'question-'+n} key={n}>
+    <summary>{q}<Plus size={22} aria-hidden="true"/></summary><p>{a}</p>
+  </details>)}</div>
+  <div className="quick-more"><a className="text-link" href={url('faq')}>查看全部問題<ChevronRight size={17}/></a>
+   <LineLink intent="signup">加 LINE 問申辦專員</LineLink></div>
+ </section>;
+ const words=normalize(query.trim()).split(/\s+/).filter(Boolean);
+ const results=groups.filter(g=>!category||category===g.id).map(g=>({...g,numbers:g.numbers.filter(n=>{
+  const text=normalize([g.title,...faq[n-1],aliases[n]||''].join(' '));
+  return words.every(w=>text.includes(w));
+ })})).filter(g=>g.numbers.length);
+ const total=results.reduce((sum,g)=>sum+g.numbers.length,0);
+ function filter(value:string,group:string){
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  setCategory(group);setQuery(value);
+ }
  return <div className="wrap all-answers" id="faq">
-  {groups.map(g=><section key={g.id} id={g.id}>
-    <div><h2>{g.title}</h2>
+  <div className="faq-controls">
+   <div className="faq-search"><Search size={22} aria-hidden="true"/>
+    <input ref={input} type="search" aria-label="搜尋商家常見問題" placeholder="搜尋抽成、統編、平板、補件…" value={query} maxLength={90} onChange={e=>filter(e.target.value,'')}/>
+    {query&&<button aria-label="清除搜尋" onClick={()=>{filter('','');input.current?.focus()}}><X size={21}/></button>}
+   </div>
+   <div className="faq-filters" role="group" aria-label="問題分類">
+    {[{id:'',title:'全部'},...groups].map(g=><button type="button" key={g.id} aria-pressed={category===g.id} onClick={()=>filter('',g.id)}>{g.title}</button>)}
+   </div>
+   <div className="faq-count" role="status">{words.length?'搜尋結果':'共'} {total} 題</div>
+  </div>
+  {!total&&<div className="faq-empty"><h2>找不到符合的問題</h2><p>換個短一點的詞，例如「月費」或「密碼」。</p>
+   <button className="text-link" onClick={()=>{filter('','');input.current?.focus()}}>顯示全部問題</button>
+   <LineLink inline>用 LINE 詢問申辦</LineLink><a href="#support" className="text-link">找商家客服</a></div>}
+  {results.map(g=><section key={g.id} id={g.id}>
+   <div><h2>{g.title}</h2>
     {g.id==='fees'&&<a href="#apply" onClick={showForm} className="text-link">用 LINE 留言請專員回電</a>}
     {g.id==='new-shop'&&<LineLink inline intent="signup">請新店申辦專員協助</LineLink>}
-    {g.id==='progress'&&<><p>不用重複申請。告訴專員店名、地區和大約送件時間即可，請勿傳送密碼或驗證碼。</p><LineLink intent="progress">用 LINE 詢問進度</LineLink></>}
-    {g.id==='support'&&<><p>已開始接單？訂單與帳款請從前台或商家後台聯繫客服。新店收到平板可先查開通步驟。</p><a className="text-link" href={url('frontdesk','activate')}>查看開通電話與步驟</a></>}
-    </div>
-    <Answers numbers={g.numbers}/>
+    {g.id==='progress'&&<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>}
+    {g.id==='support'&&<p>已合作店家請在接單前台選「客服」，或使用商家後台右下角的訊息圖示。</p>}
+   </div>
+   <Answers numbers={g.numbers}/>
   </section>)}
  </div>
 }
