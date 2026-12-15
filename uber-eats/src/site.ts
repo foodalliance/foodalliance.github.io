@@ -23,15 +23,15 @@ export const articles = {
   },
   menuBatch:{
     slug:'blog/menu-update',label:'整批改菜單',section:'blog',topic:'menu',category:columnTopics.menu,
-    headline:'整份菜單要調價，怎麼寄給客服？',title:'Uber Eats 大量修改菜單｜調價、新增與下架的寄信範例',
-    description:'用早餐店換菜單示範如何標示新舊價格、套餐加價和下架品項，附可直接開啟的菜單客服信件草稿及改完後的核對方式。',
-    cover:'merchants/chef.jpg',width:1024,height:683,published:'2026-12-15'
+    headline:'請客服改菜單，Email 怎麼寫？',title:'Uber Eats 菜單客服信箱｜甜度、加購、加辣與整批調價範例',
+    description:'用蜂蜜檸檬、豬排套餐和炸雞排示範如何寫清楚必選、選填與加價。可複製信件範例或開啟空白草稿，另附整批調價與下架說明。',
+    cover:'dishes/pork-set.webp',width:1050,height:700,published:'2026-12-15'
   },
   bankChange:{
     slug:'blog/bank-change',label:'更換收款帳戶',section:'blog',topic:'service',category:columnTopics.service,
     headline:'換收款帳戶，第一封信怎麼寫？',title:'Uber Eats 商家更換銀行帳戶｜帳務客服信箱與核對資料',
     description:'分清楚首次設定、原店換銀行和頂讓換負責人。整理聯繫帳務客服前要核對的資料，附信件範本和寄出後的確認步驟。',
-    cover:'merchants/interior.jpg',width:720,height:960,published:'2026-12-15'
+    cover:'aml/preparation.webp',width:1600,height:900,published:'2026-12-15'
   },
   breakfast:{
     slug:'blog/breakfast-menu',label:'早餐店外送',section:'blog',topic:'stores',category:columnTopics.stores,
@@ -104,7 +104,7 @@ export const pages = {
     slug:'menu',label:'菜單管理',
     title:'如何調整菜單價格與供應時間？｜Uber Eats 商家後台圖解',
     description:'透過 Uber Eats Manager 實際後台畫面，了解餐點售價、照片、加料選項與供應時間的調整方式。',
-    cover:'merchants/chef.jpg'
+    cover:'dishes/pork-set.webp'
   },
   frontdesk: {
     slug:'frontdesk',label:'前台教學',

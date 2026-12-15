@@ -4,7 +4,7 @@ import {articles,columns,columnTopics,liveTopics,image,url,type Article} from '.
 
 const aliases:Partial<Record<Article,string>>={
  merchantHelp:'00801857210 客服電話 真人客服 客服信箱 PIN碼 聯絡客服 聯繫客服 電話打不通 個資 更換負責人 平板故障',
- menuBatch:'改菜單 大量調價 批次修改 菜單客服',bankChange:'銀行帳號 改銀行 更換帳戶 帳務客服 換銀行'
+ menuBatch:'改菜單 大量調價 批次修改 菜單客服 甜度 加辣 豆干 客服修改菜單',bankChange:'銀行帳號 改銀行 更換帳戶 帳務客服 換銀行'
 };
 const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/[\s-]/g,'');
 const picks:Article[]=['merchantHelp','breakfast','applicationTime'];

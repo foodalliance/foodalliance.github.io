@@ -6,7 +6,7 @@ import { LineLink } from './contact';
 import { PhotoViewer, type GuidePhoto } from './guide-viewer';
 const topics=[
  {title:'價格',label:'靈活調整餐點售價',file:'price',icon:Tags,
-  description:'選好餐點後，在圖中 ②「價格及販售方式」修改售價，再按「儲存」。'},
+  description:'在圖中 ②「價格及販售方式」輸入新售價，再按「儲存」。'},
  {title:'概覽',label:'找到要修改的餐點',file:'overview',icon:ListChecks,
   description:'選「價目表」裡的「概覽」。點餐點名稱編輯，或在類別下方新增餐點。'},
  {title:'圖文',label:'更新餐點照片和說明',file:'dish',icon:ImageIcon,
@@ -26,8 +26,8 @@ export function MenuGuide(){
     <div className="wrap guide-grid">
      <div className="guide-title">
       <span className="eyebrow"><BookOpen size={22}/>商家後台</span>
-      <h2 id="guide-title">菜單價格，靈活調整</h2>
-      <p>上線後，老闆可以在 Uber Eats Manager 隨時調整餐點售價，也能更新照片、設定供應時段。</p>
+      <h2 id="guide-title">找出要改的欄位</h2>
+      <p>登入 Uber Eats Manager，打開「價目表」選擇餐點。點下方圖片可放大。</p>
      </div>
      <div className="walk-options" role="group" aria-label="商家後台功能教學">
        {topics.map((t,i)=><button key={t.file} className="walk-option" aria-pressed={i===selected} onClick={()=>pick(i)}>

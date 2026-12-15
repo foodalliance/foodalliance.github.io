@@ -1,8 +1,9 @@
 import {useState, type ReactNode} from 'react';
 import {
- CalendarClock, Check, ChevronDown, CircleAlert, ClipboardList, Copy, ImageIcon,
+ CalendarClock, ChevronDown, CircleAlert, ClipboardList, ImageIcon,
  Laptop, Layers, Lightbulb, ListChecks, Plus, ReceiptText, SlidersHorizontal, Tags, Utensils
 } from 'lucide-react';
+import {MenuMail} from '../../shared/menu-mail';
 import {pages,url} from '../../site';
 import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
 import {CopyLesson} from '../../shared/copy-lesson';
@@ -93,31 +94,6 @@ function ReviewList(){
     onChange={e=>setDone(e.currentTarget.checked?[...done,title]:done.filter(t=>t!==title))}/>
    <span><b>{title}</b>{detail}</span>
   </label>)}
- </div>
-}
-
-const requestText=`主旨｜菜單調整申請－【店名／分店】
-店家名稱與地址：
-商家登入信箱：
-聯絡人與電話：
-需修改的菜單、類別及餐點：
-原本設定：
-希望改成（含價格、選項與適用時段）：
-希望生效日期：
-附件（現況截圖或標記修改處的菜單）：`;
-
-function EmailExample(){
- const [status,feedback]=useState<'ready'|'copied'|'manual'>('ready');
- async function copy(){
-  try{await navigator.clipboard.writeText(requestText);feedback('copied')}
-  catch{feedback('manual')}
- }
- return <div className="menu-request">
-  <div><h3>請協助調整菜單</h3>
-   <button type="button" onClick={copy}>{status==='copied'?<Check size={17}/>:<Copy size={17}/>}複製範本</button>
-  </div>
-  <p role="status">{status==='copied'?'已複製，可貼到信件中填寫。':status==='manual'?'請選取下方範本，手動複製。':''}</p>
-  <pre>{requestText}</pre>
  </div>
 }
 
@@ -338,9 +314,8 @@ const lessons:Lesson[]=[
    </details>
   </div>
   <h3 className="menu-support"><ClipboardList size={22} aria-hidden="true"/>需要菜單客服協助？</h3>
-  <p><a href={url('menuBatch','draft')}>整批改菜單，使用寄信範本</a></p>
-  <p>台灣已上線店家可用商家登記信箱寄到 <strong className="menu-mail">tw-eats-menu@uber.com</strong>。附上要修改的位置與前後差異，多個分店請逐店列明。寄出前遮住顧客資料，勿附密碼或驗證碼。</p>
-  <EmailExample/>
+  <p>請逐店列出要改的餐點、選項和價格。附圖請遮住顧客資料，勿附密碼或驗證碼。<a href={url('menuBatch')}>看調價、加購與下架範例</a></p>
+  <MenuMail/>
   <p className="lesson-hint">圖例取自 Uber Eats 台灣商家教學與實際後台。功能和欄位名稱依地區、帳號權限及版本而異，若由總部或 POS 管理，以店內的更新流程為準。</p>
  </>}
 ];

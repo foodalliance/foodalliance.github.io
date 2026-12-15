@@ -73,6 +73,7 @@ for(const [href,{html}] of files){
      if(/^mailto:tw-eats(?:-payment|-menu)?@uber\.com\?subject=[^&]+&amp;body=[^&]+$/.test(path))continue;
      if(['https://www.uber.com/tw/zh-tw/blog/restaurant-partners-contact-us/','https://www.uber.com/tw/zh/blog/merchant-onboarding-process/'].includes(path))continue;
    }
+   if(href===editing&&/^mailto:tw-eats-menu@uber\.com\?subject=[^&]+&amp;body=[^&]+$/.test(path))continue;
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
@@ -268,3 +269,14 @@ for(const address of ['tw-eats','tw-eats-menu','tw-eats-payment']){
 assert.ok(graph.get(blog+'merchant-support/').has(support));
 assert.ok(graph.get(faq).has(blog+'merchant-support/'));
 for(const anchor of ['featured','latest','service','stores'])assert.ok(files.get(blog).ids.includes(anchor));
+for(const address of [editing,blog+'merchant-support/',blog+'menu-update/']){
+ const match=files.get(address).html.match(/mailto:tw-eats-menu@uber\.com\?([^"]+)/);
+ assert.ok(match,address);
+ const query=new URLSearchParams(match[1].replaceAll('&amp;','&'));
+ assert.equal(query.get('subject'),'菜單修改');
+ const message=query.get('body');
+ for(const term of ['平台完整店名','申請時的電話','申請時的 Email']) assert.ok(message.includes(term));
+ for(const term of ['蜂蜜檸檬','紅茶 +10 元','豆干小菜 +10 元','海帶 +20 元','加辣 +0 元']){
+  assert.equal(message.includes(term),address===blog+'menu-update/');
+ }
+}

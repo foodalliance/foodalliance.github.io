@@ -1,15 +1,22 @@
 import type {ActionProps} from '../../shared/types';
 import {MenuGuide} from '../../shared/menu-guide';
-import {Intro} from '../../shared/intro';
-import {pages,url} from '../../site';
+import {ArrowDown,Mail,ArrowRight} from 'lucide-react';
+import {pages,url,image} from '../../site';
 
 export default function MenuPage(actions:ActionProps){
  return <>
-  <Intro actions={actions} title="餐點價格，自己就能調整" lead="新品上市、換套餐或更改餐點售價，都可以在商家後台處理。先看售價欄位，再了解照片、加料和供應時段的設定。" cover={pages.menu.cover} alt="廚師準備餐點" intent="signup" cta="加 LINE 請專員協助上架">
-   <a href="#menu" className="text-link">直接看售價欄位</a>
-   <a href={url('editing')} className="text-link">完整菜單編輯教學</a>
-  </Intro>
+  <section className="wrap price-hero">
+   <div><h1>餐點價格，自己就能改</h1><p>在商家後台選餐點，輸入新售價，按下儲存。想一次改整份菜單，也可以寄信請客服協助。</p></div>
+   <figure><img src={image(pages.menu.cover)} width="1050" height="700" fetchPriority="high" alt="酥炸豬排飯搭配冰檸檬茶"/>
+    <figcaption>豬排套餐 <small>改價示例</small><s>$150</s><ArrowRight size={18} aria-label="調整為"/><strong>$160</strong></figcaption>
+   </figure>
+   <div ref={actions.actionBar} className="price-links">
+    <a href="#menu"><ArrowDown size={18}/>自己改售價</a>
+    <a href={url('menuBatch','draft')}><Mail size={18}/>請客服修改</a>
+   </div>
+  </section>
   <MenuGuide/>
+  <div className="wrap price-next"><a className="text-link" href={url('editing')}>完整菜單編輯教學 <ArrowRight size={17}/></a></div>
   <section className="wrap topic-list"><h2>改完菜單，再核對三件事</h2>
    <div>
     <article><h3>大小份和加購金額</h3><p>例如牛肉麵分大小碗，還可以加麵、加蛋。除了主餐價格，也要確認每個選項的加購金額。</p><a className="text-link" href={url('editing','rules')}>看必選、選填與加購設定</a></article>
