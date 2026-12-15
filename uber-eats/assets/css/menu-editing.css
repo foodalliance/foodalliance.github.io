@@ -14,8 +14,6 @@
 .editor-warning svg{color:#975614}
 .editor-warning p,.editor-warning p b{color:#603b15}
 .menu-editor .lesson .lesson-note b{display:block;margin-bottom:4px}
-.menu-editor .tutorial-image .tutorial-enlarge{gap:7px}
-.menu-editor .image-enlarge.tutorial-full.zoomed{width:max(145%,1040px)}
 .price-example{padding:23px clamp(20px,2.1vw,31px);margin:0;background:#103b2a;color:white;border-radius:17px;font-variant-numeric:tabular-nums}
 .price-example figcaption{display:flex;gap:9px;align-items:center;color:#c3f6d2;font-weight:650;font-size:1.04rem}
 .price-example dl>div{display:flex;justify-content:space-between;gap:6px;align-items:baseline;margin-top:12px}
@@ -76,7 +74,6 @@
 .menu-editor .lesson-index li:nth-child(7){margin-top:12px;border-top:1px solid #dfe9e2;padding-top:10px}
 .menu-editor .tutorial-image{max-width:390px;justify-self:center;align-self:center}
 .menu-editor .tutorial-image img{max-height:none}
-.menu-editor .tutorial-image .tutorial-enlarge{font-size:.92rem;line-height:1.5}
 .brunch-map{border:1px solid #d1e5d8;border-radius:18px;overflow:hidden}
 .brunch-map a{display:flex;align-items:center;gap:16px;padding:14px 18px;background:#f2f9f4;color:#123227;text-decoration:none}
 .brunch-map a+a{border-top:1px solid #d8e7de}
@@ -111,8 +108,10 @@
  .menu-editor .lesson-heading{gap:6px}
  .menu-editor .lesson-split{gap:16px}
  .menu-editor .brunch-more{padding-inline:14px}
- .menu-editor .egg-price .tutorial-image{order:-1;max-width:305px}
+ .menu-editor .egg-price .tutorial-image{order:-1;max-width:390px}
  .menu-editor .price-example dl>div{flex-wrap:wrap;gap:4px}
 }
 
 @media(max-width:860px){.menu-editor :is(.brunch-more,#option-price,#levels,#menu-email){scroll-margin-top:72px}}
+.menu-editor figure:is(.tutorial-image,.tool-device){margin:0;cursor:default}
+.menu-editor .tutorial-image figcaption{padding:9px 12px;background:#f6f9f7;color:#42564a;font-size:.9rem;line-height:1.5;text-align:center;border-top:1px solid #e3ebe5}

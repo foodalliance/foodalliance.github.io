@@ -15,7 +15,7 @@ const shortcuts=[
 ];
 
 function GuideImage({file,caption,alt}:{file:string;caption:string;alt:string}){
- return <TutorialImage file={'menu/brunch/'+file+'.webp'} caption={caption} alt={alt}/>
+ return <TutorialImage staticImage file={'menu/brunch/'+file+'.webp'} caption={caption} alt={alt}/>
 }
 function More({id,title,children}:{id?:string;title:string;children:ReactNode}){
  return <details className="brunch-more" id={id}><summary>{title}<Plus size={19} aria-hidden="true"/></summary>{children}</details>
@@ -230,7 +230,7 @@ export default function MenuEditing(){
      <p><a href="#start">五層圖解</a> ・ <a href="#check">顧客端檢查</a> ・ <a href={url('menuBatch')}>請客服改菜單</a></p>
     </div>
     <div className="device-stage">
-     <TutorialImage file={pages.editing.cover} device="backend" focus={[.25,.52]} caption="商家後台的價目表概覽" alt="早午餐店菜單示意，漢堡類裡有香煎豬排堡，單點 65 元、加蛋 15 元。"/>
+     <TutorialImage staticImage file={pages.editing.cover} device="backend" caption="商家後台的價目表概覽" alt="早午餐店菜單示意，漢堡類裡有香煎豬排堡，單點 65 元、加蛋 15 元。"/>
      <svg className="device-lines" viewBox="0 0 74 78" fill="none" aria-hidden="true"><path d="M12 31 18 7M32 42 55 18M42 62 68 56" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/></svg>
     </div>
    </div>

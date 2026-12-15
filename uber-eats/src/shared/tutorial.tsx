@@ -65,15 +65,20 @@ const imageSizes:Record<string,[number,number]>={
  'menu/brunch/rules.webp':[780, 810],
  'menu/brunch/photo.webp':[780, 700],
 };
-export function TutorialImage({file,alt,caption,device,focus}:{file:string;alt:string;caption:string;focus?:[number,number];device?:Tool|'operations'}){
+export function TutorialImage({file,alt,caption,device,focus,staticImage}:{staticImage?:boolean;file:string;alt:string;caption:string;focus?:[number,number];device?:Tool|'operations'}){
  const [open,setOpen]=useState(false);
  const src=image(file);
  const [width,height]=imageSizes[file]||[];
+ const screen=<span className="tutorial-screen"><img alt={alt} src={src} width={width} height={height} loading={device?'eager':'lazy'} fetchPriority={device?'high':'auto'}/></span>;
+ if(staticImage)return <figure className={device?'tool-device device-'+device:'tutorial-image'}>
+   {screen}
+   {!device&&<figcaption>{caption}</figcaption>}
+ </figure>;
  return <>
   <button type="button" aria-label={'放大'+caption} aria-haspopup="dialog"
     className={device?'tool-device device-'+device:'tutorial-image'}
     onClick={()=>setOpen(true)}>
-    <span className="tutorial-screen"><img alt={alt} src={src} width={width} height={height} loading={device?'eager':'lazy'} fetchPriority={device?'high':'auto'}/></span>
+    {screen}
     <span className="tutorial-enlarge"><ZoomIn size={18}/>{!device&&caption}</span>
   </button>
   {open&&<PhotoViewer startFit photos={[{title:caption,src,credit:caption,description:alt,focus}]} close={()=>setOpen(false)}/>}
