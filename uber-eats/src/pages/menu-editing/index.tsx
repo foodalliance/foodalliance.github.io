@@ -43,6 +43,41 @@ function MenuLevels(){
  </ol>
 }
 
+function OptionPractice(){
+ const [tab,setTab]=useState(1);
+ const [included,include]=useState(true);
+ const [price,setPrice]=useState(40);
+ const [qty,setQty]=useState(0);
+ const [sold,sellOut]=useState(false);
+ return <div className="option-lab">
+  <header><strong>午餐加購</strong><span>互動示意</span></header>
+  <div className="practice-tabs" role="group" aria-label="切換編輯項目">
+   {['一般','價格','預設數量'].map((label,i)=><button type="button" key={label} aria-pressed={tab===i} onClick={()=>setTab(i)}>{label}</button>)}
+  </div>
+  <div className="practice-row">
+   <div><b>紅茶拿鐵</b><small>單點 60 元</small></div>
+   {tab===0?<button type="button" className="practice-add" aria-pressed={included} onClick={()=>include(!included)}>{included?'✓ 已加入':'＋ 加入群組'}</button>:
+    !included?<button type="button" onClick={()=>setTab(0)}>回一般加入</button>:
+    <div className="practice-step">
+     <button type="button" aria-label={tab===1?'降低加購價':'減少預設數量'} disabled={tab===1?price===0:qty===0} onClick={()=>tab===1?setPrice(price-5):setQty(0)}>−</button>
+     <b>{tab===1?price+' 元':qty+' 杯'}</b>
+     <button type="button" aria-label={tab===1?'提高加購價':'增加預設數量'} disabled={tab===1?price===100:qty===1} onClick={()=>tab===1?setPrice(price+5):setQty(1)}>＋</button>
+    </div>}
+  </div>
+  <div className="practice-hint">{['勾選現有品項。取消加入只會把它移出這個群組。','試著按 ＋ 或 −，觀察單點和加購價格。','這組最多加購一杯。試著切換 0 杯與 1 杯。'][tab]}</div>
+  <div className="practice-result" role="status">
+   <strong>客人看到的結果</strong>
+   <div><span>飲料單點</span><b>{sold?'已售完':'60 元'}</b></div>
+   <div><span>午餐加購</span><b>{!included?'未加入群組':sold?'已售完':'＋'+price+' 元'}</b></div>
+   {included&&!sold&&<small>{qty?'已預選 1 杯，午餐加 '+price+' 元。':'預設 0 杯，客人自行選購才加價。'}</small>}
+  </div>
+  <div className="practice-buttons">
+   <button type="button" onClick={()=>sellOut(!sold)}>{sold?'恢復供應':'試試設為售完'}</button>
+   <button type="button" onClick={()=>{setTab(1);include(true);setPrice(40);setQty(0);sellOut(false)}}>重設範例</button>
+  </div>
+ </div>
+}
+
 function PriceExample(){
  return <figure className="price-example">
   <figcaption><ReceiptText size={22} aria-hidden="true"/>一杯大杯珍珠紅茶拿鐵</figcaption>
@@ -146,38 +181,35 @@ const lessons:Lesson[]=[
   <p><b>調整類別順序</b>　回到「概覽」，拖曳「人氣精選」到想要的位置，再按「儲存」。</p>
   <a href={url('menuOrder')} className="topic-arrow">顧客看到的順序不同？查看自動調整設定<span aria-hidden="true">→</span></a>
  </>},
- {id:'items',short:'餐點與類別',heading:'把餐點放進正確的類別',body:<>
+ {id:'items',short:'餐點與類別',heading:'新增或修改餐點，確認所屬類別',body:<>
+  <p>每個品項至少要有<b>名稱和價格</b>。如果要讓客人直接在菜單上單點，還要選好<b>類別</b>。</p>
   <div className="lesson-split">
    <ol className="how-to">
-    <li><strong>打開要分類的餐點</strong><p>在「餐點」點選「濃草莓原味綿綿冰」，打開「編輯品項」。</p></li>
-    <li><strong>在「類別」旁按「＋」</strong><p>選擇「綿綿冰系列」。如果畫面已經像圖中一樣顯示這個類別，就不用再加一次。</p></li>
-    <li><strong>確認並儲存</strong><p>下方顯示「全日菜單」，表示這個類別已列在全日菜單中。修改後按「儲存」。</p></li>
+    <li><strong>填寫名稱</strong><p>在「餐點」點「＋新增餐點」。修改現有品項時，搜尋品名，打開「編輯品項」。</p></li>
+    <li><strong>輸入價格</strong><p>例如「紅茶拿鐵」單點 60 元，價格填 60。加購優惠可另外在<a href="#option-price">群組裡設定</a>。</p></li>
+    <li><strong>單點品項要選類別</strong><p>在「類別」旁按「＋」，選「鮮奶茶」。確認下方顯示「全日菜單」，再按「儲存」。</p></li>
    </ol>
-   <TutorialImage file={folder+'item-category.webp'} focus={[.28,.35]} caption="綿綿冰已加入「綿綿冰系列」" alt="編輯品項畫面中，濃草莓原味綿綿冰的類別是綿綿冰系列，右側有加號，下方顯示全日菜單。"/>
+   <TutorialImage file={folder+'latte-example.webp'} focus={[.35,.74]} caption="紅茶拿鐵加入「鮮奶茶」類別（示意）" alt="編輯品項示意。紅茶拿鐵單點 60 元，所屬類別是鮮奶茶，下方顯示全日菜單。"/>
   </div>
-  <Tip title="有建餐點，客人卻找不到？">單點餐點要加入類別，才會出現在菜單裡。如果已選類別卻沒看到預期的菜單，回到<a href="#categories">第 03 節檢查類別設定</a>。</Tip>
+  <Tip title="客人在菜單上找不到這杯飲料？">沒有放進類別，客人就無法直接在菜單上看到這個品項。已經選了類別，再確認<a href="#categories">類別有放進供應中的菜單</a>。</Tip>
   <div className="lesson-split">
    <div>
-    <h3>還沒建立餐點？</h3>
-    <p>到「餐點」按「＋新增餐點」，或從「概覽」找到「綿綿冰系列」，在類別下方按「新增餐點」。</p>
-    <p>填入品名和說明，例如「濃草莓原味綿綿冰」，再確認類別是「綿綿冰系列」。</p>
+    <h3>新增之前，先搜尋品名</h3>
+    <p>如果清單裡已經有紅茶拿鐵，直接點進去修改。找不到才按「＋新增餐點」，避免同一杯飲料建了兩次。</p>
    </div>
    <TutorialImage file={folder+'add-item.png'} focus={[.88,.28]} caption="從餐點清單新增品項" alt="在「價目表」的「餐點」分頁，按右上角的「＋新增餐點」。"/>
   </div>
-  <h3>儲存前，檢查這三個欄位</h3>
-  <ol className="how-to">
-   <li><strong>是否單獨販售餐點</strong><p>這份綿綿冰可以單點，就選擇可單獨販售。只供加購的配料則選擇不單獨販售。</p></li>
-   <li><strong>價格及販售方式</strong><p>填入<a href="#prices">基本售價</a>，確認適用的訂購方式。檢查「餐點已售完」狀態，並上傳與實際份量一致的<a href="#photos">餐點照片</a>。</p></li>
-   <li><strong>詳細資訊</strong><p>依實際餐點填寫畫面要求的溫度、飲食屬性與其他必填資料。若有熱量或過敏原欄位，請用已確認的資料。最後按「儲存」或「儲存品項」。</p></li>
-  </ol>
-  <p>要調整同一類別裡的順序，可在「概覽」拖曳餐點後儲存。</p>
+    <h3>只供加購，需要選類別嗎？</h3>
+    <p>不用。以珍珠為例，填好名稱和價格，將「是否單獨販售餐點」設為不單獨販售。再把珍珠加入<a href="#modifiers">加料群組</a>，套用到飲料，客人點飲料時就能選。</p>
+    <p>如果店裡也有單賣這個品項，請保留單點設定，並在群組裡選用<a href="#shared-item">同一筆品項</a>。</p>
+  <p>儲存前，核對「價格及販售方式」、售完狀態和畫面標示的必填欄位。需要時再補上說明及<a href="#photos">餐點照片</a>。要調整顯示順序，可在「概覽」拖曳餐點後儲存。</p>
  </>},
  {id:'prices',short:'售價與加購金額',heading:'修改售價與加購金額',body:<>
   <div className="lesson-split">
    <ol className="how-to">
     <li><strong>找到基本售價</strong><p>在「價目表」→「概覽」點紅茶拿鐵，找到「價格及販售方式」或右側「編輯品項」的「價格」欄，填入中杯售價 60 元。</p></li>
     <li><strong>核對販售方式</strong><p>只有一個共用欄位時，先確認會套用哪些訂購方式。若外送、自取已有獨立價格欄，請逐欄確認金額及供應狀態，再儲存。</p></li>
-    <li><strong>另核對加購價</strong><p>到「自訂項目」，選杯型或加料群組，在「編輯選項」確認中杯加 0 元、大杯加 10 元、珍珠加 10 元。</p></li>
+    <li><strong>另核對加購價</strong><p>在「自訂項目」打開群組，進入「編輯項目」或「編輯選項」，切換到<a href="#option-price">「價格」分頁</a>。</p></li>
    </ol>
    <TutorialImage file={folder+'price-field.png'} focus={[.89,.54]} caption="編輯品項的價格欄" alt="右側的編輯品項面板顯示每份價格。圖中的蔥爆豬肉是介面範例，修改時要選自己的品項。"/>
   </div>
@@ -233,7 +265,7 @@ const lessons:Lesson[]=[
   <div className="lesson-split">
    <div>
     <h3 id="options">第二步　把選項放進群組</h3>
-    <p>點「編輯選項」，加入「正常冰、少冰、微冰、去冰」。找不到就依畫面新增。冰量不加價，每項設 0 元。</p>
+    <p>點「編輯項目」（圖中顯示「編輯選項」），在「一般」加入「正常冰、少冰、微冰、去冰」。找不到就依畫面新增。冰量不加價，每項設 0 元。</p>
     <p>到「自訂規則」設定<a href="#rules">最少和最多選幾項</a>。若冰量必選一種，設為最少 1、最多 1，關閉重複選取。</p>
    </div>
    <TutorialImage file={folder+'group-settings.png'} focus={[.775,.68]} caption="選項、適用商品和規則" alt="自訂項目右側有「編輯選項」、「新增至商品」與「自訂規則」三個入口。"/>
@@ -246,11 +278,20 @@ const lessons:Lesson[]=[
    </div>
    <TutorialImage file={folder+'attach.png'} focus={[.246,.63]} caption="在餐點確認已套用的群組" alt="餐點編輯頁的自訂項目區，可檢視已套用的群組和顧客須選取的數量。"/>
   </div>
-  <h3>加購選項也可以單點嗎？</h3>
-  <div className="sale-examples">
-   <div><b>紅茶｜可單點，也可加購</b><p>設為可單獨販售，放入「飲料」類別。再把同一杯紅茶加入「加購選項」群組，套用到豬排飯。客人可以單買紅茶，也能點豬排飯時加購。</p></div>
-   <div><b>珍珠｜只供加購</b><p>設為不單獨販售，把珍珠加入「加料」群組，套用到紅茶拿鐵。客人點飲料時可以加珍珠，菜單上不會多出一份單賣的珍珠。</p></div>
+  <h3 id="shared-item">同一杯飲料，單點和加購一起售完</h3>
+  <p>紅茶拿鐵已在「鮮奶茶」類別單賣。要讓客人買午餐時也能加購，就在「午餐加購」群組搜尋並選取<b>原本那筆紅茶拿鐵</b>，再把群組套用到午餐。</p>
+  <p>這樣把紅茶拿鐵設為售完，單點和午餐加購就會一起停售。若另外建立一筆同名品項，兩筆的供應狀態要分開管理。</p>
+  <h3 id="option-price">單點 60 元，午餐加購只要 40 元</h3>
+  <p>到「自訂項目」打開「午餐加購」，點「編輯項目」或「編輯選項」。在上方橫列切換分頁，改好後按「儲存」。</p>
+  <div className="lesson-split">
+   <ol className="how-to">
+    <li><strong>一般｜選擇要加入的品項</strong><p>搜尋並加入現有的紅茶拿鐵。只有找不到現有品項時，才需要建立新選項。</p></li>
+    <li><strong>價格｜設定這一組的加購價</strong><p>切到「價格」，在紅茶拿鐵右側填 40。客人加購時多付 40 元，原本的單點價仍是 60 元。</p></li>
+    <li><strong>預設數量｜一開始選幾杯</strong><p>填 0，客人自己選才加購。填 1，客人沒調整就會帶入 1 杯。付費加購建議從 0 開始，避免客人沒注意就多付錢。</p></li>
+   </ol>
+   <OptionPractice/>
   </div>
+  <p className="lesson-hint">上方示意可試按，價格和數量只供練習，不會修改店裡的菜單。預設數量是初始選取的份數，<a href="#rules">最少和最多可選幾份</a>要另外設定。</p>
   <Tip title="冷飲和熱飲共用一份選單？">把「熱、去冰、少冰、正常冰」放在同一組「冷熱與冰量」並限定選一，避免客人選了熱飲又被要求選冰量。只有冷飲能加的配料，可分成冷、熱兩個品項，各套適用群組。</Tip>
  </>},
  {id:'rules',short:'必選與重複選取',heading:'必選、選填和重複選取',body:<>
@@ -282,13 +323,13 @@ const lessons:Lesson[]=[
    <div>
     <h3>今天賣完，明天還要賣</h3>
     <p>在「概覽」點餐點，勾選「已售完」，選「今天」或「本日售完」後儲存。今天提早補貨，點售完圖示，取消已售完並儲存。</p>
-    <p>還不知道哪天補貨，選「無限期」，到貨後手動恢復「供應中」。若同品名另建了多筆餐點，逐筆核對。店員也能<a href={url('operations','availability')}>在前台平板切換供應狀態</a>。</p>
+    <p>還不知道哪天補貨，選「無限期」，到貨後手動恢復「供應中」。如果單點與加購使用<a href="#shared-item">同一筆品項</a>，售完會一起生效。若另建了同名品項，請逐筆核對。店員也能<a href={url('operations','availability')}>在前台平板切換供應狀態</a>。</p>
    </div>
    <TutorialImage file={folder+'item-actions.png'} focus={[.925,.29]} caption="餐點右上角的更多選單" alt="從概覽點餐點，右側編輯面板上方的「⋯」可開啟複製、刪除等操作。"/>
   </div>
   <h3>只改一部分，保留其他地方的設定</h3>
   <ul className="editor-actions">
-   <li><b>只從某個類別下架</b><p>打開餐點，在「類別」旁用「×」移除指定類別後儲存。若只移除最後一個類別，顧客就找不到這道餐點了。</p></li>
+   <li><b>只從某個類別下架</b><p>打開餐點，在「類別」旁用「×」移除指定類別後儲存。移除最後一個類別後，客人就不能從菜單直接單點。若仍在加購群組裡，請另行確認加購設定。</p></li>
    <li><b>只讓這杯飲料不能加料</b><p>進入該餐點，在自訂項目旁按「×」移除加料群組並儲存。保留原群組給其他飲料使用。</p></li>
    <li><b>複製相似餐點或規則</b><p>點餐點、類別或群組 →「⋯」→「複製」，改名後儲存。若新飲品要有自己的加料價，另建或複製專用群組，檢查選項和套用對象，再從該飲品移除舊群組。</p></li>
   </ul>

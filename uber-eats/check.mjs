@@ -131,7 +131,10 @@ for(const [href,{html}] of files){
    const lessonText=id=>html.split('<section class="lesson" id="'+id+'"')[1].split('</section>')[0];
    assert.doesNotMatch(lessonText('categories'),/餐點|item-category/);
    assert.match(lessonText('categories'),/categories\.png/);
-   assert.match(lessonText('items'),/item-category\.webp/);
+   assert.match(lessonText('items'),/latte-example\.webp/);
+   assert.doesNotMatch(html,/item-category\.webp|19008\./);
+   for(const term of ['名稱和價格','單點品項要選類別','只供加購，需要選類別嗎'])assert.ok(lessonText('items').includes(term));
+   for(const term of ['一般','價格','預設數量','同一杯飲料，單點和加購一起售完'])assert.ok(lessonText('modifiers').includes(term));
    for(const label of ['自訂項目（群組）','自訂項目（選項）','正常冰、少冰、微冰、去冰'])assert.ok(lessonText('start').includes(label));
    for(const id of ['start','hours','categories','items','prices','photos','modifiers','rules','stock','check','help']){
      assert.ok(ids.includes(id)&&html.includes('href="#'+id+'"'),'Missing guide topic '+id);

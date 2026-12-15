@@ -51,7 +51,7 @@ const imageSizes:Record<string,[number,number]>={
  'backend/users.jpg':[768,474], 'backend/browser.png':[365,715], 'menu/price.png':[1094,870],
  'menu/hours.png':[945,842], 'menu/dish.png':[1092,601],
  'menu/editing/manager.png':[1086,636], 'menu/editing/switch-menu.png':[945,549],
- 'menu/editing/item-category.webp':[882,1536],
+ 'menu/editing/latte-example.webp':[1170,1182],
  'menu/editing/add-menu.png':[945,549], 'menu/editing/categories.png':[1920,947],
  'menu/editing/add-item.png':[1093,594], 'menu/editing/item-actions.png':[1086,636],
  'menu/editing/add-group.png':[1094,584], 'menu/editing/group-settings.png':[1088,767],
@@ -61,7 +61,6 @@ const imageSizes:Record<string,[number,number]>={
 // Show legible controls in the article and keep the complete screenshot in the viewer.
 // Frame coordinates are left, top, width and height in the original image.
 const detailFrames:Record<string,[number,number,number,number]>={
- 'menu/editing/item-category.webp':[0,0,882,735],
  'menu/editing/categories.png':[296,150,540,298],
  'menu/editing/price-field.png':[1487,119,430,555],
  'menu/editing/rules.png':[1460,128,449,523],
