@@ -3,7 +3,6 @@ import {
  CalendarClock, ChevronDown, CircleAlert, ClipboardList, ImageIcon,
  Laptop, Layers, Lightbulb, ListChecks, Plus, ReceiptText, SlidersHorizontal, Tags, Utensils
 } from 'lucide-react';
-import {MenuMail} from '../../shared/menu-mail';
 import {pages,url} from '../../site';
 import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
 import {CopyLesson} from '../../shared/copy-lesson';
@@ -313,9 +312,8 @@ const lessons:Lesson[]=[
     <p>核對分店與餐點，確認有沒有漏按「送審」，再查看審核中或退件提示。若需重傳，請先比對<a href="#photos">檔案規格與構圖</a>。若已通過仍未更新，附上後台和顧客端截圖請菜單客服協助。</p>
    </details>
   </div>
-  <h3 className="menu-support"><ClipboardList size={22} aria-hidden="true"/>需要菜單客服協助？</h3>
-  <p>請逐店列出要改的餐點、選項和價格。有附菜單照片時，也請在信中寫明要改哪些項目。<a href={url('menuBatch')}>看調價、加購與下架範例</a></p>
-  <MenuMail/>
+  <h3 className="menu-support" id="menu-email"><ClipboardList size={22} aria-hidden="true"/>想請客服幫忙改菜單？</h3>
+  <p>一次要改很多價格，或不確定怎麼設加購？也可以直接寄 Email 請菜單客服協助。<a href={url('menuBatch')}>看寄信教學與範本 →</a></p>
   <p className="lesson-hint">圖例取自 Uber Eats 台灣商家教學與實際後台。功能和欄位名稱依地區、帳號權限及版本而異，若由總部或 POS 管理，以店內的更新流程為準。</p>
  </>}
 ];
@@ -331,7 +329,7 @@ export default function MenuEditing(){
      <div className="operation-jumps" role="navigation" aria-label="菜單常用功能快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={21} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}
      </div>
-     <p><a href="#start">第一次編輯看這裡</a>，改好再做<a href="#check">顧客端檢查</a>。</p>
+     <p><a href="#start">第一次編輯</a> ・ <a href="#check">顧客端檢查</a> ・ <a href={url('menuBatch')}>請客服改菜單</a></p>
     </div>
     <div className="device-stage">
      <TutorialImage file={pages.editing.cover} device="backend" focus={[.25,.52]} caption="商家後台的價目表概覽" alt="Uber Eats Manager 左側選「價目表」，概覽頁上方可以切換菜單，下方列出類別與餐點。"/>

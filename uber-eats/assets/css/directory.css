@@ -160,3 +160,20 @@
 .letter-inbox span{display:block;line-height:1.65;margin:5px 0 10px}
 .letter-inbox mark,.letter-inbox strong{display:inline-block;background:#ffedb1;padding:4px 9px;border-radius:7px;font-weight:700;color:#543b12}
 .letter-inbox strong{background:#def8e8;color:#005f36}
+
+.menu-letter .choice-demo{margin:20px 0;border-radius:20px;border:1px solid #d1e2d8;overflow:hidden;--inset:clamp(15px,3vw,24px)}
+.choice-title,.choice-options{display:flex;align-items:center;gap:12px;padding:var(--inset) var(--inset) 0}
+.choice-title svg{background:#e0f6e9;color:#00653d;padding:11px;width:50px;height:50px;border-radius:16px;flex-shrink:0}
+.choice-demo:nth-of-type(2) .choice-title svg{background:#fff0ce;color:#814500}
+.choice-demo:nth-of-type(3) .choice-title svg{background:#ffe6da;color:#ac370d}
+.choice-title b{font-size:1.25rem}
+.choice-title span{display:block;color:#486054}
+.choice-options{flex-wrap:wrap;gap:8px}
+.choice-options button{min-height:46px;padding:8px 15px;border-radius:30px;border:1px solid #8aab98;font:inherit;color:#053f29;background:white;cursor:pointer}
+.choice-options button[aria-pressed=true]{background:#006740;color:white;border-color:#006740}
+.choice-options button:disabled{opacity:.52;cursor:default}
+.choice-result{padding:12px var(--inset) 18px;color:#00603d;font-weight:bold}
+.choice-text{padding:17px var(--inset);background:#f0f8f3;line-height:1.75}
+.choice-text b{display:block;color:#00603d}
+.menu-letter .mail-switch button{padding:4px 0}
+@media(max-width:440px){.menu-letter .mail-switch button{font-size:.92rem}.menu-letter .mail-template{padding:13px}.choice-options button{padding-inline:12px}}

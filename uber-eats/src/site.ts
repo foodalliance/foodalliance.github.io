@@ -40,9 +40,9 @@ export const articles = {
     cover:'backend/dashboard.png',width:941,height:744,published:'2026-12-15'
   },
   menuBatch:{
-    slug:'blog/menu-update',label:'整批改菜單',section:'blog',topic:'menu',category:columnTopics.menu,
-    headline:'請客服改菜單，Email 怎麼寫？',title:'Uber Eats 菜單客服信箱｜甜度、加購、加辣與整批調價範例',
-    description:'用蜂蜜檸檬、豬排套餐和炸雞排示範如何寫清楚必選、選填與加價。可複製完整範例或空白範本，另附整批調價與下架說明。',
+    slug:'blog/menu-update',label:'菜單客服協助',section:'blog',topic:'menu',category:columnTopics.menu,
+    headline:'怎麼請客服幫忙改菜單？',title:'Uber Eats 菜單客服信箱｜甜度、加購、加辣與整批調價範例',
+    description:'試選蜂蜜檸檬甜度、豬排套餐加購和炸雞排加辣，對照信件寫法。附菜單客服信箱、整批調價與下架範本，以及改完後的檢查方法。',
     cover:'dishes/pork-set.webp',width:1050,height:700,published:'2026-12-15'
   },
   bankChange:{

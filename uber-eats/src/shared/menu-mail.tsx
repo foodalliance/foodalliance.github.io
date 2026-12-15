@@ -1,4 +1,4 @@
-import {useState,type ReactNode} from 'react';
+import {useState,useEffect,type ReactNode} from 'react';
 import {Copy} from 'lucide-react';
 
 const email='tw-eats-menu@uber.com';
@@ -8,6 +8,7 @@ const sample='「蜂蜜檸檬」新增甜度選項（必選 1 項）\n正常／�
 const blank='餐點名稱：\n要修改的內容：\n選項與各項加價：\n是否必選、最多選幾項：\n適用的菜單與時段：';
 export function CopyLetter({to,title,body,children,id}:{to:string;title:string;body:string;children?:ReactNode;id?:string}){
  const [notice,setNotice]=useState('');
+ useEffect(()=>setNotice(''),[body]);
  const text='主旨：'+title+'\n\n'+body;
  async function copy(value:string,label:string){
   try{await navigator.clipboard.writeText(value);setNotice('已複製'+label)}
@@ -22,11 +23,20 @@ export function CopyLetter({to,title,body,children,id}:{to:string;title:string;b
   <pre>{text}</pre>
  </div>
 }
+const batch=`適用範圍：中山店的平日早餐，其他分店及週末菜單不變。
+希望生效日：【年／月／日】
+
+附件是新版早餐菜單，請依附件調整以下項目，未列出的品項維持原設定。
+
+1. 調價｜原味蛋餅單點從 35 元改為 40 元，蛋餅加紅茶套餐維持 55 元。
+2. 新增｜早餐套餐的飲料必選 1 項：紅茶不加價、換鮮奶茶加 20 元。
+3. 下架｜請移除玉米吐司單點及套餐中的玉米吐司選項。`;
 export function MenuMail(){
- const [example,setExample]=useState(true);
- return <CopyLetter key={String(example)} id="menu-email" to={email} title={subject} body={header+(example?sample:blank)+'\n\n謝謝！'}>
-  <p>填上平台完整店名、申請時的電話與 Email，方便客服核對身分，避免改錯分店。</p>
-  <div className="mail-switch" role="group" aria-label="菜單信件版本">{[true,false].map(v=><button key={String(v)} type="button" aria-pressed={example===v} onClick={()=>setExample(v)}>{v?'完整範例':'空白範本'}</button>)}</div>
-  <p>{example?'寄出前，請將下方三道示範餐點換成自家品項。':'每道餐點各寫一段，不適用的欄位可刪除。'}</p>
+ const [version,setVersion]=useState(0);
+ const versions=[['選項範例',sample,'把三道示範餐點換成店裡要改的品項。'],['整批調價',batch,'請換成自己的分店、日期和價格。若沒附檔，請刪掉附件那句。'],['空白範本',blank,'每道餐點各寫一段，不適用的欄位可刪除。']];
+ return <CopyLetter id="menu-email" to={email} title={subject} body={header+versions[version][1]+'\n\n謝謝！'}>
+  <p>填上平台完整店名、申請時的電話與 Email，方便客服核對身分。不同分店請分開列出。</p>
+  <div className="mail-switch" role="group" aria-label="菜單信件版本">{versions.map(([name],i)=><button key={name} type="button" aria-pressed={version===i} onClick={()=>setVersion(i)}>{name}</button>)}</div>
+  <p>{versions[version][2]}</p>
  </CopyLetter>
 }

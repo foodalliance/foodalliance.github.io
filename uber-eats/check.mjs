@@ -139,7 +139,7 @@ for(const [href,{html}] of files){
    for(const img of shots){
      for(const attr of ['alt','width','height'])assert.ok(new RegExp(attr+'="[^"]+"').test(img),attr+' missing on '+img);
    }
-   for(const term of ['價格及販售方式','無法切回','新增至商品','數量下限','全日未營業','送審','不用送出訂單','tw-eats-menu@uber.com']){
+   for(const term of ['價格及販售方式','無法切回','新增至商品','數量下限','全日未營業','送審','不用送出訂單','寄 Email 請菜單客服協助']){
      assert.ok(html.includes(term),term);
    }
  }
@@ -272,7 +272,12 @@ for(const slug of ['menu-update','bank-change','store-info','missing-payment','g
  assert.equal(graph.get(blog+'merchant-support/').has(href),slug!=='store-info');
  assert.match(files.get(href).html,/<pre>主旨：/);
 }
-for(const address of [editing,blog+'menu-update/']){
+assert.doesNotMatch(files.get(editing).html,/mail-template|複製整封信|tw-eats-menu@uber.com/);
+assert.ok(graph.get(editing).has(blog+'menu-update/'));
+{
+ const address=blog+'menu-update/';
+ for(const id of ['draft','try','verify','menu-email'])assert.ok(files.get(address).ids.includes(id));
+ assert.ok(files.get(address).html.includes('tw-eats-menu@uber.com'));
  for(const term of ['平台完整店名','申請時的電話','申請時的 Email','蜂蜜檸檬','紅茶 +10 元','豆干小菜 +10 元','海帶 +20 元','加辣 +0 元']){
   assert.ok(files.get(address).html.includes(term),term);
  }

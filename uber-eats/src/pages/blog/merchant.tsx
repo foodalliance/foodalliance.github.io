@@ -1,3 +1,5 @@
+import {useState} from 'react';
+import {GlassWater,Utensils,Flame,Paperclip} from 'lucide-react';
 import {MenuMail,CopyLetter} from '../../shared/menu-mail';
 import {Phone,MessageCircle,Mail,ChevronRight,Tablet} from 'lucide-react';
 import {ShortArticle} from '../../shared/short-article';
@@ -41,31 +43,55 @@ export function MerchantHelp(){
     <a href={url('bankChange')}>更換銀行帳戶 <ChevronRight/></a>
     <a href={url('paymentTrace')}>查詢未入帳的款項 <ChevronRight/></a></div>
    <div id="menu-email"><b>菜單修改</b><span>tw-eats-menu@uber.com</span>
-    <a href={url('menuBatch')}>調價、加購或整批換菜單 <ChevronRight/></a></div>
+    <a href={url('menuBatch')}>請客服改菜單｜教學與範本 <ChevronRight/></a></div>
   </div>
   <h2 id="device">平板設備客服</h2>
   <p>螢幕損壞或無法開機，請撥設備廠商 <a href="tel:0277249362">02-7724-9362</a>。若忘記密碼，請看<a href={url('backend','users')}>重設接單密碼</a>。</p>
   <p className="refs">本站提供新店申辦協助。訂單、帳款及個資變更請直接聯絡上方商家客服。</p>
  </div></ShortArticle>
 }
+const examples=[
+ {icon:GlassWater,dish:'蜂蜜檸檬',name:'甜度',rule:'必選 1 項',options:['正常','半糖','無糖'],prices:[0,0,0],limit:1,request:'請新增甜度選項，正常、半糖、無糖必選一項。'},
+ {icon:Utensils,dish:'豬排套餐',name:'加購',rule:'可不選，最多 2 樣',options:['紅茶','豆干小菜','海帶'],prices:[10,10,20],limit:2,request:'請新增加購選項，可不選，最多選兩樣。紅茶、豆干小菜各加 10 元，海帶加 20 元。'},
+ {icon:Flame,dish:'炸雞排',name:'辣度',rule:'可不選，最多 1 項',options:['加辣'],prices:[0],limit:1,request:'請新增「加辣」選項，不加價。客人可以不選，最多選一項。'}
+];
+function OrderExample({item}:{item:typeof examples[number]}){
+ const [chosen,setChosen]=useState<number[]>([]);
+ const required=item.name==='甜度';
+ const total=chosen.reduce((sum,i)=>sum+item.prices[i],0);
+ return <div className="choice-demo">
+  <div className="choice-title"><item.icon aria-hidden="true"/><div><b>{item.dish}</b><span>{item.name} · {item.rule}</span></div></div>
+  <div className="choice-options" role="group" aria-label={item.dish+item.name}>{item.options.map((label,i)=>{
+   const on=chosen.includes(i);
+   return <button type="button" key={label} aria-pressed={on} disabled={!required&&!on&&chosen.length===item.limit}
+    onClick={()=>setChosen(required?[i]:on?chosen.filter(k=>k!==i):[...chosen,i])}>{on?'✓ ':''}{label}{item.prices[i]?' +'+item.prices[i]+' 元':''}</button>
+  })}</div>
+  <div className="choice-result" role="status">{required?(chosen.length?'已選「'+item.options[chosen[0]]+'」，可改選其他甜度':'請先選一種甜度'):item.limit===2?'已選 '+chosen.length+'／2 樣，合計加 '+total+' 元'+(chosen.length===2?'。先取消一樣才能換選。':''):chosen.length?'加辣，價格不變':'不加辣也能點餐'}</div>
+  <div className="choice-text"><b>信裡這樣寫</b>{item.request}</div>
+ </div>
+}
 export function MenuBatch(){
- return <ShortArticle page="menuBatch" visual={<Photo id="menuBatch" alt="豬排套餐搭配檸檬茶的餐點示意"/>} lead={<><p>調整售價可以<a href={url('editing','prices')}>自己在後台改</a>。想請客服一起改甜度、加料或套餐？把「哪一道、能選幾樣、加多少錢」分開寫。</p><a className="text-link" href="#draft">直接看 Email 範例</a></>}>
- <div className="column-body help-body">
- <h2 id="draft">請客服修改菜單</h2>
- <MenuMail/>
- <h2>改完怎麼檢查？</h2>
- <p>到顧客端選對門市，試著點一次餐，不用送出訂單。</p>
- <dl><div><dt>蜂蜜檸檬｜必選 1 項</dt><dd>沒選甜度要提示選擇。從正常換成半糖時，只能保留半糖。</dd></div>
- <div><dt>豬排套餐｜可以不選，最多 2 樣</dt><dd>試選紅茶和海帶，小計應增加 30 元。再選豆干時，不能同時保留三樣。</dd></div>
- <div><dt>炸雞排｜可選加辣，免費</dt><dd>不勾也能點餐，勾了加辣，價格應維持不變。</dd></div></dl>
- <a href={url('editing','rules')}>看必選、選填和數量設定圖解 →</a>
- <h2>早餐店換菜單，這三行怎麼寫？</h2>
- <p>假設「中山店」只改平日早餐，另一家分店和週末菜單維持原樣。請在檔名加上分店與日期，第一行註明適用範圍。下列金額僅供示範。</p>
- <dl><div><dt>改價｜原味蛋餅</dt><dd>單點從 35 元改為 40 元。蛋餅加紅茶套餐仍是 55 元，套餐內不調價。</dd></div>
- <div><dt>新增｜升級鮮奶茶</dt><dd>只套用到早餐套餐。原紅茶不加價，換鮮奶茶加 20 元，兩者限選一項。</dd></div>
- <div><dt>下架｜玉米吐司</dt><dd>單點與套餐主餐選項一併移除。若今天只是玉米用完，改用<a href={url('operations','availability')}>本日售完</a>即可。</dd></div></dl>
- <p>整批異動可附清楚的菜單照片或異動表，寫明希望生效日。若是整份替換，請註明舊品項是否全部停用。</p>
- <h2>改完先試選一份套餐</h2><p>在顧客端選對門市和供應時段。用上例檢查單點 40 元、套餐 55 元，換鮮奶茶後餐點小計應為 75 元，不用送出訂單。若結果不同，截下選項和小計，回覆同一封信說明差異。</p>
+ return <ShortArticle page="menuBatch" visual={<Photo id="menuBatch" alt="豬排套餐與蜂蜜檸檬，示範可設定加購和甜度的餐點"/>} lead={<>
+  <p>想整批調價、增加套餐選項，或換一張新菜單？把要改的內容寄到 <strong>tw-eats-menu@uber.com</strong>，請菜單客服協助。</p>
+  <div className="call-tips"><a href="#draft">直接複製信件</a><a href="#try">試選餐點</a><a href="#verify">改完怎麼檢查？</a></div>
+ </>}>
+ <div className="column-body help-body menu-letter">
+  <h2 id="try">① 先試選，看看客人會怎麼點</h2>
+  <p>想讓客人一定要選甜度？還是可以自由加購？點點看下面的示意選項，再對照每道餐點的寫法。這裡不會送出訂單或修改店裡的菜單。</p>
+  {examples.map(item=><OrderExample key={item.dish} item={item}/>)}
+  <h2 id="draft">② 選一份範本，複製到信箱</h2>
+  <p>要改甜度或加料，選「選項範例」。要改價格、新增或下架餐點，選「整批調價」。也可以從空白範本開始寫。</p>
+  <MenuMail/>
+  <aside className="letter-note"><Paperclip aria-hidden="true"/><div><strong>整份菜單換新，附件怎麼說明？</strong>
+  <p>例如「附件是中山店新版午餐菜單，請依照附件更新價格。舊菜單裡沒列在新版的品項，請全部下架。晚餐菜單維持原樣。」</p>
+  <p>寄出前確認照片裡的品名和價格都清楚。若只改部分品項，寫明其他品項不變。今天臨時缺貨，可直接設為<a href={url('operations','availability')}>本日售完</a>。</p></div></aside>
+  <h2 id="verify">③ 收到完成通知，試點一次餐</h2>
+  <p>從顧客端選對門市和供應時段，試選餐點並查看小計，不用送出訂單。</p>
+  <dl><div><dt>必選和選填有沒有設反？</dt><dd>蜂蜜檸檬沒選甜度時應提示選擇。炸雞排不勾加辣也能點，勾選後價格不變。</dd></div>
+  <div><dt>加購有沒有多算？</dt><dd>豬排套餐選紅茶和海帶，小計應增加 30 元。確認不能再加選第三樣。</dd></div>
+  <div><dt>單點調價，有沒有改到套餐？</dt><dd>按整批調價範例，蛋餅單點應為 40 元，套餐仍是 55 元，換鮮奶茶後為 75 元。</dd></div></dl>
+  <p>如果結果不同，直接回覆原信，附上畫面並說明差異。例如「中山店的蛋餅單點已改好，但套餐也漲了 5 元，請協助把套餐調回 55 元，謝謝。」</p>
+  <a href={url('editing','rules')}>想自己調整？看後台選項設定圖解 →</a>
  </div></ShortArticle>
 }
 const payment='tw-eats-payment@uber.com';
