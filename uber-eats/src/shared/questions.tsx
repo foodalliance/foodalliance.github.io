@@ -40,6 +40,7 @@ function Answers({numbers}:{numbers:number[]}){
      {n===6&&<LineLink inline intent="signup">用 LINE 詢問展店</LineLink>}
      {n===7&&<a href={url('editing','hours')} className="text-link">看時段設定</a>}
      {n===8&&<a href={url('aml','watermark')} className="text-link">看文件準備和浮水印教學</a>}
+     {n===9&&<a className="text-link" href={url('applicationTime')}>查進度前，先看送件、補件與開通清單</a>}
      {n===10&&<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>}
      {n===12&&<a href={url('backend')} className="text-link">看後台教學</a>}
      {n===13&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}

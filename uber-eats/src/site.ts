@@ -12,10 +12,18 @@ export const image = (name:string) => BASE + 'assets/images/' + name;
 export const dishes = ['braised-pork-rice','bubble-tea','egg-sandwich','strawberry-croissant'];
 // Only categories with published articles are shown in the navigation.
 export const columnTopics = {
-  strategy:'外送經營策略', menu:'菜單設計', stores:'店型與案例', market:'餐飲市場觀察', news:'平台動態'
+  opening:'開店與申辦', strategy:'外送經營策略', menu:'菜單設計', stores:'店型與案例', market:'餐飲市場觀察', news:'平台動態'
 } as const;
 export const articles = {
+  applicationTime: {
+    slug:'blog/application-time', label:'申請進度', section:'blog', topic:'opening', category:columnTopics.opening,
+    title:'Uber Eats 商家申請要多久？查詢進度、補件與開通準備',
+    headline:'Uber Eats 商家申請要多久？送件後怎麼查進度？',
+    description:'從還沒送件、等待審核到收到接單平板，按店家的申請進度檢查下一步。附可直接傳給專員的 LINE 詢問範例，避免重複申請。',
+    cover:'merchants/storefront.jpg',width:800,height:1200,published:'2026-12-15'
+  },
   menuOrder: {
+    keywords:'菜單排序 排列順序 自動最佳化 消費者 顧客端',
     slug:'articles/menu-order', label:'菜單排序', category:'菜單與餐點照片', section:'guides', topic:'menu',
     title:'Uber Eats 菜單排序跟後台不一樣？3 步驟關閉自動調整',
     headline:'Uber Eats 菜單排好了，顧客看到的順序卻不同？',
@@ -38,6 +46,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
+export const updatedDates:Partial<Record<Article,string>>={};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');
@@ -52,7 +61,7 @@ export const pages = {
   join: {
     slug:'getting-started',label:'申辦流程',
     title:'加入 Uber Eats 要準備什麼？｜商家申辦流程與資料清單',
-    description:'從現有菜單到開始接單，整理營業中、籌備中及品牌展店的準備清單，讓專員協助確認適用方案與上架進度。',
+    description:'台灣餐廳、小吃攤、飲料店想加入 Uber Eats？依營業中、籌備開店或品牌展店查看準備清單。了解專員如何協助菜單建檔、借用平板與安排拍攝。',
     cover:'merchants/kitchen.webp'
   },
   aml: {
@@ -111,8 +120,8 @@ export const pages = {
   },
   blog:{
     slug:'blog',label:'商家專欄',
-    title:'餐飲商家專欄｜外送經營策略與菜單設計',
-    description:'給台灣餐飲店家的外送經營實務，從午餐尖峰的出餐安排到飲料店的甜度、冰量與加購選項，搭配可直接查閱的操作教學。',
+    title:'餐飲商家專欄｜Uber Eats 申辦、外送經營與菜單設計',
+    description:'台灣餐飲店家從申辦到接單的實務指南。查詢 Uber Eats 申請進度、安排午餐尖峰出餐，以及設計飲料甜度、冰量與加購選項。',
     cover:'merchants/kitchen.webp'
   },
   ...articles,
@@ -121,7 +130,7 @@ export const pages = {
   privacy: {
     slug:'privacy-policy',label:'隱私權政策',
     title:'隱私權政策（Privacy Policy）｜'+OPERATOR+'・Uber Eats 商家申辦協助',
-    description:'隱私權政策（Privacy Policy） | 加入UberEats商家',
+    description:'了解餐聯設備顧問企業社如何處理商家諮詢資料、網站瀏覽紀錄與 Cookie，以及使用文件工具、外部連結時的注意事項。',
     cover:'merchants/storefront.jpg'
   }
 } as const;

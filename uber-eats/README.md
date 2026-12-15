@@ -18,6 +18,7 @@
 | 常見問題 | [/faq/](https://foodalliance.github.io/uber-eats/faq/) | [src/pages/faq](./src/pages/faq/index.tsx) |
 | 商家操作指南 | [/guides/](https://foodalliance.github.io/uber-eats/guides/) | [src/pages/guides](./src/pages/guides/index.tsx) |
 | 餐飲商家專欄 | [/blog/](https://foodalliance.github.io/uber-eats/blog/) | [src/pages/blog](./src/pages/blog/index.tsx) |
+| 申辦進度 | [申請要多久](https://foodalliance.github.io/uber-eats/blog/application-time/) | [申請進度](./src/pages/blog/application-time.tsx) |
 | 午餐尖峰與飲料選項 | [尖峰接單](https://foodalliance.github.io/uber-eats/blog/lunch-rush/)、[選項設計](https://foodalliance.github.io/uber-eats/blog/drink-options/) | [專欄正文](./src/pages/blog/columns.tsx) |
 | 操作問題排解・菜單排序 | [/articles/menu-order/](https://foodalliance.github.io/uber-eats/articles/menu-order/) | [src/pages/articles/menu-order](./src/pages/articles/menu-order/index.tsx) |
 | 隱私權政策 | [/privacy-policy/](https://foodalliance.github.io/uber-eats/privacy-policy/) | [src/pages/privacy-policy](./src/pages/privacy-policy/index.tsx) |
@@ -32,7 +33,9 @@
 
 1. 在 src/site.ts 的 articles 登記網址、標題、摘要、主分類、日期、封面圖及尺寸。操作題用 section 取值 guides 與 articles/<slug>/，專欄使用 blog 與 blog/<slug>/。專欄 topic 選 columnTopics 中的主題，首次發文才會顯示該分類。
 2. 使用 src/shared/short-article.tsx 套版並加入 src/app.tsx 的 screens。共用照片沿用現有路徑，專用圖片集中到 assets/images/articles/<slug>/。不可加入可識別商家的原始畫面。
-3. 從相關教學連入文章，內文連回詳細操作。操作題會列在指南及常見問題（最新四篇），經營專欄依主題列出。網站地圖與 Article、BreadcrumbList 自動更新。新操作教學可另外維護 src/pages/guides 的搜尋關鍵字。
+3. 從相關教學連入文章，內文連回詳細操作。操作題會列在指南及常見問題（最新四篇），經營專欄依主題列出。網站地圖與 Article、BreadcrumbList 自動更新。新操作教學可在 articles 裡設定 keywords，未指定時使用摘要。
+4. 文章刊出日期使用 published，實質修訂才在 updatedDates 登記新日期。頁面署名、日期、分享摘要、結構化資料及網站地圖由建置程序產生。預約發布由正式站另行設定。
+5. 在 src/shared/navigation.tsx 的 followUp 指定適合的延伸閱讀。執行 npm run check 後確認手機導覽、分類、內文連結與聯絡管道。
 
 菜單排序的拖曳及儲存步驟參考 [Uber 商家說明](https://help.uber.com/zh-TW/merchants-and-restaurants/article/faq%C2%A0--modifier-votre-menu?nodeId=70064d3b-95a8-4c57-8b2f-45e8f5f3a768)。自動調整選項依台灣商家提供的電腦版畫面核對。三張圖均使用重新繪製的介面、虛構店名、範例品項與生成餐點照，沒有嵌入原始店家畫面。
 

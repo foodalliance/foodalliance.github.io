@@ -88,3 +88,6 @@
  .short-tools .copy-lesson button{background:none;padding:0;min-width:36px}
  .short-tools .copy-lesson button span{display:none}
 }
+.article-credit{display:flex;flex-wrap:wrap;gap:4px 16px;margin:-6px 0 18px;font-size:.9rem;color:#526259}
+.article-credit a{text-decoration:underline;text-underline-offset:3px}
+.short-meta{flex-wrap:wrap}

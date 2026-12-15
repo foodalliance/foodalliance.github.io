@@ -31,26 +31,43 @@ const stylesheet=async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerpri
 const styles=(await Promise.all(cssFiles.map(stylesheet))).join('\n');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const siteMap=[];
-function articleMeta(post,href){
- const cover=ORIGIN+image(post.cover);
- const publisher={'@type':'Organization',name:OPERATOR,url:ORIGIN+url('home')};
- const list=[[pages.home.label,ORIGIN+url('home')],[pages[post.section].label,ORIGIN+url(post.section)],[post.label,href]];
- const schema={'@context':'https://schema.org','@graph':[
-   {'@type':'Article',headline:post.headline,description:post.description,articleSection:post.category,
-    datePublished:post.published,mainEntityOfPage:href,inLanguage:'zh-Hant-TW',image:[cover],author:publisher,publisher},
-   {'@type':'BreadcrumbList',itemListElement:list.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
- ]};
+const home=ORIGIN+url('home');
+const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,url:ORIGIN+url('about')};
+const site={'@type':'WebSite','@id':home+'#website',name:'Uber Eats 商家申辦指南',url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
+function metadata(key,href,post){
+ const data=pages[key],cover=ORIGIN+image(data.cover);
+ const section=post?.section ?? (key==='aml'?'join':['frontdesk','operations','backend','editing'].includes(key)?'guides':null);
+ const path=['home',...(section?[section]:[]),key];
+ const updated=mod.exports.updatedDates[key];
+ const type=post?'Article':key==='about'?'AboutPage':['guides','blog'].includes(key)?'CollectionPage':'WebPage';
+ const primary={'@type':type,'@id':href+'#'+(post?'article':'page'),name:data.title,url:href,
+   description:data.description,inLanguage:'zh-Hant-TW',isPartOf:{'@id':site['@id']},publisher,image:[cover],
+   ...(post?{headline:post.headline,articleSection:post.category,datePublished:post.published,
+     ...(updated?{dateModified:updated}:{}),mainEntityOfPage:href,author:publisher}:{})};
+ const graph=[primary];
+ if(key!=='home'){
+   const crumbs={'@type':'BreadcrumbList','@id':href+'#breadcrumbs',itemListElement:path.map((k,i)=>({
+     '@type':'ListItem',position:i+1,name:pages[k].label,item:ORIGIN+url(k)}))};
+   graph.push(crumbs);
+   if(!post)primary.breadcrumb={'@id':crumbs['@id']};
+ }
+ graph.push(site);
  return [
-   '<meta property="og:type" content="article">',
-   '<meta property="article:published_time" content="'+post.published+'">',
-   '<meta property="article:section" content="'+escape(post.category)+'">',
-   '<meta property="og:image:width" content="'+post.width+'">',
-   '<meta property="og:image:height" content="'+post.height+'">',
-   '<meta property="og:image:alt" content="'+escape(post.headline)+'">',
+   '<meta property="og:site_name" content="'+site.name+'">',
    '<meta name="robots" content="max-image-preview:large">',
-   '<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script>'
+   '<meta property="og:type" content="'+(post?'article':'website')+'">',
+   ...(post?[
+    '<meta property="article:published_time" content="'+post.published+'">',
+    ...(updated?['<meta property="article:modified_time" content="'+updated+'">']:[]),
+    '<meta property="article:section" content="'+escape(post.category)+'">',
+    '<meta property="og:image:width" content="'+post.width+'">',
+    '<meta property="og:image:height" content="'+post.height+'">'
+   ]:[]),
+   '<meta property="og:image:alt" content="'+escape(post?.headline??data.label)+'">',
+   '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>'
  ];
 }
+if(new Set(pageKeys.map(k=>pages[k].slug)).size!==pageKeys.length)throw Error('Duplicate route');
 for(const page of pageKeys){
  const data=pages[page], href=ORIGIN+url(page), post=articles[page];
  const markup=render(page);
@@ -73,7 +90,7 @@ for(const page of pageKeys){
    '<meta property="og:description" content="'+description+'">',
    '<meta property="og:url" content="'+href+'">',
    '<meta property="og:image" content="'+ORIGIN+image(data.cover)+'">',
-   ...(post?articleMeta(post,href):['<meta property="og:type" content="website">']),
+   ...metadata(page,href,post),
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
    await stylesheet('assets/css/navigation.css'),
@@ -88,7 +105,8 @@ for(const page of pageKeys){
  await mkdir(dir,{recursive:true});
  const html=head+'\n<div id="root" data-page="'+page+'">'+markup.slice(preloads.length)+'</div>\n</body>\n</html>\n';
  await writeFile(join(dir,'index.html'),html);
- siteMap.push('  <url><loc>'+href+'</loc></url>');
+ const last=mod.exports.updatedDates[page]??post?.published;
+ siteMap.push('  <url><loc>'+href+'</loc>'+(last?'<lastmod>'+last+'</lastmod>':'')+'</url>');
  console.log('Built '+url(page));
 }
 const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...siteMap,'</urlset>',''];

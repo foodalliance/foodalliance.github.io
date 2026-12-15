@@ -79,6 +79,7 @@ export function SiteHeader({page}:{page:Page}){
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
+ applicationTime:[['join','申辦前準備清單','prepare'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
  join:[['aml','依店家型態準備文件','checklist'],['photos','挑選拍攝餐點'],['faq','查詢送件進度','progress']],
  aml:[['join','申辦準備清單','prepare'],['backend','上線前檢查','setup'],['faq','補件與進度','progress']],
  photos:[['join','準備店家資料'],['editing','自己換餐點照片','photos'],['menu','調整餐點與售價']],
@@ -93,7 +94,9 @@ const followUp:Partial<Record<Page,Entry[]>>={
  teaOptions:[['editing','設定甜度與加料','modifiers'],['editing','檢查必選規則','rules'],['blog','所有專欄']]
 };
 export function Related({page}:{page:Page}){
- const links=followUp[page];
+ const links=followUp[page] ?? (page in articles ? [
+  ['join','準備申辦資料'],['guides','商家操作指南'],['faq','常見問題']
+ ] as Entry[] : undefined);
  if(!links)return null;
  return <div className="wrap related" role="navigation" aria-label="相關主題">
   <h2>接著了解</h2>

@@ -77,3 +77,5 @@
  .guide-search{padding:3px 4px 3px 15px}
  .directory-intro p{font-size:1rem}
 }
+.column-body > .btn{margin-top:18px}
+.column-body dd a{color:#006838;text-decoration:underline;text-underline-offset:3px}

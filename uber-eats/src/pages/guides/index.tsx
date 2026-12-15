@@ -29,7 +29,7 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['設定甜度、冰量與加料選項','editing','modifiers','飲料 加購 套餐 必選 選填']
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[
-   ...guidePosts.map((k):Task=>[articles[k].headline,k,'','菜單排序 排列順序 自動最佳化 消費者 顧客端']),
+   ...guidePosts.map((k):Task=>[articles[k].headline,k,'',('keywords' in articles[k] ? String(articles[k].keywords) : articles[k].description)]),
    ['營業中，客人卻沒有餐點可點？','editing','help','無法訂購 沒有菜單 不能下單 時間'],
    ['有新訂單，平板卻沒響？','operations','help','音量 音效 靜音 通知 訂單提示音 出單機 列印'],
    ['文件已提交，還需要補件嗎？','aml','review','驗證 送件 進度']

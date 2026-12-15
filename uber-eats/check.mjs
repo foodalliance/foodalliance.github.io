@@ -192,3 +192,34 @@ for(const name of ['overview','dish','price','hours','custom'])assert.ok((await 
 const script=await readFile('assets/js/site.js','utf8');
 assert.doesNotMatch(script,/\/api\/inquiries|\/api\/count|@uber581|tw-delivery\.com|\.chatgpt\.site/);
 console.log('Verified '+files.size+' pages, '+anchorCount+' internal links and '+assetCount+' asset references.');
+
+const descriptions=new Set();
+assert.equal(files.size,urls.length,'Duplicate sitemap URL');
+for(const [href,{html}] of files){
+ const blocks=[...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)];
+ assert.equal(blocks.length,1,href);
+ const nodes=JSON.parse(blocks[0][1])['@graph'];
+ const primary=nodes[0];
+ assert.equal(primary.url,href);
+ assert.equal(primary.publisher.name,'餐聯設備顧問企業社');
+ assert.equal(nodes.find(n=>n['@type']==='WebSite').url,base);
+ assert.ok(primary.description && !descriptions.has(primary.description),href);
+ descriptions.add(primary.description);
+ assert.ok((await stat(new URL(primary.image[0]).href.slice(base.length))).size);
+ if(href!==base){
+  const trail=nodes.find(n=>n['@type']==='BreadcrumbList').itemListElement;
+  assert.equal(trail[0].item,base);assert.equal(trail.at(-1).item,href);
+  trail.forEach((x,i)=>assert.ok(x.position===i+1 && x.name && files.has(x.item),href));
+ }
+ if(primary.datePublished){
+  assert.ok(html.includes(primary.author.name+'</a>'),href);
+  const last=primary.dateModified??primary.datePublished;
+  for(const d of [last,primary.datePublished]){
+   assert.match(d,/^\d{4}-\d{2}-\d{2}$/);
+   assert.equal(new Date(d).toISOString().slice(0,10),d);
+  }
+  assert.ok(last>=primary.datePublished && html.includes('dateTime="'+last+'"'));
+  assert.ok(xml.includes('<loc>'+href+'</loc><lastmod>'+last+'</lastmod>'));
+ }
+}
+console.log('Checked JSON-LD, share images, dates, breadcrumbs and unique descriptions.');
