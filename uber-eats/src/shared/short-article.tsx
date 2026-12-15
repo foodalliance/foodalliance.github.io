@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {articles, OPERATOR, updatedDates, pages, url, type Article} from '../site';
+import {articles, updatedDates, pages, url, type Article} from '../site';
 import {CopyLesson} from './copy-lesson';
 
 export function ShortArticle({page,lead,visual,children}:{
@@ -7,6 +7,7 @@ export function ShortArticle({page,lead,visual,children}:{
 }){
  const post=articles[page];
  const updated=updatedDates[page];
+ const date=updated??post.published;
  return <article className="wrap short-article">
   <div className="short-tools">
    <div className="crumb" role="navigation" aria-label="導覽路徑">
@@ -18,9 +19,8 @@ export function ShortArticle({page,lead,visual,children}:{
   </div>
   <div className="short-intro">
    <div>
-    <div className="short-meta">{post.category}<time dateTime={post.published}>{post.published.replaceAll('-','.')}</time></div>
+    <div className="short-meta">{post.category}<time dateTime={date}>{updated?'更新':'發布'}於 {date.replaceAll('-','.')}</time></div>
     <h1>{post.headline}</h1>
-    <div className="article-credit"><a href={url('about')}>{OPERATOR}</a>{updated&&<time dateTime={updated}>更新於 {updated.replaceAll('-','.')}</time>}</div>
     {lead}
    </div>
    {visual}

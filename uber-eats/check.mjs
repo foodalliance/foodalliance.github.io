@@ -170,7 +170,7 @@ for(const [href,{html}] of files){
    const [post,crumbs]=JSON.parse(json)['@graph'];
    assert.equal(post['@type'],'Article');
    assert.equal(post.mainEntityOfPage,href);
-   assert.ok(html.includes('<h1>'+post.headline+'</h1>')&&html.includes('dateTime="'+post.datePublished+'"'));
+   assert.ok(html.includes('<h1>'+post.headline+'</h1>')&&html.includes('dateTime="'+(post.dateModified??post.datePublished)+'"'));
    assert.equal(crumbs['@type'],'BreadcrumbList');
    assert.deepEqual(crumbs.itemListElement.map(x=>x.item),[base,href.startsWith(blog)?blog:hub,href]);
    assert.ok(html.includes('property="og:image" content="'+post.image[0]+'"'));
@@ -212,7 +212,11 @@ for(const [href,{html}] of files){
   trail.forEach((x,i)=>assert.ok(x.position===i+1 && x.name && files.has(x.item),href));
  }
  if(primary.datePublished){
-  assert.ok(html.includes(primary.author.name+'</a>'),href);
+  assert.equal(primary.author.name,primary.publisher.name);
+  assert.equal(primary.author.url,base+'about/');
+  const article=html.split('<article class="wrap short-article">')[1].split('</article>')[0];
+  assert.ok(!article.includes(primary.author.name),href);
+  assert.equal((article.match(/<time /g)||[]).length,1,href);
   const last=primary.dateModified??primary.datePublished;
   for(const d of [last,primary.datePublished]){
    assert.match(d,/^\d{4}-\d{2}-\d{2}$/);

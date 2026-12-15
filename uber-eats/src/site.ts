@@ -55,13 +55,13 @@ export const pages = {
   home: {
     slug:'', label:'申辦首頁',
     title:'加入 Uber Eats 商家｜專員協助上架、免費借用平板與餐點拍攝',
-    description:'台灣餐飲商家申辦 Uber Eats，傳現有菜單給專員就能開始。了解免費借用平板、拍攝 5 張餐點照和 1 張封面照、菜單管理與上線流程。',
+    description:'台灣餐飲商家申辦 Uber Eats，先傳店名和地區給專員，菜單還沒定案也能詢問。了解免費借用平板、拍攝 5 張餐點照和 1 張封面照、菜單管理與上線流程。',
     cover:'hero/owner.webp'
   },
   join: {
     slug:'getting-started',label:'申辦流程',
-    title:'加入 Uber Eats 要準備什麼？｜商家申辦流程與資料清單',
-    description:'台灣餐廳、小吃攤、飲料店想加入 Uber Eats？依營業中、籌備開店或品牌展店查看準備清單。了解專員如何協助菜單建檔、借用平板與安排拍攝。',
+    title:'加入 Uber Eats 要準備什麼？｜商家申辦流程、合作費用與資料清單',
+    description:'台灣餐廳、小吃攤、飲料店想加入 Uber Eats？依營業中、籌備開店或品牌展店查看準備清單。簽約前確認外送與自取服務費、月費及優惠期限，再由專員協助建檔和安排拍攝。',
     cover:'merchants/kitchen.webp'
   },
   aml: {

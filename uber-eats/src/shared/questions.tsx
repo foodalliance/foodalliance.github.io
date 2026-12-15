@@ -32,7 +32,7 @@ function Answers({numbers}:{numbers:number[]}){
    const [question,answer]=faq[n-1];
    return <details name="faq" key={n} id={'question-'+n}><summary>{question}<Plus size={23}/></summary>
     <p>{answer}
-     {n===1&&<LineLink inline>用 LINE 詢問合作方案</LineLink>}
+     {n===1&&<><a href={url('join','fees')} className="text-link">看簽約前要確認的費用</a><LineLink inline>用 LINE 詢問合作方案</LineLink></>}
      {n===2&&<a href={url('menu')} className="text-link">查看後台畫面</a>}
      {n===3&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}
      {n===4&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}
