@@ -15,7 +15,7 @@ export function MerchantHelp(){
   <div className="call-tips"><a href="#pin">找不到 PIN 碼？</a><a href="#mobile">手機打不通？</a></div>
  </>} visual={<div role="navigation" className="help-options" aria-label="商家客服管道">
    <a href="#chat"><MessageCircle/><span>24 小時線上客服<small>用接單平板或商家後台對談</small></span><ChevronRight/></a>
-   <a href="#email"><Mail/><span>寄 Email 給客服<small>改聯絡資料、換銀行、整批改菜單</small></span><ChevronRight/></a>
+   <a href="#email"><Mail/><span>寄 Email 給客服<small>一般問題、帳務與菜單修改</small></span><ChevronRight/></a>
    <a href="#device"><Tablet/><span>平板故障<small>設備廠商電話與登入排解</small></span><ChevronRight/></a>
  </div>}>
  <div className="column-body help-body">
@@ -34,8 +34,8 @@ export function MerchantHelp(){
   <div><dt>用商家管理後台</dt><dd><a href={url('backend','sign-in')}>查看後台登入教學</a>，選對門市，點右下角的訊息圖示，輸入問題。</dd></div></dl>
   <h2 id="email">依問題選擇客服信箱</h2>
   <div className="support-index">
-   <div><b>商家營運</b><span>tw-eats@uber.com</span>
-    <a href={url('storeInfo')}>改電話、信箱、地址或負責人 <ChevronRight/></a></div>
+   <div><b>一般客服信箱</b><span>tw-eats@uber.com</span>
+    <p>一般營運問題，或不確定該找哪個窗口，都可以寄到這個信箱。</p></div>
    <div><b>帳務與收款</b><span>tw-eats-payment@uber.com</span>
     <a href={url('bankChange')}>更換銀行帳戶 <ChevronRight/></a>
     <a href={url('paymentTrace')}>查詢未入帳的款項 <ChevronRight/></a></div>

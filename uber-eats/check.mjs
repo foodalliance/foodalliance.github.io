@@ -260,6 +260,8 @@ for (const [path,count] of [[base,5],[faq,35]]) {
 }
 const helpArticle=files.get(blog+'merchant-support/').html;
 assert.doesNotMatch(helpArticle,/mail-template|複製整封信/);
+assert.match(helpArticle,/一般客服信箱<\/b><span>tw-eats@uber.com/);
+assert.doesNotMatch(helpArticle.split('<article')[1].split('</article>')[0],/地址|負責人/);
 assert.ok(graph.get(blog+'merchant-support/').has(support));
 assert.ok(graph.get(faq).has(blog+'merchant-support/'));
 assert.ok(files.get(faq).html.includes('backend/#sign-in'));
@@ -267,7 +269,7 @@ assert.ok(files.get(back).html.includes('href="https://restaurant.uber.com"'));
 for(const anchor of ['featured','latest','service','stores'])assert.ok(files.get(blog).ids.includes(anchor));
 for(const slug of ['menu-update','bank-change','store-info','missing-payment']){
  const href=blog+slug+'/';
- assert.ok(graph.get(blog+'merchant-support/').has(href));
+ assert.equal(graph.get(blog+'merchant-support/').has(href),slug!=='store-info');
  assert.match(files.get(href).html,/<pre>主旨：/);
 }
 for(const address of [editing,blog+'menu-update/']){
