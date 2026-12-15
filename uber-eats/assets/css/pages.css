@@ -80,3 +80,22 @@
 }
 @media(max-width:374px){.learn-actions{gap:12px}.learn-actions .btn{padding-inline:14px}.ideas-list h3{font-size:1.05rem}}
 @media print{.site-header,.sticky-contact,.btn{display:none}}
+
+.hero-paths{display:flex;align-items:center;flex-wrap:wrap;margin-top:10px}
+.hero-paths a{display:inline-flex;align-items:center;min-height:44px;color:#075839;font-size:clamp(.84rem,3.8vw,1rem);font-weight:650}
+.hero-paths a+a:before{content:"";height:14px;width:1px;background:#acbfb2;margin:0 clamp(8px,2.7vw,16px)}
+.hero-paths a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero-paths+.trust{margin-top:6px}
+.fee-guide{display:grid;grid-template-columns:4fr 5fr;gap:7%;align-items:start;padding-block:clamp(36px,6vw,84px);scroll-margin-top:0;border-bottom:1px solid #dae6dd}
+.fee-guide h2{font-size:clamp(1.65rem,3vw,2.65rem);line-height:1.28;text-wrap:balance}
+.fee-guide p,.fee-guide dd{line-height:1.8;color:#385043}
+.fee-lead p{margin:18px 0 24px}
+.fee-guide dl{margin:0}
+.fee-guide dl div+div{margin-top:18px;padding-top:18px;border-top:1px solid #cfddd4}
+.fee-guide dt,.fee-guide summary{font-weight:700;color:#075839;font-size:1.12rem}
+.fee-guide dd{margin:6px 0 0}
+.fee-guide details{background:#eef7ef;border-radius:14px;padding:16px 20px;margin-top:22px}
+.fee-guide summary{cursor:pointer}
+.fee-guide details p{margin:12px 0}
+@media(max-width:850px){.fee-guide{grid-template-columns:1fr;gap:28px}.fee-lead p{margin:12px 0 18px}}
+@media(max-width:760px){.hero-paths{justify-content:center}.hero-paths+.trust{margin-top:2px}}

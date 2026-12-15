@@ -1,6 +1,6 @@
 import {Phone,Store, ClipboardList, Camera, Check, ZoomIn,ArrowRight,Tablet} from 'lucide-react';
 import {FeatureArt} from '../../shared/art';
-import {LineLink} from '../../shared/contact';
+import {LineLink,event} from '../../shared/contact';
 import {PricePreview} from '../../shared/menu-guide';
 import {ShopFeedback} from '../../shared/restaurant-guide';
 import {Questions} from '../../shared/questions';
@@ -14,7 +14,7 @@ const features=[
  ['免費拍攝','5 張餐點＋1 張封面']
 ];
 const steps=[
- {headline:'傳店名、地區和菜單',copy:'拍下店裡的菜單，用 LINE 傳給專員，就能先了解合作方案和費用。菜單還沒定案也可以先問。'},
+ {headline:'先說店名和營業地區',copy:'有現成菜單就拍照傳給專員。還在籌備的店家，提供預計開幕日和餐點類型，就能先問合作方案。'},
  {headline:'專員幫你建檔、安排拍攝',copy:'確認方案後，依指引提供資料、簽約和驗證身分。專員會幫你整理菜單、設定價格、預約拍攝。'},
  {headline:'核對菜單，準備接單',copy:'審核通過後，專員陪你核對餐點、價格和營業時間，帶你熟悉接單平板的操作。'}
 ];
@@ -42,10 +42,15 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
            <h1>加入 <span className="hero-name">Uber <em>Eats</em></span><br/>專員幫你<span className="underline">上架<svg viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true">
              <path fill="currentColor" d="M2 16Q75 0 138 3C176 3 208 6 228 10Q232 12 227 14C167 7 87 9 8 21Q1 22 2 16Z"/>
             </svg></span></h1>
-           <p className="hero-desc">傳張菜單就能開始，接單平板免費借用。<br/>免費拍攝 <b>5 張餐點照＋1 張封面照</b>。</p>
+           <p className="hero-desc">先傳店名和地區，菜單還沒定也能問。<br/>免費借平板、拍攝 <b>5 道餐點＋1 張封面</b>。</p>
            <div ref={actionBar} className="actions hero-actions">
-            <LineLink intent="signup">用 LINE 開始申辦</LineLink>
-            <a href="tel:0921151220" className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
+            <LineLink intent="signup">加 LINE 找專員申辦</LineLink>
+            <a href="tel:0921151220" onClick={()=>event("click_phone")} className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
+           </div>
+           <div role="navigation" className="hero-paths" aria-label="申辦常用連結">
+             <a href={url('join','fees')}>合作費用</a>
+             <a href={url('join','prepare')}>準備清單</a>
+             <a href={url('applicationTime','stages')}>查申請進度</a>
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>
             <span className="bites" aria-hidden="true">{[0,2,1,3].map(i=><img key={i} src={image('dishes/thumbs/'+dishes[i]+'.webp')} alt="" width="42" height="42"/>)}</span>
