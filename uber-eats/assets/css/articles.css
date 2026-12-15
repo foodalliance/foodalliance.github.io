@@ -140,3 +140,24 @@
  .combo-tree>div>div{padding:12px 16px}
  .combo-tree span{margin-top:7px}
 }
+
+/* Static customer-side examples beside merchant settings */
+.combo-guide .combo-legend{padding:15px 18px;background:#f0f7f3;border-radius:12px;margin-bottom:24px;font-size:1rem}
+.combo-guide .combo-legend a{display:inline-block;margin-left:.25em}
+.combo-guide .combo-label{display:flex;align-items:center;justify-content:space-between;font-size:1rem;color:#005638;font-weight:700;margin:22px 0 10px}
+.combo-label small{font-weight:400;color:#53685d;font-size:.84rem}
+.combo-guide .combo-customer{width:100%;max-width:392px;margin-inline:auto;scroll-margin-top:25px}
+.combo-customer .combo-label{margin-top:0}
+.combo-shot{overflow:hidden;border-radius:18px;background:white;border:1px solid #d3e2da;box-shadow:0 6px 24px #1638230c}
+.combo-shot>div{position:relative;overflow:hidden}
+.combo-shot img{position:absolute;top:0;left:0}
+.combo-shot span{position:absolute;border:2px solid #00834b;border-radius:8px;pointer-events:none}
+.combo-total{aspect-ratio:392 / 82}
+.combo-total img{top:auto;bottom:0}
+.combo-total span{inset:12% 2.6%;border-radius:11px}
+.combo-verify{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-block:25px}
+@media(max-width:760px){
+ .combo-verify{grid-template-columns:1fr;gap:6px}
+ .combo-guide .combo-verify ul{margin-top:0}
+ .combo-guide .combo-customer{max-width:420px}
+}
