@@ -128,6 +128,11 @@ for(const [href,{html}] of files){
  if(href===base+'faq/')assert.ok(html.includes('aml-documents/#watermark'));
  if(href===editing){
    const ids=files.get(editing).ids;
+   const lessonText=id=>html.split('<section class="lesson" id="'+id+'"')[1].split('</section>')[0];
+   assert.doesNotMatch(lessonText('categories'),/餐點|item-category/);
+   assert.match(lessonText('categories'),/categories\.png/);
+   assert.match(lessonText('items'),/item-category\.webp/);
+   for(const label of ['自訂項目（群組）','自訂項目（選項）','正常冰、少冰、微冰、去冰'])assert.ok(lessonText('start').includes(label));
    for(const id of ['start','hours','categories','items','prices','photos','modifiers','rules','stock','check','help']){
      assert.ok(ids.includes(id)&&html.includes('href="#'+id+'"'),'Missing guide topic '+id);
    }

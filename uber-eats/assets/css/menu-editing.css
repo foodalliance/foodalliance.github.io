@@ -18,12 +18,6 @@
 .menu-editor .tutorial-image .tutorial-enlarge{gap:7px}
 .menu-editor .image-enlarge.tutorial-full.zoomed{width:max(145%,1040px)}
 .menu-editor .image-enlarge.zoomed:has(img:is([src$="/price-field.png"],[src$="/categories.png"],[src$="/rules.png"],[src$="/attach.png"])){width:max(146%,1650px)}
-.menu-levels{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#ecf7ee;border-radius:15px;overflow:hidden}
-.menu-levels a{display:flex;height:100%;flex-direction:column;gap:4px;padding:20px 14px;text-decoration:none;position:relative}
-.menu-levels a:hover,.menu-levels a:focus-visible{background:#d9efde;outline-offset:-4px}
-.menu-levels span{display:flex;align-items:center;gap:6px;font-size:.94rem;color:#086231;font-weight:650}
-.menu-levels li+li a:before{content:"";position:absolute;top:16%;bottom:16%;left:0;border-left:1px solid #c9e2cf}
-.menu-levels strong{font-size:1.13rem}
 .menu-levels small,.rules-sheet small{font-size:.91rem;color:#4a5c52;line-height:1.55;display:block;font-weight:400}
 .price-example{padding:23px clamp(20px,2.1vw,31px);margin:0;background:#103b2a;color:white;border-radius:17px;font-variant-numeric:tabular-nums}
 .price-example figcaption{display:flex;gap:9px;align-items:center;color:#c3f6d2;font-weight:650;font-size:1.04rem}
@@ -74,8 +68,6 @@
 }
 @media(min-width:761px) and (max-width:1050px){
  .menu-editor .lesson-split{grid-template-columns:1.16fr minmax(0,1fr)}
- .menu-levels a{padding:14px 9px}
- .menu-levels small{font-size:.84rem}
  .price-example{padding:18px 16px}
  .price-example small{display:block;margin:2px 0 0}
  .price-example figcaption{font-size:.98rem}
@@ -87,12 +79,6 @@
  .menu-editor .operation-jumps{margin-top:17px}
  .menu-editor .operation-jumps a{min-height:48px}
  .menu-editor .lesson-split+.lesson-split{margin-top:28px}
- .menu-levels{grid-template-columns:1fr 1fr}
- .menu-levels a{padding:13px}
- .menu-levels li:nth-child(odd) a:before{display:none}
- .menu-levels li:nth-child(n+3){border-top:1px solid #c9e2cf}
- .menu-levels small{font-size:.86rem}
- .menu-levels strong{font-size:1.05rem}
  .price-example{padding:19px 21px}
  .photo-guide{padding:15px 16px}
  .photo-guide dl>div{gap:13px}
@@ -107,7 +93,6 @@
  .menu-request button{font-size:.9rem}
 }
 @media(max-width:375px){
- .menu-levels a{padding:11px 7px}
  .price-example small{display:block;margin:2px 0 0}
  .price-example{padding:16px}
  .price-example figcaption{font-size:.95rem}
@@ -120,4 +105,27 @@
  .price-example,.rules-sheet,.editor-review,.menu-levels,.menu-request{break-inside:avoid}
  .price-example{print-color-adjust:exact}
  .menu-editor details::details-content{content-visibility:visible}
+}
+
+.menu-editor :is(#levels,#options){scroll-margin-top:154px}
+.menu-editor .menu-levels{display:grid;list-style:none;padding:0;gap:4px;margin:18px 0}
+.menu-levels li{position:relative}
+.menu-levels li+li:before{content:"";position:absolute;left:25px;top:-12px;width:2px;height:22px;background:#98cab3}
+.menu-levels a{display:grid;position:relative;grid-template-columns:190px 1fr;align-items:center;text-decoration:none;background:#eff8f2;border-radius:14px;padding:13px 26px 13px 48px;gap:2px 10px}
+.menu-levels li:nth-child(n+4) a{background:#edf6fa}
+.menu-levels a:is(:focus-visible,:hover){background:#dcf1e4}
+.menu-levels span{display:flex;align-items:center;gap:5px;color:#086137;font-weight:700;grid-row:span 2}
+.menu-levels span i{background:#00673a;color:white;position:absolute;left:12px;border-radius:50%;font:700 15px/28px sans-serif;width:28px;text-align:center}
+.menu-levels li:nth-child(n+4) i{background:#175978}
+.menu-levels li:nth-child(n+4) span{color:#175978}
+.menu-levels a:after{content:"";position:absolute;right:15px;top:46%;height:7px;width:7px;transform:rotate(45deg);border:solid #497762;border-width:2px 2px 0 0}
+.sale-examples{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.sale-examples>div{background:#eff8f2;border-radius:16px;padding:18px}
+.sale-examples>div+div{background:#edf6fa}
+.sale-examples p{margin:6px 0 0}
+@media(max-width:980px){
+ .menu-levels a,.sale-examples{grid-template-columns:1fr}
+ .menu-levels span{grid-row:auto;font-size:.94rem}
+ .menu-levels span i{top:12px}
+ .menu-levels strong{font-size:1.06rem}
 }

@@ -25,17 +25,18 @@ function Tip({title,children,warning=false}:{title:string;children:ReactNode;war
 }
 
 const menuLevels=[
- {name:'菜單',sample:'全日菜單',hint:'哪天、幾點能點',icon:CalendarClock,id:'hours'},
- {name:'類別',sample:'鮮奶茶',hint:'在哪一區找得到',icon:Layers,id:'categories'},
- {name:'餐點',sample:'紅茶拿鐵',hint:'品名、售價與照片',icon:Utensils,id:'items'},
- {name:'自訂項目',sample:'甜度、加料',hint:'客人可以怎麼搭配',icon:SlidersHorizontal,id:'modifiers'}
+ {name:'菜單',sample:'全日菜單',hint:'設定供應日和時段',icon:CalendarClock,id:'hours'},
+ {name:'類別',sample:'鮮奶茶',hint:'決定這一區在哪份菜單顯示',icon:Layers,id:'categories'},
+ {name:'餐點',sample:'紅茶拿鐵',hint:'放進鮮奶茶類別，讓客人找到這杯飲料',icon:Utensils,id:'items'},
+ {name:'自訂項目（群組）',sample:'冰塊選項',hint:'套用到紅茶拿鐵，讓客人選冰量',icon:SlidersHorizontal,id:'modifiers'},
+ {name:'自訂項目（選項）',sample:'正常冰、少冰、微冰、去冰',hint:'客人實際可以選的答案',icon:ListChecks,id:'options'}
 ];
 
 function MenuLevels(){
  return <ol className="menu-levels" aria-label="從一份菜單找到一杯飲料">
-  {menuLevels.map(level=><li key={level.id}>
+  {menuLevels.map((level,i)=><li key={level.id}>
    <a href={'#'+level.id}>
-    <span><level.icon size={18} aria-hidden="true"/>{level.name}</span>
+    <span><i aria-hidden="true">{i+1}</i><level.icon size={18} aria-hidden="true"/>{level.name}</span>
     <strong>{level.sample}</strong><small>{level.hint}</small>
    </a>
   </li>)}
@@ -56,7 +57,7 @@ function PriceExample(){
 
 const groupRules=[
  ['甜度','無糖、微糖、半糖','1','1','否'],
- ['冰量','去冰、少冰、正常冰','1','1','否'],
+ ['冰塊選項','正常冰、少冰、微冰、去冰','1','1','否'],
  ['加料','珍珠、椰果、布丁','0','2','否'],
  ['套餐飲料','紅茶或加價換鮮奶茶','1','1','否'],
  ['任選三入','同口味可選三份','3','3','是']
@@ -106,11 +107,14 @@ const lessons:Lesson[]=[
    <TutorialImage file={folder+'switch-menu.png'} focus={[.36,.26]} caption="切換菜單與快速新增" alt="概覽頁左上方可切換菜單，搜尋列右邊有「＋新增」按鈕。"/>
   </div>
   <Tip title="有串接 POS 或由總部管菜單嗎？" warning>請先向總部或系統商確認菜單從哪裡同步。若由 POS 發布，就從該系統修改，避免下次同步時蓋掉後台的變更。</Tip>
-  <h3>用一杯紅茶拿鐵看懂四個層級</h3>
+  <h3 id="levels">用一杯紅茶拿鐵看懂五個層級</h3>
+  <p>客人先找到飲料，點進去才選冰量。點下方任一層，就能看那一步怎麼設定。</p>
   <MenuLevels/>
+  <p>如果餐點沒有口味或加購選擇，只需前三層。需要讓客人選冰量、甜度或加料，再設定第 4、5 層。</p>
   <p className="lesson-hint">要一次改很多品項，先截圖留存原本的售價、供應時段和共用加料規則。若只想改一杯飲料的價格，<a href="#prices">直接看售價欄位</a>就好。</p>
  </>},
  {id:'hours',short:'菜單與供應時段',heading:'新增菜單與供應時段',body:<>
+  <p>先建立菜單，才能設定這份菜單的供應時段。即使店家顯示營業中，如果當下沒有供應中的菜單，客人就看不到可點的餐點。</p>
   <div className="lesson-split">
    <div>
     <h3>一整天都賣一樣的品項</h3>
@@ -122,7 +126,7 @@ const lessons:Lesson[]=[
   <div className="lesson-split">
    <div>
     <h3>午餐和晚餐賣不同品項</h3>
-    <p>分別建立午餐和晚餐菜單，各自設定星期與時段。午餐限定的便當只放進午餐菜單，整天都賣的飲料則把<a href="#categories">飲料類別套到兩份菜單</a>。</p>
+    <p>分別建立午餐和晚餐菜單，各自設定星期與時段。「午餐便當」類別只勾選午餐菜單，整天都賣的飲料則把<a href="#categories">飲料類別套到兩份菜單</a>。</p>
     <p>儲存後再開啟一次，核對平日和週末、上午和下午。若跨午夜，連隔天凌晨也要一起查看。</p>
    </div>
    <TutorialImage file="menu/hours.png" focus={[.53,.59]} caption="設定星期與菜單供應時間" alt="編輯菜單時先選供應日，再設定供應與結束時間。下方可新增另一個供應時段。"/>
@@ -139,27 +143,34 @@ const lessons:Lesson[]=[
    </ol>
    <TutorialImage file={folder+'categories.png'} focus={[.27,.29]} caption="將「人氣精選」放入「全日菜單」" alt="編輯「人氣精選」類別時，「應顯示此類別的菜單」下方已勾選全日菜單。"/>
   </div>
-  <p><b>讓招牌菜排前面。</b>回到「概覽」，拖曳類別或類別內的餐點到想要的位置，再按「儲存」。類別旁的箭頭可以收合清單，方便移動。</p>
-  <a href={url('menuOrder')} className="topic-arrow">儲存後顧客看到的順序還是不同？查看自動調整設定<span aria-hidden="true">→</span></a>
-  <Tip title="想把餐點放進類別？">例如要把「紅茶拿鐵」放進「鮮奶茶」類別，請看<a href="#items">下一節的餐點設定</a>。</Tip>
+  <p><b>調整類別順序</b>　回到「概覽」，拖曳「人氣精選」到想要的位置，再按「儲存」。</p>
+  <a href={url('menuOrder')} className="topic-arrow">顧客看到的順序不同？查看自動調整設定<span aria-hidden="true">→</span></a>
  </>},
- {id:'items',short:'新增與修改餐點',heading:'新增餐點或修改品名',body:<>
+ {id:'items',short:'餐點與類別',heading:'把餐點放進正確的類別',body:<>
+  <div className="lesson-split">
+   <ol className="how-to">
+    <li><strong>打開要分類的餐點</strong><p>在「餐點」點選「濃草莓原味綿綿冰」，打開「編輯品項」。</p></li>
+    <li><strong>在「類別」旁按「＋」</strong><p>選擇「綿綿冰系列」。如果畫面已經像圖中一樣顯示這個類別，就不用再加一次。</p></li>
+    <li><strong>確認並儲存</strong><p>下方顯示「全日菜單」，表示這個類別已列在全日菜單中。修改後按「儲存」。</p></li>
+   </ol>
+   <TutorialImage file={folder+'item-category.webp'} focus={[.28,.35]} caption="綿綿冰已加入「綿綿冰系列」" alt="編輯品項畫面中，濃草莓原味綿綿冰的類別是綿綿冰系列，右側有加號，下方顯示全日菜單。"/>
+  </div>
+  <Tip title="有建餐點，客人卻找不到？">單點餐點要加入類別，才會出現在菜單裡。如果已選類別卻沒看到預期的菜單，回到<a href="#categories">第 03 節檢查類別設定</a>。</Tip>
   <div className="lesson-split">
    <div>
-    <h3>新增一杯紅茶拿鐵</h3>
-    <p>到「餐點」按「＋新增餐點」，或從「概覽」找到「鮮奶茶」，在類別最下方按「新增餐點」。已有這杯飲料，搜尋品名後點進去修改即可。</p>
-    <p><b>品名</b>可寫「紅茶拿鐵」，<b>說明</b>寫「中杯 500 mL，大杯 700 mL。紅茶搭配鮮奶，可選甜度、冰量，珍珠另加」。把包含的內容和需要加購的配料寫清楚。</p>
+    <h3>還沒建立餐點？</h3>
+    <p>到「餐點」按「＋新增餐點」，或從「概覽」找到「綿綿冰系列」，在類別下方按「新增餐點」。</p>
+    <p>填入品名和說明，例如「濃草莓原味綿綿冰」，再確認類別是「綿綿冰系列」。</p>
    </div>
    <TutorialImage file={folder+'add-item.png'} focus={[.88,.28]} caption="從餐點清單新增品項" alt="在「價目表」的「餐點」分頁，按右上角的「＋新增餐點」。"/>
   </div>
-  <p><b>把餐點加入類別。</b>打開「紅茶拿鐵」，在「類別」旁按「＋」，選擇「鮮奶茶」。如果也想放進「人氣精選」，再加選這個類別即可。</p>
   <h3>儲存前，檢查這三個欄位</h3>
   <ol className="how-to">
-   <li><strong>是否單獨販售餐點</strong><p>可單點的紅茶拿鐵選可以單獨販售，確認所屬類別。若珍珠只供加購，請把它設為加料選項，避免顧客單獨點一份珍珠。</p></li>
+   <li><strong>是否單獨販售餐點</strong><p>這份綿綿冰可以單點，就選擇可單獨販售。只供加購的配料則選擇不單獨販售。</p></li>
    <li><strong>價格及販售方式</strong><p>填入<a href="#prices">基本售價</a>，確認適用的訂購方式。檢查「餐點已售完」狀態，並上傳與實際份量一致的<a href="#photos">餐點照片</a>。</p></li>
    <li><strong>詳細資訊</strong><p>依實際餐點填寫畫面要求的溫度、飲食屬性與其他必填資料。若有熱量或過敏原欄位，請用已確認的資料。最後按「儲存」或「儲存品項」。</p></li>
   </ol>
-  <Tip title="已填溫度，為什麼客人不能選冷熱？">餐點資料的「溫度」讓外送合作夥伴知道如何運送餐點。要讓顧客點選熱飲、少冰或去冰，請另外建立<a href="#modifiers">自訂項目</a>。</Tip>
+  <p>要調整同一類別裡的順序，可在「概覽」拖曳餐點後儲存。</p>
  </>},
  {id:'prices',short:'售價與加購金額',heading:'修改售價與加購金額',body:<>
   <div className="lesson-split">
@@ -208,21 +219,22 @@ const lessons:Lesson[]=[
   </div>
   <p className="lesson-hint">這裡換的是單一餐點照片。店家封面是店面頁首的大圖，請另外確認。新店也可<a href={url('photos')}>了解免費拍攝 5 張餐點照與 1 張封面照</a>，或直接提供現有照片。</p>
  </>},
- {id:'modifiers',short:'甜度與加料',heading:'設定甜度、冰量與加料',body:<>
-  <p>每一個要問客人的問題，各建一個「自訂項目」。部分版本叫「客製化項目群組」。以紅茶拿鐵為例，甜度和冰量要各選一次，就分開建立兩組。</p>
+ {id:'modifiers',short:'群組與選項',heading:'設定自訂項目群組與選項',body:<>
+  <p><b>群組是問題，選項是答案。</b>例如問客人「要多少冰？」就建一組「冰塊選項」。甜度和加購也各建一組。</p>
+  <p>群組要套用到餐點，客人點進餐點後才會看到。只有群組名稱，裡面沒有選項，客人就沒東西可選。</p>
   <div className="lesson-split">
    <div>
     <h3>第一步　建立群組</h3>
-    <p>到「價目表」→「自訂項目」→「＋建立自訂項目」。輸入客人看得懂的名稱，例如「請選甜度」。已有相同規則，可以先找現有群組。</p>
+    <p>到「價目表」→「自訂項目」→「＋建立自訂項目」。輸入客人看得懂的名稱，例如「冰塊選項」。已有相同規則，可以先找現有群組。</p>
     <p>若畫面提供內部備註，可標明「冷飲用」或「套餐用」，方便員工分辨。</p>
    </div>
    <TutorialImage file={folder+'add-group.png'} focus={[.34,.45]} caption="建立自訂項目的入口" alt="價目表上方選「自訂項目」，搜尋欄下方有「＋建立自訂項目」。"/>
   </div>
   <div className="lesson-split">
    <div>
-    <h3>第二步　輸入選項與金額</h3>
-    <p>點「編輯選項」，搜尋並加入無糖、微糖、半糖等選項。找不到就依畫面新增，逐一檢查加價。甜度不另外收費，每項都設 0 元。</p>
-    <p>到「自訂規則」設定<a href="#rules">最少和最多選幾項</a>。甜度設為最少 1、最多 1，關閉重複選取。</p>
+    <h3 id="options">第二步　把選項放進群組</h3>
+    <p>點「編輯選項」，加入「正常冰、少冰、微冰、去冰」。找不到就依畫面新增。冰量不加價，每項設 0 元。</p>
+    <p>到「自訂規則」設定<a href="#rules">最少和最多選幾項</a>。若冰量必選一種，設為最少 1、最多 1，關閉重複選取。</p>
    </div>
    <TutorialImage file={folder+'group-settings.png'} focus={[.775,.68]} caption="選項、適用商品和規則" alt="自訂項目右側有「編輯選項」、「新增至商品」與「自訂規則」三個入口。"/>
   </div>
@@ -233,6 +245,11 @@ const lessons:Lesson[]=[
     <p><b>只加到一杯飲料</b>，也可以打開紅茶拿鐵，在「新增自訂項目」搜尋剛才的群組，或按「＋」選取並儲存。兩種做法擇一即可。</p>
    </div>
    <TutorialImage file={folder+'attach.png'} focus={[.246,.63]} caption="在餐點確認已套用的群組" alt="餐點編輯頁的自訂項目區，可檢視已套用的群組和顧客須選取的數量。"/>
+  </div>
+  <h3>加購選項也可以單點嗎？</h3>
+  <div className="sale-examples">
+   <div><b>紅茶｜可單點，也可加購</b><p>設為可單獨販售，放入「飲料」類別。再把同一杯紅茶加入「加購選項」群組，套用到豬排飯。客人可以單買紅茶，也能點豬排飯時加購。</p></div>
+   <div><b>珍珠｜只供加購</b><p>設為不單獨販售，把珍珠加入「加料」群組，套用到紅茶拿鐵。客人點飲料時可以加珍珠，菜單上不會多出一份單賣的珍珠。</p></div>
   </div>
   <Tip title="冷飲和熱飲共用一份選單？">把「熱、去冰、少冰、正常冰」放在同一組「冷熱與冰量」並限定選一，避免客人選了熱飲又被要求選冰量。只有冷飲能加的配料，可分成冷、熱兩個品項，各套適用群組。</Tip>
  </>},
@@ -298,7 +315,7 @@ const lessons:Lesson[]=[
    </details>
    <details>
     <summary>甜度沒有出現，或客人無法加入購物車？<Plus aria-hidden="true"/></summary>
-    <p>打開該餐點，確認<a href="#modifiers">群組已經套用</a>並儲存。再看每組下限是否大於上限、可選項目是否售完，以及不允許重複時還有幾個選項。套餐也要檢查每一組必選配餐。</p>
+    <p>打開該餐點，確認<a href="#modifiers">群組已經套用</a>並儲存。再看群組裡有沒有加入選項、每組下限是否大於上限、可選項目是否售完，以及不允許重複時還有幾個選項。套餐也要檢查每一組必選配餐。</p>
    </details>
    <details>
     <summary>只改一杯飲料，其他飲料的加料價也跟著變？<Plus aria-hidden="true"/></summary>
