@@ -57,7 +57,7 @@ export function MenuGuide(){
 }
 
 const daily=[
- {title:'菜單價格自己改',description:'套餐換配菜、飲料想調價？從商家後台改品名、售價和照片，依合作條件設定平台價格。',src:photos[0].src,alt:'商家後台的餐點售價欄位',href:url('menu','menu'),link:'看菜單設定'},
+ {title:'菜單價格自己改',description:'飲料漲了 5 元？可依合作條件調整售價，也能換照片、推新品。',src:photos[0].src,alt:'商家後台的餐點售價欄位',href:url('menu'),link:'看套餐與調價範例'},
  {title:'單品售完，其他照賣',description:'滷肉飯賣完了？在接單平板把滷肉飯設為「本日售完」，其他餐點照常接單。補貨後可改回「供應中」。',src:image('frontdesk/operations/availability.jpg'),alt:'接單前台的個別餐點供應狀態',href:url('operations','availability'),link:'看售完與補貨'},
  {title:'午餐、晚餐分開接單',description:'下午想休息，就把午餐、晚餐分開設定。臨時忙不過來也能暫停接單，不必改掉每週的營業時間。',src:image('frontdesk/operations/weekly-hours.jpg'),alt:'接單平板設定每週菜單供應時間',href:url('operations','hours'),link:'看營業時間設定'}
 ].map(item=>({...item,credit:'Uber Eats 操作教學截圖'}));
@@ -79,7 +79,7 @@ export function PricePreview(){
  const [active,set]=useState<number|null>(null);
  return <section className="menu-guide" id="menu" aria-labelledby="daily-title"><div className="wrap daily-tools">
   <h2 id="daily-title">店裡怎麼賣，自己決定</h2>
-  <p className="demo-note">以下為示例，點開看操作畫面</p>
+  <p className="demo-note">第一次上架，專員幫你建菜單。上線後也能自己調整。</p>
   <div className="shop-examples">{daily.map((item,i)=><details key={item.title}>
     <summary>
      <span className="demo-heading">{item.title}<ChevronDown size={21} aria-hidden="true"/></span>
@@ -87,13 +87,14 @@ export function PricePreview(){
     </summary>
     <div className="demo-help">
      <p>{item.description}</p>
-     <button className="daily-shot" type="button" aria-label={'放大'+item.alt} aria-haspopup="dialog" onClick={()=>set(i)}>
+     {i!==0&&<button className="daily-shot" type="button" aria-label={'放大'+item.alt} aria-haspopup="dialog" onClick={()=>set(i)}>
       <img src={item.src} alt={item.alt} loading="lazy"/><span><ZoomIn size={19}/>放大</span>
-     </button>
+     </button>}
      <a href={item.href} className="text-link">{item.link}</a>
      {i===0&&<a className="text-link" href={url('menuOrder')}>看菜單排序教學</a>}
     </div>
   </details>)}</div>
+  <div className="learn-actions"><LineLink intent="signup">請專員協助上架</LineLink><a className="text-link" href={url('menu')}>看菜單與售價範例</a></div>
   {active!==null&&<PhotoViewer photos={daily} initial={active} startFit close={()=>set(null)}/>}
  </div></section>
 }

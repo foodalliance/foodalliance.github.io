@@ -120,8 +120,8 @@ export const pages = {
   },
   menu: {
     slug:'menu',label:'菜單管理',
-    title:'如何調整菜單價格與供應時間？｜Uber Eats 商家後台圖解',
-    description:'透過 Uber Eats Manager 實際後台畫面，了解餐點售價、照片、加料選項與供應時間的調整方式。',
+    title:'Uber Eats 商家菜單與售價｜專員協助上架、套餐加購與接單時間',
+    description:'新店加入 Uber Eats，提供店內菜單就能請專員協助建檔。用套餐、飲料與單品售完範例，了解如何調整菜單、售價與接單時段。',
     cover:'dishes/pork-set.webp'
   },
   frontdesk: {

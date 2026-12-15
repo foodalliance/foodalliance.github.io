@@ -7,7 +7,7 @@ import {pages,url} from '../../site';
 import {MessageCircle,Files,FilePenLine,Store} from 'lucide-react';
 const flow=[
  {icon:MessageCircle,title:'用 LINE 說說店況',body:'傳店名、地區和餐點類型。專員會確認申請方式，說明費率、月費及優惠期限。'},
- {icon:Files,title:'專員整理資料',body:'有菜單就拍照傳給專員。確認合作方案後，依指引提供適用資料，專員協助核對並建檔。'},
+ {icon:Files,title:'專員整理資料',body:'把現有菜單拍照傳給專員，套餐和加購也可以一起說。確認方案後依指引提供資料，由專員協助建檔。'},
  {icon:FilePenLine,title:'你親簽電子合約',body:'核對店名、費用和合約內容，確認後親自簽署。專員接著協助送審、追蹤進度。'},
  {icon:Store,title:'核對菜單，開始接單',body:'專員協助設定售價、接單時段，安排平板和拍攝。審核通過並完成開通後，就能開始接單。'}
 ];
@@ -25,7 +25,7 @@ export default function Join(actions:ActionProps){
    <p>如需補件或本人驗證，請依平台通知辦理。證件及收款資料請依指定方式提供，勿傳送密碼或驗證碼。</p>
   </section>
   <section id="prepare" className="help-first">
-   <div className="wrap"><div><h2>申辦流程看起來太複雜？</h2><p>不用先整理整套文件。傳一句「我在桃園開早餐店，想加入 Uber Eats」，專員會告訴你接下來要準備什麼。</p></div>
+   <div className="wrap"><div><h2>還沒整理好菜單？</h2><p>菜單還能再調整，不用等資料備齊。傳一句「我在桃園開早餐店，想加入 Uber Eats」，專員會告訴你接下來要準備什麼。</p></div>
    <LineLink intent="signup">加 LINE 交給專員協助</LineLink></div>
   </section>
   <section className="wrap fee-guide" id="fees" aria-labelledby="fee-title">
@@ -40,7 +40,7 @@ export default function Join(actions:ActionProps){
      <div><dt>每月固定支出｜系統維護費</dt><dd>有月費嗎？免月費到哪一天，之後每月收多少？</dd></div>
      <div><dt>優惠到期後｜費率與條件</dt><dd>優惠結束後費率多少？合作多久、如何終止？實際收費與條件以合約為準。</dd></div>
     </dl>
-    <details><summary>外送菜單可以另外定價嗎？</summary><p>可以依合作條件調整平台售價。先把食材、包材與平台服務費算進去，再決定每道菜的價格。總部統一管理或串接 POS 的門市，請先確認誰能修改。</p><a className="text-link" href={url('menu')}>看菜單價格怎麼調整</a></details>
+    <details><summary>外送菜單可以另外定價嗎？</summary><p>可以依合作條件調整平台售價。先把食材、包材與平台服務費算進去，再決定每道菜的價格。總部統一管理或串接 POS 的門市，請先確認誰能修改。</p><a className="text-link" href={url('menu')}>看調價和套餐範例</a></details>
    </div>
   </section>
   <div className="wrap optional-join">
