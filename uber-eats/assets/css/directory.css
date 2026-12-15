@@ -79,3 +79,19 @@
 }
 .column-body > .btn{margin-top:18px}
 .column-body dd a{color:#006838;text-decoration:underline;text-underline-offset:3px}
+
+#stages{scroll-margin-top:110px}
+.application-stages{margin:22px 0;border:1px solid #cddfd4;border-radius:18px;overflow:hidden}
+.application-stages details+details{border-top:1px solid #cddfd4}
+.application-stages summary,.application-stages button{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;color:#085434}
+.application-stages summary{list-style:none;justify-content:space-between;padding:19px clamp(16px,3vw,26px);line-height:1.55;font-size:1.1rem}
+.application-stages summary::-webkit-details-marker{display:none}
+.application-stages svg{flex:none}
+.application-stages [open] summary svg{transform:rotate(180deg)}
+.application-stages [open],.application-stages summary:hover{background:#f2f8f3}
+.application-stages :focus-visible{outline:3px solid #007842;outline-offset:-4px}
+.stage-content{padding:0 clamp(16px,3vw,26px) 21px;line-height:1.8}
+.stage-content a{color:#075836;text-decoration:underline;text-underline-offset:3px}
+.stage-content blockquote{margin:16px 0 12px;padding:15px 18px;border-left:3px solid #087745;background:white;user-select:all}
+.stage-content button{border:1px solid #0a633e;border-radius:24px;min-height:46px;padding:8px 18px;background:white}
+.stage-content [role=status]:not(:empty){display:block;font-size:.95rem;margin-top:10px;color:#134e34}

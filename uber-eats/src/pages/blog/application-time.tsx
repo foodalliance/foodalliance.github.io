@@ -1,6 +1,32 @@
+import {useState} from 'react';
+import {Copy,ChevronDown} from 'lucide-react';
 import {articles,image,url} from '../../site';
 import {ShortArticle} from '../../shared/short-article';
 import {LineLink} from '../../shared/contact';
+
+const stages=[
+ {title:'只留了電話，還沒收到回覆',hint:<>留下回電資料後，先向專員確認是否已建立申請。若還沒送件，可先拍一張品名、價格清楚的菜單。</>,ask:'我在【日期】留過回電資料，想確認是否已經送件？如果還沒送件，我可以先準備什麼？'},
+ {title:'已送件，正在等審核',hint:<>請查看申請時的信箱和垃圾郵件匣，確認最後一封是收件通知或補件要求。有多家分店時，請核對分店名稱。</>,ask:'我約在【日期】送件，最後收到【通知主旨】。請問目前進度如何，還需要我補資料嗎？'},
+ {title:'收到補件通知，或已經補交',hint:<>還沒補交，先對照<a href={url('aml','review')}>文件審核與補件教學</a>，依通知指定的管道上傳。已補交，請記下日期，向專員確認是否收到。</>,ask:'我在【日期】收到【文件名稱】的補件通知，目前【尚未補交／已於某日補交】。請問下一步需要做什麼？'},
+ {title:'已收到平板，還不能接單',hint:<>先連上 Wi-Fi，登入接單前台並核對店名。若仍無法接單，請看<a href={url('frontdesk','activate')}>平板開通教學</a>。需要客服開通時，請依教學聯絡商家客服。</>,ask:'我已收到平板，目前畫面顯示【提示文字】。請問門市是否已開通，還需要聯絡商家客服嗎？'}
+];
+function Stage({stage}:{stage:typeof stages[number]}){
+ const [feedback,setFeedback]=useState('');
+ const message='您好，我是【縣市、行政區】的【店名／分店】。'+stage.ask;
+ async function copy(){
+  try{await navigator.clipboard.writeText(message);setFeedback('已複製，貼到 LINE 後請替換【】內的文字。')}
+  catch{setFeedback('請長按或選取上方範本，手動複製。')}
+ }
+ return <details onToggle={()=>setFeedback('')}>
+  <summary>{stage.title}<ChevronDown size={21} aria-hidden="true"/></summary>
+  <div className="stage-content">
+   <p>{stage.hint}</p>
+   <blockquote>{message}</blockquote>
+   <button type="button" onClick={copy}><Copy size={17} aria-hidden="true"/>複製詢問範本</button>
+   <span role="status">{feedback}</span>
+  </div>
+ </details>
+}
 
 export default function ApplicationTime(){
  const post=articles.applicationTime;
@@ -10,18 +36,13 @@ export default function ApplicationTime(){
   <p>「下週五試營運，現在申請來得及嗎？」光看送件日期，還不能確定哪天能接單。菜單是否定案、文件是否需要補件，以及門市能否開通，都會影響上線時間。</p>
   <p>已經送過申請，先查原件進度，不用再填一次。還在籌備的店家，可以先把預計開幕日告訴專員。</p>
   <LineLink intent="progress">用 LINE 詢問申請進度</LineLink>
+  <p><a className="text-link" href="#stages">查看 4 種情況與詢問範本 ↓</a></p>
  </>}>
   <div className="column-body">
-   <h2>先找出你手上最後一則通知</h2>
-   <dl>
-    <div><dt>剛留下聯絡資料</dt><dd>先確認是否已正式送件。若只留了回電資料，請專員核對店名和地區，再問下一步需要哪些資料。可以先拍一張看得清楚品名和價格的菜單。</dd></div>
-    <div><dt>已送件，還在等審核</dt><dd>查看申請時使用的信箱和垃圾郵件匣，確認最近一封信是在通知已收到資料，還是請你補交文件。多家分店同時申請時，要核對門市名稱。</dd></div>
-    <div><dt>收到補件通知</dt><dd>先看通知提到哪份文件，再對照<a href={url('aml','review')}>文件審核與補件教學</a>。完成後記下補交日期，查詢時可以請專員確認這次補件的進度。</dd></div>
-    <div><dt>收到平板，還無法接單</dt><dd>先連上 Wi-Fi 並登入接單前台，核對平板上顯示的店名。若門市仍顯示無法使用，依<a href={url('frontdesk','activate')}>開通教學</a>確認是否需要聯絡商家客服。</dd></div>
-   </dl>
-   <h2>查進度時，這樣傳訊息</h2>
-   <p>「您好，我是【縣市、行政區】的【店名】，約在【日期】送件，最後收到的是【通知內容】。希望【日期】開始接單，想確認目前還缺什麼、下一步由誰處理？」</p>
-   <p>不知道確切日期，可以寫「上週三左右」。查進度先提供門市資訊即可，請勿傳送密碼、簡訊驗證碼或完整銀行資料。</p>
+   <h2 id="stages">你目前到哪一步？</h2>
+   <p>選擇最接近的情況，查看下一步和詢問範本。這裡無法查到個別案件的審核結果。</p>
+   <div className="application-stages">{stages.map(stage=><Stage key={stage.title} stage={stage}/>)}</div>
+   <p>貼到 LINE 後，請把【】換成店家資料。日期記不清楚可寫「上週三左右」。查進度不用傳證件照片、銀行帳號、密碼或簡訊驗證碼。</p>
    <LineLink intent="progress">聯絡專員查進度</LineLink>
    <h2>還沒送件，開幕前能先做什麼？</h2>
    <p>假設週五試營運只賣午餐，先圈出午餐能穩定供應的品項、價格和接單時間。晚餐還沒決定，可以先跟專員討論午餐菜單，並確認<a href={url('photos')}>餐點拍攝安排</a>。</p>
