@@ -98,6 +98,7 @@ const followUp:Partial<Record<Page,Entry[]>>={
  menuOrder:[['editing','調整餐點順序','categories'],['editing','找菜單客服','help'],['guides','其他操作問題','trouble']],
  faq:[['join','專員協助申辦'],['guides','商家操作指南'],['frontdesk','平板開通電話','activate']],
  lunchRush:[['operations','忙碌模式與暫停接單','busy'],['editing','設定菜單時段','hours'],['blog','所有專欄']],
+ combo:[['editing','菜單設定全攻略'],['teaOptions','飲料選項設計'],['menuBatch','請客服改菜單']],
  teaOptions:[['editing','設定甜度與加料','modifiers'],['editing','檢查必選規則','rules'],['blog','所有專欄']]
 };
 export function Related({page}:{page:Page}){

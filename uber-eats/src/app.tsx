@@ -21,10 +21,11 @@ import MenuOrder from './pages/articles/menu-order';
 import Guides from './pages/guides';
 import Blog from './pages/blog';
 import ApplicationTime from './pages/blog/application-time';
+import Combo from './pages/blog/combo';
 import {LunchRush,TeaOptions} from './pages/blog/columns';
 import {StoreInfo,PaymentTrace,MerchantHelp,MenuBatch,BankChange,Breakfast} from './pages/blog/merchant';
 import {GeneralEmail} from './pages/blog/general-email';
-const screens:Record<Page,ComponentType<ActionProps>>={generalEmail:GeneralEmail,storeInfo:StoreInfo,paymentTrace:PaymentTrace,merchantHelp:MerchantHelp,menuBatch:MenuBatch,bankChange:BankChange,breakfast:Breakfast,applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,teaOptions:TeaOptions};
+const screens:Record<Page,ComponentType<ActionProps>>={generalEmail:GeneralEmail,storeInfo:StoreInfo,paymentTrace:PaymentTrace,merchantHelp:MerchantHelp,menuBatch:MenuBatch,bankChange:BankChange,breakfast:Breakfast,applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:MenuEditing,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,combo:Combo,teaOptions:TeaOptions};
 export function App({page}:{page:Page}){
  const Screen=screens[page];
  const policy=page==='privacy';

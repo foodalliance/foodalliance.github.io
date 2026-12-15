@@ -79,6 +79,13 @@ export const articles = {
     description:'從出餐、裝盒到取餐，找出哪一步最容易塞單。用便當店的午餐時段，判斷何時精簡品項、延長備餐或暫停新訂單。',
     cover:'merchants/kitchen.webp',width:1220,height:915,published:'2026-12-14'
   },
+  combo:{
+    slug:'blog/combo-menu',label:'套餐與加購',section:'blog',topic:'menu',category:columnTopics.menu,
+    title:'Uber Eats 套餐怎麼設定？固定套餐、必選飲料、加價升級與自由搭配教學',
+    headline:'Uber Eats 套餐怎麼設定？從固定套餐到自由搭配',
+    description:'用 95 元豬排堡套餐看懂固定配餐、飲料必選、換鮮奶茶加價和加蛋選購。附自由配餐設定圖、金額核對與共用品項售完提醒。',
+    cover:'dishes/brunch-combo.webp',width:1050,height:700,published:'2026-12-16'
+  },
   teaOptions: {
     slug:'blog/drink-options', label:'飲料店點餐選項', section:'blog', topic:'menu', category:columnTopics.menu,
     title:'飲料店外送菜單怎麼排？甜度、冰量、加料選項設計｜餐飲商家專欄',
