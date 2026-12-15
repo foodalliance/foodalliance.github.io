@@ -3,13 +3,19 @@ import {ShortArticle} from '../../shared/short-article';
 import {ArrowDown,Check} from 'lucide-react';
 
 const topics=[['fixed','內容固定'],['choice','飲料任選'],['upgrade','加價換飲料'],['extras','加蛋或起司'],['mix','自由配餐'],['stock','共用與售完']];
-function Panel({name,rows,caption,prices=false}:{name:string;rows:string[][];caption:string;prices?:boolean}){
- return <figure className="combo-panel">
-  <div className="combo-frame">
-   <div className="combo-head"><b>{name}</b><small>設定示意</small></div>
-   {prices&&<div className="combo-tabs"><span>一般</span><b>價格</b><span>預設數量</span></div>}
-   {rows.map(([label,value,note])=><div className="combo-row" key={label}><span>{label}{note&&<small>{note}</small>}</span><b>{value}</b></div>)}
-  </div><figcaption>{caption}</figcaption>
+const settings={
+ item:[1190,'編輯品項','早餐套餐類別中的香煎豬排堡套餐，每份 95 元，附一杯固定冰紅茶。','售價填整份 95 元，飲料和份量寫在說明裡。'],
+ rules:[1010,'套餐飲料','自訂規則的數量下限和最大數量都是 1，選擇多項已關閉。','下限 1 不能略過，最大數量 1 就只選一杯。'],
+ price:[1104,'套餐飲料','價格分頁中紅茶、綠茶和美式咖啡加價都是 0，鮮奶茶單點 45 元，換購加 15 元。','左側是單點價 45 元，右側只填要補的 15 元。'],
+ extras:[896,'套餐加購','價格分頁中荷包蛋加購 15 元、起司片加購 10 元。','兩樣都選就加 25 元，都不選就不加價。'],
+ optional:[1002,'套餐加購','數量下限 0、最大數量 2，選擇多項已關閉。','可以不加，也能各加一份。關閉「選擇多項」，同一樣就不能重複選。']
+} as const;
+function Setting({view}:{view:keyof typeof settings}){
+ const [height,name,alt,caption]=settings[view];
+ return <figure className="combo-setting">
+  <div className="combo-label">商家後台設定<small>{name}</small></div>
+  <img src={image('menu/combo/'+view+'.webp')} width="780" height={height} loading="lazy" alt={alt}/>
+  <figcaption>{caption}</figcaption>
  </figure>
 }
 // Vertical slices in the approved 392 × 768 reference layout. Keep the full files intact.
@@ -41,48 +47,45 @@ export default function Combo(){
   <nav className="combo-jump" aria-label="依套餐做法查找">{topics.map(([id,title])=><a key={id} href={'#'+id}>{title}<ArrowDown size={15} aria-hidden="true"/></a>)}</nav>
  </>} visual={<figure className="column-photo"><img src={image(articles.combo.cover)} width="1050" height="700" alt="香煎豬排堡與冰紅茶各一份"/><figcaption>早餐店範例｜豬排堡＋冰紅茶　95 元</figcaption></figure>}>
  <div className="combo-guide">
-  <p className="combo-legend">固定套餐和自選套餐是兩種做法。下方用同一份 95 元套餐示範，綠框標出顧客在 App 看到的重點。<a href="#verify">直接核對購物車小計</a></p>
+  <p className="combo-legend">固定套餐和自選套餐是兩種做法。下方用同一份 95 元套餐示範，後台與 App 畫面均為教學重製圖，綠框標出設定欄位和點餐結果。<a href="#verify">直接核對購物車小計</a></p>
   <section id="fixed">
    <div><h2>每份都一樣，建一個餐點就好</h2>
     <p>先<a href={url('backend','login')}>登入商家後台</a>，選對分店。進入「價目表」→「餐點」，搜尋是否已有這份套餐。沒有就按「＋新增餐點」。</p>
     <p>填好名稱和整份售價，選「早餐套餐」類別。說明寫清楚份量和飲料，儲存後確認<a href={url('editing','categories')}>類別已放進早餐菜單</a>。</p>
     <p>不提供替換或加料，到這裡就完成了。附餐若只寫在說明裡，紅茶賣完時記得另行處理這份套餐。</p>
-   <div className="combo-label">商家後台設定</div>
-   <Panel name="編輯品項" rows={[['名稱','香煎豬排堡套餐'],['類別','早餐套餐'],['價格','NT$ 95.00'],['說明','豬排堡一份、冰紅茶一杯，飲料固定。']]} caption="固定套餐只填整份售價，不必另外建立紅茶群組。"/>
    </div>
+   <Setting view="item"/>
    <Customer view="fixed"/>
   </section>
   <section id="choice">
    <div><h2>飲料必選一杯，怎麼避免漏選？</h2>
-    <p>把餐點說明改成「豬排堡一份，附飲料任選一杯」。到「自訂項目」建立「套餐飲料」，在「編輯項目」的「一般」加入紅茶、綠茶、美式咖啡和鮮奶茶。</p>
-    <p>前三種飲料都包含在套餐價裡，群組價格各填 0 元。鮮奶茶另加 15 元，下一段說明怎麼填。「自訂規則」的下限、上限都填 1，關閉重複選取。</p>
+    <p>把餐點說明改成「豬排堡一份，附飲料任選一杯」。到「自訂項目」建立「套餐飲料」，在「編輯選項」（部分版本稱「編輯項目」）的「一般」加入紅茶、綠茶、美式咖啡和鮮奶茶。</p>
+    <p>前三種飲料都包含在套餐價裡，群組價格各填 0 元。鮮奶茶另加 15 元，下一段說明怎麼填。進入「自訂規則」，「數量下限」和「最大數量」都填 1，關閉「選擇多項」。</p>
     <p>用「新增至商品」勾選香煎豬排堡套餐並儲存。客人要自己選，就讓各杯預設數量維持 0。</p>
-   <div className="combo-label">商家後台設定</div>
-   <Panel name="套餐飲料 · 自訂規則" rows={[['數量下限','1','一定要選'],['最大數量','1','只能選一杯'],['重複選取','關閉']]} caption="選綠茶，餐點小計仍是 95 元。"/>
    </div>
+   <Setting view="rules"/>
    <Customer view="choice"/>
   </section>
   <section id="upgrade">
    <div><h2>換鮮奶茶，價格欄填多少？</h2>
     <p>紅茶單點 30 元，鮮奶茶單點 45 元。這家店決定讓客人補 15 元換飲料。</p>
-    <p>在原本的「套餐飲料」群組按「編輯項目」，在「一般」確認有鮮奶茶，再切到「價格」。找到鮮奶茶那一列，右側填 <b>15</b> 並儲存。</p>
+    <p>在原本的「套餐飲料」群組按「編輯選項」，在「一般」確認有鮮奶茶，再切到「價格」。找到鮮奶茶那一列，右側填 <b>15</b> 並儲存。</p>
     <p>仍然只選一杯。若填 45 元，套餐小計會變成 140 元，等於又收了一杯的單點價。</p>
     <strong>換鮮奶茶　95 ＋ 15 ＝ 110 元</strong>
-   <div className="combo-label">商家後台設定</div>
-   <Panel name="套餐飲料 · 選項" prices rows={[['紅茶','NT$ 0.00','單點 30 元'],['綠茶','NT$ 0.00'],['美式咖啡','NT$ 0.00'],['鮮奶茶','NT$ 15.00','單點 45 元']]} caption="綠框內填這份套餐要多收的金額。單點售價保留 45 元。"/>
    </div>
+   <Setting view="price"/>
    <Customer view="upgrade"/>
   </section>
   <section id="extras">
    <div><h2>加蛋、加起司，客人也可以都不選</h2>
     <p>另外建「套餐加購」群組，加入荷包蛋和起司片，套用到套餐。和飲料分開設定，客人才能選了紅茶又加蛋。</p>
     <p>「價格」填荷包蛋 15 元、起司片 10 元。「預設數量」都填 0，避免一打開就預選付費品項。<a href={url('editing','options')}>對照三個分頁的位置</a>。</p>
-    <p>每種最多一份、可以兩樣都加，就設下限 0、上限 2、關閉重複選取。若只准二選一，把上限改成 1。</p>
+    <p>每種最多一份、可以兩樣都加，就把「數量下限」設為 0、「最大數量」設為 2，關閉「選擇多項」。若只准二選一，把上限改成 1。</p>
     <strong>鮮奶茶加蛋和起司　110 ＋ 15 ＋ 10 ＝ 135 元</strong>
-   <div className="combo-label">商家後台設定</div>
-   <Panel name="套餐加購 · 選項" prices rows={[['荷包蛋','NT$ 15.00','單點 20 元'],['起司片','NT$ 10.00']]} caption="單買荷包蛋 20 元，搭套餐加購 15 元。"/>
    </div>
+   <Setting view="extras"/>
    <Customer view="extras"/>
+   <details className="combo-limits"><summary>加購可以不選，也能兩樣都加，規則怎麼填？</summary><Setting view="optional"/></details>
   </section>
   <section className="combo-wide" id="mix">
    <h2>主餐、副餐、飲料都能換，分三組選</h2>

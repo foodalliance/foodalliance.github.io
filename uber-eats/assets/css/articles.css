@@ -101,19 +101,14 @@
 .combo-guide h2{font-size:clamp(1.32rem,2.1vw,1.78rem);margin-bottom:15px;text-wrap:pretty}
 .combo-guide a{color:#006b42;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
 .combo-guide strong{display:block;padding:14px 16px;background:#eaf8ed;color:#005332;border-left:4px solid #008650;margin-top:20px;border-radius:0 12px 12px 0;line-height:1.6}
-.combo-frame{border:1px solid #d9e1db;border-radius:18px;box-shadow:0 6px 24px #1638230a}
-.combo-frame{padding:20px;background:#fff}
-.combo-head,.combo-row,.combo-tabs{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.combo-head{padding-bottom:16px}
-.combo-head small{font-size:.82rem;padding:4px 8px;background:#ecf7ef;color:#355641;border-radius:8px}
-.combo-tabs{justify-content:start;gap:20px;font-size:.94rem}
-.combo-tabs b{border-bottom:4px solid #101010;padding:10px 3px}
-.combo-row{padding:14px 0;border-top:1px solid #e6ece8;font-size:1rem}
-.combo-row:last-child{padding-bottom:0}
-.combo-row small{display:block;color:#526459;margin-top:3px}
-.combo-row b{max-width:65%;background:#f5f6f5;padding:8px 10px;border-radius:7px;font-weight:500}
-.combo-tabs b,.combo-row:last-child b{outline:2px solid #008553;outline-offset:-1px;border-radius:6px}
-
+.combo-guide section:not(.combo-wide){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 34px;align-items:start;max-width:818px;margin:auto}
+.combo-guide section:not(.combo-wide)>div:first-child,.combo-limits{grid-column:1/-1}
+.combo-guide .combo-setting{width:100%;max-width:392px;margin-inline:auto}
+.combo-guide .combo-setting .combo-label{margin-top:0}
+.combo-setting img{display:block;width:100%;height:auto;border:1px solid #d3e2da;border-radius:18px;box-shadow:0 6px 24px #1638230c}
+.combo-limits{background:#f3f9f5;border-radius:12px;padding:0 16px}
+.combo-limits summary{padding:16px 0;color:#005638;font-weight:700;cursor:pointer}
+.combo-limits[open]{padding-bottom:20px}
 .combo-guide section.combo-wide{display:block;max-width:800px;margin:auto}
 .combo-guide .combo-tree{margin-block:24px;padding:20px;border-radius:18px;background:#eff7f1;text-align:center}
 .combo-tree>b{display:inline-block;background:#005638;color:#fff;border-radius:12px;padding:12px 20px}
@@ -131,7 +126,8 @@
 @media(max-width:1050px){.combo-jump{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
  .combo-guide section{grid-template-columns:1fr;gap:20px;padding-block:28px}
- .combo-frame{padding:16px}
+ .combo-guide section:not(.combo-wide){grid-template-columns:1fr;gap:20px}
+ .combo-guide .combo-setting{max-width:420px}
  .combo-jump a{font-size:.93rem;padding:9px}
  .combo-guide .combo-tree{padding:14px}
  .combo-tree>div{grid-template-columns:1fr;padding-top:12px;text-align:left}
