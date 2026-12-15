@@ -99,3 +99,54 @@
 .fee-guide details p{margin:12px 0}
 @media(max-width:850px){.fee-guide{grid-template-columns:1fr;gap:28px}.fee-lead p{margin:12px 0 18px}}
 @media(max-width:760px){.hero-paths{justify-content:center}.hero-paths+.trust{margin-top:2px}}
+
+/* 新店申辦流程與首頁營運情境 */
+.handoff,.daily-tools,.optional-join{padding-block:clamp(36px,5vw,74px)}
+.handoff h2,.daily-tools h2,.help-first h2,.feedback-content h3{font-size:clamp(1.6rem,2.75vw,2.6rem);line-height:1.35;text-wrap:balance}
+.handoff ol,.daily-tools>div:not(.overlay){display:grid;gap:clamp(18px,3vw,46px);margin:30px 0;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;list-style:none}
+.handoff li{position:relative}
+.handoff li>span{display:grid;place-items:center;border-radius:50%;width:60px;height:60px;background:#dbf6e5;color:#066037}
+.handoff li:nth-child(3)>span{color:white;background:#066037}
+.handoff li:not(:last-child):after{content:"";position:absolute;left:70px;top:29px;width:calc(100% - 70px);border-top:2px dashed #9bcbb0}
+.handoff h3,.daily-tools h3{font-size:clamp(1.1rem,1.52vw,1.37rem);margin:17px 0 8px;line-height:1.45}
+.handoff p,.daily-tools p,.optional-join p{font-size:1rem;line-height:1.8;color:#384c42}
+.handoff>p{font-size:.94rem;color:#506456}
+.help-first{background:#103928;color:white}
+.help-first .wrap{padding-block:36px;display:flex;justify-content:space-between;align-items:center;gap:22px}
+.help-first h2{color:white}
+.help-first p{color:#e5f4e7;max-width:36em;margin-top:10px}
+.help-first .btn.line{background:#b0f4c4;color:#06371d;flex:none}
+.optional-join details{border-bottom:1px solid #d4e1d7}
+.optional-join summary{font-size:1.08rem;cursor:pointer;padding:20px 0;color:#075839;font-weight:700}
+.optional-join details[open]{padding-bottom:20px}
+.optional-join .preparation{padding:24px clamp(12px,2vw,28px)}
+.daily-tools>div:not(.overlay){grid-template-columns:repeat(3,minmax(0,1fr))}
+.daily-tools article{display:flex;align-items:start;flex-direction:column}
+.daily-tools article p{margin-bottom:12px}
+.daily-tools article a{margin-top:auto}
+.daily-shot{display:block;position:relative;aspect-ratio:1.55;width:100%;overflow:hidden;background:white;border:1px solid #d6e3da;border-radius:16px;cursor:zoom-in}
+.daily-shot img{width:100%;height:100%;object-fit:contain}
+.daily-shot svg{position:absolute;right:8px;bottom:8px;background:#103928;color:white;border-radius:50%;padding:8px;width:36px;height:36px}
+.feedback-content h3{margin-top:12px}
+.voices{margin:20px 0}
+.feedback-content .voices blockquote{font-size:clamp(1.05rem,1.32vw,1.28rem);margin:0;padding:12px 0 12px 16px;border-left:3px solid #1c975c;line-height:1.65}
+.voices blockquote+blockquote{margin-top:12px!important}
+@media(max-width:920px){
+ .handoff ol{grid-template-columns:1fr;gap:0}
+ .handoff li{padding:0 0 24px 66px}
+ .handoff li:last-child{padding-bottom:0}
+ .handoff li>span{position:absolute;top:0;left:0;width:48px;height:48px}
+ .handoff li:not(:last-child):after{left:23px;top:54px;height:calc(100% - 60px);border:0;border-left:2px dashed #9bcbb0;width:0}
+ .handoff h3{margin-top:0}
+ .help-first .wrap{flex-direction:column;align-items:start}
+}
+@media(max-width:760px){
+ .daily-tools>div:not(.overlay){grid-template-columns:1fr;gap:26px}
+ .daily-tools article{display:grid;grid-template-columns:minmax(0,1fr) 28%;column-gap:12px}
+ .daily-tools article h3{grid-column:1/-1;margin-top:0}
+ .daily-shot{grid-column:2;grid-row:2/4;align-self:start;aspect-ratio:1.1}
+ .daily-shot svg{width:27px;height:27px;padding:5px;bottom:2px;right:2px}
+ .daily-tools article p{margin:0 0 6px}
+ .daily-tools article a{grid-column:1}
+ .optional-join .preparation{padding:16px 0}
+}

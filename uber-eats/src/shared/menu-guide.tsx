@@ -56,26 +56,23 @@ export function MenuGuide(){
  </>
 }
 
+const daily=[
+ {title:'菜單和價格自己調',description:'套餐換配菜、飲料想調價？從商家後台改品名、售價和照片，依合作條件設定平台價格。',src:photos[0].src,alt:'商家後台的餐點售價欄位',href:url('menu','menu'),link:'看菜單設定'},
+ {title:'單一餐點賣完，其他照賣',description:'雞腿賣完了？在接單平板把雞腿飯設為「本日售完」，其他餐點照常接單。補貨後可改回「供應中」。',src:image('frontdesk/operations/availability.jpg'),alt:'接單前台的個別餐點供應狀態',href:url('operations','availability'),link:'看售完與補貨'},
+ {title:'接單時間隨店況調整',description:'午休兩小時，就把午餐、晚餐分開設定。臨時忙不過來也能暫停接單，不必改掉每週的營業時間。',src:image('frontdesk/operations/weekly-hours.jpg'),alt:'接單平板設定每週菜單供應時間',href:url('operations','hours'),link:'看營業時間設定'}
+].map(item=>({...item,credit:'Uber Eats 操作教學截圖'}));
 export function PricePreview(){
- const [expanded,show]=useState(false);
- return <section className="menu-guide" id="menu">
-  <div className="wrap price-preview">
-   <div><span className="eyebrow"><Tags size={21}/>商家後台</span>
-    <h2>菜單價格，靈活調整</h2>
-    <p>上線後想改售價、換餐點照片，或把早午餐分時段供應？在商家後台就能調整。第一次上架，專員也能幫你整理菜單和加購選項。</p>
-    <div className="learn-actions">
-     <a className="text-link" href={url('menu','menu')}>看後台能調整哪些內容</a>
-     <a className="text-link" href={url('menuOrder')}>顧客看到的餐點順序不同？</a>
-    </div>
-   </div>
-   <figure className="walk-figure">
-    <button type="button" className="walk-image" onClick={()=>show(true)} aria-label="放大後台餐點價格畫面" aria-haspopup="dialog">
-     <img src={photos[0].src} loading="lazy" width="1094" height="870" alt="商家後台的價格及販售方式欄位"/>
-     <span><ZoomIn size={21}/></span>
+ const [active,set]=useState<number|null>(null);
+ return <section className="menu-guide" id="menu" aria-labelledby="daily-title"><div className="wrap daily-tools">
+  <h2 id="daily-title">接單方式，跟著店況調整</h2>
+  <div>{daily.map((item,i)=><article key={item.title}>
+    <button className="daily-shot" type="button" aria-label={'放大'+item.alt} aria-haspopup="dialog" onClick={()=>set(i)}>
+      <img src={item.src} alt={item.alt} loading="lazy"/><ZoomIn size={20}/>
     </button>
-    <figcaption><span>Uber Eats 台灣教學截圖</span><button onClick={()=>show(true)} aria-haspopup="dialog">查看原圖</button></figcaption>
-   </figure>
-  </div>
-  {expanded&&<PhotoViewer photos={photos} close={()=>show(false)}/>}
- </section>
+    <h3>{item.title}</h3><p>{item.description}</p>
+    <a href={item.href} className="text-link">{item.link}</a>
+  </article>)}</div>
+  <a className="text-link" href={url('menuOrder')}>顧客看到的餐點順序不同？看菜單排序教學</a>
+  {active!==null&&<PhotoViewer photos={daily} initial={active} startFit close={()=>set(null)}/>}
+ </div></section>
 }

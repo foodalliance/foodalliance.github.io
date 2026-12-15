@@ -1,3 +1,4 @@
+import {LineLink} from "../../shared/contact";
 import {useState} from 'react';
 import {ArrowUpRight, Check, ClipboardList, Copy} from 'lucide-react';
 
@@ -37,7 +38,7 @@ export function StoreChecklist(){
    </button>)}
   </div>
   {!active?<div className="doc-empty">
-   <ClipboardList size={23}/><p><b>先選一種，查看文件清單。</b>不確定自己的型態？<a href="#lookup">查統編和組織類型</a>。這裡不需填統編、證號或銀行資料。</p>
+   <ClipboardList size={23}/><p><b>只看符合店況的那一份。</b>不知道怎麼選？<LineLink inline intent="documents">直接問新店申辦專員</LineLink>。這裡不用填寫個人資料。</p>
   </div>:<div className="doc-result">
     <div className="doc-progress">
      <h3 aria-live="polite">{active.name}文件清單</h3>

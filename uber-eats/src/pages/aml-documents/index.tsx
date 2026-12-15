@@ -49,15 +49,15 @@ const forms=[
 
 const lessons:Lesson[]=[
  {id:'checklist',short:'我的文件清單',heading:'我的店要準備哪些文件？',body:<>
+  <div className="aml-consult">
+   <div><h3>不確定要交哪些資料？讓專員幫你看</h3>
+    <p>沒有統編也可以先問。傳店名和營業地區，專員會確認適用的申辦方式，再告訴你需要哪幾項。第一次聯絡不用傳證件或存摺。</p>
+   </div>
+   <LineLink intent="documents">加 LINE 找新店申辦專員</LineLink>
+  </div>
   <p>請按<b>這次簽約的登記型態</b>選擇。同樣叫「小林商行」，可能是獨資，也可能是合夥。選對型態，才能確定存摺要用誰的名字。</p>
   <StoreChecklist/>
   <noscript><p>請依實際型態準備負責人證明與收款證明。獨資、合夥另備商業登記抄本，公司請備完整登記表。合夥和公司請再核對持股文件。下方各節有詳細說明。勾選與浮水印功能需要啟用 JavaScript。</p></noscript>
-  <div className="aml-consult">
-   <div><h3>新申辦，先讓業務幫你核對</h3>
-    <p>告訴業務店名、地區和卡住的步驟，請他協助確認簽約資料、收款帳戶和上傳欄位。第一次詢問不用傳證件或存摺，已送件也不用再申請。</p>
-   </div>
-   <LineLink intent="documents">加 LINE 問專員</LineLink>
-  </div>
   <details className="aml-aside">
    <summary>為什麼申請外送平台需要這些資料？<Plus/></summary>
    <p>Uber Eats 在台灣涉及第三方支付，依《洗錢防制法》及相關規定，須核對簽約者身分，並依組織型態確認實質受益人。平台會參照後台發票資訊、商家型態與個案審查結果要求文件。上傳後要等審核通過，才能進入後續開通流程。</p>
@@ -250,7 +250,8 @@ export default function AMLDocuments(){
     <div className="tutorial-title">
      <span className="eyebrow"><ShieldCheck size={22} aria-hidden="true"/>Uber Eats 商家身分驗證</span>
      <h1>洗錢防制文件<br/><span>設定與上傳教學</span></h1>
-     <p>新申辦可先<LineLink inline intent="documents">用 LINE 問專員要備哪些文件</LineLink>，免傳證件。已收到補件通知，請依後台指定欄位處理，不用重複申請。</p>
+     <p>新店不用先讀完整份教學。沒有統編，也能先請專員確認申請方式。已收到補件通知，再依通知查看對應步驟。</p>
+     <LineLink intent="documents">加 LINE 請專員協助</LineLink>
      <div className="operation-jumps" role="navigation" aria-label="文件教學快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={20} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}
      </div>

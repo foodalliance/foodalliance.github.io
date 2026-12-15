@@ -236,3 +236,11 @@ for(const [href,{html}] of files){
  for(const [tag] of html.matchAll(/<img\s[^>]*>/g))assert.match(tag,/\salt="/,href);
  assert.doesNotMatch(html,/name="robots" content="[^"]*noindex/);
 }
+
+const recruitment=files.get(base).html.split('<main id="primary">')[1].split('</main>')[0];
+assert.doesNotMatch(recruitment,/href="[^"]*(?:aml-documents|getting-started\/#prepare)/);
+for(const term of ['申辦圖解','沒有統編','本日售完','暫停接單'])assert.ok(recruitment.includes(term),term);
+assert.equal((recruitment.match(/<blockquote>/g)||[]).length,3);
+assert.ok(files.get(base+'getting-started/').html.includes('id="process"'));
+const checklist=files.get(aml).html.split('id="checklist"')[1];
+assert.ok(checklist.includes('data-line="documents"') && checklist.indexOf('data-line="documents"')<checklist.indexOf('class="store-types"'));

@@ -7,8 +7,8 @@ import {articles,columnTopics,liveTopics,url,type Page} from '../site';
 type Entry=[page:Page,label:string,anchor?:string];
 const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'申辦指南',section:'join',links:[
-   ['home','申辦總覽（首頁）'],['join','申辦流程與準備清單'],['faq','申辦條件與設備','fees'],
-   ['aml','文件驗證與上傳'],['photos','免費餐點拍攝'],['menu','上架後能調整什麼？'],
+   ['home','申辦總覽（首頁）'],['join','申辦流程圖解'],['faq','申辦條件與設備','fees'],
+   ['aml','已簽約・文件驗證'],['photos','免費餐點拍攝'],['menu','上架後能調整什麼？'],
    ['home','店家回饋','feedback'],['faq','已送件，詢問進度','progress']
  ]},
  {label:'操作教學',section:'guides',links:[
@@ -79,9 +79,9 @@ export function SiteHeader({page}:{page:Page}){
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
- applicationTime:[['join','申辦前準備清單','prepare'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
- join:[['aml','依店家型態準備文件','checklist'],['photos','挑選拍攝餐點'],['faq','查詢送件進度','progress']],
- aml:[['join','申辦準備清單','prepare'],['backend','上線前檢查','setup'],['faq','補件與進度','progress']],
+ applicationTime:[['join','聯絡新店專員','prepare'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
+ join:[['menu','菜單與售價'],['photos','挑選拍攝餐點'],['faq','查詢送件進度','progress']],
+ aml:[['join','專員協助申辦','prepare'],['backend','上線前檢查','setup'],['faq','補件與進度','progress']],
  photos:[['join','準備店家資料'],['editing','自己換餐點照片','photos'],['menu','調整餐點與售價']],
  menu:[['editing','菜單編輯完整教學'],['menuOrder','解決排序問題'],['photos','安排免費拍攝']],
  frontdesk:[['operations','店休與餐點售完'],['backend','重設平板密碼','users'],['guides','所有操作教學']],
@@ -89,7 +89,7 @@ const followUp:Partial<Record<Page,Entry[]>>={
  backend:[['editing','開始編輯菜單'],['aml','設定收款資料','bank'],['guides','所有操作教學']],
  editing:[['menuOrder','解決排序問題'],['teaOptions','設計飲料選項'],['operations','設定餐點售完','availability']],
  menuOrder:[['editing','調整餐點順序','categories'],['editing','找菜單客服','help'],['guides','其他操作問題','trouble']],
- faq:[['join','申辦準備清單'],['guides','商家操作指南'],['frontdesk','平板開通電話','activate']],
+ faq:[['join','專員協助申辦'],['guides','商家操作指南'],['frontdesk','平板開通電話','activate']],
  lunchRush:[['operations','忙碌模式與暫停接單','busy'],['editing','設定菜單時段','hours'],['blog','所有專欄']],
  teaOptions:[['editing','設定甜度與加料','modifiers'],['editing','檢查必選規則','rules'],['blog','所有專欄']]
 };

@@ -1,4 +1,4 @@
-import {image,url} from '../site';
+import {image} from '../site';
 'use client';
 import {useRef,useState} from 'react';
 import {Check, ClipboardCheck, Copy, Quote, ZoomIn} from 'lucide-react';
@@ -34,11 +34,11 @@ export function Preparation(){
      area.current.focus();area.current.select();setMessage('已選取文字，請長按複製，再貼到 LINE。');
    }
  }
- return <section className="prepare-block" id="prepare" aria-labelledby="prepare-title">
-  <div className="wrap preparation">
+ return <section className="prepare-block" id="shop-examples" aria-labelledby="prepare-title">
+  <div className="preparation">
    <div className="prepare-heading">
     <span className="eyebrow"><ClipboardCheck size={22}/>準備清單</span>
-    <h2 id="prepare-title">申請前，要準備什麼？</h2>
+    <h2 id="prepare-title">第一則訊息怎麼寫？</h2>
     <div className="prep-tabs" role="group" aria-label="選擇開店進度">{stages.map((s,i)=><button key={s.name} aria-pressed={i===active}
       onClick={()=>{choose(i);setMessage('')}}>{s.name}</button>)}</div>
    </div>
@@ -50,7 +50,7 @@ export function Preparation(){
      <h3>{stage.heading}</h3>
      <ul>{stage.notes.map(note=><li key={note}><Check size={18} strokeWidth={2.8}/>{note}</li>)}</ul>
     </div>
-    <a className="text-link prep-documents" href={url('aml')}><ClipboardCheck size={18} aria-hidden="true"/>簽約後要交哪些文件？看驗證教學</a>
+    <LineLink inline intent="signup">不確定怎麼準備？直接問專員</LineLink>
     <div className="request-message">
       <label htmlFor={'message-'+active}>第一則 LINE，這樣問就可以</label>
       {stages.map((s,i)=><textarea key={s.name} ref={i===active?area:null} id={'message-'+i} rows={3} hidden={i!==active} maxLength={550} onChange={()=>setMessage('')} defaultValue={s.draft}/>)}
@@ -75,8 +75,13 @@ export function ShopFeedback(){
     <div className="wrap feedback-content">
       <div>
        <h2 className="eyebrow" id="feedback-title"><Quote size={22} fill="currentColor"/>店家回饋</h2>
-       <blockquote>「遇到問題這位業務依然很細心也很有耐心的解說，重點完全不會消失。」</blockquote>
-       <p>摘自店家透過 LINE 留下的訊息</p>
+       <h3>店家怎麼看專員的服務？</h3>
+       <div className="voices">
+        <blockquote>「您的服務真的非常專業！超級厲害！敬佩！」</blockquote>
+        <blockquote>「遇到問題這位業務依然很細心也很有耐心的解說，重點完全不會消失。」</blockquote>
+        <blockquote>「如果我的朋友要加 Uber Eats，我會讓他們聯絡您。」</blockquote>
+       </div>
+       <p>節錄自店家 LINE 訊息，點圖可查看三則原文。</p>
       </div>
       <button className="review-photo" aria-label="放大店家回饋原圖" aria-haspopup="dialog" onClick={()=>show(true)}>
         <img src={reviewPhoto.src} alt="店家 LINE 申辦心得對話截圖" loading="lazy" width="1024" height="576"/>

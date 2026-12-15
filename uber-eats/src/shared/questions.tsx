@@ -17,12 +17,13 @@ const faq=[
  ['已經申請過，還要再填一次嗎？','不用重複填寫。請直接透過 LINE 告訴專員店名、地區和先前送件的時間，先確認進度。'],
  ['已是合作商家，遇到帳款或訂單問題怎麼辦？','請從接單前台的「客服」或後台右下角訊息圖示聯繫商家客服，並備妥相關訂單編號或帳款期間，方便查詢。'],
  ['平板的接單帳號可以拿來改菜單嗎？','改菜單請用簽約或受邀的信箱登入 Uber Eats Manager。平板手冊上的帳號主要用於前台接單。'],
- ['已經登入平板，為什麼還顯示「無法使用」？','請先核對後台的上線資料、收款和發票設定。都已完成且準備營業時，請聯繫商家客服確認是否需要開通。']
+ ['已經登入平板，為什麼還顯示「無法使用」？','請先核對後台的上線資料、收款和發票設定。都已完成且準備營業時，請聯繫商家客服確認是否需要開通。'],
+ ['沒有統編，也可以申請嗎？','可以先找專員確認是否適用個人名義申辦。告訴專員店名、地區和賣什麼即可，實際資格依店況及平台審核結果而定。']
 ];
 
 const groups=[
  {id:'fees',title:'申辦費用與設備',numbers:[1,3,4,2]},
- {id:'new-shop',title:'開店前要準備什麼？',numbers:[5,6,7,8]},
+ {id:'new-shop',title:'開店前要準備什麼？',numbers:[14,5,6,7,8]},
  {id:'progress',title:'已送件，想確認進度',numbers:[9,10]},
  {id:'support',title:'合作商家的客服與操作問題',numbers:[11,12,13]}
 ];
@@ -36,7 +37,7 @@ function Answers({numbers}:{numbers:number[]}){
      {n===2&&<a href={url('menu')} className="text-link">查看後台畫面</a>}
      {n===3&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}
      {n===4&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}
-     {n===5&&<a href={url('join','prepare')} className="text-link">依開店進度準備資料</a>}
+     {(n===5||n===14)&&<LineLink inline intent="signup">加 LINE 請專員確認</LineLink>}
      {n===6&&<LineLink inline intent="signup">用 LINE 詢問展店</LineLink>}
      {n===7&&<a href={url('editing','hours')} className="text-link">看時段設定</a>}
      {n===8&&<a href={url('aml','watermark')} className="text-link">看文件準備和浮水印教學</a>}
@@ -72,13 +73,13 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
     <LineLink>用 LINE 提問</LineLink>
     <a className="text-link faq-page-link" href={url('faq')}>查看全部問題</a>
    </div>
-   <Answers numbers={[1,2,3,4,5,6,9]}/>
+   <Answers numbers={[14,1,2,3,4,5,9]}/>
   </section>;
  return <div className="wrap all-answers" id="faq">
   {groups.map(g=><section key={g.id} id={g.id}>
     <div><h2>{g.title}</h2>
     {g.id==='fees'&&<a href="#apply" onClick={showForm} className="text-link">用 LINE 留言請專員回電</a>}
-    {g.id==='new-shop'&&<a href={url('join','prepare')} className="text-link">查看開店準備清單</a>}
+    {g.id==='new-shop'&&<LineLink inline intent="signup">請新店申辦專員協助</LineLink>}
     {g.id==='progress'&&<><p>不用重複申請。告訴專員店名、地區和大約送件時間即可，請勿傳送密碼或驗證碼。</p><LineLink intent="progress">用 LINE 詢問進度</LineLink></>}
     {g.id==='support'&&<><p>已開始接單？訂單與帳款請從前台或商家後台聯繫客服。新店收到平板可先查開通步驟。</p><a className="text-link" href={url('frontdesk','activate')}>查看開通電話與步驟</a></>}
     </div>

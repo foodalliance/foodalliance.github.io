@@ -14,8 +14,8 @@ const features=[
  ['免費拍攝','5 張餐點＋1 張封面']
 ];
 const steps=[
- {headline:'先說店名和營業地區',copy:'有現成菜單就拍照傳給專員。還在籌備的店家，提供預計開幕日和餐點類型，就能先問合作方案。'},
- {headline:'專員幫你建檔、安排拍攝',copy:'確認方案後，依指引提供資料、簽約和驗證身分。專員會幫你整理菜單、設定價格、預約拍攝。'},
+ {headline:'先說店名和營業地區',copy:'還沒有統編、菜單也沒定案？可以先用 LINE 詢問，專員會依店況確認申請方式。'},
+ {headline:'資料交給專員，合約自己簽',copy:'確認方案後，照專員指引提供資料，電子合約由你親自簽署。專員協助送件、建菜單和安排拍攝。'},
  {headline:'核對菜單，準備接單',copy:'審核通過後，專員陪你核對餐點、價格和營業時間，帶你熟悉接單平板的操作。'}
 ];
 const photography=[
@@ -42,14 +42,14 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
            <h1>加入 <span className="hero-name">Uber <em>Eats</em></span><br/>專員幫你<span className="underline">上架<svg viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true">
              <path fill="currentColor" d="M2 16Q75 0 138 3C176 3 208 6 228 10Q232 12 227 14C167 7 87 9 8 21Q1 22 2 16Z"/>
             </svg></span></h1>
-           <p className="hero-desc">先傳店名和地區，菜單還沒定也能問。<br/>免費借平板、拍攝 <b>5 道餐點＋1 張封面</b>。</p>
+           <p className="hero-desc">傳店名和地區，專員幫你辦到上線。<br/>免費借平板、拍攝 <b>5 道餐點＋1 張封面</b>。</p>
            <div ref={actionBar} className="actions hero-actions">
             <LineLink intent="signup">加 LINE 找專員申辦</LineLink>
             <a href="tel:0921151220" onClick={()=>event("click_phone")} className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
            </div>
            <div role="navigation" className="hero-paths" aria-label="申辦常用連結">
              <a href={url('join','fees')}>合作費用</a>
-             <a href={url('join','prepare')}>準備清單</a>
+             <a href={url('join','process')}>申辦圖解</a>
              <a href={url('applicationTime','stages')}>查申請進度</a>
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>
@@ -73,9 +73,11 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
          <ol>{steps.map(({headline,copy},i)=><li key={headline}>
            <span aria-hidden="true">{i+1}</span><div><h3>{headline}</h3><p>{copy}</p></div>
          </li>)}</ol>
-         <div className="learn-actions" id="prepare"><LineLink intent="signup">用 LINE 傳菜單給專員</LineLink><a href={url("join","prepare")} className="text-link">看申辦準備清單</a></div>
+         <div className="learn-actions" id="prepare"><LineLink intent="signup">加 LINE 請專員協助申辦</LineLink></div>
        </div>
      </section>
+     <PricePreview/>
+     <ShopFeedback/>
      <section id="photos" className="photography" aria-labelledby="photo-title">
       <div className="wrap photo-content">
        <div className="photo-title">
@@ -91,18 +93,17 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
         <ul>{photography.map(([heading,caption])=><li key={heading}>
           <span><Check size={17} strokeWidth={3}/></span><div><h3>{heading}</h3><p>{caption}</p></div>
         </li>)}</ul>
-        <div className="learn-actions"><LineLink intent="photos">用 LINE 詢問拍攝</LineLink><a href={url("photos")} className="text-link">看拍攝準備指南</a></div>
+        <div className="learn-actions"><LineLink intent="photos">用 LINE 詢問拍攝</LineLink><a href={url("photos")} className="text-link">看拍攝範例</a></div>
        </div>
       </div>
      </section>
-     <PricePreview/>
+
      <div className="wrap quick-guides" id="orders">
       <h2><Tablet aria-hidden="true"/>已經收到平板了？</h2>
       <a href={url('frontdesk')}>登入與開通<ArrowRight size={17}/></a>
       <a href={url('operations')}>接單與店休<ArrowRight size={17}/></a>
       <a href={url('guides')}>商家操作指南<ArrowRight size={17}/></a>
      </div>
-     <ShopFeedback/>
      <Questions showForm={showForm} onHome/>
  </>
 }
