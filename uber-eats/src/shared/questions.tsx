@@ -72,7 +72,7 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
     <LineLink>用 LINE 提問</LineLink>
     <a className="text-link faq-page-link" href={url('faq')}>查看全部問題</a>
    </div>
-   <Answers numbers={[1,2,3,4,5,6]}/>
+   <Answers numbers={[1,2,3,4,5,6,9]}/>
   </section>;
  return <div className="wrap all-answers" id="faq">
   {groups.map(g=><section key={g.id} id={g.id}>

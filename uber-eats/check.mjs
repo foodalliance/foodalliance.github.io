@@ -223,3 +223,12 @@ for(const [href,{html}] of files){
  }
 }
 console.log('Checked JSON-LD, share images, dates, breadcrumbs and unique descriptions.');
+const progressArticle=blog+'application-time/';
+for(const source of [base,blog,faq,base+'getting-started/']){
+ assert.ok(graph.get(source).has(progressArticle),'Missing progress link on '+source);
+}
+assert.ok(files.get(progressArticle).html.includes('data-line="progress"'));
+for(const [href,{html}] of files){
+ for(const [tag] of html.matchAll(/<img\s[^>]*>/g))assert.match(tag,/\salt="/,href);
+ assert.doesNotMatch(html,/name="robots" content="[^"]*noindex/);
+}
