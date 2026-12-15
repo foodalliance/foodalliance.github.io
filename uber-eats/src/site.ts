@@ -144,9 +144,9 @@ export const pages = {
   },
   editing: {
     slug:'menu-editing',label:'菜單編輯',
-    title:'Uber Eats 菜單編輯教學｜新增餐點、修改價格、加料與供應時段圖解',
-    description:'台灣店家如何使用 Uber Eats Manager 編輯菜單？用實際後台截圖教你設定菜單時段和類別、新增餐點、調整售價、換照片、設甜度冰量與加購規則，並排除客人無法點餐的問題。',
-    cover:'menu/editing/manager.png'
+    title:'Uber Eats 菜單設定全攻略｜新增餐點、修改價格、套餐與加購教學',
+    description:'用早午餐店的五層圖解，學會在 Uber Eats 商家後台設定菜單時段、類別、餐點、自訂群組與選項。看懂荷包蛋單點 20 元、漢堡加購 15 元的設定方式。',
+    cover:'menu/brunch/overview.webp'
   },
   faq: {
     slug:'faq',label:'常見問題',

@@ -130,24 +130,31 @@ for(const [href,{html}] of files){
    const ids=files.get(editing).ids;
    const lessonText=id=>html.split('<section class="lesson" id="'+id+'"')[1].split('</section>')[0];
    assert.doesNotMatch(lessonText('categories'),/餐點|item-category/);
-   assert.match(lessonText('categories'),/categories\.png/);
-   assert.match(lessonText('items'),/latte-example\.webp/);
-   assert.doesNotMatch(html,/item-category\.webp|19008\./);
+   assert.match(lessonText('categories'),/categories\.webp/);
+   assert.match(lessonText('items'),/brunch\/item\.webp/);
+   assert.doesNotMatch(html,/item-category|19008|option-lab|試試設為售完|menu\/editing\//);
+   const hierarchy=['hours','categories','items','modifiers','options'];
+   for(const [n,id] of hierarchy.entries()){
+     assert.ok(lessonText(id).includes('aria-hidden="true">0'+(n+1)+'</span>'));
+     assert.ok(lessonText('start').includes('href="#'+id+'"'));
+   }
+   for(const id of ['check','start','help','extras'])assert.doesNotMatch(lessonText(id),/<h2[^>]*><span/);
    for(const term of ['名稱和價格','單點品項要選類別','只供加購，需要選類別嗎'])assert.ok(lessonText('items').includes(term));
-   for(const term of ['一般','價格','預設數量','同一杯飲料，單點和加購一起售完'])assert.ok(lessonText('modifiers').includes(term));
-   for(const label of ['自訂項目（群組）','自訂項目（選項）','正常冰、少冰、微冰、去冰'])assert.ok(lessonText('start').includes(label));
-   for(const id of ['start','hours','categories','items','prices','photos','modifiers','rules','stock','check','help']){
+   for(const term of ['一般','價格','預設數量','brunch/price.webp','荷包蛋'])assert.ok(lessonText('options').includes(term));
+   for(const label of ['自訂項目（群組）','自訂項目（選項）'])assert.ok(lessonText('start').includes(label));
+   assert.ok(lessonText('extras').includes('正常冰、少冰、微冰、去冰'));
+   for(const id of ['start','hours','categories','items','prices','photos','modifiers','options','rules','stock','check','help']){
      assert.ok(ids.includes(id)&&html.includes('href="#'+id+'"'),'Missing guide topic '+id);
    }
    for(const path of ['backend/#login','order-management/#holiday','order-management/#availability','order-management/#busy','food-photos/']){
      assert.ok(html.includes(path),'Missing tutorial link '+path);
    }
    const shots=[...html.matchAll(/<img [^>]*src="[^"]+images\/menu\/[^"]+"[^>]*>/g)].map(m=>m[0]);
-   assert.ok(shots.length>=14,'Missing menu screenshots');
+   assert.ok(shots.every(img=>img.includes('images/menu/brunch/'))&&shots.length>=14,'Missing menu screenshots');
    for(const img of shots){
      for(const attr of ['alt','width','height'])assert.ok(new RegExp(attr+'="[^"]+"').test(img),attr+' missing on '+img);
    }
-   for(const term of ['價格及販售方式','無法切回','新增至商品','數量下限','全日未營業','送審','不用送出訂單','寄 Email 請菜單客服協助']){
+   for(const term of ['價格及販售方式','漢堡加購','新增至商品','數量下限','全日未營業','送審','不用送出訂單','寄 Email 請菜單客服協助']){
      assert.ok(html.includes(term),term);
    }
  }

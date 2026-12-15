@@ -23,10 +23,10 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['收款帳戶與發票設定','aml','invoice','帳款 入帳 文件 上傳 銀行 帳號 洗錢防制']
  ]},
  {title:'菜單與餐點照片',icon:Utensils,links:[
-  ['新增餐點與調整排列順序','editing','categories','商品 分類 品項 菜單編輯 排序'],
+  ['新增餐點與調整排列順序','editing','items','商品 分類 品項 菜單編輯 排序'],
   ['修改售價與加購金額','editing','prices','改價 調整價格 定價 金額'],
   ['上傳或更換餐點照片','editing','photos','換圖 圖片 送審'],
-  ['設定甜度、冰量與加料選項','editing','modifiers','飲料 加購 套餐 必選 選填']
+  ['設定甜度、冰量與加料選項','editing','drinks','飲料 加購 套餐 必選 選填']
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[
    ['商家客服專線、線上客服與信箱','merchantHelp','','00801857210 0080 PIN 碼 電話 手機打不通 客服電話 Email 個資'],

@@ -50,40 +50,37 @@ const imageSizes:Record<string,[number,number]>={
  'backend/dashboard.png':[941,744], 'backend/welcome.jpg':[1189,1280], 'backend/login.png':[1056,647],
  'backend/users.jpg':[768,474], 'backend/browser.png':[365,715], 'menu/price.png':[1094,870],
  'menu/hours.png':[945,842], 'menu/dish.png':[1092,601],
- 'menu/editing/manager.png':[1086,636], 'menu/editing/switch-menu.png':[945,549],
- 'menu/editing/latte-example.webp':[1170,1182],
- 'menu/editing/add-menu.png':[945,549], 'menu/editing/categories.png':[1920,947],
- 'menu/editing/add-item.png':[1093,594], 'menu/editing/item-actions.png':[1086,636],
- 'menu/editing/add-group.png':[1094,584], 'menu/editing/group-settings.png':[1088,767],
- 'menu/editing/price-field.png':[1920,947], 'menu/editing/rules.png':[1920,947], 'menu/editing/attach.png':[1920,908]
-};
-
-// Show legible controls in the article and keep the complete screenshot in the viewer.
-// Frame coordinates are left, top, width and height in the original image.
-const detailFrames:Record<string,[number,number,number,number]>={
- 'menu/editing/categories.png':[296,150,540,298],
- 'menu/editing/price-field.png':[1487,119,430,555],
- 'menu/editing/rules.png':[1460,128,449,523],
- 'menu/editing/attach.png':[310,422,585,285]
+ 'menu/brunch/overview.webp':[1400, 876],
+ 'menu/brunch/start.webp':[780, 582],
+ 'menu/brunch/hours.webp':[780, 806],
+ 'menu/brunch/categories.webp':[780, 752],
+ 'menu/brunch/item.webp':[780, 1006],
+ 'menu/brunch/add.webp':[780, 710],
+ 'menu/brunch/group.webp':[780, 640],
+ 'menu/brunch/attach.webp':[780, 796],
+ 'menu/brunch/general.webp':[780, 1114],
+ 'menu/brunch/price.webp':[780, 1406],
+ 'menu/brunch/qty.webp':[780, 992],
+ 'menu/brunch/regular.webp':[780, 806],
+ 'menu/brunch/rules.webp':[780, 810],
+ 'menu/brunch/photo.webp':[780, 700],
 };
 export function TutorialImage({file,alt,caption,device,focus}:{file:string;alt:string;caption:string;focus?:[number,number];device?:Tool|'operations'}){
  const [open,setOpen]=useState(false);
  const src=image(file);
  const [width,height]=imageSizes[file]||[];
- const frame=detailFrames[file];
- const detail=frame&&{position:'absolute' as const,top:-100*frame[1]/frame[3]+'%',left:-100*frame[0]/frame[2]+'%',width:100*width/frame[2]+'%',maxWidth:'none',maxHeight:'none',height:'auto'};
  return <>
   <button type="button" aria-label={'放大'+caption} aria-haspopup="dialog"
     className={device?'tool-device device-'+device:'tutorial-image'}
     onClick={()=>setOpen(true)}>
-    <span className="tutorial-screen" style={frame&&{position:'relative',aspectRatio:frame[2]+'/'+frame[3]}}><img style={detail} alt={alt} src={src} width={width} height={height} loading={device?'eager':'lazy'} fetchPriority={device?'high':'auto'}/></span>
+    <span className="tutorial-screen"><img alt={alt} src={src} width={width} height={height} loading={device?'eager':'lazy'} fetchPriority={device?'high':'auto'}/></span>
     <span className="tutorial-enlarge"><ZoomIn size={18}/>{!device&&caption}</span>
   </button>
   {open&&<PhotoViewer startFit photos={[{title:caption,src,credit:caption,description:alt,focus}]} close={()=>setOpen(false)}/>}
  </>
 }
 
-export type Lesson={id:string;short:string;heading:string;body:ReactNode};
+export type Lesson={level?:string;id:string;short:string;heading:string;body:ReactNode};
 const number=(i:number)=>String(i+1).padStart(2,'0');
 
 function LessonIndex({lessons}:{lessons:Lesson[]}){
@@ -126,12 +123,12 @@ function LessonIndex({lessons}:{lessons:Lesson[]}){
    onKeyDown={e=>{if(e.key==='Escape'&&expanded){expand(false);trigger.current?.focus()}}}>
    <h2>教學目錄</h2>
    <button type="button" className="lesson-toggle" aria-controls="lesson-list" aria-expanded={expanded} ref={trigger} onClick={()=>expand(!expanded)}>
-    <List size={19}/><span>教學目錄</span><strong>{number(current)}　{lessons[current].short}</strong><ChevronDown size={17}/>
+    <List size={19}/><span>教學目錄</span><strong>{lessons[current].level===''?'':(lessons[current].level??number(current))+'　'}{lessons[current].short}</strong><ChevronDown size={17}/>
    </button>
    <ol id="lesson-list" className={expanded?'expanded':''}>
     {lessons.map(({id,short},i)=><li key={id}>
      <a href={'#'+id} aria-current={i===current?'location':undefined} onClick={()=>expand(false)}>
-      <b>{number(i)}</b>{short}
+      {lessons[i].level!==''&&<b>{lessons[i].level??number(i)}</b>}{short}
      </a>
     </li>)}
    </ol>
@@ -177,7 +174,7 @@ export function LessonGuide({lessons,next,action}:{lessons:Lesson[];next:keyof t
    <div className="lessons">
     {lessons.map((lesson,i)=><section className="lesson" id={lesson.id} aria-labelledby={lesson.id+'-title'} key={lesson.id} tabIndex={-1}>
      <div className="lesson-heading">
-      <h2 id={lesson.id+'-title'}><span aria-hidden="true">{number(i)}</span>{lesson.heading}</h2>
+      <h2 id={lesson.id+'-title'}>{lesson.level!==''&&<span aria-hidden="true">{lesson.level??number(i)}</span>}{lesson.heading}</h2>
       {action?.(lesson)}
      </div>
      {lesson.body}
