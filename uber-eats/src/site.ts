@@ -21,16 +21,28 @@ export const articles = {
     description:'正在出餐卻遇到問題？直接撥打商家專線、開啟線上客服，或按問題選擇菜單、帳務和營運信箱。附沒有 PIN 碼及手機打不通的處理方式。',
     cover:'frontdesk/orders.png',width:637,height:498,published:'2026-12-15'
   },
+  storeInfo:{
+    slug:'blog/store-info',label:'商家資料變更',section:'blog',topic:'service',category:columnTopics.service,
+    headline:'店裡換電話、信箱或地址，怎麼通知客服？',title:'Uber Eats 商家資料變更｜聯絡電話、信箱及地址修改範本',
+    description:'用分店更換電話的例子說明如何區分原始資料和要更新的項目，附營運客服聯繫範本與商家頂讓換約提醒。',
+    cover:'merchants/interior.jpg',width:720,height:960,published:'2026-12-15'
+  },
+  paymentTrace:{
+    slug:'blog/missing-payment',label:'款項未入帳',section:'blog',topic:'service',category:columnTopics.service,
+    headline:'沒收到 Uber Eats 款項，怎麼查？',title:'Uber Eats 商家款項未入帳｜後台查帳與帳務客服信件範本',
+    description:'比對門市、付款週期與銀行紀錄，分清楚查帳及更換收款帳戶。複製帳務客服信件範本，詢問未入帳原因與後續處理。',
+    cover:'backend/dashboard.png',width:941,height:744,published:'2026-12-15'
+  },
   menuBatch:{
     slug:'blog/menu-update',label:'整批改菜單',section:'blog',topic:'menu',category:columnTopics.menu,
     headline:'請客服改菜單，Email 怎麼寫？',title:'Uber Eats 菜單客服信箱｜甜度、加購、加辣與整批調價範例',
-    description:'用蜂蜜檸檬、豬排套餐和炸雞排示範如何寫清楚必選、選填與加價。可複製信件範例或開啟空白草稿，另附整批調價與下架說明。',
+    description:'用蜂蜜檸檬、豬排套餐和炸雞排示範如何寫清楚必選、選填與加價。可複製完整範例或空白範本，另附整批調價與下架說明。',
     cover:'dishes/pork-set.webp',width:1050,height:700,published:'2026-12-15'
   },
   bankChange:{
     slug:'blog/bank-change',label:'更換收款帳戶',section:'blog',topic:'service',category:columnTopics.service,
-    headline:'換收款帳戶，第一封信怎麼寫？',title:'Uber Eats 商家更換銀行帳戶｜帳務客服信箱與核對資料',
-    description:'分清楚首次設定、原店換銀行和頂讓換負責人。整理聯繫帳務客服前要核對的資料，附信件範本和寄出後的確認步驟。',
+    headline:'更換銀行帳戶，寄信後還要做什麼？',title:'Uber Eats 商家更換銀行帳戶｜帳務客服信箱與核對資料',
+    description:'複製修改銀行帳號信件範本，整理新舊帳戶資料。接到核對電話後，確認後台變更、上傳新存摺封面並追蹤審核與撥款。',
     cover:'aml/preparation.webp',width:1600,height:900,published:'2026-12-15'
   },
   breakfast:{

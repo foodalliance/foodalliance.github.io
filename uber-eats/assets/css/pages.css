@@ -275,3 +275,22 @@
 }
 .mail-template,.help-body #draft{scroll-margin-top:16px}
 .menu-editor .mail-template{scroll-margin-top:64px}
+.recipient{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.recipient b{font-size:1.07rem;user-select:all;overflow-wrap:anywhere}
+.recipient button{font-size:.97rem;color:#006137;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+.mail-template .mail-actions{margin-top:12px}
+.mail-template .mail-actions button:first-child{background:#006434;color:white;border-color:#006434}
+.mail-template pre{user-select:all}
+.support-index{display:grid;gap:14px}
+.support-index>div{background:#edf7f1;border-radius:16px;padding:18px 22px 10px;scroll-margin-top:15px}
+.support-index b,.support-index span{display:block}
+.support-index b{font-size:1.2rem}
+.support-index span{color:#385545;user-select:all;overflow-wrap:anywhere;margin:6px 0 13px}
+.support-index a{display:flex;align-items:center;justify-content:space-between;min-height:54px;border-top:1px solid #ccdfd2;text-decoration:none;gap:12px}
+.support-index a svg{width:19px;flex:none}
+@media(max-width:550px){
+ .recipient b{font-size:1rem}
+ .recipient button{min-height:40px}
+ .mail-actions button{font-size:.9rem}
+}
+.help-body a[href^="tel:"]{white-space:nowrap}

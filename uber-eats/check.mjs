@@ -58,8 +58,8 @@ for(const href of urls){
     assert.ok(!html.includes('id="line"'),'Keep the policy free of the promotional banner');
   }
   const checked=href===privacy?html.replace('LINE ID（或顯示名稱）',''):html;
-  // Only these help articles can cite official pages. Exact URLs are checked below.
-  const copy=[blog+'merchant-support/',blog+'bank-change/',blog+'menu-update/'].includes(href)?checked.replaceAll('href="https://www.uber.com/tw/', 'href="'):checked;
+  const copy=checked;
+  assert.doesNotMatch(html,/mailto:|merchants\.ubereats\.com|開啟草稿/);
   assert.doesNotMatch(copy,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+href);
@@ -68,12 +68,8 @@ for(const href of urls){
 for(const [href,{html}] of files){
  const links=new Set();
  for(const [,path] of html.matchAll(/\s(?:href|src|srcSet|imagesrcset)="([^"]+)"/gi)){
-   if(href===blog+'merchant-support/'&&['tel:0277249362','https://merchants.ubereats.com/','https://restaurant-dashboard.uber.com/','https://www.uber.com/tw/zh/blog/restaurant-partners-info/','https://www.rootlaw.com.tw/Attach/L-Doc/A040110071006100-1051007-1000-002.pdf#page=27'].includes(path))continue;
-   if([blog+'merchant-support/',blog+'bank-change/',blog+'menu-update/'].includes(href)){
-     if(/^mailto:tw-eats(?:-payment|-menu)?@uber\.com\?subject=[^&]+&amp;body=[^&]+$/.test(path))continue;
-     if(['https://www.uber.com/tw/zh-tw/blog/restaurant-partners-contact-us/','https://www.uber.com/tw/zh/blog/merchant-onboarding-process/'].includes(path))continue;
-   }
-   if(href===editing&&/^mailto:tw-eats-menu@uber\.com\?subject=[^&]+&amp;body=[^&]+$/.test(path))continue;
+   if(href===blog+'merchant-support/'&&path==='tel:0277249362')continue;
+   if(href===back&&path==='https://restaurant.uber.com')continue;
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
@@ -252,7 +248,7 @@ assert.equal((recruitment.match(/<blockquote>/g)||[]).length,3);
 assert.ok(files.get(base+'getting-started/').html.includes('id="process"'));
 const checklist=files.get(aml).html.split('id="checklist"')[1];
 assert.ok(checklist.includes('data-line="documents"') && checklist.indexOf('data-line="documents"')<checklist.indexOf('class="store-types"'));
-for (const [path,count] of [[base,5],[faq,34]]) {
+for (const [path,count] of [[base,5],[faq,35]]) {
  const markup=files.get(path).html;
  const ids=[...markup.matchAll(/id="question-(\d+)"/g)].map(m=>Number(m[1]));
  assert.equal(ids.length,count);
@@ -263,20 +259,20 @@ for (const [path,count] of [[base,5],[faq,34]]) {
  }else assert.ok(markup.includes('查看全部問題'));
 }
 const helpArticle=files.get(blog+'merchant-support/').html;
-for(const address of ['tw-eats','tw-eats-menu','tw-eats-payment']){
- assert.ok(helpArticle.includes('mailto:'+address+'@uber.com?subject='));
-}
+assert.doesNotMatch(helpArticle,/mail-template|複製整封信/);
 assert.ok(graph.get(blog+'merchant-support/').has(support));
 assert.ok(graph.get(faq).has(blog+'merchant-support/'));
+assert.ok(files.get(faq).html.includes('backend/#sign-in'));
+assert.ok(files.get(back).html.includes('href="https://restaurant.uber.com"'));
 for(const anchor of ['featured','latest','service','stores'])assert.ok(files.get(blog).ids.includes(anchor));
-for(const address of [editing,blog+'merchant-support/',blog+'menu-update/']){
- const match=files.get(address).html.match(/mailto:tw-eats-menu@uber\.com\?([^"]+)/);
- assert.ok(match,address);
- const query=new URLSearchParams(match[1].replaceAll('&amp;','&'));
- assert.equal(query.get('subject'),'菜單修改');
- const message=query.get('body');
- for(const term of ['平台完整店名','申請時的電話','申請時的 Email']) assert.ok(message.includes(term));
- for(const term of ['蜂蜜檸檬','紅茶 +10 元','豆干小菜 +10 元','海帶 +20 元','加辣 +0 元']){
-  assert.equal(message.includes(term),address===blog+'menu-update/');
+for(const slug of ['menu-update','bank-change','store-info','missing-payment']){
+ const href=blog+slug+'/';
+ assert.ok(graph.get(blog+'merchant-support/').has(href));
+ assert.match(files.get(href).html,/<pre>主旨：/);
+}
+for(const address of [editing,blog+'menu-update/']){
+ for(const term of ['平台完整店名','申請時的電話','申請時的 Email','蜂蜜檸檬','紅茶 +10 元','豆干小菜 +10 元','海帶 +20 元','加辣 +0 元']){
+  assert.ok(files.get(address).html.includes(term),term);
  }
 }
+for(const term of ['主旨：修改銀行帳號','國際匯款代碼','末兩碼','新銀行帳戶存摺封面','平台註冊的商家電話','方便聯繫時間'])assert.ok(files.get(blog+'bank-change/').html.includes(term));

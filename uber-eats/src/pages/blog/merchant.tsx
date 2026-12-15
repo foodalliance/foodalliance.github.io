@@ -1,23 +1,10 @@
-import {MenuMail} from '../../shared/menu-mail';
+import {MenuMail,CopyLetter} from '../../shared/menu-mail';
 import {Phone,MessageCircle,Mail,ChevronRight,Tablet} from 'lucide-react';
 import {ShortArticle} from '../../shared/short-article';
 import {articles,image,url,SUPPORT_PHONE} from '../../site';
 import {LineLink} from '../../shared/contact';
 
-const contact='https://www.uber.com/tw/zh-tw/blog/restaurant-partners-contact-us/';
-const letters={
- info:{email:'tw-eats@uber.com',title:'更改店家或聯絡資料',body:'註冊店名與分店：\n註冊電話：\n註冊信箱：\n要更改的項目：\n請告知身分核對方式與下一步。'},
- payment:{email:'tw-eats-payment@uber.com',title:'更換銀行帳戶或查帳',body:'註冊店名與分店：\n註冊電話：\n註冊 Email：\n負責人姓名：\n目前收款戶名：\n目前帳號末兩碼：\n問題或帳款期間：\n請告知後續安全提交資料的方式與生效時間。'},
-};
-function Letter({kind}:{kind:keyof typeof letters}){
- const {email,title,body}=letters[kind];
- const link='mailto:'+email+'?subject='+encodeURIComponent('【請填店名】'+title)+'&body='+encodeURIComponent('客服您好，\r\n'+body.replaceAll('\n','\r\n'));
- return <div className="letter"><b>{title}</b><span>{email}</span>
- <a href={link}><Mail size={18}/>開啟信件草稿</a>
- <details><summary>查看信件範本</summary><p>{body}</p></details>
- {kind==='payment'&&<a href={url('bankChange')}>看換帳戶注意事項 →</a>}</div>
-}
-function Photo({id,alt}:{id:'breakfast'|'menuBatch'|'bankChange';alt:string}){
+function Photo({id,alt}:{id:'storeInfo'|'paymentTrace'|'breakfast'|'menuBatch'|'bankChange';alt:string}){
  const a=articles[id];
  return <figure className="column-photo"><img src={image(a.cover)} alt={alt} width={a.width} height={a.height}/></figure>
 }
@@ -29,7 +16,7 @@ export function MerchantHelp(){
  </>} visual={<div role="navigation" className="help-options" aria-label="商家客服管道">
    <a href="#chat"><MessageCircle/><span>24 小時線上客服<small>用接單平板或商家後台對談</small></span><ChevronRight/></a>
    <a href="#email"><Mail/><span>寄 Email 給客服<small>改聯絡資料、換銀行、整批改菜單</small></span><ChevronRight/></a>
-   <a href="#device"><Tablet/><span>平板故障<small>找設備廠商、改用網頁接單</small></span><ChevronRight/></a>
+   <a href="#device"><Tablet/><span>平板故障<small>設備廠商電話與登入排解</small></span><ChevronRight/></a>
  </div>}>
  <div className="column-body help-body">
   <h2 id="pin">電話要 PIN 碼，去哪裡找？</h2>
@@ -44,23 +31,27 @@ export function MerchantHelp(){
   <p>可以問電信業者：「我的門號能撥 00801 嗎？有沒有國際去話限制？需要另開功能或付費嗎？」確認原因後再決定是否開通。</p>
   <h2 id="chat">24 小時線上真人客服</h2>
   <dl><div><dt>用接單平板</dt><dd>左下角「客服」→「客服聊天」→「開始對談」。聊天時仍可能有新訂單，記得回去看接單畫面。</dd></div>
-  <div><dt>用商家管理後台</dt><dd><a href="https://merchants.ubereats.com/">登入商家後台</a>，選對門市，點右下角的訊息圖示，輸入問題。</dd></div></dl>
-  <h2 id="email">要改資料，該寄哪個信箱？</h2>
-  <p>建議用店家註冊信箱寄出，方便追蹤。點下方按鈕只會開啟草稿，填好並確認收件人後再送出。沒有設定郵件 App，也能展開範本自行複製。</p>
-  <p>第一次聯繫請勿附上完整帳號、證件照片、密碼或簡訊驗證碼。需要補件時，先確認官方提交方式。</p>
-  <Letter kind="info"/><p>更換聯絡人、店名或負責人，也可以先找線上客服核對身分。若涉及頂讓，請一併說明是否要換約。</p>
-  <Letter kind="payment"/><MenuMail/><a href={url('menuBatch','draft')}>看甜度、加購與加辣範例 →</a>
-  <p>官方列出的信箱回覆時間為 1 至 3 個工作天，實際完成時間另計。訂單正在進行中，請先打專線或用線上客服。</p>
-  <h2 id="device">平板故障，還能接單嗎？</h2>
-  <p>螢幕損壞或無法開機，可撥平板廠商 <a href="tel:0277249362">02-7724-9362</a>。先試用<a href="https://restaurant-dashboard.uber.com/">網頁版接單平台</a>，確認門市、登入狀態與通知音效。若只是忘記密碼，請看<a href={url('backend','users')}>重設接單密碼</a>。</p>
-  <p className="refs">資料來源｜<a href={contact}>Uber 台灣客服管道</a>、<a href="https://www.uber.com/tw/zh/blog/restaurant-partners-info/">商家資訊更改說明</a>、<a href="https://www.rootlaw.com.tw/Attach/L-Doc/A040110071006100-1051007-1000-002.pdf#page=27">電信網路編碼計畫說明書（PDF）</a>。電話按鍵依實際語音為準。本站提供新店申辦協助，無法代查訂單或帳款。</p>
+  <div><dt>用商家管理後台</dt><dd><a href={url('backend','sign-in')}>查看後台登入教學</a>，選對門市，點右下角的訊息圖示，輸入問題。</dd></div></dl>
+  <h2 id="email">依問題選擇客服信箱</h2>
+  <div className="support-index">
+   <div><b>商家營運</b><span>tw-eats@uber.com</span>
+    <a href={url('storeInfo')}>改電話、信箱、地址或負責人 <ChevronRight/></a></div>
+   <div><b>帳務與收款</b><span>tw-eats-payment@uber.com</span>
+    <a href={url('bankChange')}>更換銀行帳戶 <ChevronRight/></a>
+    <a href={url('paymentTrace')}>查詢未入帳的款項 <ChevronRight/></a></div>
+   <div id="menu-email"><b>菜單修改</b><span>tw-eats-menu@uber.com</span>
+    <a href={url('menuBatch')}>調價、加購或整批換菜單 <ChevronRight/></a></div>
+  </div>
+  <h2 id="device">平板設備客服</h2>
+  <p>螢幕損壞或無法開機，請撥設備廠商 <a href="tel:0277249362">02-7724-9362</a>。若忘記密碼，請看<a href={url('backend','users')}>重設接單密碼</a>。</p>
+  <p className="refs">本站提供新店申辦協助。訂單、帳款及個資變更請直接聯絡上方商家客服。</p>
  </div></ShortArticle>
 }
 export function MenuBatch(){
  return <ShortArticle page="menuBatch" visual={<Photo id="menuBatch" alt="豬排套餐搭配檸檬茶的餐點示意"/>} lead={<><p>調整售價可以<a href={url('editing','prices')}>自己在後台改</a>。想請客服一起改甜度、加料或套餐？把「哪一道、能選幾樣、加多少錢」分開寫。</p><a className="text-link" href="#draft">直接看 Email 範例</a></>}>
  <div className="column-body help-body">
  <h2 id="draft">請客服修改菜單</h2>
- <MenuMail expanded/>
+ <MenuMail/>
  <h2>改完怎麼檢查？</h2>
  <p>到顧客端選對門市，試著點一次餐，不用送出訂單。</p>
  <dl><div><dt>蜂蜜檸檬｜必選 1 項</dt><dd>沒選甜度要提示選擇。從正常換成半糖時，只能保留半糖。</dd></div>
@@ -74,17 +65,115 @@ export function MenuBatch(){
  <div><dt>下架｜玉米吐司</dt><dd>單點與套餐主餐選項一併移除。若今天只是玉米用完，改用<a href={url('operations','availability')}>本日售完</a>即可。</dd></div></dl>
  <p>整批異動可附清楚的菜單照片或異動表，寫明希望生效日。若是整份替換，請註明舊品項是否全部停用。</p>
  <h2>改完先試選一份套餐</h2><p>在顧客端選對門市和供應時段。用上例檢查單點 40 元、套餐 55 元，換鮮奶茶後餐點小計應為 75 元，不用送出訂單。若結果不同，截下選項和小計，回覆同一封信說明差異。</p>
- <p className="refs">菜單信箱依據<a href="https://www.uber.com/tw/zh/blog/merchant-onboarding-process/">Uber 商家上線流程</a>。上述整理方式為寄信建議。</p></div></ShortArticle>
+ </div></ShortArticle>
 }
+const payment='tw-eats-payment@uber.com';
+const identity=`【目前在 Uber Eats 登記的資料】
+合作商家登記全名（含分店）：
+主要聯絡人電子信箱：
+平台註冊聯絡人全名：
+平台註冊的商家電話：`;
+const callback=`方便聯繫電話：
+方便聯繫時間：`;
+const bankBody=`帳務客服您好，請協助修改本店的收款銀行帳號。
+
+${identity}
+
+【舊銀行帳號資料】
+目前登記的銀行帳戶中文戶名：
+目前登記的銀行帳號末兩碼：
+
+【新銀行帳號資料】
+修改銀行帳戶原因：
+帳戶中文戶名：
+帳戶英文戶名：
+帳戶持有人英文地址：
+中文銀行名稱及分行名：
+銀行帳號（台幣帳戶）：
+銀行代碼及分行代碼（共 7 碼）：
+國際匯款代碼（SWIFT）：
+身分證字號或統一編號：
+銀行帳戶類型（個人戶／公司戶）：
+
+${callback}
+
+附件：新銀行帳戶存摺封面
+請來電核對身分，並於變更完成後通知我，謝謝！`;
+
 export function BankChange(){
- return <ShortArticle page="bankChange" visual={<Photo id="bankChange" alt="商家準備收款帳戶資料示意"/>} lead={<><p>原本有在收款，現在想換銀行？先用註冊信箱寫給帳務客服，確認要走哪個流程。第一封信只需要目前帳號末兩碼，先別寄完整存摺。</p><a className="text-link" href="#draft">直接看帳務信件範本</a></>}>
- <div className="column-body help-body"><h2>先看你的店是哪種情況</h2><dl>
- <div><dt>新店第一次設定</dt><dd>依<a href={url('aml','bank')}>首次收款帳戶設定教學</a>完成資料，還沒設定過就不需要填舊帳號末兩碼。</dd></div>
- <div><dt>同一位負責人，想換收款帳戶</dt><dd>確認是哪一家分店。若有三家分店只改一家，請寫清楚另外兩家維持原狀。</dd></div>
- <div><dt>店面頂讓，負責人也變了</dt><dd>先找<a href={url('merchantHelp','email')}>營運客服</a>說明交接日和簽約人變更，確認換約及帳款歸屬後，再依指示辦理收款變更。</dd></div></dl>
- <h2 id="draft">先核對舊帳戶，再問生效時間</h2><p>範本中的戶名和末兩碼請填目前平台登記的帳戶。若查不到，請註明需要協助核對，避免猜填。</p><Letter kind="payment"/>
- <h2>下一筆款項會匯到哪裡？</h2><p>請在同一封信確認變更完成日、已結算但尚未撥款的款項會匯到哪個帳戶，以及如何安全提供新資料。收到回信後，再對照後台付款紀錄與實際入帳。</p>
- <p className="refs">核對欄位參考<a href={contact}>Uber 台灣帳務客服說明</a>。不要把銀行資料傳給本站申辦 LINE。</p></div></ShortArticle>
+ return <ShortArticle page="bankChange" visual={<Photo id="bankChange" alt="準備新帳戶存摺與資料"/>} lead={<>
+  <p>換銀行要做兩件事。先寄信給帳務客服，等來電核對身分。確認後台已換成新帳戶後，再到「文件」上傳新存摺封面。</p>
+  <div className="call-tips"><a href="#draft">複製換帳戶信件</a><a href="#after">寄出後怎麼做？</a></div></>}>
+ <div className="column-body help-body">
+  <h2 id="draft">修改銀行帳號信件範本</h2>
+  <p>這份範本適用於同一家店更換收款帳戶。第一次設定請看<a href={url('aml','bank')}>新店收款教學</a>。如果只是找不到款項，請用<a href={url('paymentTrace')}>查帳範本</a>。</p>
+  <p><strong>舊帳號只填末兩碼，新帳號填完整台幣帳號。</strong> 請在自己的郵件程式填寫，附上新存摺封面，寄出前核對收件人為 tw-eats-payment@uber.com。請勿將個資傳給申辦 LINE。</p>
+  <CopyLetter to={payment} title="修改銀行帳號" body={bankBody}/>
+  <h2 id="after">寄出後，照這個順序確認</h2>
+  <dl>
+   <div><dt>1　留意客服來電</dt><dd>依店家實務經驗，帳務客服會先來電核對身分，再處理變更。請保持電話暢通，勿提供密碼、簡訊驗證碼或操作網銀轉帳。</dd></div>
+   <div><dt>2　先確認後台已換帳戶</dt><dd>依<a href={url('backend','sign-in')}>後台登入教學</a>進入正確門市，打開「付款」核對戶名與帳號末碼。若還是舊帳戶，先回覆原信確認進度。</dd></div>
+   <div><dt>3　再到「文件」上傳新存摺</dt><dd>確認變更後，在商家後台的「文件」分頁上傳新存摺封面，供洗錢防制驗證。寄信時附過照片，這一步仍要做。<a href={url('aml','upload')}>看文件上傳圖解</a></dd></div>
+   <div><dt>4　確認文件通過，再查下一期撥款</dt><dd>依店家辦理經驗，文件審核通常約 2～3 天，通過後預計於下一個撥款週期收到款項。若需補件、遇到結算截止或銀行作業延遲，入帳可能順延。請以後台付款狀態與帳務客服回覆為準。</dd></div>
+  </dl>
+  <p>若門市同時頂讓或更換負責人，請先<a href={url('storeInfo')}>聯繫營運客服確認換約</a>，說明交接日與帳款歸屬。</p>
+ </div></ShortArticle>
+}
+
+export function StoreInfo(){
+ return <ShortArticle page="storeInfo" visual={<Photo id="storeInfo" alt="餐廳門市內的用餐環境"/>} lead={<>
+ <p>換了門市電話、搬家或更改聯絡信箱？把原本的登記資料和想換的新資料分開寫，客服才知道要修改哪一家分店。</p><a className="text-link" href="#draft">直接複製資料變更範本</a></>}>
+ <div className="column-body help-body">
+  <h2>先說清楚要換哪支電話</h2>
+  <p>例如「中山店的取餐聯絡電話要換成新號碼，負責人電話、登入信箱和其他分店都維持原樣」。如果是搬家，請寫出原地址、新地址及希望切換的日期。</p>
+  <h2 id="draft">商家資料變更範本</h2>
+  <p>只填要變更的項目。若舊電話已停用，請註明並留下能接聽的號碼。客服可能需要另外核對戶名及帳號末兩碼。</p>
+  <CopyLetter to="tw-eats@uber.com" title="商家資料變更" body={`營運客服您好，請協助更新下列門市資料。
+
+${identity}
+
+【希望變更的內容】
+要修改的項目：
+原本的資料：
+更新後的資料：
+希望生效日期：
+其他分店是否維持原樣：
+
+${callback}
+
+請協助確認變更方式及所需文件，謝謝！`}/>
+  <h2>店面頂讓或更換負責人</h2>
+  <p>請另列交接日期、原負責人與新負責人的聯絡方式，先確認換約和收款安排。單純更新電話不代表已經完成換約。</p>
+  <p>收到完成通知後，核對門市、取餐地點與聯絡資料。若仍有出入，回覆原信並指出哪一項沒有更新。</p>
+ </div></ShortArticle>
+}
+export function PaymentTrace(){
+ return <ShortArticle page="paymentTrace" visual={<Photo id="paymentTrace" alt="商家管理後台首頁示意"/>} lead={<>
+ <p>先確認哪個門市、哪一期沒有入帳。只查一筆款項時，不需要填寫整套新銀行資料。</p><a href="#draft" className="text-link">複製查帳信件</a></>}>
+ <div className="column-body help-body">
+  <h2>先看「付款」頁的紀錄</h2>
+  <p>跟著<a href={url('backend','sign-in')}>後台登入教學</a>選對分店，進入「付款」選取帳款期間，核對付款狀態、實付金額與收款帳號末碼。若後台已有撥款紀錄，請比對銀行入帳明細，撥款日與入帳日可能不同。</p>
+  <h2 id="draft">查詢未入帳款項</h2>
+  <p>若有多筆，按期分列日期和金額。附圖請遮住完整帳號、餘額及無關交易。</p>
+  <CopyLetter to={payment} title="商家帳款未入帳查詢" body={`帳務客服您好，想請您協助確認以下款項的撥款狀態。
+
+${identity}
+商家負責人姓名：
+目前收款戶名：
+收款帳號末兩碼：
+
+【要查詢的款項】
+帳款期間：
+後台顯示的付款狀態：
+撥款日期及金額：
+實際入帳情況：
+
+${callback}
+
+請協助確認原因、預計入帳時間及是否需補件，謝謝！`}/>
+  <h2>最近剛換過銀行嗎？</h2>
+  <p>先看<a href={url('bankChange','after')}>換帳戶後的核對步驟</a>，確認新存摺已通過驗證。若遇到退匯，請在同一串信件中詢問重新撥款的日期。</p>
+ </div></ShortArticle>
 }
 export function Breakfast(){
  return <ShortArticle page="breakfast" visual={<Photo id="breakfast" alt="早餐三明治"/>} lead={<p>假設早上只有兩個人，一位顧煎台，一位包餐、做飲料又要收錢。先試做一張外送單，看看哪一步最容易讓現場客人等。</p>}>

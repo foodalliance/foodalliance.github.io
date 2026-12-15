@@ -38,7 +38,8 @@ const faq=[
  ['可以用自己拍的餐點照片嗎？','可以。先把每張照片對應到菜單品名，註明哪張要當封面。新店可請專員協助上傳，已上線可從商家後台更新。'],
  ['飲料的甜度、冰量和加料怎麼設？','在後台價目表分別建立甜度、冰量及加料選項，設定必選或可選、數量與加價，再套用到需要的飲品。'],
  ['怎麼查今天接過的訂單？','在接單平板打開「所有訂單」，依時間或訂單編號找到該筆紀錄。要核對銀行入帳金額，請另看商家後台付款明細。'],
- ['合約上的店名或方案寫錯了怎麼辦？','先不要簽署，告訴專員哪一項需要更正。若收到新版合約，先核對門市與合作條件，再依最新通知簽署。']
+ ['合約上的店名或方案寫錯了怎麼辦？','先不要簽署，告訴專員哪一項需要更正。若收到新版合約，先核對門市與合作條件，再依最新通知簽署。'],
+ ['商家後台怎麼登入？','請用簽約或受邀的信箱登入 Uber Eats Manager。第一次使用先找歡迎信，已有帳號請從下方教學進入登入頁。']
 ];
 
 const groups=[
@@ -49,7 +50,7 @@ const groups=[
  {id:'orders',title:'平板與接單',numbers:[7,24,25,26,12,27]},
  {id:'billing',title:'帳款與發票',numbers:[28,29,30]},
  {id:'contract',title:'合約與終止',numbers:[19,34,20]},
- {id:'support',title:'商家客服',numbers:[11,13,33]}
+ {id:'support',title:'商家客服',numbers:[11,35,13,33]}
 ];
 const quick=[
  {n:1,q:'加入 Uber Eats 要多少錢？',a:'諮詢、菜單建檔和上架免費。接單會有平台服務費，月費及優惠依合作方案而定。'},
@@ -59,7 +60,7 @@ const quick=[
  {n:8,q:'第一次聯絡要準備什麼？',a:'先傳店名和地區就好，有菜單再附照片。第一次詢問不用傳證件或銀行資料。'}
 ];
 const related:Record<number,[string,string]>={
- 11:[url('merchantHelp'),'查看客服電話、線上客服與信箱'],28:[url('merchantHelp','email'),'查帳務信箱'],18:[url('join','fees'),'查看費用說明'],19:[url('join','process'),'看申辦流程'],
+ 11:[url('merchantHelp'),'查看客服電話、線上客服與信箱'],35:[url('backend','sign-in'),'後台登入教學與網址'],28:[url('paymentTrace'),'看查帳步驟與信件範本'],18:[url('join','fees'),'查看費用說明'],19:[url('join','process'),'看申辦流程'],
  22:[url('aml','review'),'看補件教學'],23:[url('aml','watermark'),'開啟浮水印工具'],
  24:[url('frontdesk','first-order'),'看接單圖解'],25:[url('operations','availability'),'看售完及補貨設定'],
  26:[url('operations','holiday'),'看店休設定'],27:[url('backend','users'),'看重設密碼步驟'],
@@ -69,7 +70,7 @@ const related:Record<number,[string,string]>={
 const aliases:Record<number,string>={
  1:'抽成 多少錢 費率 成本 維護費',3:'借用 設備',6:'路邊攤 市場 夜市 餐車 早餐店',7:'忙不過來 一個人 營業時間',
  9:'申請多久 幾天 上架時間',10:'查進度 查詢進度',11:'沒收到錢 客服電話',13:'平板開通',14:'無統編 沒統編 沒有統一編號 個人戶',15:'籌備 試營運',16:'加盟 展店',
- 18:'佣金 抽幾趴 抽多少',20:'解約 退租 停用 取消合作 違約金',22:'審核 退件 AML 洗錢防制',25:'賣光 缺貨 下架',26:'休假 放假 店休 關店',27:'忘記密碼 登不進去',28:'撥款 沒收到錢 對帳 匯款 入帳',29:'存摺 銀行',30:'統一編號',33:'歷史訂單'
+ 18:'佣金 抽幾趴 抽多少',20:'解約 退租 停用 取消合作 違約金',22:'審核 退件 AML 洗錢防制',25:'賣光 缺貨 下架',26:'休假 放假 店休 關店',27:'忘記密碼 登不進去',28:'撥款 沒收到錢 對帳 匯款 入帳',29:'存摺 銀行',30:'統一編號',33:'歷史訂單',35:'登入後台 後台登入 網址 管理後台 登入商家後台'
 };
 const normalize=(v:string)=>v.normalize('NFKC').toLowerCase().replace(/統一編號/g,'統編').replace(/臺/g,'台').replace(/帐号|帳戶號碼/g,'帳號');
 function Answers({numbers}:{numbers:number[]}){
@@ -79,7 +80,7 @@ function Answers({numbers}:{numbers:number[]}){
     <p>{answer}</p>
     <div className="answer-links">
      {n===1&&<><a href={url('join','fees')} className="text-link">看簽約前要確認的費用</a><LineLink inline>用 LINE 詢問合作方案</LineLink></>}
-     {n===2&&<a href={url('menu')} className="text-link">查看後台畫面</a>}
+     {n===2&&<a href={url('backend','features')} className="text-link">查看後台畫面</a>}
      {n===3&&<a href={url('frontdesk')} className="text-link">看平板登入教學</a>}
      {n===4&&<a href={url('photos')} className="text-link">了解免費拍攝</a>}
      {(n===5||n===14)&&<LineLink inline intent="signup">加 LINE 請專員確認</LineLink>}
@@ -88,7 +89,7 @@ function Answers({numbers}:{numbers:number[]}){
      {n===8&&<a href={url('aml','watermark')} className="text-link">看文件準備和浮水印教學</a>}
      {n===9&&<a className="text-link" href={url('applicationTime')}>查進度前，先看送件、補件與開通清單</a>}
      {n===10&&<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>}
-     {n===12&&<a href={url('backend')} className="text-link">看後台教學</a>}
+     {n===12&&<a href={url('backend','sign-in')} className="text-link">看後台登入教學</a>}
      {n===13&&<a href={url('frontdesk','activate')} className="text-link">看開通電話與步驟</a>}
      {related[n]&&<a href={related[n][0]} className="text-link">{related[n][1]}</a>}
      {[15,16,17,34].includes(n)&&<LineLink inline intent="signup">用 LINE 問申辦專員</LineLink>}
