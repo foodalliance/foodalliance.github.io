@@ -130,18 +130,18 @@ const lessons:Lesson[]=[
   <Tip title="只限一款餐點怎麼做？">點餐點 →「詳細資訊」→「供應時段」旁的鉛筆，設定星期、起訖時間並儲存。例如只在週五 11:00–14:00 供應特餐，所屬菜單也要涵蓋這段時間。</Tip>
   <p><b>臨時休一天</b>，到前台「假日營業時間」選日期並設為「全日未營業」。若晚上決定照常開店，<a href={url('operations','holiday')}>刪除當天的店休設定</a>，再確認晚上有菜單。只有 10:00–14:00 的午餐菜單，即使晚上顯示營業中，客人仍無餐點可點。</p>
  </>},
- {id:'categories',short:'類別與排序',heading:'把餐點放到正確的類別',body:<>
+ {id:'categories',short:'類別與菜單',heading:'把類別放到正確的菜單',body:<>
   <div className="lesson-split">
    <ol className="how-to">
-    <li><strong>新增或改名</strong><p>在「概覽」選「＋新增」→「新增類別」，輸入「鮮奶茶」。若只要改名，點原有類別名稱即可。</p></li>
-    <li><strong>勾選要顯示的菜單</strong><p>在「應顯示此類別的菜單」勾選全日、午餐或晚餐，儲存後切換到該份菜單確認。</p></li>
-    <li><strong>把餐點放進來</strong><p>點既有餐點，在「類別」旁按「＋」選「鮮奶茶」並儲存。尚未建立飲料就接著看下一段。</p></li>
+    <li><strong>開啟或新增類別</strong><p>在「概覽」點選「人氣精選」。如果還沒有這個類別，選「＋新增」→「新增類別」，輸入「人氣精選」。</p></li>
+    <li><strong>選擇要放入的菜單</strong><p>在「應顯示此類別的菜單」下方，勾選「全日菜單」。如果只想讓「人氣精選」出現在午餐菜單，就只勾選「午餐菜單」。</p></li>
+    <li><strong>儲存並確認</strong><p>按「儲存」，回到「概覽」切換到剛才勾選的菜單，確認裡面有「人氣精選」這個類別。</p></li>
    </ol>
-   <TutorialImage file={folder+'categories.png'} focus={[.27,.29]} caption="勾選適用的菜單" alt="類別編輯頁中，「應顯示此類別的菜單」下方已勾選全日菜單。"/>
+   <TutorialImage file={folder+'categories.png'} focus={[.27,.29]} caption="將「人氣精選」放入「全日菜單」" alt="編輯「人氣精選」類別時，「應顯示此類別的菜單」下方已勾選全日菜單。"/>
   </div>
   <p><b>讓招牌菜排前面。</b>回到「概覽」，拖曳類別或類別內的餐點到想要的位置，再按「儲存」。類別旁的箭頭可以收合清單，方便移動。</p>
   <a href={url('menuOrder')} className="topic-arrow">儲存後顧客看到的順序還是不同？查看自動調整設定<span aria-hidden="true">→</span></a>
-  <Tip title="新餐點怎麼沒出現？">餐點要加入類別，類別也要勾到正在供應的菜單。想把同一杯飲料也放進「人氣精選」，替原餐點多加一個類別就好，能減少日後漏改售價或庫存的機會。</Tip>
+  <Tip title="想把餐點放進類別？">例如要把「紅茶拿鐵」放進「鮮奶茶」類別，請看<a href="#items">下一節的餐點設定</a>。</Tip>
  </>},
  {id:'items',short:'新增與修改餐點',heading:'新增餐點或修改品名',body:<>
   <div className="lesson-split">
@@ -152,6 +152,7 @@ const lessons:Lesson[]=[
    </div>
    <TutorialImage file={folder+'add-item.png'} focus={[.88,.28]} caption="從餐點清單新增品項" alt="在「價目表」的「餐點」分頁，按右上角的「＋新增餐點」。"/>
   </div>
+  <p><b>把餐點加入類別。</b>打開「紅茶拿鐵」，在「類別」旁按「＋」，選擇「鮮奶茶」。如果也想放進「人氣精選」，再加選這個類別即可。</p>
   <h3>儲存前，檢查這三個欄位</h3>
   <ol className="how-to">
    <li><strong>是否單獨販售餐點</strong><p>可單點的紅茶拿鐵選可以單獨販售，確認所屬類別。若珍珠只供加購，請把它設為加料選項，避免顧客單獨點一份珍珠。</p></li>
