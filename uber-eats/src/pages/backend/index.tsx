@@ -79,7 +79,7 @@ const lessons:Lesson[]=[
      <p>先確認使用的是簽約或受邀的電子信箱，再切換到正確分店。若仍沒看到門市，請店主或管理者在「使用者」確認權限。只有平板接單需求，請改看<a href={url('frontdesk','login')}>前台登入教學</a>。</p>
     </details>
    </div>
-   <aside className="lesson-note"><MessageCircle size={22}/><p><b>需要商家客服協助？</b>若可登入，點後台右下角的訊息圖示。若無法登入，請由店家登記信箱寄信到 <b>tw-eats@uber.com</b>，或<a href={url('frontdesk','activate')}>查看商家客服電話</a>。附圖前請遮住個資、密碼與驗證碼。</p></aside>
+   <aside className="lesson-note"><MessageCircle size={22}/><p><b>需要商家客服協助？</b>若可登入，點後台右下角的訊息圖示。若無法登入，請由店家登記信箱寄信到 <b>tw-eats@uber.com</b>，或<a href={url('frontdesk','activate')}>查看商家客服電話</a>。寄信時請附上店名和登入時出現的錯誤訊息，方便客服查詢。</p></aside>
   </>}
 ];
 

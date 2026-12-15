@@ -314,7 +314,7 @@ const lessons:Lesson[]=[
    </details>
   </div>
   <h3 className="menu-support"><ClipboardList size={22} aria-hidden="true"/>需要菜單客服協助？</h3>
-  <p>請逐店列出要改的餐點、選項和價格。附圖請遮住顧客資料，勿附密碼或驗證碼。<a href={url('menuBatch')}>看調價、加購與下架範例</a></p>
+  <p>請逐店列出要改的餐點、選項和價格。有附菜單照片時，也請在信中寫明要改哪些項目。<a href={url('menuBatch')}>看調價、加購與下架範例</a></p>
   <MenuMail/>
   <p className="lesson-hint">圖例取自 Uber Eats 台灣商家教學與實際後台。功能和欄位名稱依地區、帳號權限及版本而異，若由總部或 POS 管理，以店內的更新流程為準。</p>
  </>}

@@ -29,11 +29,11 @@ export function GeneralEmail(){
  </>}>
  <div className="column-body help-body letter-guide">
   <h2 id="draft">① 複製範本，換成你的店家資料</h2>
-  <p>貼到自己的信箱後，填好【括號】和空白欄位。客服會用註冊資料核對門市。若需核對銀行資料，只填戶名和帳號末兩碼。</p>
+  <p>把範本貼到信件裡，填上店名、負責人姓名、註冊電話和 Email，方便客服核對身分。依問題不同，客服可能還會請你提供戶名、銀行帳號末兩碼或其他資料。</p>
   <CopyLetter key={String(example)} to="tw-eats@uber.com" title={example?'登入商家後台後找不到信義店':'【店名】＋【希望客服處理的問題】'} body={(example?sample:blank)+'\n\n'+verify}>
    <div className="mail-switch" role="group" aria-label="信件版本">{[false,true].map(v=><button key={String(v)} type="button" aria-pressed={example===v} onClick={()=>setExample(v)}>{v?'看填寫範例':'空白範本'}</button>)}</div>
   </CopyLetter>
-  <aside className="letter-note"><Paperclip aria-hidden="true"/><div><strong>有附圖，也要打字說明</strong><p>例如「截圖中只看得到中山店，請幫我確認信義店的管理權限。」沒附圖就刪掉附件那句。寄出前遮住無關個資，別傳完整帳號、密碼或驗證碼。</p></div></aside>
+  <aside className="letter-note"><Paperclip aria-hidden="true"/><div><strong>有附圖，也要打字說明</strong><p>例如「截圖中只看得到中山店，請幫我確認信義店的管理權限。」沒附圖就刪掉附件那句。</p></div></aside>
   <h2 id="case">② 寄出後，先找案件編號</h2>
   <p>依店家實務經驗，通常在寄出後約 30 分鐘內會收到系統回信。時間可能有差異。看到案件編號，先保留這封信，接著等真人客服回覆。</p>
   <figure className="letter-inbox">
