@@ -71,7 +71,7 @@
 .menu-editor .lesson h3{font-size:1.13rem;line-height:1.48}
 .menu-editor .lesson p+h3{margin-top:20px}
 .menu-editor .lesson-index a:not(:has(b)){font-size:.94rem;color:#406052}
-.menu-editor .lesson-index li:nth-child(7){margin-top:12px;border-top:1px solid #dfe9e2;padding-top:10px}
+.menu-editor .lesson-index li:has(a:is([href="#start"],[href="#extras"])){margin-top:12px;border-top:1px solid #dfe9e2;padding-top:10px}
 .menu-editor .tutorial-image{max-width:390px;justify-self:center;align-self:center}
 .menu-editor .tutorial-image img{max-height:none}
 .brunch-map{border:1px solid #d1e5d8;border-radius:18px;overflow:hidden}
@@ -142,7 +142,7 @@
 .case-grid svg{transform:rotate(-90deg);margin:0 12px 0 4px;color:#007542}
 @media(max-width:860px){
  .menu-editor .lesson-index ol.expanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px;max-height:calc(100dvh - var(--header) - 145px);overscroll-behavior:contain}
- .menu-editor .lesson-index li:nth-child(7){margin:0;border:0;padding:0}
+ .menu-editor .lesson-index li:has(a:is([href="#start"],[href="#extras"])){margin:0;border:0;padding:0}
  .menu-editor .lesson-index ol a{padding:8px;min-height:45px;border:0;border-radius:7px;font-size:.94rem}
  .menu-editor .lesson-index a[aria-current]{box-shadow:inset 3px 0 #008749}
  .menu-editor .lesson-index a[href="#examples"]{color:#00683b;font-weight:750;background:#e9f8f0}
@@ -189,7 +189,6 @@
 .manual-shot.off20 img{width:149%;transform:translate(-15%,-60%)}
 .manual-shot.off25>div{aspect-ratio:2.28;max-width:580px}
 .manual-shot.off25 img{width:214%;transform:translate(-53.3%,-2%)}
-.manual-shot.off17>div{aspect-ratio:3.45}
 .manual-shot.off23>div{aspect-ratio:2.85}
 .menu-editor .field-list{margin-block:18px}
 .menu-editor .field-list>div{display:grid;grid-template-columns:6em 1fr;gap:10px;border-bottom:1px solid #e3e9e4;padding:13px 0}
@@ -208,14 +207,10 @@
  .menu-editor .operation-jumps{gap:0 16px}
  .menu-editor .field-list>div{display:block}
  .field-list dt{margin-bottom:4px}
- .manual-shot.intro12>div{aspect-ratio:1.54}
- .manual-shot.intro12 img{width:152%;transform:translate(-20%,-32%)}
  .manual-shot.intro14>div{aspect-ratio:2.1}
  .manual-shot.intro14 img{width:171%;transform:translate(-18%,-14%)}
  .manual-shot.off15>div{aspect-ratio:1.04}
  .manual-shot.off15 img{width:186%}
- .manual-shot.off17>div{aspect-ratio:2.25}
- .manual-shot.off17 img{width:185%;transform:translateX(-46%)}
  .manual-shot.off18>div{aspect-ratio:1.56}
  .manual-shot.off18 img{width:143%;transform:translate(-15%,-18%)}
  .manual-shot.off23>div{aspect-ratio:1.65}
@@ -224,4 +219,43 @@
  .manual-shot.off24 img{width:153%;transform:translate(-34%,-21%)}
  .manual-shot.off22>div{aspect-ratio:1.12}
  .manual-shot.off22 img{width:147%;transform:translate(-14%,-19%)}
+}
+
+/* Reading rhythm and anchor offsets for the menu guide only. */
+.menu-editor .lesson+.lesson{margin-top:clamp(26px,3vw,32px);padding-top:clamp(26px,3vw,32px)}
+.menu-editor .lesson :is(p,li,dd){line-height:1.8}
+.menu-editor .lesson p+p{margin-top:16px}
+.menu-editor .lesson h3{margin-top:32px;text-wrap:pretty}
+.menu-editor .lesson h3+p{margin-top:14px}
+.menu-editor .lesson .lesson-heading+h3,.menu-editor .lesson-split h3:first-child{margin-top:0}
+.menu-editor .lesson .manual-shot{margin-block:22px}
+.menu-editor .lesson .manual-shot:last-child{margin-bottom:0}
+.menu-editor .lesson .store-example,.menu-editor .lesson p.lesson-hint{padding:15px 18px;border-radius:4px}
+.menu-editor .lesson .store-example{background:#f4f6f5}
+.menu-editor .lesson p.lesson-hint{background:#fff9eb;border-left:3px solid #dfc58f}
+.menu-editor .lesson h3[id]{scroll-margin-top:24px}
+.menu-editor .menu-switch{width:min(100%,520px);justify-self:center;align-self:center}
+.menu-editor .manual-shot.off17>div{aspect-ratio:4.4}
+.menu-editor .manual-shot.off17 img{transform:translateY(-8%)}
+.menu-editor .manual-shot.intro12>div{position:relative;aspect-ratio:1.83}
+.menu-editor .manual-shot.intro12 img{width:140%;transform:translate(-22%,-42%)}
+.menu-editor .manual-shot.intro12>div::after{content:"";position:absolute;left:2%;top:83%;width:19%;height:10%;border:2px solid #007141;border-radius:4px}
+@media(max-width:860px){
+ .menu-editor .lesson h3[id]{scroll-margin-top:76px}
+ .menu-editor .lesson+.lesson{scroll-margin-top:52px}
+ .menu-editor .lesson-split{row-gap:20px}
+}
+@media(max-width:600px){
+ .menu-editor .manual-shot.off17>div{aspect-ratio:2.45}
+ .menu-editor .manual-shot.off17 img{width:180%;transform:translate(-16%,-8%)}
+ .menu-editor .guide-links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ .menu-editor .lesson .store-example,.menu-editor .lesson p.lesson-hint{padding:14px}
+}
+@media(max-width:600px){
+ .menu-editor .new-shop{margin-top:14px}
+ .menu-editor .intro12 figcaption::before{
+  content:"";display:block;width:174px;height:38px;margin:0 0 8px;
+  background:white url("../images/menu/brunch/tw/intro12.png") -212px -669px / 945px 842px no-repeat;
+  border:2px solid #007141;border-radius:4px
+ }
 }
