@@ -34,10 +34,11 @@ const siteMap=[];
 const home=ORIGIN+url('home');
 const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,url:ORIGIN+url('about')};
 const site={'@type':'WebSite','@id':home+'#website',name:'Uber Eats 商家申辦指南',url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
-function metadata(key,href,post){
- const data=pages[key],cover=ORIGIN+image(data.cover);
+function metadata(key,href,post,data,topic){
+ const cover=ORIGIN+image(data.cover);
  const section=post?.section ?? (key==='aml'?'join':['frontdesk','operations','backend','editing'].includes(key)?'guides':null);
  const path=['home',...(section?[section]:[]),key];
+ if(topic)path.push(key);
  const updated=mod.exports.updatedDates[key];
  const type=post?'Article':key==='about'?'AboutPage':['guides','blog'].includes(key)?'CollectionPage':'WebPage';
  const primary={'@type':type,'@id':href+'#'+(post?'article':'page'),name:data.title,url:href,
@@ -47,7 +48,7 @@ function metadata(key,href,post){
  const graph=[primary];
  if(key!=='home'){
    const crumbs={'@type':'BreadcrumbList','@id':href+'#breadcrumbs',itemListElement:path.map((k,i)=>({
-     '@type':'ListItem',position:i+1,name:pages[k].label,item:ORIGIN+url(k)}))};
+     '@type':'ListItem',position:i+1,name:i===path.length-1?data.label:pages[k].label,item:i===path.length-1?href:ORIGIN+url(k)}))};
    graph.push(crumbs);
    if(!post)primary.breadcrumb={'@id':crumbs['@id']};
  }
@@ -68,9 +69,10 @@ function metadata(key,href,post){
  ];
 }
 if(new Set(pageKeys.map(k=>pages[k].slug)).size!==pageKeys.length)throw Error('Duplicate route');
-for(const page of pageKeys){
- const data=pages[page], href=ORIGIN+url(page), post=articles[page];
- const markup=render(page);
+const routes=pageKeys.map(page=>({page})).concat(mod.exports.menuTopics.map(topic=>({page:'editing',topic})));
+for(const {page,topic} of routes){
+ const data=topic?{...pages.editing,...topic}:pages[page], href=ORIGIN+url(page)+(topic?topic.id+'/':''), post=articles[page];
+ const markup=render(page,topic?.id);
  const preloads=markup.match(/^(?:<link [^>]+\/>)+/)?.[0]||'';
  const title=escape(data.title), description=escape(data.description);
  const head=[
@@ -90,7 +92,7 @@ for(const page of pageKeys){
    '<meta property="og:description" content="'+description+'">',
    '<meta property="og:url" content="'+href+'">',
    '<meta property="og:image" content="'+ORIGIN+image(data.cover)+'">',
-   ...metadata(page,href,post),
+   ...metadata(page,href,post,data,topic),
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
    await stylesheet('assets/css/navigation.css'),
@@ -103,11 +105,11 @@ for(const page of pageKeys){
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';
  await mkdir(dir,{recursive:true});
- const html=head+'\n<div id="root" data-page="'+page+'">'+markup.slice(preloads.length)+'</div>\n</body>\n</html>\n';
+ const html=head+'\n<div id="root" data-page="'+page+'"'+(topic?' data-topic="'+topic.id+'"':'')+'>'+markup.slice(preloads.length)+'</div>\n</body>\n</html>\n';
  await writeFile(join(dir,'index.html'),html);
  const last=mod.exports.updatedDates[page]??post?.published;
  siteMap.push('  <url><loc>'+href+'</loc>'+(last?'<lastmod>'+last+'</lastmod>':'')+'</url>');
- console.log('Built '+url(page));
+ console.log("Built "+href);
 }
 const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...siteMap,'</urlset>',''];
 await writeFile('sitemap.xml',xml.join('\n'));

@@ -288,3 +288,14 @@
  .menu-editor .tutorial-title h1,.menu-editor .tutorial-title .manual-lead{margin:0}
  .menu-editor .lesson .brunch-more{padding-inline:12px}
 }
+
+.menu-editor .lesson .brunch-more:not([open]){background:#e7f7ee;border-color:#67ae88}
+.menu-editor .brunch-more summary{min-height:52px;color:#005833}
+.brunch-more:not([open]) .show-less,.brunch-more[open] .show-more{display:none}
+.menu-editor .lesson a.topic-link,.menu-editor .topic-return{display:inline-flex;align-items:center;margin-top:12px;min-height:44px;color:#00643b;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.menu-editor.menu-topic{max-width:800px;padding-block:30px 56px}
+.menu-topic>.lesson{padding:22px 0 30px;border-block:0}
+.menu-topic .lesson-heading h1{white-space:normal;text-wrap:balance;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.35;margin:0}
+.menu-topic .topic-steps{margin-top:32px;padding-top:24px;border-top:1px solid #dce6de}
+.menu-topic .topic-steps h2{font-size:1.25rem;line-height:1.5;margin:0 0 18px}
+.menu-topic>a:first-child{color:#00643b;font-weight:700}
