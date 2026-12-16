@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" font-family="Arial, Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<rect x="0" y="0" width="1280" height="660" rx="0" fill="white"/>
+<text x="18" y="31" font-size="20" font-weight="700" fill="#161918">Uber Eats Manager</text>
+<text x="1130" y="30" font-size="16" font-weight="400" fill="#161918">幫助       ●</text>
+<rect x="0" y="45" width="1280" height="1" rx="0" fill="#dfe2e0"/>
+<rect x="170" y="46" width="1" height="614" rx="0" fill="#e1e2e1"/>
+<text x="19" y="76" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="76" font-size="16" font-weight="400" fill="#161918">首頁</text>
+<text x="19" y="110" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="110" font-size="16" font-weight="400" fill="#161918">商店</text>
+<text x="19" y="144" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="144" font-size="16" font-weight="400" fill="#161918">訂單數量</text>
+<text x="19" y="178" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="178" font-size="16" font-weight="400" fill="#161918">成效</text>
+<text x="19" y="212" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="212" font-size="16" font-weight="400" fill="#161918">顧客</text>
+<text x="19" y="246" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="246" font-size="16" font-weight="400" fill="#161918">獎勵中心</text>
+<text x="19" y="280" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="280" font-size="16" font-weight="400" fill="#161918">報告</text>
+<text x="19" y="314" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="314" font-size="16" font-weight="400" fill="#161918">行銷</text>
+<rect x="3" y="324" width="158" height="32" rx="5" fill="#e9eae9"/>
+<rect x="0" y="324" width="4" height="32" rx="5" fill="#161918"/>
+<text x="19" y="348" font-size="16" font-weight="400" fill="#161918">≡</text>
+<text x="45" y="348" font-size="16" font-weight="600" fill="#161918">價目表</text>
+<text x="19" y="382" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="382" font-size="16" font-weight="400" fill="#161918">價目表價格</text>
+<text x="19" y="416" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="416" font-size="16" font-weight="400" fill="#161918">付款</text>
+<text x="19" y="450" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="450" font-size="16" font-weight="400" fill="#161918">使用者</text>
+<text x="19" y="484" font-size="16" font-weight="400" fill="#161918">○</text>
+<text x="45" y="484" font-size="16" font-weight="400" fill="#161918">設定</text>
+<text x="256" y="76" font-size="18" font-weight="400" fill="#161918">概覽</text>
+<text x="340" y="76" font-size="18" font-weight="400" fill="#161918">菜單</text>
+<text x="424" y="76" font-size="18" font-weight="400" fill="#161918">類別</text>
+<text x="508" y="76" font-size="18" font-weight="600" fill="#161918">餐點</text>
+<rect x="498" y="92" width="56" height="4" rx="5" fill="#161918"/>
+<text x="592" y="76" font-size="18" font-weight="400" fill="#161918">自訂項目</text>
+<text x="950" y="76" font-size="15" font-weight="400" fill="#161918">查看變更       線上檢視       簡介</text>
+<rect x="228" y="97" width="976" height="1" rx="0" fill="#dfe2e0"/>
+<text x="248" y="146" font-size="26" font-weight="700" fill="#161918">餐點</text>
+<rect x="1045" y="114" width="140" height="40" rx="5" fill="#161918"/>
+<text x="1061" y="140" font-size="16" font-weight="600" fill="white">＋ 新增餐點</text>
+<rect x="250" y="182" width="320" height="38" rx="5" fill="#f3f4f4"/>
+<text x="264" y="207" font-size="17" font-weight="400" fill="#161918">搜尋</text>
+<rect x="245" y="289" width="930" height="1" rx="0" fill="#dfe2e0"/>
+<text x="275" y="270" font-size="17" font-weight="600" fill="#161918">名稱</text>
+<text x="490" y="270" font-size="17" font-weight="600" fill="#161918">價格</text>
+<text x="712" y="270" font-size="17" font-weight="600" fill="#161918">菜單</text>
+<text x="1020" y="270" font-size="17" font-weight="600" fill="#161918">類別</text>
+<rect x="245" y="347" width="930" height="1" rx="0" fill="#dfe2e0"/>
+<text x="275" y="328" font-size="17" font-weight="400" fill="#008343">香煎豬排堡</text>
+<text x="490" y="328" font-size="17" font-weight="400" fill="#161918">NT$ 65.00</text>
+<text x="712" y="328" font-size="17" font-weight="400" fill="#161918">早餐菜單、午餐菜單</text>
+<text x="1020" y="328" font-size="17" font-weight="400" fill="#161918">漢堡類</text>
+<rect x="245" y="405" width="930" height="1" rx="0" fill="#dfe2e0"/>
+<text x="275" y="386" font-size="17" font-weight="400" fill="#008343">荷包蛋</text>
+<text x="490" y="386" font-size="17" font-weight="400" fill="#161918">NT$ 20.00</text>
+<text x="712" y="386" font-size="17" font-weight="400" fill="#161918">早餐菜單、午餐菜單</text>
+<text x="1020" y="386" font-size="17" font-weight="400" fill="#161918">單點類</text>
+<rect x="245" y="463" width="930" height="1" rx="0" fill="#dfe2e0"/>
+<text x="275" y="444" font-size="17" font-weight="400" fill="#008343">冰紅茶</text>
+<text x="490" y="444" font-size="17" font-weight="400" fill="#161918">NT$ 30.00</text>
+<text x="712" y="444" font-size="17" font-weight="400" fill="#161918">早餐菜單、午餐菜單</text>
+<text x="1020" y="444" font-size="17" font-weight="400" fill="#161918">飲料類</text>
+<rect x="498" y="52" width="60" height="48" rx="5" fill="none" stroke="#008343" stroke-width="4"/><circle cx="498" cy="52" r="19" fill="#008343" stroke="white" stroke-width="2"/>
+<text x="491" y="60" font-size="23" font-weight="700" fill="white">1</text>
+<rect x="251" y="297" width="203" height="47" rx="5" fill="none" stroke="#008343" stroke-width="4"/><circle cx="251" cy="297" r="19" fill="#008343" stroke="white" stroke-width="2"/>
+<text x="244" y="305" font-size="23" font-weight="700" fill="white">2</text>
+<rect x="1037" y="107" width="156" height="55" rx="5" fill="none" stroke="#008343" stroke-width="4"/><circle cx="1037" cy="107" r="19" fill="#008343" stroke="white" stroke-width="2"/>
+<text x="1030" y="115" font-size="23" font-weight="700" fill="white">3</text>
+</svg>

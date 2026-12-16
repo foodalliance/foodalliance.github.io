@@ -267,3 +267,24 @@
 @media(max-height:480px){
  .menu-editor .image-dialog .tutorial-full:not(.zoomed) img{max-height:calc(91dvh - 110px)}
 }
+/* Keep the path and the basic task visible when the walkthrough is closed. */
+.menu-editor .lesson p.menu-route{color:#345745;background:#f3f7f4;padding:10px 14px;border-radius:5px;font-size:.96rem;line-height:1.7;margin-block:16px}
+.menu-editor .lesson .brunch-more{margin-top:24px;border:1px solid #d6e3da;border-radius:7px;background:#fafcfb}
+.menu-editor .lesson .brunch-more[open]{background:white;padding-bottom:22px}
+.menu-editor .brunch-more summary{color:#00673a;padding:15px 2px;font-size:1rem}
+.menu-editor .brunch-more[open] summary{margin-bottom:20px}
+.menu-editor .brunch-more[open]>:is(.lesson-split,.price-example,.field-list,.drink-path,.lesson-hint){margin-block:20px}
+.menu-editor .brunch-more[open] summary+h3{margin-top:0}
+.menu-editor .switch-detail{max-width:430px}
+.menu-editor .location-map figcaption{font-size:1rem;color:#254430}
+.menu-editor .lesson .location-map{margin:18px 0 22px}
+.menu-editor .tutorial-top .location-map{width:100%}
+.menu-editor .lesson p#option-price{scroll-margin-top:85px}
+@media(max-width:860px){
+ .menu-editor .tutorial-top .tutorial-title{display:contents}
+ .menu-editor .tutorial-top{gap:12px}
+ .menu-editor .tutorial-top .location-map{order:1}
+ .menu-editor .tutorial-title :is(.operation-jumps,.case-jump,.guide-links,.new-shop){order:2;width:100%;margin-top:4px}
+ .menu-editor .tutorial-title h1,.menu-editor .tutorial-title .manual-lead{margin:0}
+ .menu-editor .lesson .brunch-more{padding-inline:12px}
+}
