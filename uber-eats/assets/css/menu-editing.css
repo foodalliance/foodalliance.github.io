@@ -161,3 +161,67 @@
 .case-grid a{white-space:normal;font-weight:400;text-wrap:balance}
 .case-grid a:after{display:none}
 .case-grid strong{font-weight:700}
+
+/* Price list manual: preserve the full navigation context and focus on the relevant controls on small screens. */
+.menu-editor .tutorial-hero{background:#fafbf9;border-bottom:1px solid #dde5de}
+.menu-editor .tutorial-top{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:4%;padding-block:34px 38px}
+.menu-editor .tutorial-title .eyebrow{font-size:.9rem;font-weight:600}
+.menu-editor .tutorial-title h1{font-size:clamp(1.9rem,3.35vw,3.15rem);line-height:1.25;margin-top:10px}
+.menu-editor .manual-lead{font-size:1rem;line-height:1.8;margin:14px 0}
+.menu-editor .manual-lead a{color:#00663c;text-decoration:underline;text-underline-offset:4px}
+.menu-editor .operation-jumps{margin-top:14px;gap:0 20px;border-top:1px solid #d8e1da}
+.menu-editor .operation-jumps a{border:0;border-bottom:1px solid #d8e1da;border-radius:0;box-shadow:none;background:none;min-height:46px;padding:8px 0;font-weight:600;font-size:1rem}
+.menu-editor .operation-jumps svg:first-child{display:none}
+.menu-editor .case-jump{border-radius:6px;min-height:45px;margin-top:16px}
+.menu-editor .guide-links a,.menu-editor .new-shop a{font-size:.93rem;font-weight:550}
+.menu-editor .brunch-map,.menu-editor .brunch-more,.menu-editor .tutorial-image{border-radius:5px;box-shadow:none}
+.menu-editor .brunch-map a{background:white}
+.menu-editor .brunch-map a:hover{background:#f5f9f6}
+.menu-editor .brunch-map a b{background:transparent;color:#007441;flex-basis:28px}
+.menu-editor .brunch-map a:nth-child(n+4) b{background:transparent}
+.menu-editor .brunch-more{padding-inline:14px}
+.menu-editor .brunch-more summary{color:#1c3829}
+.menu-editor .manual-shot{min-width:0;max-width:100%;margin-inline:0}
+.manual-shot>div{overflow:hidden;border:1px solid #d7ded9;background:white;border-radius:4px}
+.manual-shot img{display:block;height:auto;width:100%;max-width:none}
+.manual-shot figcaption{font-size:.94rem;line-height:1.65;color:#44554a;margin:9px 0 0;padding-left:12px;border-left:3px solid #17804c}
+.manual-shot.off20>div{aspect-ratio:2.12}
+.manual-shot.off20 img{width:149%;transform:translate(-15%,-60%)}
+.manual-shot.off25>div{aspect-ratio:2.28;max-width:580px}
+.manual-shot.off25 img{width:214%;transform:translate(-53.3%,-2%)}
+.manual-shot.off17>div{aspect-ratio:3.45}
+.manual-shot.off23>div{aspect-ratio:2.85}
+.menu-editor .field-list{margin-block:18px}
+.menu-editor .field-list>div{display:grid;grid-template-columns:6em 1fr;gap:10px;border-bottom:1px solid #e3e9e4;padding:13px 0}
+.field-list dt{font-weight:700;line-height:1.7}
+.field-list dd{margin:0}
+.menu-editor :is(#quick-add,#item-editor){scroll-margin-top:80px;margin-top:32px}
+.menu-editor .brunch-more .manual-shot{margin-block:20px}
+@media(max-width:860px){
+ .menu-editor .tutorial-top{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-block:18px 26px}
+ .menu-editor .tutorial-title :is(.operation-jumps,.case-jump,.guide-links,.new-shop){max-width:none}
+ .menu-editor .manual-lead{max-width:none}
+}
+@media(max-width:600px){
+ .menu-editor .manual-lead{font-size:.95rem}
+ .menu-editor .guide-links a{font-size:.87rem}
+ .menu-editor .operation-jumps{gap:0 16px}
+ .menu-editor .field-list>div{display:block}
+ .field-list dt{margin-bottom:4px}
+ .manual-shot.intro12>div{aspect-ratio:1.54}
+ .manual-shot.intro12 img{width:152%;transform:translate(-20%,-32%)}
+ .manual-shot.intro14>div{aspect-ratio:2.1}
+ .manual-shot.intro14 img{width:171%;transform:translate(-18%,-14%)}
+ .manual-shot.off15>div{aspect-ratio:1.04}
+ .manual-shot.off15 img{width:186%}
+ .manual-shot.off17>div{aspect-ratio:2.25}
+ .manual-shot.off17 img{width:185%;transform:translateX(-46%)}
+ .manual-shot.off18>div{aspect-ratio:1.56}
+ .manual-shot.off18 img{width:143%;transform:translate(-15%,-18%)}
+ .manual-shot.off23>div{aspect-ratio:1.65}
+ .manual-shot.off23 img{width:165%}
+ .manual-shot.off24>div{aspect-ratio:1.18}
+ .manual-shot.off24 img{width:153%;transform:translate(-34%,-21%)}
+ .manual-shot.off22>div{aspect-ratio:1.12}
+ .manual-shot.off22 img{width:147%;transform:translate(-14%,-19%)}
+}

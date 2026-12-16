@@ -1,11 +1,28 @@
 import {useEffect,useState,type ReactNode} from 'react';
-import {CalendarClock,ChevronDown,ClipboardList,ImageIcon,Laptop,ListChecks,Plus,ReceiptText,SlidersHorizontal,Tags,Utensils} from 'lucide-react';
+import {CalendarClock,ChevronDown,ClipboardList,ImageIcon,ListChecks,Plus,ReceiptText,SlidersHorizontal,Tags,Utensils} from 'lucide-react';
 import {LineLink} from '../../shared/contact';
-import {articles,image,pages,url} from '../../site';
+import {articles,image,url} from '../../site';
 import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
 import {CopyLesson} from '../../shared/copy-lesson';
 
 
+const screens={
+ intro10:[945,549,'在概覽切換菜單，右側可匯入、匯出或新增。'],
+ intro12:[945,842,'先選供應日，再設定開始和結束時間。'],
+ intro14:[948,549,'類別名稱下方，勾選要顯示這個類別的菜單。'],
+ off15:[1086,636,'在概覽找到指定類別，按該區最後一列的「＋新增餐點」。'],
+ off17:[1093,594,'選「餐點」，右上角可新增餐點。'],
+ off18:[1092,601,'餐點編輯頁的相片欄下方就是說明欄。'],
+ off20:[1094,870,'餐點售完、溫度、稅金類別和飲食屬性的欄位位置。'],
+ off22:[1094,923,'往下捲動，查看熱量與額外詳細資料。'],
+ off23:[1094,584,'在自訂項目分頁，按搜尋欄下方的建立自訂項目。'],
+ off24:[1088,767,'自訂項目的編輯面板，從上到下是編輯選項、新增至商品與自訂規則。'],
+ off25:[1086,636,'編輯品項右上角的更多選單，可選擇刪除或複製。']
+} as const;
+function Screen({name,note}:{name:keyof typeof screens;note:string}){
+ const [width,height,alt]=screens[name];
+ return <figure className={'manual-shot '+name}><div><img src={image('menu/brunch/tw/'+name+'.png')} alt={alt} width={width} height={height} loading={name==='intro10'?'eager':'lazy'}/></div><figcaption>{note}</figcaption></figure>
+}
 const cases=[
  ['combo','早餐套餐','紅茶換鮮奶茶，怎麼加價？'],
  ['teaOptions','手搖飲料','選熱飲後，怎麼跳過冰量？'],
@@ -15,7 +32,7 @@ const cases=[
 const shortcuts=[
  {id:'items',label:'新增餐點',icon:Utensils},
  {id:'prices',label:'修改售價',icon:Tags},
- {id:'photos',label:'更換照片',icon:ImageIcon},
+ {id:'fields',label:'餐點細節',icon:ImageIcon},
  {id:'option-price',label:'加購價格',icon:SlidersHorizontal},
  {id:'hours',label:'供應時段',icon:CalendarClock},
  {id:'drinks',label:'冰量甜度',icon:ListChecks}
@@ -57,10 +74,14 @@ const levels=[
 ];
 const lessons:Lesson[]=[
  {id:'start',level:'',short:'五層圖解',heading:'用一家早午餐店看懂菜單',body:<>
-  <p>這家店早上賣早餐套餐，中午換成午餐套餐。兩個時段都賣豬排堡，客人可以加蛋，也能單買荷包蛋。</p><p className="guide-source">綠框標出操作重點，欄位名稱可能因版本而異。</p>
+  <p>這家店早上賣早餐套餐，中午換成午餐套餐。兩個時段都賣豬排堡，客人可以加蛋，也能單買荷包蛋。</p><p className="guide-source">後台的「概覽」用來查看整份菜單。下面的 01～05 是餐點的組成方式，從供應時段一路看到客人能選的加料。</p>
   <div role="navigation" className="brunch-map" id="levels" aria-label="菜單五個層級">{levels.map(([id,label,example],i)=><a key={id} href={'#'+id}><b>0{i+1}</b><span><strong>{label}</strong><small>{example}</small></span><ChevronDown aria-hidden="true" size={18}/></a>)}</div>
   <p><b>固定套餐做到 03 就可以。</b> 例如豬排堡配紅茶，填好名稱、總價和類別，把份量寫進說明。要讓客人換飲料或加蛋，再看 04 和 05。</p>
-  <p>已上架的店家可直接查<a href="#shared-item">共用品項</a>、<a href="#stock">售完與下架</a>或<a href="#help">問題排查</a>。</p>
+  <p>要更新整份菜單？先看<a href="#overview">Excel 匯入與匯出</a>。只改一項可直接查<a href="#shared-item">共用品項</a>、<a href="#stock">售完與下架</a>或<a href="#help">問題排查</a>。</p>
+  <More id="overview" title="價目表五個分頁怎麼用？如何匯入、匯出 Excel？">
+   <dl className="field-list">{[['概覽','檢查整份菜單、切換時段、拖曳排序，或在類別下快速加菜。'],['菜單','選星期與時段。週末賣不同的套餐，可另建假日菜單。'],['類別','決定漢堡類在哪些菜單出現。'],['餐點','搜尋豬排堡，改售價、照片、說明或所屬類別。'],['自訂項目','建立加購群組，加入荷包蛋，指定哪些漢堡可以加蛋。']].map(([term,text])=><div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+   <p><b>一次改整份菜單</b>　若「概覽」有匯入／匯出功能，先匯出 XLSX 留一份原檔，再編輯副本。匯入前先核對分店與更新範圍，完成後抽查舊品項、加購價和供應時間。只改一道菜，直接從「餐點」改就好。</p>
+  </More>
   <More id="switch-menu" title="第一次登入，從哪裡開始？">
    <div className="lesson-split"><p>用電腦<a href={url('backend','login')}>登入商家後台</a>，確認分店，選「價目表」→「概覽」。點菜單名稱旁的箭頭切換菜單。由總部或 POS 管理的店家，先確認菜單從哪裡同步，避免被覆蓋。</p>
    <GuideImage file="start" caption="切換早餐與午餐菜單" alt="概覽上方的菜單切換欄，早餐及午餐各有一份菜單。"/></div>
@@ -72,8 +93,9 @@ const lessons:Lesson[]=[
    <div className="brunch-hours"><b>早餐菜單<time>07:00–11:00</time></b><b>午餐菜單<time>11:00–14:00</time></b></div>
    <p>如果當下沒有供應中的菜單，即使店家顯示營業中，客人也可能沒東西可點。</p>
   </div><GuideImage file="hours" caption="每天早上 7 點開始，上午 11 點結束" alt="早餐菜單供應日為週一至週日，開始 07:00、結束 11:00。"/></div>
+  <Screen name="intro12" note="先勾營業日，再填這份菜單的供應時間。圖中的時間僅供對照欄位。"/>
   <More title="整天賣一樣、下午休息，或只有一項限時？">
-   <p>品項相同可用一份全日菜單。若午休，可在同一份菜單分兩段供應。只限週五供應的餐點，到該餐點「詳細資訊」調整供應時段，確認落在菜單供應時間內。</p>
+   <p>品項相同可用一份全日菜單。只有全天都供應才勾「24 小時營業」。午休兩小時，可在同一份菜單設 11:00–14:00 和 16:00–20:00 兩段。只限週五供應的餐點，到該餐點「詳細資訊」調整供應時段，確認落在菜單供應時間內。</p>
    <p>臨時店休請到前台「假日營業時間」設為「全日未營業」。復業前<a href={url('operations','holiday')}>確認店休設定</a>和菜單時段。</p>
   </More>
  </>},
@@ -83,9 +105,16 @@ const lessons:Lesson[]=[
    <p>在「應顯示此類別的菜單」勾選<b>早餐菜單、午餐菜單</b>並儲存。飲料類和單點類也都勾兩份。</p>
    <p>套餐類分成「早餐套餐」與「午餐套餐」，各自只勾對應的菜單，早上就不會出現午餐套餐。</p>
   </div><GuideImage file="categories" caption="漢堡類同時勾選兩份菜單" alt="在漢堡類設定中，早餐菜單、午餐菜單都已勾選。"/></div>
+  <Screen name="intro14" note="圖中「冷飲」只勾了一份菜單。若早餐、午餐都賣漢堡，請把兩份菜單都勾起來。"/>
+  <p>也可以從「類別」按「新增類別」。欄位中的「備註」留給店內辨認，例如「平日午餐專用」，客人看不到。</p>
   <More title="想把招牌類別排在最前面？"><p>回到「概覽」，切換到要改的菜單，拖曳類別到想要的位置並儲存。<a href={url('menuOrder')}>顧客看到的順序不同？查看自動排序教學</a>。</p></More>
  </>},
  {id:'items',level:'03',short:'餐點',heading:'餐點｜填名稱、價格和類別',body:<>
+  <h3 id="quick-add">已有類別，直接在下面加一道菜</h3>
+  <p>打開「概覽」，選早餐菜單，找到「漢堡類」。按這一區最下面的「＋新增餐點」，輸入品名和售價後儲存。回到漢堡類確認看得到新品，別把它留在「未分類」。</p>
+  <Screen name="off15" note="看綠框 ③。要在正確的類別下新增，別按到下方「未分類」的按鈕。"/>
+  <h3 id="item-editor">修改舊品項，或一起填照片與說明</h3>
+  <Screen name="off17" note="從「餐點」分頁搜尋品名。右上角的黑色按鈕用來建立新品。"/>
   <div className="lesson-split"><div>
    <p>先在「餐點」搜尋品名，已有品項就點進去修改。新增時按「＋新增餐點」，至少填好<b>名稱和價格</b>。一般餐點可以先不加選項、產品說明或照片。</p>
    <p><b>單點品項要選類別。</b>香煎豬排堡填 65 元，在「類別」旁按「＋」選「漢堡類」。再建立「荷包蛋」，填 20 元，選「單點類」。分別儲存。</p>
@@ -93,18 +122,38 @@ const lessons:Lesson[]=[
   </div><GuideImage file="item" caption="香煎豬排堡放進漢堡類" alt="編輯品項示意，香煎豬排堡價格 65 元，漢堡類出現在早餐與午餐菜單。"/></div>
   <p className="lesson-hint"><b>讓客人看懂 65 元包含什麼</b>　搭配一張未加蛋的漢堡實拍照，說明寫「香煎豬排搭配生菜、番茄，可加購荷包蛋 15 元」。照片和說明能幫客人選餐。<a href="#photos">看照片規格與上傳方式</a></p>
   <More id="add-item" title="只供加購，需要選類別嗎？"><div className="lesson-split"><p>不用。先搜尋品名，找不到才按圖中的「＋新增餐點」。例如只供加購的起司片，填好名稱和價格，設為「不單獨販售」。到加購群組加入這個選項，再將群組套用到漢堡即可。</p><GuideImage file="add" caption="先搜尋，再決定是否新增" alt="餐點清單包含香煎豬排堡和荷包蛋，框出新增餐點入口。"/></div></More>
+  <More id="fields" title="販售方式、溫度、蔬食標籤和熱量怎麼填？">
+   <p>從「價目表」進入「餐點」，點品名往下看。不同版本顯示的欄位會有差異，修改後回頁首儲存。</p>
+   <dl className="field-list">
+    <div><dt>單獨販售</dt><dd>荷包蛋可以單買就選「是」，再指定單點類。只給漢堡加購的起司片選「否」。</dd></div>
+    <div><dt>計價方式</dt><dd>一個豬排堡賣 65 元就選「每份」。若店裡按重量計價，先確認單位與每單位售價。</dd></div>
+    <div><dt>售完</dt><dd>今天賣完可選「本日售完」，隔天恢復供應。缺貨好幾天請看<a href="#stock">停賣與恢復</a>。</dd></div>
+    <div><dt>溫度</dt><dd>依出餐時的狀態選擇，供配送時參考。讓客人選冰飲或熱飲，請另外設<a href="#drinks">溫度選項</a>。</dd></div>
+    <div><dt>稅務欄位</dt><dd>「加值型營業稅」填稅率，「稅金類別」選商品分類。請依店內會計確認的課稅方式填寫，別照抄圖片數字。</dd></div>
+   </dl>
+   <Screen name="off20" note="往下找「飲食屬性」。這裡的溫度是出餐狀態，客人不會因此多一道選擇。"/>
+   <p><b>蔬食、純素怎麼選？</b>　先核對食材、湯底和醬料。含蛋的蔬菜堡即使不含肉，也不能勾純素。無麩質標籤也要確認麵包和調味料，無法確認就先不勾。</p>
+   <Screen name="off22" note="有熱量資料再填。展開「額外詳細資料」可查看餐點類型與蛋白質來源等欄位。"/>
+   <p>填熱量前，先看單位和份量是否符合實際賣的一份。若包裝標的是每 100 克，別直接當成整份餐點的熱量。</p>
+  </More>
   <More id="prices" title="修改單點售價，會改到加購價嗎？">
    <div className="lesson-split"><div><p>打開「荷包蛋」，在「價格」或「價格及販售方式」填入單點價 20 元並儲存。若外送、自取已分開定價，分別確認各欄。</p>
    <p>若只是要讓漢堡加蛋便宜 5 元，保留這裡的 20 元，改到<a href="#option-price">群組的「價格」分頁填 15 元</a>。改了單點價，也要重新核對各群組的金額。</p></div>
    <GuideImage file="regular" caption="單點荷包蛋的基本售價" alt="荷包蛋位在單點類，價格為每份 20 元。"/></div>
   </More>
   <More id="photos" title="換照片、送審與調整排序">
-   <div className="lesson-split"><div><p>點餐點名稱，在相片區新增或更換照片。確認裁切、儲存，若出現「送審」請完成送審。被退件時先看原因，再修圖上傳。</p>
-   <p>單品照用清楚的實際份量，避免加字、浮水印與另售配菜。建議橫式 1200 × 960，寬至少 550、高至少 440 像素，長寬各不超過 10,000 像素。JPG、PNG 或 GIF，檔案不超過 10 MB。<a href={url('photos')}>了解餐點拍攝</a>。</p></div><GuideImage file="photo" caption="按「瀏覽檔案」選取餐點照片" alt="香煎豬排堡的瀏覽檔案按鈕和餐點說明欄。"/></div>
+   <div className="lesson-split"><div><p>點餐點名稱，在相片區新增或餐點細節。確認裁切、儲存，若出現「送審」請完成送審。被退件時先看原因，再修圖上傳。</p>
+   <p>先拍一份實際販售的餐點，主體置中，四周留裁切空間。照片裡不要有店標、文字、浮水印或另外收費的配菜。<a href={url('photos')}>看餐點拍攝方式</a>。</p></div><GuideImage file="photo" caption="按「瀏覽檔案」選取餐點照片" alt="香煎豬排堡的瀏覽檔案按鈕和餐點說明欄。"/></div>
+   <Screen name="off18" note="上方放相片，下方寫說明。客人點這份餐會拿到什麼，先寫在第一句。"/>
+   <p><b>餐點照片</b>　依台灣商家照片指南，建議 550 × 440 像素，最低 320 × 320。準備 JPG 或 PNG，每張不超過 2 MB。畫面若顯示可上傳較大的檔案，仍可先用這個規格。</p>
+   <p><b>店面封面</b>　建議 2880 × 2304 像素。封面可呈現多款招牌菜，單品照則只放該品項實際包含的內容。</p>
+   <p><b>請客服協助時</b>　已上架就用平台完整品名當檔名，例如「香煎豬排堡.jpg」。還沒上架可用「晨光早午餐_香煎豬排堡_漢堡類_65元.jpg」。</p>
+   <p><b>照片被退回</b>　先讀退件原因。檢查是否拍到手、浮水印或店標，餐點有沒有被裁掉，背景是否全黑或全白。若是合成照片，另查容器和食物比例有沒有失真。</p>
    <p>要調整同一類別裡的排列順序，回到「概覽」拖曳品項並儲存。</p>
   </More>
  </>},
  {id:'modifiers',level:'04',short:'群組',heading:'自訂項目（群組）',body:<>
+  <Screen name="off23" note="從價目表選「自訂項目」。先搜尋有沒有同樣的群組，找不到再按「建立自訂項目」。"/>
   <div className="lesson-split"><div>
    <h3>客人點漢堡後，要問他什麼？</h3>
    <p>想問「要不要加料？」就到「自訂項目」按「＋建立自訂項目」，命名為「漢堡加購」。已有相同群組，可以直接打開。</p>
@@ -116,6 +165,7 @@ const lessons:Lesson[]=[
  </>},
  {id:'options',level:'05',short:'選項',heading:'自訂項目（選項）',body:<>
   <p>「漢堡加購」是群組，「荷包蛋」是客人能選的品項。打開群組，按「編輯選項」（部分畫面稱「編輯項目」），再切換上方的三個分頁。</p>
+  <Screen name="off24" note="圖中以「溫度」為例。設定漢堡加購時，在同樣三個位置選荷包蛋、指定漢堡、限制份數。"/>
   <div className="lesson-split egg-price" id="option-price">
    <div>
     <h3>一般｜加入已經建好的荷包蛋</h3>
@@ -155,12 +205,25 @@ const lessons:Lesson[]=[
   </More>
   <More title="套餐含紅茶，換鮮奶茶怎麼加價？"><p>例如早餐套餐 95 元已含一杯紅茶。建立「套餐飲料」群組，設為必選一杯。紅茶設 0 元，鮮奶茶設 15 元。選紅茶仍是 95 元，換鮮奶茶才是 110 元。</p><p>想讓單點飲料保留原價，請在這個群組的<a href="#option-price">「價格」分頁</a>調整。若單點飲料和套餐共用同一品項，還要確認售完後有其他飲料可選。<a href={url('combo','upgrade')}>看換飲料的價格設定圖</a>。</p></More>
   <More id="stock" title="暫時售完、移除或刪除怎麼選？">
-   <p><b>今天賣完</b>　打開品項設為「本日售完」，或用<a href={url('operations','availability')}>接單平板管理供應</a>。補貨後確認恢復供應。若設定無限期售完，記得手動恢復。</p>
+   <p><b>今天賣完</b>　打開品項設為「本日售完」，或用<a href={url('operations','availability')}>接單平板管理供應</a>。「本日售完」隔天會自動恢復。當天就補到貨，可手動改回供應中。若設定無限期售完，記得手動恢復。</p>
    <p><b>只取消某個加購</b>　在該群組移除選項。若只有一款漢堡不再提供整組加購，到那款漢堡移除群組。調整共用群組前先看套用了哪些餐點。</p>
-   <p><b>永久下架</b>　可先從指定類別移除。若確定所有菜單和群組都不用，再從品項「⋯」選刪除。複製餐點時，記得檢查沿用的選項和價格。</p>
+   <p><b>只從早餐撤下</b>　先查看這個類別是否也用在午餐。若兩份共用，先分開類別再調整，以免午餐也消失。</p>
+   <p><b>永久刪除</b>　先確認其他菜單、套餐或加購群組都不再使用。到「價目表」的「概覽」點品項名稱，開右上角「⋯」，選「刪除」，依提示按「儲存品項」或確認。回原類別及相關套餐檢查。</p>
+   <Screen name="off25" note="編輯品項右上角的「⋯」裡有刪除與複製。今天賣完不用刪除。"/>
   </More>
  </>},
  {id:'check',level:'',short:'上架檢查',heading:'從客人的角度試點一次',body:<>
+  <h3>上架前，先看客人會怎麼讀這份菜單</h3>
+  <dl className="field-list">
+   <div><dt>找得到</dt><dd>把「招牌一號」改成「香煎豬排堡」。把主食放在漢堡類，附上看得清楚內餡的單品照。</dd></div>
+   <div><dt>看得懂</dt><dd>「豬排堡套餐」說明寫「豬排堡 1 個、冰紅茶 1 杯」。照片若有薯條但套餐沒附，請換照片。</dd></div>
+   <div><dt>選得快</dt><dd>只把需要客人決定的配餐設為必選。漢堡加蛋標示「＋15 元」，不想加的客人也能直接結帳。<a href={url('combo','upgrade')}>看加價換飲料</a>。</dd></div>
+  </dl>
+  <More id="listing" title="實例：把「招牌一號」改成一看就懂的套餐">
+   <p><b>原本的寫法</b>　招牌一號　95 元<br/>人氣推薦，附飲料。</p>
+   <p><b>改完的寫法</b>　香煎豬排堡＋冰紅茶　95 元<br/>豬排堡 1 個，附中杯冰紅茶 1 杯。紅茶可換鮮奶茶（＋15 元），漢堡可加荷包蛋（＋15 元）。</p>
+   <p>後台把「套餐飲料」設為必選 1 杯，「漢堡加購」設為可不選。原餐 95 元，換鮮奶茶 110 元，換飲料又加蛋就是 125 元。最後看購物車，確認只有一杯飲料。</p>
+  </More>
   <p>選對門市、供應時段和取餐方式，看到購物車小計就好，不用送出訂單。下方勾選只用來記錄這次檢查。</p><ReviewList/>
  </>},
  {id:'help',level:'',short:'排查與客服',heading:'改完沒生效，怎麼查？',body:<>
@@ -196,7 +259,8 @@ const lessons:Lesson[]=[
   </div>
   <h3 className="menu-support" id="menu-email"><ClipboardList size={22} aria-hidden="true"/>想請客服幫忙改菜單？</h3>
   <p>一次要改很多價格，或不確定怎麼設加購？也可以直接寄 Email 請菜單客服協助。<a href={url('menuBatch')}>看寄信教學與範本 →</a></p>
-  <p className="lesson-hint">圖例參考 Uber Eats 台灣商家教學重新繪製。店名、品項、價格與時段皆為示例。功能和欄位名稱依地區、帳號權限及版本而異，若由總部或 POS 管理，以店內的更新流程為準。</p>
+  <p>如果菜單看得到，整間店卻不能接單，請先查<a href={url('frontdesk','status')}>前台連線狀態</a>、<a href={url('operations','holiday')}>店休日</a>和<a href="#hours">菜單供應時間</a>。帳號進不去則看<a href={url('backend','help')}>後台登入排查</a>。</p>
+  <p className="guide-source">圖源｜Uber Eats 台灣《商家菜單價目表介紹》《新增與編輯菜單價目表》（2025 年 9 月）。照片規格參考同月台灣商家餐點照片指南。早午餐店的品名與價格為教學範例，欄位依帳號權限和版本而異。</p>
  </>},
  {id:'examples',level:'',short:'店型案例',heading:'選一種餐點，看菜單怎麼設',body:<>
   <nav className="case-grid" aria-label="四種菜單設定案例">
@@ -234,19 +298,16 @@ export default function MenuEditing(){
    <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><a href={url('guides')}>操作教學</a><span aria-hidden="true">／</span><span>菜單編輯</span></div>
    <div className="wrap tutorial-top">
     <div className="tutorial-title">
-     <span className="eyebrow"><Laptop size={22} aria-hidden="true"/>Uber Eats Manager</span>
-     <h1>商家後台<br/><span>菜單設定全攻略</span></h1>
+     <span className="eyebrow">Uber Eats Manager　／　價目表</span>
+     <h1>菜單設定全攻略</h1><p className="manual-lead"><a href={url('backend','login')}>登入商家後台</a>，選好分店，打開「價目表」。<br/>第一次建菜單，先看<a href="#start">五層圖解</a>。</p>
      <div className="operation-jumps" role="navigation" aria-label="菜單常用功能快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={21} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}
      </div>
      <a className="case-jump" href="#examples">看套餐、飲料、滷味、火鍋案例<ChevronDown size={17} aria-hidden="true"/></a>
-     <nav className="guide-links" aria-label="菜單教學與協助"><a href="#start">五層圖解</a><a href="#check">上架檢查</a><a href={url('menuBatch')}>請客服改菜單</a></nav>
+     <nav className="guide-links" aria-label="菜單教學與協助"><a href="#photos">照片規格</a><a href="#stock">售完與刪除</a><a href={url('menuBatch')}>請客服改菜單</a></nav>
      <div className="new-shop">尚未申辦？<LineLink inline intent="signup">加 LINE 請專員協助</LineLink></div>
     </div>
-    <div className="device-stage">
-     <TutorialImage staticImage file={pages.editing.cover} device="backend" caption="早餐菜單與漢堡類的售價" alt="早午餐店菜單示意，漢堡類裡有香煎豬排堡，每份 65 元，田園蔬菜堡每份 55 元。"/>
-     <svg className="device-lines" viewBox="0 0 74 78" fill="none" aria-hidden="true"><path d="M12 31 18 7M32 42 55 18M42 62 68 56" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/></svg>
-    </div>
+    <Screen name="intro10" note="概覽左上角可切換菜單。右側的雲朵圖示可匯入或匯出 Excel 檔。"/>
    </div>
   </section>
   <LessonGuide lessons={lessons} next="operations" action={lesson=><CopyLesson page="editing" lesson={lesson}/>}/>
