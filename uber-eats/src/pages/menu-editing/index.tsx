@@ -195,6 +195,7 @@ const lessons:Lesson[]=[
   <p><b>早餐店</b>　尖峰時段怕來不及做？<a href={url('breakfast')}>看第一次做外送，哪些餐點先上架</a>。</p>
   <p><b>飲料店</b>　選項多到客人難決定？<a href={url('teaOptions')}>看甜度、冰量和加料的排列方式</a>。</p>
   <p><b>滷味店</b>　同一張訂單，一碗不辣、一碗小辣？<a href={url('luwei')}>看分碗選料與主食計價</a>。</p>
+  <p><b>火鍋店</b>　換牛肉和多加一份肉怎麼算？<a href={url('hotpot')}>看涮涮鍋套餐設定</a>。</p>
   <p><b>餐點排序</b>　招牌漢堡明明排第一，顧客卻看到別的？<a href={url('menuOrder')}>檢查菜單自動排序</a>。</p>
   <p className="lesson-hint"><b>還沒加入，或準備開新分店？</b> 可以先把店內菜單交給專員協助建檔，不必自己先設定完。<a href={url('join')}>看新店申辦方式</a></p>
  </>}

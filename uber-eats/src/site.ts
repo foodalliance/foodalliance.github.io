@@ -79,6 +79,7 @@ export const articles = {
     description:'從出餐、裝盒到取餐，找出哪一步最容易塞單。用便當店的午餐時段，判斷何時精簡品項、延長備餐或暫停新訂單。',
     cover:'merchants/kitchen.webp',width:1220,height:915,published:'2026-12-14'
   },
+  hotpot:{slug:'blog/hotpot-menu',label:'涮涮鍋套餐設定',section:'blog',topic:'menu',category:columnTopics.menu,title:'Uber Eats 火鍋套餐設定教學｜涮涮鍋肉品、菜盤、主食與湯底加價',headline:'涮涮鍋換牛肉，價格怎麼填？',description:'用 200 元個人鍋示範肉品、菜盤、主食與湯底必選設定。看懂換牛肉加 10 元與多一份牛肉加 90 元的差別，再用購物車核對小計。',cover:'dishes/hotpot.webp',width:1050,height:700,published:'2026-12-16'},
   luwei:{slug:'blog/luwei-menu',label:'滷味分碗設定',section:'blog',topic:'menu',category:columnTopics.menu,
     title:'Uber Eats 滷味菜單設定教學｜分碗選料、不同辣度與主食計價',headline:'滷味怎麼分碗點？每碗各選配料和辣度',
     description:'在 Uber Eats 建立第一碗和第二碗，讓客人分別選主食、配料及辣度。比較 0 元與 20 元起價，對照後台和購物車檢查有沒有重複收費。',cover:'dishes/luwei.webp',width:1050,height:700,published:'2026-12-16'}, 

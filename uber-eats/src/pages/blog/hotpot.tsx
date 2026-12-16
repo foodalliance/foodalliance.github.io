@@ -1,0 +1,76 @@
+import {articles,image,url} from '../../site';
+import {ShortArticle} from '../../shared/short-article';
+
+const pictures={
+ item:[1190,'個人涮涮鍋放在個人鍋物類，價格 200 元。','餐點價格填 200 元，說明寫清楚包含哪些配餐。'],
+ extras:[896,'肉品選擇的價格分頁，豬肉片填 0，牛肉片填 10。','看右側綠框。這一組只填換肉要補的差額。'],
+ meat:[646,'顧客選牛肉片，加 10 元，合計 210 元。','客人選牛肉片，這鍋有一份牛肉，沒有豬肉。'],
+ sides:[1016,'已選全蔬菜盤與冬粉，小計仍為 210 元。','菜盤和主食各點一次，兩組都包含在鍋價內。'],
+ broth:[1014,'選麻辣湯加 20 元，勾凍豆腐加 15 元，小計 245 元。','湯底必選，下面的額外加購可以整組跳過。'],
+ cart:[902,'牛肉、全蔬菜盤、冬粉、麻辣湯和凍豆腐，餐點小計 245 元。','對照每一行加價，再看最下方的餐點小計。']
+} as const;
+function Shot({name}:{name:keyof typeof pictures}){
+ const [height,alt,note]=pictures[name];
+ return <figure className="tea-shot">
+  <div>{name==='item'||name==='extras'?'商家後台設定':'顧客點餐畫面'}<small>重製示意</small></div>
+  <img src={image('menu/hotpot/'+name+'.webp')} width="780" height={height} loading="lazy" alt={alt}/>
+  <figcaption>{note}</figcaption>
+ </figure>
+}
+export default function Hotpot(){
+ return <ShortArticle page="hotpot" visual={<figure className="column-photo"><img src={image(articles.hotpot.cover)} width="1050" height="700" alt="個人涮涮鍋搭配白飯和肉片"/><figcaption>餐點照片與價格均為教學示意。</figcaption></figure>} lead={<>
+  <p>一鍋 200 元，已含一份豬肉。客人想<b>換牛肉，只補 10 元</b>。想保留豬肉、<b>再來一盤牛肉，才加 90 元</b>。把這兩種點法分開設，廚房看單就知道要出幾盤肉。</p>
+  <nav className="tea-jump" aria-label="火鍋設定快速查找">{[['base','基本鍋價'],['meat','換肉補差額'],['sides','菜盤與主食'],['broth','湯底升級'],['extras','額外加購'],['check','核對小計']].map(([id,label])=><a key={id} href={'#'+id}>{label}<span aria-hidden="true">↓</span></a>)}</nav>
+ </>}>
+ <div className="tea-guide bowl-guide">
+  <section id="base">
+   <h2>先建一個「個人涮涮鍋」</h2>
+   <div className="tea-pair"><div>
+    <p><a href={url('backend','login')}>登入商家後台</a>，進入「菜單」，在「概覽」按「＋新增」建立品項。輸入名稱和 200 元，選「個人鍋物」類別，確認這個類別已放進全日菜單，再儲存。</p>
+    <p className="tea-note"><b>餐點說明可以這樣寫</b><br/>含一份肉品、一份菜盤、一份主食及一種湯底。換牛肉加 10 元，換麻辣湯加 20 元。</p>
+    <p>接著到「自訂項目」建立肉品、菜盤、主食、湯底四個群組。每組都在「新增至商品」勾選「個人涮涮鍋」，下限和最大數量都填 <b>1</b>，讓客人每組各選一樣並儲存設定。</p>
+   </div><Shot name="item"/></div>
+  </section>
+  <section id="meat">
+   <h2>肉品必選一份，換牛肉只加 10 元</h2>
+   <p>打開「肉品選擇」的「編輯項目」，在「一般」加入豬肉片、牛肉片。切到「價格」，豬肉片填 <b>0</b>，牛肉片填 <b>10</b>，再儲存。</p>
+   <div className="tea-pair"><Shot name="extras"/><Shot name="meat"/></div>
+   <details><summary>牛肉片單點 90 元，為什麼這裡填 10？</summary>
+   <p>200 元已含價值 80 元的豬肉，換成 90 元的牛肉只差 10 元。若在這組填 90，顧客只拿一盤牛肉卻要付 290 元。共用單點品項時，請在<a href={url('editing','option-price')}>群組的價格分頁</a>設定差額，保留原來的單點價。</p></details>
+  </section>
+  <section id="sides">
+   <h2>菜盤和主食分兩組，客人各挑一樣</h2>
+   <div className="tea-pair"><div>
+    <p><b>菜盤選擇</b>　加入「經典菜盤」和「全蔬菜盤」，兩項都填 0 元。</p>
+    <p><b>主食選擇</b>　加入「白飯」和「冬粉」，兩項也都填 0 元。</p>
+    <p>如果四樣混在一組讓客人選兩樣，就可能收到「白飯＋冬粉」，卻不知道要出哪一份菜盤。</p>
+    <p className="tea-note">接著剛才的牛肉鍋，選全蔬菜盤和冬粉，小計仍是 <b>210 元</b>。</p>
+   </div><Shot name="sides"/></div>
+  </section>
+  <section id="broth">
+   <h2>換麻辣湯加 20 元，加料另外勾</h2>
+   <div className="tea-pair"><div>
+    <p>「湯底選擇」放昆布湯 0 元、麻辣湯 20 元。牛肉鍋配昆布湯是 210 元，換麻辣湯就變成 <b>230 元</b>。</p>
+    <p>接著另外建立「額外加購」，也套用到個人涮涮鍋。放入凍豆腐 15 元和加一份牛肉片 90 元。</p>
+    <p>下限填 <b>0</b>、最大數量填 <b>2</b>，每種限一份。「預設數量」都填 0，讓客人自己決定要不要加。</p>
+    <p className="tea-note">這次只勾凍豆腐，230 ＋ 15 ＝ <b>245 元</b>。</p>
+   </div><Shot name="broth"/></div>
+  </section>
+  <section id="extras">
+   <h2>同樣選牛肉，廚房要出幾盤？</h2>
+   <p>以下都配昆布湯，不加凍豆腐。看「肉品選擇」決定第一盤，再看「額外加購」有沒有第二盤。</p>
+   <div className="bowl-cost"><div><b>換成牛肉</b><span>肉品選牛肉 ＋10</span><span>不加購</span><span>牛肉一盤，共 210 元</span></div><div><b>多一盤牛肉</b><span>肉品選豬肉 ＋0</span><span>加購牛肉 ＋90</span><span>豬、牛各一盤，共 290 元</span></div></div>
+   <details><summary>如果客人要兩盤牛肉呢？</summary><p>「肉品選擇」選牛肉片，再勾「加一份牛肉片」。200 ＋ 10 ＋ 90 ＝ 300 元。保留肉品必選一份的規則，就能避免客人用換肉差價多買一盤。</p></details>
+  </section>
+  <section id="check">
+   <h2>到購物車核對這鍋的 245 元</h2>
+   <div className="tea-pair"><div>
+    <div className="bowl-ticket"><b>先試基本鍋</b><p>豬肉片、經典菜盤、白飯、昆布湯，不加購。</p><strong>200 元</strong></div>
+    <div className="bowl-ticket"><b>再試這篇的搭配</b><p>基本鍋 200 ＋ 換牛肉 10 ＋ 換麻辣湯 20 ＋ 凍豆腐 15。全蔬菜盤、冬粉都不加價。</p><strong>245 元</strong></div>
+    <p>每次只留一鍋，數量選 1。核對餐點小計就好，不用送出訂單。若沒加料卻多收錢，先檢查加購的預設數量。</p>
+   </div><Shot name="cart"/></div>
+   <p className="tea-note">想讓客人完全自選配料？<a href={url('luwei')}>看滷味分碗計價</a>。需要一次修改多款鍋物？<a href={url('menuBatch')}>看菜單客服寄信範例</a>。</p>
+  </section>
+ </div>
+ </ShortArticle>
+}
