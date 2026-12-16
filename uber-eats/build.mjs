@@ -79,7 +79,8 @@ for(const {page,topic} of routes){
    '<!doctype html>', '<html lang="zh-Hant-TW">', '<head>',
    '<meta charset="utf-8">',
    ...(page==='aml'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
-   '<meta name="viewport" content="width=device-width,initial-scale=1">',
+   // Fit the two-column menu handbook on phones and leave pinch zoom unrestricted.
+   page==="editing"&&!topic?'<meta name="viewport" content="width=980,user-scalable=yes">':'<meta name="viewport" content="width=device-width,initial-scale=1">',
    '<meta name="format-detection" content="telephone=no">',
    '<meta name="theme-color" content="#113728">',
    '<meta name="referrer" content="strict-origin-when-cross-origin">',
