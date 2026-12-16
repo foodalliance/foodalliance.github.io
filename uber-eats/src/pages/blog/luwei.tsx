@@ -19,14 +19,31 @@ function Shot({name}:{name:keyof typeof pictures}){
 export default function Luwei(){
  return <ShortArticle page="luwei" visual={<figure className="column-photo"><img src={image(articles.luwei.cover)} width="1050" height="700" alt="分裝的兩碗滷味，左邊是豆干冬粉，右邊是小辣豬肉烏龍麵"/><figcaption>第一碗不辣，第二碗小辣。餐點為教學示意。</figcaption></figure>} lead={<>
   <p>同一張訂單，一個人要冬粉不辣，另一個人要烏龍麵小辣。把「第一碗」和「第二碗」各建成一個餐點，客人就能分開選料，店裡也知道哪一碗要加辣。</p>
-  <nav className="tea-jump" aria-label="分碗設定快速查找">{[['bowls','第一碗、第二碗'],['groups','選料與辣度'],['price','每碗怎麼算'],['check','核對分裝']].map(([id,label])=><a key={id} href={'#'+id}>{label}<span aria-hidden="true">↓</span></a>)}</nav>
+  <nav className="tea-jump" aria-label="分碗設定快速查找">{[['bowls','顧客怎麼點'],['app-detail','辣度與口味'],['create-bowls','後台怎麼建'],['groups','選料與辣度'],['price','每碗怎麼算'],['check','核對分裝']].map(([id,label])=><a key={id} href={'#'+id}>{label}<span aria-hidden="true">↓</span></a>)}</nav>
  </>}>
  <div className="tea-guide bowl-guide">
   <section id="bowls">
-   <h2>先建兩個餐點，讓客人分開點</h2>
+   <h2>先看客人怎麼點兩碗</h2>
    <p>只點一碗就選「第一碗」。要另一種口味，先把第一碗加入購物車，再點「第二碗」。如果只把第一碗的數量改成 2，店家看到的會是兩份相同的搭配。</p>
+   <div className="tea-pair bowl-app">
+    <div>
+     <figure className="tea-shot" id="app-menu">
+      <div>菜單上選第幾碗<small>App 重製示意</small></div>
+      <img src={image('menu/luwei/app-menu.webp')} width="780" height="1276" loading="lazy" alt="自選滷味第一碗到第四碗分開排列，第一碗與第二碗以綠框標出，按加購選項計價。"/>
+      <figcaption>圖中可分成四碗。店裡只提供兩碗，就建前兩個品項。</figcaption>
+     </figure>
+     <p className="tea-note">圖中的「按加購選項計價」表示金額會隨選料改變。<a href="#price">看每碗怎麼計價</a>。</p>
+    </div>
+    <figure className="tea-shot" id="app-detail">
+     <div>點進第一碗，選口味和配料<small>App 重製示意</small></div>
+     <img src={image('menu/luwei/app-detail.webp')} width="780" height="1876" loading="lazy" alt="第一碗選料畫面節錄，辣度、乾拌或湯滷各必選一項，再按加號選青菜與豆製品。"/>
+     <figcaption>選料畫面節錄。這家店有乾拌和湯滷，客人每碗各選一次。</figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="create-bowls">
+   <h2>後台怎麼建第一碗和第二碗？</h2>
    <div className="tea-pair"><div>
-    <h3>後台怎麼放？</h3>
     <p>進入<a href={url('backend','login')}>商家後台</a>的「價目表」，在全日菜單建立「自選滷味」類別。到「餐點」新增「第一碗｜自選滷味」和「第二碗｜自選滷味」，兩個都選這個類別。</p>
     <p><b>可用 0 元起價時</b>，這兩個餐點填 0 元，再把付費主食設為必選。若後台無法儲存，改用<a href="#price">含主食的 20 元起價</a>。</p>
     <p className="tea-note"><b>餐點說明可以這樣寫</b><br/>每碗請選一份主食，再選配料和辣度。要分裝請另外點第二碗。</p>
@@ -43,6 +60,7 @@ export default function Luwei(){
     <div><dt>肉類</dt><dd>豬肉片 45 元、牛肉片 55 元</dd><dd>可選 0～2 份</dd></div>
     <div><dt>火鍋料類</dt><dd>魚餃 15 元、貢丸 20 元</dd><dd>可選 0～2 份</dd></div>
    </dl>
+   <p className="tea-note"><b>店裡也有乾拌和湯滷？</b>　像<a href="#app-detail">上方的點餐畫面</a>，另外建立「口味選擇」，乾拌、湯滷各填 0 元，下限和最大數量都填 1。只賣一種做法的店家可以省略這組。</p>
    <div className="tea-pair"><div><h3>把同一組選項套用到兩碗</h3>
     <p>每組都到「新增至商品」，同時勾選第一碗和第二碗，再儲存。兩碗共用選項清單，客人仍能各自選不同的內容。</p>
     <p>主食和辣度的下限、最大數量都填 1。配料各組下限填 0、最大數量填 2。預設數量都填 0，讓客人自己選。</p>

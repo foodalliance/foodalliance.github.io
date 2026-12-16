@@ -218,3 +218,8 @@ details>.tea-pair{margin-top:4px}
 .bowl-ticket p{margin:7px 0;font-size:1rem}
 @media(max-width:500px){.bowl-cost div{padding:14px 9px;font-size:.9rem}.bowl-cost{gap:8px}.bowl-cost b{font-size:1rem}.bowl-guide .tea-plan dd{min-width:0}}
 .short-intro:has(+ .tea-guide:not(.bowl-guide)) h1{max-width:8.7em}
+.bowl-guide .bowl-app figure{scroll-margin-top:20px}
+.bowl-app .tea-shot>div{gap:6px;line-height:1.5}
+.bowl-app .tea-shot small{flex:none;font-size:.8rem}
+.bowl-app .tea-note{font-size:1rem}
+@media(max-width:760px){.bowl-app>div{max-width:390px;margin-inline:auto}}
