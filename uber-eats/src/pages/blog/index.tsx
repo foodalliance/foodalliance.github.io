@@ -3,6 +3,7 @@ import {ArrowRight} from 'lucide-react';
 import {articles,columns,columnTopics,liveTopics,image,url,type Article} from '../../site';
 
 const aliases:Partial<Record<Article,string>>={
+ teaOptions:"珍奶 珍珠奶茶 冰塊 冷熱 溫度 多層選項 重複選取 布丁 手搖飲 加料 甜度 冰量", 
  generalEmail:'寄信 一般客服信箱 tw-eats@uber.com 案件編號 收不到信 回覆 範本 Email',
  storeInfo:'改電話 變更個資 修改聯絡人 換負責人 頂讓',paymentTrace:'沒收到錢 未入帳 查帳 退匯 對帳',
  merchantHelp:'00801857210 客服電話 真人客服 客服信箱 PIN碼 聯絡客服 聯繫客服 電話打不通 個資 更換負責人 平板故障',

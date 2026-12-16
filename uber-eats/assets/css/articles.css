@@ -157,3 +157,53 @@
  .combo-guide .combo-verify ul{margin-top:0}
  .combo-guide .combo-customer{max-width:420px}
 }
+
+/* Drink customization guide */
+.tea-jump{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.tea-jump a{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:#edf8f1;color:#005c3d;font-weight:700;text-decoration:none}
+.tea-jump a:hover{background:#dbf3e4}
+.tea-guide{max-width:818px;margin:auto;padding-bottom:30px}
+.tea-guide section{padding:42px 0;border-top:1px solid #dce6de;scroll-margin-top:16px}
+.tea-guide h2{margin-bottom:16px;text-wrap:balance}
+.tea-plan{margin:20px 0 0;border:1px solid #dce8de;border-radius:15px;overflow:hidden}
+.tea-plan>div{display:grid;grid-template-columns:9em 1fr auto;gap:10px;padding:18px;align-items:center;line-height:1.6}
+.tea-plan>div+div,.tea-guide li+li{border-top:1px solid #dce8de}
+.tea-plan dt,.tea-plan dd:last-child{font-weight:700}
+.tea-plan dd{margin:0;color:#405149}
+.tea-plan dd:last-child{background:#e6f7ec;border-radius:7px;padding:4px 10px;font-size:.9rem;color:#00573a}
+.tea-plan>div:last-child dd:last-child{background:#f3f4f3;color:#36433c}
+.tea-guide details{background:#f5f8f6;border-radius:14px;margin-top:20px;padding:0 18px}
+.tea-guide details[open]{padding-bottom:22px}
+.tea-guide summary{padding:17px 0;cursor:pointer;color:#00583a;font-weight:700;line-height:1.6}
+.tea-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:start;margin-top:24px}
+details>.tea-pair{margin-top:4px}
+.tea-guide .tea-shot{max-width:390px;margin-inline:auto;width:100%}
+.tea-shot>div{display:flex;justify-content:space-between;align-items:center;color:#005e3a;font-weight:700;margin-bottom:10px}
+.tea-shot small{font-weight:400;color:#586b5d}
+.tea-shot img{border:1px solid #dce6df;border-radius:16px;box-shadow:0 5px 20px #122d1d0a}
+.tea-guide .tea-note{margin-top:24px;padding:15px 17px;background:#ecf8ef;border-left:4px solid #008553;border-radius:0 12px 12px 0}
+.tea-branch{margin-top:22px;padding:22px;background:#e8f7ee;text-align:center;border-radius:16px}
+.tea-branch>b{display:inline-block;background:#00583a;color:white;border-radius:12px;padding:10px 18px}
+.tea-branch>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;padding-top:22px}
+.tea-branch>div:before{content:"";position:absolute;top:10px;left:25%;width:50%;border-top:2px solid #86bda1}
+.tea-branch>div>div{display:grid;gap:6px;border-radius:12px;background:white;padding:15px 6px;position:relative}
+.tea-branch>div>div:before,.tea-branch>b:after{content:"";height:12px;left:50%;bottom:100%;position:absolute;border-left:2px solid #86bda1}
+.tea-branch>b{position:relative}.tea-branch>b:after{top:100%}
+.tea-branch span{font-weight:bold;color:#007346}.tea-branch small{line-height:1.65;color:#425749;text-wrap:balance}
+.tea-guide ul{margin:12px 0 0;padding:0;list-style:none}
+.tea-guide li{display:flex;justify-content:space-between;gap:10px;padding:14px 0;line-height:1.5}
+.tea-guide li b{white-space:nowrap;color:#00613c}
+@media(max-width:760px){
+ .tea-pair{grid-template-columns:1fr;gap:24px}
+ .tea-guide section{padding:28px 0}
+ .tea-plan>div{grid-template-columns:1fr auto;padding:14px;gap:6px}
+ .tea-plan dd:first-of-type{grid-column:1/-1;grid-row:2}
+ .tea-plan dd:last-child{font-size:.83rem;padding:3px 7px}
+ .tea-branch{padding:15px 10px}.tea-branch>div{gap:8px}
+ .tea-jump a{padding:12px 10px;font-size:.94rem}
+ .tea-guide details{padding-inline:13px}
+}
+.tea-guide summary{gap:12px}
+.tea-guide summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+.tea-guide details[open]>summary::after{background-size:100% 2px,0 0}
+.short-intro:has(.tea-jump) h1{max-width:8.25em;text-wrap:wrap;font-size:clamp(1.75rem,7.8vw,2.95rem)}

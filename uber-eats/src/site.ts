@@ -88,14 +88,14 @@ export const articles = {
   },
   teaOptions: {
     slug:'blog/drink-options', label:'飲料店點餐選項', section:'blog', topic:'menu', category:columnTopics.menu,
-    title:'飲料店外送菜單怎麼排？甜度、冰量、加料選項設計｜餐飲商家專欄',
-    headline:'飲料店的甜度、冰量和加料，怎麼讓客人好選？',
-    description:'以一杯珍珠鮮奶茶為例，區分客人一定要決定的口味和額外加購，避開重複點料、熱飲選冰量等常見問題。',
+    title:'Uber Eats 飲料店菜單設定教學｜冰量、甜度、冷熱多層選項與加料價格',
+    headline:'冰量、甜度和加料，飲料店怎麼設？',
+    description:'用 60 元珍珠鮮奶茶對照 Uber Eats 商家後台和顧客點餐畫面，設定冰量、甜度必選、加料價格與多層選項，避免熱飲還要選冰量。',
     cover:'dishes/bubble-tea.webp',width:625,height:625,published:'2026-12-14'
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={};
+export const updatedDates:Partial<Record<Article,string>>={teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');
