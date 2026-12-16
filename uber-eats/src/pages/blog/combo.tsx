@@ -30,7 +30,7 @@ function Customer({view}:{view:keyof typeof views}){
  const {range:[start,end],focus:[x,y,w,h],alt,total,note}=views[view];
  const source=image('menu/brunch/customer-'+view+'.webp');
  return <figure className="combo-customer" id={'customer-'+view}>
-  <div className="combo-label">顧客點餐畫面<small>App 重製示意</small></div>
+  <div className="combo-label">顧客點餐畫面</div>
   <div className="combo-shot">
    <div style={{aspectRatio:'392 / '+(end-start)}}>
     <img src={source} alt={alt} width="784" height="1536" loading="lazy" style={{transform:'translateY(-'+100*start/768+'%)'}}/>
@@ -47,7 +47,7 @@ export default function Combo(){
   <nav className="combo-jump" aria-label="依套餐做法查找">{topics.map(([id,title])=><a key={id} href={'#'+id}>{title}<ArrowDown size={15} aria-hidden="true"/></a>)}</nav>
  </>} visual={<figure className="column-photo"><img src={image(articles.combo.cover)} width="1050" height="700" alt="香煎豬排堡與冰紅茶各一份"/><figcaption>早餐店範例｜豬排堡＋冰紅茶　95 元</figcaption></figure>}>
  <div className="combo-guide">
-  <p className="combo-legend">固定套餐和自選套餐是兩種做法。下方用同一份 95 元套餐示範，後台與 App 畫面均為教學重製圖，綠框標出設定欄位和點餐結果。<a href="#verify">直接核對購物車小計</a></p>
+  <p className="combo-legend">固定套餐和自選套餐是兩種做法。下方用同一份 95 元套餐示範，綠框標出設定欄位和點餐結果。<a href="#verify">直接核對購物車小計</a></p>
   <section id="fixed">
    <div><h2>每份都一樣，建一個餐點就好</h2>
     <p>先<a href={url('backend','login')}>登入商家後台</a>，選對分店。進入「價目表」→「餐點」，搜尋是否已有這份套餐。沒有就按「＋新增餐點」。</p>

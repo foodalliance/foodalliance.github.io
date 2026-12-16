@@ -11,7 +11,7 @@ const pictures={
 function Shot({name}:{name:keyof typeof pictures}){
  const [height,alt,note]=pictures[name];
  return <figure className="tea-shot">
-  <div>{name==='cart'||name==='select'?'顧客點餐畫面':'商家後台設定'}<small>重製示意</small></div>
+  <div>{name==='cart'||name==='select'?'顧客點餐畫面':'商家後台設定'}</div>
   <img src={image('menu/luwei/'+name+'.webp')} width="780" height={height} loading="lazy" alt={alt}/>
   <figcaption>{note}</figcaption>
  </figure>
@@ -28,14 +28,14 @@ export default function Luwei(){
    <div className="tea-pair bowl-app">
     <div>
      <figure className="tea-shot" id="app-menu">
-      <div>菜單上選第幾碗<small>App 重製示意</small></div>
+      <div>菜單上選第幾碗</div>
       <img src={image('menu/luwei/app-menu.webp')} width="780" height="1276" loading="lazy" alt="自選滷味第一碗到第四碗分開排列，第一碗與第二碗以綠框標出，按加購選項計價。"/>
       <figcaption>圖中可分成四碗。店裡只提供兩碗，就建前兩個品項。</figcaption>
      </figure>
      <p className="tea-note">圖中的「按加購選項計價」表示金額會隨選料改變。<a href="#price">看每碗怎麼計價</a>。</p>
     </div>
     <figure className="tea-shot" id="app-detail">
-     <div>點進第一碗，選口味和配料<small>App 重製示意</small></div>
+     <div>點進第一碗，選口味和配料</div>
      <img src={image('menu/luwei/app-detail.webp')} width="780" height="1876" loading="lazy" alt="第一碗選料畫面節錄，辣度、乾拌或湯滷各必選一項，再按加號選青菜與豆製品。"/>
      <figcaption>選料畫面節錄。這家店有乾拌和湯滷，客人每碗各選一次。</figcaption>
     </figure>

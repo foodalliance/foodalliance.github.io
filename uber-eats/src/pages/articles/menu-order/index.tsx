@@ -34,7 +34,7 @@ export default function MenuOrder(){
      </span>
     </button>)}
   </div>
-  <figcaption>點圖放大。介面重製，店名與餐點均為示例。</figcaption>
+  <figcaption>點圖放大。店名與餐點均為示例。</figcaption>
  </figure>}>
   <section id="settings" className="order-settings" aria-labelledby="settings-title">
    <div>

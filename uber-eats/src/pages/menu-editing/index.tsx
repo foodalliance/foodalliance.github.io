@@ -57,7 +57,7 @@ const levels=[
 ];
 const lessons:Lesson[]=[
  {id:'start',level:'',short:'五層圖解',heading:'用一家早午餐店看懂菜單',body:<>
-  <p>這家店早上賣早餐套餐，中午換成午餐套餐。兩個時段都賣豬排堡，客人可以加蛋，也能單買荷包蛋。</p><p className="guide-source">以下是依後台介面重製的教學圖。綠框標出操作重點，欄位名稱可能因版本而異。</p>
+  <p>這家店早上賣早餐套餐，中午換成午餐套餐。兩個時段都賣豬排堡，客人可以加蛋，也能單買荷包蛋。</p><p className="guide-source">綠框標出操作重點，欄位名稱可能因版本而異。</p>
   <div role="navigation" className="brunch-map" id="levels" aria-label="菜單五個層級">{levels.map(([id,label,example],i)=><a key={id} href={'#'+id}><b>0{i+1}</b><span><strong>{label}</strong><small>{example}</small></span><ChevronDown aria-hidden="true" size={18}/></a>)}</div>
   <p><b>固定套餐做到 03 就可以。</b> 例如豬排堡配紅茶，填好名稱、總價和類別，把份量寫進說明。要讓客人換飲料或加蛋，再看 04 和 05。</p>
   <p>已上架的店家可直接查<a href="#shared-item">共用品項</a>、<a href="#stock">售完與下架</a>或<a href="#help">問題排查</a>。</p>

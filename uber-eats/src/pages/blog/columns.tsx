@@ -39,7 +39,7 @@ function TeaShot({shot}:{shot:keyof typeof teaShots}){
  const [path,height,alt,note]=teaShots[shot];
  const customer=shot==='taste'||shot==='cart'||shot==='add';
  return <figure className="tea-shot">
-  <div>{customer?'顧客點餐畫面':'商家後台設定'}<small>重製示意</small></div>
+  <div>{customer?'顧客點餐畫面':'商家後台設定'}</div>
   <img src={image('menu/'+path+'.webp')} alt={alt} width="780" height={height} loading="lazy"/>
   <figcaption>{note}</figcaption>
  </figure>

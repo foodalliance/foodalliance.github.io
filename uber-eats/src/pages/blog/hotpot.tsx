@@ -12,7 +12,7 @@ const pictures={
 function Shot({name}:{name:keyof typeof pictures}){
  const [height,alt,note]=pictures[name];
  return <figure className="tea-shot">
-  <div>{name==='item'||name==='extras'?'商家後台設定':'顧客點餐畫面'}<small>重製示意</small></div>
+  <div>{name==='item'||name==='extras'?'商家後台設定':'顧客點餐畫面'}</div>
   <img src={image('menu/hotpot/'+name+'.webp')} width="780" height={height} loading="lazy" alt={alt}/>
   <figcaption>{note}</figcaption>
  </figure>
