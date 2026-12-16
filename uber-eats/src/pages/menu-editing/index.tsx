@@ -2,7 +2,8 @@ import {useEffect,useState,type ReactNode} from 'react';
 import {CalendarClock,ChevronDown,ClipboardList,ImageIcon,ListChecks,Plus,ReceiptText,SlidersHorizontal,Tags,Utensils} from 'lucide-react';
 import {LineLink} from '../../shared/contact';
 import {articles,image,url} from '../../site';
-import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
+import {LessonGuide, imageSizes, type Lesson} from '../../shared/tutorial';
+import {PhotoViewer} from '../../shared/guide-viewer';
 import {CopyLesson} from '../../shared/copy-lesson';
 
 
@@ -18,9 +19,30 @@ const screens={
  off24:[1088,767,'自訂項目的編輯面板，從上到下是編輯選項、新增至商品與自訂規則。'],
  off25:[1086,636,'編輯品項右上角的更多選單，可選擇刪除或複製。']
 } as const;
+const focusPoints:Partial<Record<keyof typeof screens,[number,number]>>={
+ intro12:[.34,.81],intro14:[.38,.32],off15:[.25,.69],off17:[.34,.3],
+ off18:[.45,.47],off20:[.39,.78],off22:[.43,.5],off23:[.32,.35],
+ off24:[.8,.65],off25:[.89,.22]
+};
+function MenuPhoto({file,caption,alt,shot,focus,size}:{
+ file:string;caption:string;alt:string;shot?:string;size?:readonly [number,number];focus?:[number,number]
+}){
+ const [open,setOpen]=useState(false);
+ const src=image(file);
+ const [width,height]=size??imageSizes[file];
+ const cover=shot==='menu-switch';
+ return <>
+  <figure className={shot?'manual-shot '+shot:'tutorial-image'}>
+   <button type="button" className="menu-photo" aria-label={'查看完整圖片：'+alt} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
+    <img src={src} alt={alt} width={width} height={height} loading={cover?'eager':'lazy'} fetchPriority={cover?'high':'auto'}/>
+   </button>
+   <figcaption>{caption}</figcaption>
+  </figure>
+  {open&&<PhotoViewer startFit photos={[{title:alt,src,alt,credit:'菜單設定',description:caption,focus}]} close={()=>setOpen(false)}/>}
+ </>
+}
 function Screen({name,note}:{name:keyof typeof screens;note:string}){
- const [width,height,alt]=screens[name];
- return <figure className={'manual-shot '+name}><div><img src={image('menu/brunch/tw/'+name+'.png')} alt={alt} width={width} height={height} loading="lazy"/></div><figcaption>{note}</figcaption></figure>
+ return <MenuPhoto file={'menu/brunch/tw/'+name+'.png'} shot={name} size={[screens[name][0],screens[name][1]]} alt={screens[name][2]} caption={note} focus={focusPoints[name]}/>
 }
 const cases=[
  ['combo','早餐套餐','紅茶換鮮奶茶，怎麼加價？'],
@@ -39,7 +61,7 @@ const shortcuts=[
 ];
 
 function GuideImage({file,caption,alt}:{file:string;caption:string;alt:string}){
- return <TutorialImage staticImage file={'menu/brunch/'+file+'.webp'} caption={caption} alt={alt}/>
+ return <MenuPhoto file={'menu/brunch/'+file+'.webp'} caption={caption} alt={alt}/>
 }
 function More({id,title,children}:{id?:string;title:string;children:ReactNode}){
  return <details className="brunch-more" id={id}><summary>{title}<Plus size={19} aria-hidden="true"/></summary>{children}</details>
@@ -330,7 +352,7 @@ export default function MenuEditing(){
      <nav className="guide-links" aria-label="菜單教學與協助"><a href="#start">五層圖解</a><a href="#option-price">加購價格</a><a href="#drinks">冰量甜度</a><a href={url('menuBatch')}>請客服改菜單</a></nav>
      <div className="new-shop">新申辦的店家可把菜單交給專員建檔。<LineLink inline intent="signup">加 LINE 找申辦專員</LineLink></div>
     </div>
-    <figure className="manual-shot menu-switch"><div><img src={image('menu/brunch/start.webp')} width="780" height="516" fetchPriority="high" alt="概覽的菜單下拉選單，可選早餐菜單或午餐菜單。"/></div><figcaption>「價目表」的「概覽」裡，點菜單名稱旁的箭頭就能切換菜單。</figcaption></figure>
+    <MenuPhoto shot="menu-switch" file="menu/brunch/start.webp" alt="概覽的菜單下拉選單，可選早餐菜單或午餐菜單。" caption="「價目表」的「概覽」裡，點菜單名稱旁的箭頭就能切換菜單。"/>
    </div>
   </section>
   <LessonGuide lessons={lessons} next="operations" action={lesson=><CopyLesson page="editing" lesson={lesson}/>}/>

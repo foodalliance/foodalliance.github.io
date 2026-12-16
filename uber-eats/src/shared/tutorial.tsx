@@ -32,7 +32,7 @@ export function ToolComparison({current}:{current:Tool}){
 }
 
 // Keep deep links stable even before the screenshots above them have loaded.
-const imageSizes:Record<string,[number,number]>={
+export const imageSizes:Record<string,[number,number]>={
  'aml/manager/bank.png':[847,735], 'aml/manager/bank-fields.png':[881,491],
  'aml/manager/invoice.png':[1009,681], 'aml/manager/invoice-fields.png':[1009,681],
  'aml/manager/documents-1.png':[800,526], 'aml/manager/documents-2.png':[800,526],

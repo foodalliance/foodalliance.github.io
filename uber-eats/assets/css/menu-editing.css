@@ -182,14 +182,14 @@
 .menu-editor .brunch-more{padding-inline:14px}
 .menu-editor .brunch-more summary{color:#1c3829}
 .menu-editor .manual-shot{min-width:0;max-width:100%;margin-inline:0}
-.manual-shot>div{overflow:hidden;border:1px solid #d7ded9;background:white;border-radius:4px}
+.manual-shot>.menu-photo{overflow:hidden;border:1px solid #d7ded9;background:white;border-radius:4px}
 .manual-shot img{display:block;height:auto;width:100%;max-width:none}
 .manual-shot figcaption{font-size:.94rem;line-height:1.65;color:#44554a;margin:9px 0 0;padding-left:12px;border-left:3px solid #17804c}
-.manual-shot.off20>div{aspect-ratio:2.12}
+.manual-shot.off20>.menu-photo{aspect-ratio:2.12}
 .manual-shot.off20 img{width:149%;transform:translate(-15%,-60%)}
-.manual-shot.off25>div{aspect-ratio:2.28;max-width:580px}
+.manual-shot.off25>.menu-photo{aspect-ratio:2.28;max-width:580px}
 .manual-shot.off25 img{width:214%;transform:translate(-53.3%,-2%)}
-.manual-shot.off23>div{aspect-ratio:2.85}
+.manual-shot.off23>.menu-photo{aspect-ratio:2.85}
 .menu-editor .field-list{margin-block:18px}
 .menu-editor .field-list>div{display:grid;grid-template-columns:6em 1fr;gap:10px;border-bottom:1px solid #e3e9e4;padding:13px 0}
 .field-list dt{font-weight:700;line-height:1.7}
@@ -207,17 +207,17 @@
  .menu-editor .operation-jumps{gap:0 16px}
  .menu-editor .field-list>div{display:block}
  .field-list dt{margin-bottom:4px}
- .manual-shot.intro14>div{aspect-ratio:2.1}
+ .manual-shot.intro14>.menu-photo{aspect-ratio:2.1}
  .manual-shot.intro14 img{width:171%;transform:translate(-18%,-14%)}
- .manual-shot.off15>div{aspect-ratio:1.04}
+ .manual-shot.off15>.menu-photo{aspect-ratio:1.04}
  .manual-shot.off15 img{width:186%}
- .manual-shot.off18>div{aspect-ratio:1.56}
+ .manual-shot.off18>.menu-photo{aspect-ratio:1.56}
  .manual-shot.off18 img{width:143%;transform:translate(-15%,-18%)}
- .manual-shot.off23>div{aspect-ratio:1.65}
+ .manual-shot.off23>.menu-photo{aspect-ratio:1.65}
  .manual-shot.off23 img{width:165%}
- .manual-shot.off24>div{aspect-ratio:1.18}
+ .manual-shot.off24>.menu-photo{aspect-ratio:1.18}
  .manual-shot.off24 img{width:153%;transform:translate(-34%,-21%)}
- .manual-shot.off22>div{aspect-ratio:1.12}
+ .manual-shot.off22>.menu-photo{aspect-ratio:1.12}
  .manual-shot.off22 img{width:147%;transform:translate(-14%,-19%)}
 }
 
@@ -235,18 +235,18 @@
 .menu-editor .lesson p.lesson-hint{background:#fff9eb;border-left:3px solid #dfc58f}
 .menu-editor .lesson h3[id]{scroll-margin-top:24px}
 .menu-editor .menu-switch{width:min(100%,520px);justify-self:center;align-self:center}
-.menu-editor .manual-shot.off17>div{aspect-ratio:4.4}
+.menu-editor .manual-shot.off17>.menu-photo{aspect-ratio:4.4}
 .menu-editor .manual-shot.off17 img{transform:translateY(-8%)}
-.menu-editor .manual-shot.intro12>div{position:relative;aspect-ratio:1.83}
+.menu-editor .manual-shot.intro12>.menu-photo{position:relative;aspect-ratio:1.83}
 .menu-editor .manual-shot.intro12 img{width:140%;transform:translate(-22%,-42%)}
-.menu-editor .manual-shot.intro12>div::after{content:"";position:absolute;left:2%;top:83%;width:19%;height:10%;border:2px solid #007141;border-radius:4px}
+.menu-editor .manual-shot.intro12>.menu-photo::after{content:"";position:absolute;left:2%;top:83%;width:19%;height:10%;border:2px solid #007141;border-radius:4px}
 @media(max-width:860px){
  .menu-editor .lesson h3[id]{scroll-margin-top:76px}
  .menu-editor .lesson+.lesson{scroll-margin-top:52px}
  .menu-editor .lesson-split{row-gap:20px}
 }
 @media(max-width:600px){
- .menu-editor .manual-shot.off17>div{aspect-ratio:2.45}
+ .menu-editor .manual-shot.off17>.menu-photo{aspect-ratio:2.45}
  .menu-editor .manual-shot.off17 img{width:180%;transform:translate(-16%,-8%)}
  .menu-editor .guide-links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
  .menu-editor .lesson .store-example,.menu-editor .lesson p.lesson-hint{padding:14px}
@@ -258,4 +258,12 @@
   background:white url("../images/menu/brunch/tw/intro12.png") -212px -669px / 945px 842px no-repeat;
   border:2px solid #007141;border-radius:4px
  }
+}
+
+.menu-editor .menu-photo{display:block;width:100%;cursor:zoom-in;background:white}
+.menu-editor .menu-photo:focus-visible{outline:3px solid #007141;outline-offset:-3px}
+.menu-editor .image-dialog .tutorial-full.zoomed{width:max(960px,150%)}
+.menu-editor .image-dialog .tutorial-full:not(.zoomed) img{max-height:min(55dvh,calc(91dvh - 170px))}
+@media(max-height:480px){
+ .menu-editor .image-dialog .tutorial-full:not(.zoomed) img{max-height:calc(91dvh - 110px)}
 }
