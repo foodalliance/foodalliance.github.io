@@ -206,4 +206,15 @@ details>.tea-pair{margin-top:4px}
 .tea-guide summary{gap:12px}
 .tea-guide summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
 .tea-guide details[open]>summary::after{background-size:100% 2px,0 0}
-.short-intro:has(.tea-jump) h1{max-width:8.25em;text-wrap:wrap;font-size:clamp(1.75rem,7.8vw,2.95rem)}
+.short-intro:has(.tea-jump) h1{text-wrap:pretty;max-width:10em}
+.bowl-guide h3{font-size:1.18rem;margin:0 0 12px}
+.bowl-cost{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.bowl-cost div,.bowl-ticket{padding:18px;background:#eef8f1;border-radius:14px}
+.bowl-cost div{display:grid;gap:10px}
+.bowl-cost b,.bowl-ticket b,.bowl-ticket strong{color:#005f3a;font-size:1.12rem}
+.bowl-ticket{margin-bottom:15px}
+.bowl-ticket:nth-child(2){background:#fff4e7}
+.bowl-ticket:nth-child(2) :is(b,strong){color:#904015}
+.bowl-ticket p{margin:7px 0;font-size:1rem}
+@media(max-width:500px){.bowl-cost div{padding:14px 9px;font-size:.9rem}.bowl-cost{gap:8px}.bowl-cost b{font-size:1rem}.bowl-guide .tea-plan dd{min-width:0}}
+.short-intro:has(+ .tea-guide:not(.bowl-guide)) h1{max-width:8.7em}

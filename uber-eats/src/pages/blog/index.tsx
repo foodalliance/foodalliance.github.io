@@ -3,6 +3,7 @@ import {ArrowRight} from 'lucide-react';
 import {articles,columns,columnTopics,liveTopics,image,url,type Article} from '../../site';
 
 const aliases:Partial<Record<Article,string>>={
+ luwei:'滷味 滷菜 鹵味 分袋 分裝 分碗 兩碗 自選菜單 火鍋料 第一碗 第二碗 辣度',
  teaOptions:"珍奶 珍珠奶茶 冰塊 冷熱 溫度 多層選項 重複選取 布丁 手搖飲 加料 甜度 冰量", 
  generalEmail:'寄信 一般客服信箱 tw-eats@uber.com 案件編號 收不到信 回覆 範本 Email',
  storeInfo:'改電話 變更個資 修改聯絡人 換負責人 頂讓',paymentTrace:'沒收到錢 未入帳 查帳 退匯 對帳',
