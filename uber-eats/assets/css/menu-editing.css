@@ -126,3 +126,38 @@
  .menu-editor .lesson-split figure.tutorial-image{width:100%;max-width:390px;align-self:center}
  .menu-editor #option-tabs .lesson-split{gap:24px}
 }
+
+.menu-editor .case-jump,.menu-editor .guide-links,.menu-editor .new-shop{display:flex;align-items:center;max-width:455px;flex-wrap:wrap}
+.menu-editor .case-jump{margin:10px 0 4px;min-height:49px;justify-content:space-between;padding:10px 14px;background:#00693c;color:#fff;border-radius:12px;font-weight:700;font-size:clamp(.93rem,3.9vw,1.04rem)}
+.menu-editor .case-jump:hover{background:#004f2e}
+.menu-editor .guide-links{justify-content:space-between;font-size:clamp(.9rem,4vw,1rem)}
+.menu-editor .guide-links a,.menu-editor .new-shop a{display:inline-flex;align-items:center;min-height:44px;color:#00683d;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.menu-editor .new-shop{font-size:.94rem;border-top:1px solid #c9e5d6}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case-grid a{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #dbe8df;border-radius:16px;overflow:hidden;background:white;color:#42564a;line-height:1.5}
+.case-grid a:hover,.case-grid a:focus-visible{border-color:#00874e;background:#f2fbf6}
+.case-grid img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:2.25;object-fit:cover}
+.case-grid a>span{padding:14px 0 16px 16px}
+.case-grid strong{display:block;font-size:1.18rem;margin-bottom:4px}
+.case-grid svg{transform:rotate(-90deg);margin:0 12px 0 4px;color:#007542}
+@media(max-width:860px){
+ .menu-editor .lesson-index ol.expanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px;max-height:calc(100dvh - var(--header) - 145px);overscroll-behavior:contain}
+ .menu-editor .lesson-index li:nth-child(7){margin:0;border:0;padding:0}
+ .menu-editor .lesson-index ol a{padding:8px;min-height:45px;border:0;border-radius:7px;font-size:.94rem}
+ .menu-editor .lesson-index a[aria-current]{box-shadow:inset 3px 0 #008749}
+ .menu-editor .lesson-index a[href="#examples"]{color:#00683b;font-weight:750;background:#e9f8f0}
+}
+@media(max-width:640px){
+ .case-grid{grid-template-columns:1fr;gap:10px}
+ .case-grid a{grid-template-columns:clamp(74px,22vw,100px) 1fr auto;min-height:100px}
+ .case-grid img{grid-column:1;height:100%;aspect-ratio:auto}
+ .case-grid a>span{padding:10px 0 10px 12px;font-size:.95rem}
+ .case-grid strong{font-size:1.07rem}
+ .case-grid svg{margin-right:7px}
+}
+.menu-editor .guide-links{margin-inline:0;gap:4px}
+.menu-editor .guide-links a{font-size:inherit}
+.case-grid{margin-inline:0;align-items:stretch}
+.case-grid a{white-space:normal;font-weight:400;text-wrap:balance}
+.case-grid a:after{display:none}
+.case-grid strong{font-weight:700}

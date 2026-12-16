@@ -26,5 +26,9 @@ export function ShortArticle({page,lead,visual,children}:{
    {visual}
   </div>
   {children}
+  {['combo','teaOptions','luwei','hotpot'].includes(page)&&<nav className="case-return" aria-label="更多菜單教學">
+   <a href={url('editing','examples')}>← 看其他店型案例</a>
+   <a href={url('editing','start')}>菜單設定全攻略 →</a>
+  </nav>}
  </article>
 }

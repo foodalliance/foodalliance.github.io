@@ -1,10 +1,17 @@
 import {useEffect,useState,type ReactNode} from 'react';
 import {CalendarClock,ChevronDown,ClipboardList,ImageIcon,Laptop,ListChecks,Plus,ReceiptText,SlidersHorizontal,Tags,Utensils} from 'lucide-react';
-import {pages,url} from '../../site';
+import {LineLink} from '../../shared/contact';
+import {articles,image,pages,url} from '../../site';
 import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
 import {CopyLesson} from '../../shared/copy-lesson';
 
 
+const cases=[
+ ['combo','早餐套餐','紅茶換鮮奶茶，怎麼加價？'],
+ ['teaOptions','手搖飲料','選熱飲後，怎麼跳過冰量？'],
+ ['luwei','自選滷味','兩碗不同辣度，怎麼分裝？'],
+ ['hotpot','個人火鍋','換肉和加肉，怎麼算？']
+] as const;
 const shortcuts=[
  {id:'items',label:'新增餐點',icon:Utensils},
  {id:'prices',label:'修改售價',icon:Tags},
@@ -49,10 +56,11 @@ const levels=[
  ['options','自訂項目（選項）','荷包蛋，加購 15 元']
 ];
 const lessons:Lesson[]=[
- {id:'start',level:'',short:'早午餐店範例',heading:'用一家早午餐店看懂菜單',body:<>
+ {id:'start',level:'',short:'五層圖解',heading:'用一家早午餐店看懂菜單',body:<>
   <p>這家店早上賣早餐套餐，中午換成午餐套餐。兩個時段都賣豬排堡，客人可以加蛋，也能單買荷包蛋。</p><p className="guide-source">以下是依後台介面重製的教學圖。綠框標出操作重點，欄位名稱可能因版本而異。</p>
   <div role="navigation" className="brunch-map" id="levels" aria-label="菜單五個層級">{levels.map(([id,label,example],i)=><a key={id} href={'#'+id}><b>0{i+1}</b><span><strong>{label}</strong><small>{example}</small></span><ChevronDown aria-hidden="true" size={18}/></a>)}</div>
-  <p>想直接查設定？前往<a href="#shared-item">共用或分開管理荷包蛋</a>、<a href="#stock">售完與下架</a>或<a href="#help">問題排查</a>。</p><p>固定套餐只要在「餐點」填好套餐名、總價和類別，再把內容寫進說明，例如「豬排堡一份、紅茶一杯」。要讓客人選加購、甜度或冰量，再接著設定群組與選項。</p>
+  <p><b>固定套餐做到 03 就可以。</b> 例如豬排堡配紅茶，填好名稱、總價和類別，把份量寫進說明。要讓客人換飲料或加蛋，再看 04 和 05。</p>
+  <p>已上架的店家可直接查<a href="#shared-item">共用品項</a>、<a href="#stock">售完與下架</a>或<a href="#help">問題排查</a>。</p>
   <More id="switch-menu" title="第一次登入，從哪裡開始？">
    <div className="lesson-split"><p>用電腦<a href={url('backend','login')}>登入商家後台</a>，確認分店，選「價目表」→「概覽」。點菜單名稱旁的箭頭切換菜單。由總部或 POS 管理的店家，先確認菜單從哪裡同步，避免被覆蓋。</p>
    <GuideImage file="start" caption="切換早餐與午餐菜單" alt="概覽上方的菜單切換欄，早餐及午餐各有一份菜單。"/></div>
@@ -155,7 +163,7 @@ const lessons:Lesson[]=[
  {id:'check',level:'',short:'上架檢查',heading:'從客人的角度試點一次',body:<>
   <p>選對門市、供應時段和取餐方式，看到購物車小計就好，不用送出訂單。下方勾選只用來記錄這次檢查。</p><ReviewList/>
  </>},
- {id:'help',level:'',short:'問題排查與客服',heading:'改完沒生效，怎麼查？',body:<>
+ {id:'help',level:'',short:'排查與客服',heading:'改完沒生效，怎麼查？',body:<>
   <div className="tutorial-help">
    <details>
     <summary>找不到價目表，或欄位不能修改？<Plus aria-hidden="true"/></summary>
@@ -190,14 +198,15 @@ const lessons:Lesson[]=[
   <p>一次要改很多價格，或不確定怎麼設加購？也可以直接寄 Email 請菜單客服協助。<a href={url('menuBatch')}>看寄信教學與範本 →</a></p>
   <p className="lesson-hint">圖例參考 Uber Eats 台灣商家教學重新繪製。店名、品項、價格與時段皆為示例。功能和欄位名稱依地區、帳號權限及版本而異，若由總部或 POS 管理，以店內的更新流程為準。</p>
  </>},
- {id:'examples',level:'',short:'實戰案例',heading:'看看其他店家怎麼排菜單',body:<>
-  <p><b>套餐與加購</b>　套餐已含紅茶，換鮮奶茶要填多少？<a href={url('combo')}>看固定套餐、加價升級與自由配餐圖解</a>。</p>
-  <p><b>早餐店</b>　尖峰時段怕來不及做？<a href={url('breakfast')}>看第一次做外送，哪些餐點先上架</a>。</p>
-  <p><b>飲料店</b>　選項多到客人難決定？<a href={url('teaOptions')}>看甜度、冰量和加料的排列方式</a>。</p>
-  <p><b>滷味店</b>　同一張訂單，一碗不辣、一碗小辣？<a href={url('luwei')}>看分碗選料與主食計價</a>。</p>
-  <p><b>火鍋店</b>　換牛肉和多加一份肉怎麼算？<a href={url('hotpot')}>看涮涮鍋套餐設定</a>。</p>
-  <p><b>餐點排序</b>　招牌漢堡明明排第一，顧客卻看到別的？<a href={url('menuOrder')}>檢查菜單自動排序</a>。</p>
-  <p className="lesson-hint"><b>還沒加入，或準備開新分店？</b> 可以先把店內菜單交給專員協助建檔，不必自己先設定完。<a href={url('join')}>看新店申辦方式</a></p>
+ {id:'examples',level:'',short:'店型案例',heading:'選一種餐點，看菜單怎麼設',body:<>
+  <nav className="case-grid" aria-label="四種菜單設定案例">
+   {cases.map(([page,title,question])=><a key={page} href={url(page)}>
+    <img src={image(articles[page].cover)} loading="lazy" width={articles[page].width} height={articles[page].height} alt=""/>
+    <span><strong>{title}</strong><span>{question}</span></span><ChevronDown aria-hidden="true" size={19}/>
+   </a>)}
+  </nav>
+  <p>還在挑選外送品項？<a href={url('breakfast')}>看早餐店上架建議</a>。客人看到的順序和後台不同？<a href={url('menuOrder')}>檢查餐點排序</a>。</p>
+  <p className="lesson-hint"><b>準備開新店或分店？</b> 菜單可以交給專員協助建檔。<LineLink inline intent="signup">加 LINE 找新店申辦專員</LineLink>，或先<a href={url('join')}>了解申辦流程</a>。</p>
  </>}
 ];
 
@@ -230,7 +239,9 @@ export default function MenuEditing(){
      <div className="operation-jumps" role="navigation" aria-label="菜單常用功能快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={21} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}
      </div>
-     <p><a href="#start">五層圖解</a> ・ <a href="#check">顧客端檢查</a> ・ <a href={url('menuBatch')}>請客服改菜單</a></p>
+     <a className="case-jump" href="#examples">看套餐、飲料、滷味、火鍋案例<ChevronDown size={17} aria-hidden="true"/></a>
+     <nav className="guide-links" aria-label="菜單教學與協助"><a href="#start">五層圖解</a><a href="#check">上架檢查</a><a href={url('menuBatch')}>請客服改菜單</a></nav>
+     <div className="new-shop">尚未申辦？<LineLink inline intent="signup">加 LINE 請專員協助</LineLink></div>
     </div>
     <div className="device-stage">
      <TutorialImage staticImage file={pages.editing.cover} device="backend" caption="早餐菜單與漢堡類的售價" alt="早午餐店菜單示意，漢堡類裡有香煎豬排堡，每份 65 元，田園蔬菜堡每份 55 元。"/>

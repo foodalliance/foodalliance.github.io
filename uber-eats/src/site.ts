@@ -156,7 +156,7 @@ export const pages = {
   editing: {
     slug:'menu-editing',label:'菜單編輯',
     title:'Uber Eats 菜單設定全攻略｜新增餐點、修改價格、套餐與加購教學',
-    description:'用早午餐店的五層圖解，學會在 Uber Eats 商家後台設定菜單時段、類別、餐點、自訂群組與選項。看懂荷包蛋單點 20 元、漢堡加購 15 元的設定方式。',
+    description:'從菜單、類別、餐點到自訂群組與選項，圖解 Uber Eats 商家後台如何新增餐點、修改價格和供應時段。附早餐套餐升級、飲料冰量甜度、滷味分碗與火鍋換肉加價案例。',
     cover:'menu/brunch/overview.webp'
   },
   faq: {

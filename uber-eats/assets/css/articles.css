@@ -223,3 +223,7 @@ details>.tea-pair{margin-top:4px}
 .bowl-app .tea-shot small{flex:none;font-size:.8rem}
 .bowl-app .tea-note{font-size:1rem}
 @media(max-width:760px){.bowl-app>div{max-width:390px;margin-inline:auto}}
+
+.case-return{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin:24px auto;max-width:960px;border-top:1px solid #dce8df;padding:12px 0}
+.case-return a{display:flex;align-items:center;min-height:46px;color:#00693c;font-weight:700}
+.case-return a:hover{text-decoration:underline}
