@@ -77,9 +77,9 @@ const voices=[
 
 export function ShopFeedback(){
  const [selected,select]=useState<number|null>(null);
- const [playing,play]=useState(false);
+ const [playing,play]=useState(true);
  const [visible,show]=useState(false);
- const [hover,hold]=useState(false);
+ const [touching,hold]=useState(false);
  const [first,setFirst]=useState(0);
  const [shown,setShown]=useState(1);
  const track=useRef<HTMLDivElement>(null);
@@ -95,21 +95,17 @@ export function ShopFeedback(){
  }
  useEffect(()=>{
   const el=track.current!;
-  const media=matchMedia('(prefers-reduced-motion: reduce)');
-  const preference=()=>play(!media.matches);
-  preference();
-  media.addEventListener('change',preference);
   const observer=new IntersectionObserver(([entry])=>show(entry.isIntersecting),{threshold:.25});
   observer.observe(el);
   const resize=new ResizeObserver(()=>{const {at,last}=measure();setFirst(at);setShown(voices.length-last)});
   resize.observe(el);
-  return ()=>{observer.disconnect();resize.disconnect();media.removeEventListener('change',preference)};
+  return ()=>{observer.disconnect();resize.disconnect()};
  },[]);
  useEffect(()=>{
-  if(!playing||!visible||hover||selected!==null)return;
-  const id=window.setInterval(()=>{if(!document.hidden)move(1)},6000);
+  if(!playing||!visible||touching||selected!==null)return;
+  const id=window.setInterval(()=>{if(!document.hidden)move(1)},5000);
   return ()=>window.clearInterval(id);
- },[playing,visible,hover,selected]);
+ },[playing,visible,touching,selected,first]);
  return <section className="shop-voices" id="feedback" aria-labelledby="feedback-title" aria-roledescription="輪播">
   <div className="wrap">
    <div className="voice-head">
@@ -118,21 +114,21 @@ export function ShopFeedback(){
     <p>LINE 對話節錄・左右滑動，點圖放大</p>
    </div>
    <div className="voice-grid" ref={track} tabIndex={0} id="voice-list" role="group" aria-label="店家對話，使用左右方向鍵切換"
-    onScroll={()=>setFirst(measure().at)} onPointerDown={()=>play(false)} onWheel={()=>play(false)}
-    onMouseEnter={()=>hold(true)} onMouseLeave={()=>hold(false)} onFocus={()=>play(false)}
-    onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();play(false);move(e.key==='ArrowRight'?1:-1)}}}>
+    onScroll={()=>setFirst(measure().at)}
+    onTouchStart={()=>hold(true)} onTouchEnd={()=>hold(false)} onTouchCancel={()=>hold(false)}
+    onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}}>
     {voices.map((v,i)=><figure key={v.id} id={'voice-'+v.id}>
      <figcaption><span>{v.title}</span><ZoomIn size={19} aria-hidden="true"/></figcaption>
      <blockquote>「{v.quote}」</blockquote>
-     <button type="button" aria-label={'放大對話，'+v.title} aria-haspopup="dialog" onClick={()=>{play(false);select(i)}}>
+     <button type="button" aria-label={'放大對話，'+v.title} aria-haspopup="dialog" onClick={()=>{select(i)}}>
       <img src={v.src} alt={v.description} loading="lazy" decoding="async"/>
      </button>
     </figure>)}
    </div>
    <div className="voice-controls">
-    <button aria-label="上一則回饋" aria-controls="voice-list" onClick={()=>{play(false);move(-1)}}><ChevronLeft/></button>
+    <button aria-label="上一則回饋" aria-controls="voice-list" onClick={()=>{move(-1)}}><ChevronLeft/></button>
     <span className="voice-progress" aria-hidden="true">{voices.map((v,i)=><i key={v.id} className={i>=first&&i<first+shown?'active':''}/>)}</span>
-    <button aria-label="下一則回饋" aria-controls="voice-list" onClick={()=>{play(false);move(1)}}><ChevronRight/></button>
+    <button aria-label="下一則回饋" aria-controls="voice-list" onClick={()=>{move(1)}}><ChevronRight/></button>
     <button aria-label={playing?'暫停輪播':'播放輪播'} aria-controls="voice-list" onClick={()=>play(!playing)}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
    </div>
    <div className="voice-contact"><div>
