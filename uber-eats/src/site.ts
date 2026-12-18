@@ -16,6 +16,12 @@ export const columnTopics = {
   opening:'開店與申辦', menu:'菜單設計', stores:'店型與案例', strategy:'外送經營策略', service:'客服與帳務', market:'餐飲市場觀察', news:'平台動態'
 } as const;
 export const articles = {
+  newBranch:{
+    slug:'blog/new-branch',label:'新增分店',section:'blog',topic:'opening',category:columnTopics.opening,
+    headline:'Uber Eats 新增分店，該怎麼申請？',title:'Uber Eats 新增分店怎麼申請？直營、加盟與原店菜單核對指南',
+    description:'開第二家店，先確認直營或加盟的簽約窗口。用早餐店展店範例對照兩家門市的價格、供餐時段和品項，附聯絡申辦專員的 LINE 範例。',
+    cover:'merchants/kitchen.webp',width:1220,height:915,published:'2026-12-19'
+  },
   signupContact:{
     slug:'blog/merchant-signup-contact',label:'申辦專員',section:'blog',topic:'opening',category:columnTopics.opening,
     headline:'想加入 Uber Eats，怎麼找申辦專員？',title:'Uber Eats 商家申辦專員 LINE 與電話｜新店申請、新增分店與重新合作',
@@ -106,7 +112,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={signupContact:'2026-12-19',applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

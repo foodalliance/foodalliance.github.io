@@ -133,7 +133,7 @@ export function ShopFeedback(){
    </div>
    <div className="voice-contact"><div>
     <h3>第一次申請，或準備開分店？</h3>
-    <p>先傳店名和營業地區。開分店時，也可以告訴專員哪些餐點要沿用原店菜單。</p>
+    <p>先傳店名和營業地區。開第二家店前，先看<a className="text-link" style={{display:'inline'}} href={url('newBranch')}>分店申辦與菜單對照表</a>。</p>
    </div><div>
     <LineLink intent="signup">加 LINE 找申辦專員</LineLink>
     <a className="text-link" href={url('signupContact','refer')}>想介紹朋友申辦？</a>

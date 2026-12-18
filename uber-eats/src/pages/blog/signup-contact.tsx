@@ -1,5 +1,6 @@
-import {Phone,ArrowRight} from 'lucide-react';
-import {dial,image,signup,url} from '../../site';
+import {useEffect,useState} from 'react';
+import {Phone,ArrowRight,Share2} from 'lucide-react';
+import {ORIGIN,dial,image,signup,url} from '../../site';
 import {LineLink,event} from '../../shared/contact';
 import {ShortArticle} from '../../shared/short-article';
 
@@ -12,6 +13,22 @@ export function SignupLinks(){
  </div>
 }
 
+function Referral(){
+ const [canShare,setShare]=useState(false);
+ useEffect(()=>setShare(typeof navigator.share==='function'),[]);
+ const text='這是 Uber Eats 商家申辦專員的聯絡方式。你可以先說店在哪一區、賣什麼、預計何時開幕，再請專員說明費用和申請流程。';
+ const link=ORIGIN+url('signupContact');
+ async function send(){
+  try{await navigator.share({text,url:link})}
+  catch(e){if(!(e instanceof DOMException&&e.name==='AbortError'))setShare(false)}
+ }
+ return <>
+  <p>把下面這段話和網址一起轉給朋友，讓他自己選擇加 LINE 或打電話。你不用代填朋友的資料。</p>
+  <blockquote className="merchant-note">{text}<a href={url('signupContact')}>{link}</a></blockquote>
+  {canShare?<button className="refer-share" type="button" onClick={send}><Share2 size={18}/>分享介紹文字與網址</button>:<p className="service-note">可選取上方文字和網址，貼到朋友的對話中。</p>}
+ </>
+}
+
 export default function SignupContact(){
  return <ShortArticle page="signupContact" lead={<>
   <p>先傳店名、營業地區和販售品項。本站專員會說明合作費用、需要的資料，以及從申請到上線的步驟。</p>
@@ -22,12 +39,11 @@ export default function SignupContact(){
    <h2 id="first-contact">第一次聯絡，怎麼說？</h2>
    <dl>
     <div><dt>第一次申請</dt><dd>「我在桃園市中壢區開早餐店，店名是晨光早餐，預計下個月開幕，想了解合作費用。」菜單還沒定案也可以先談。</dd></div>
-    <div id="branch"><dt>同品牌再開分店</dt><dd>「原本有台北店，下個月要在新竹開第二間，新店的菜單有些不同。」先說新分店的位置、開幕時間，以及由總部或分店負責簽約。</dd></div>
+    <div id="branch"><dt>同品牌再開分店</dt><dd>「原本有台北店，下個月要在新竹開第二間，新店的菜單有些不同。」先說新分店的位置、開幕時間，以及由總部或分店負責簽約。<a href={url('newBranch')}>看原店與分店對照表</a></dd></div>
     <div><dt>重新合作或接手店面</dt><dd>「這個店址以前有加入過，現在換我經營。」說明原店是否已停止合作、經營者是否變更，先確認適用的辦理方式。請勿傳送前店主的帳密。</dd></div>
    </dl>
    <h2 id="refer">想介紹朋友申辦，怎麼轉給他？</h2>
-   <p>把這一頁傳給朋友，讓他直接加 LINE，說明店名、地區和賣什麼。朋友還在籌備，也可以先問合作費用和開幕前要準備的事。</p>
-   <p>開分店想沿用舊菜單？可以先列出新店不賣的餐點、要調整的價格和營業時段，讓專員核對兩家店的差異。</p>
+   <Referral/>
    <SignupLinks/>
    <p><a href={url('home','feedback')}>看看其他店家的 LINE 回饋</a></p>
    <h2>專員可以協助哪些事？</h2>

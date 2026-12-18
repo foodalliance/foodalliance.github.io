@@ -50,7 +50,7 @@ export default function Join(actions:ActionProps){
    <h2 id="before-sign">申請前，先看你的店況</h2>
    <div>
     <article><h3>還沒開幕或沒有統編</h3><p>先說明營業地區、餐點類型和預計開幕日。沒有統編，可請專員確認是否適用個人名義申辦。</p><a className="text-link" href={url('signupContact','first-contact')}>看第一次聯絡範例</a></article>
-    <article><h3>已有門市，想再開分店</h3><p>準備新店地址，確認由總部或分店簽約。若沿用原菜單，先標出新店不同的價格和供應時段。</p><a className="text-link" href={url('signupContact','branch')}>看分店申辦範例</a></article>
+    <article><h3>已有門市，想再開分店</h3><p>準備新店地址，確認由總部或分店簽約。若沿用原菜單，先標出新店不同的價格和供應時段。</p><a className="text-link" href={url('newBranch')}>看分店申辦範例</a></article>
     <article><h3>有菜單，還沒有餐點照</h3><p>可先選出五道招牌餐點，和專員討論免費拍攝餐點照及一張店家封面照，也能自備照片。</p><a className="text-link" href={url('photos')}>看拍攝準備與範例</a></article>
     <article><h3>店裡沒有接單設備</h3><p>申辦時可提出免費借用平板的需求，先確認借用及歸還方式。收到設備後，再連上 Wi-Fi 並登入。</p><a className="text-link" href={url('frontdesk')}>看平板登入與開通教學</a></article>
    </div>

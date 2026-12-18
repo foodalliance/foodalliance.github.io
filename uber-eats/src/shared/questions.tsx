@@ -61,14 +61,14 @@ const quick=[
  {n:8,q:'申請文件要自己上傳嗎？',a:'可以請專員協助設定和上傳，也可以自行登入商家後台操作。電子合約和本人驗證仍由您親自完成。',href:url('join','process'),label:'查看申辦流程與分工'},
  {n:3,q:'接單需要自己買平板嗎？',a:'申辦時可以提出免費借用接單平板的需求。請向專員確認借用與歸還方式。',href:url('frontdesk'),label:'看平板開通教學'},
  {n:2,q:'外送菜單可以自己定價嗎？',a:'可依合作條件設定餐點售價。若由總部或收銀系統統一管理，先確認調價窗口。',href:url('menu'),label:'看調價與套餐範例'},
- {n:6,q:'已有合作門市，想再開分店怎麼辦？',a:'先告訴專員新分店地址、預計開幕日，以及菜單是否沿用原店。加盟店也請先確認由總部或分店簽約。',href:url('signupContact'),label:'聯絡分店申辦專員'}
+ {n:6,q:'已有合作門市，想再開分店怎麼辦？',a:'先告訴專員新分店地址、預計開幕日，以及菜單是否沿用原店。加盟店也請先確認由總部或分店簽約。',href:url('newBranch'),label:'看分店申請與菜單對照表'}
 ];
 const related:Record<number,[string,string]>={
  1:[url('join','fees'),'看簽約前要確認的費用'],2:[topicPath('prices'),'看修改價格圖解'],3:[url('frontdesk'),'看平板登入教學'],
  4:[url('photos'),'看免費拍攝與自備照片說明'],5:[url('join','prepare'),'看菜單準備範例'],6:[url('signupContact','first-contact'),'看不同店型的聯絡範例'],
  7:[topicPath('hours'),'看供應時段設定'],8:[url('aml','upload'),'看自行上傳教學'],9:[url('applicationTime'),'了解影響上線時間的因素'],
  10:[url('applicationTime','stages'),'看送件後的詢問範本'],12:[url('backend','sign-in'),'看後台登入教學'],13:[url('frontdesk','activate'),'看開通電話與步驟'],
- 14:[url('signupContact','first-contact'),'看第一次聯絡範例'],15:[url('join','process'),'看開幕前申辦流程'],16:[url('signupContact','branch'),'看分店申辦範例'],
+ 14:[url('signupContact','first-contact'),'看第一次聯絡範例'],15:[url('join','process'),'看開幕前申辦流程'],16:[url('newBranch'),'看分店申辦範例'],
  17:[url('join','fees'),'看合作條件與費用'],20:[url('merchantHelp'),'查看商家客服窗口'],21:[url('applicationTime','stages'),'看預約後的詢問範本'],
  34:[url('join','process'),'確認簽約人與專員的分工'],36:[url('paymentTrace'),'看入帳日與查帳步驟'],
  11:[url('merchantHelp'),'查看客服電話、線上客服與信箱'],35:[url('backend','sign-in'),'後台登入教學與網址'],28:[url('paymentTrace'),'看帳款核對步驟'],18:[url('join','fees'),'查看費用說明'],19:[url('join','process'),'看申辦流程'],
@@ -80,7 +80,7 @@ const related:Record<number,[string,string]>={
 };
 const aliases:Record<number,string>={
  2:'改價格 改價 修改價格 調價 改菜單價格',1:'抽成 多少錢 費率 成本 維護費',3:'借用 設備',6:'路邊攤 市場 夜市 餐車 早餐店',7:'忙不過來 一個人 營業時間',
- 9:'申請多久 申請要多久 幾天 上架時間',10:'查進度 查詢進度 申請進度 申辦進度 查件 已送件 怎麼查進度 沒消息 已經送件 送件進度',11:'客服電話',13:'平板開通',14:'無統編 沒統編 沒有統一編號 個人戶',15:'籌備 試營運',16:'加盟 展店',
+ 9:'申請多久 申請要多久 幾天 上架時間',10:'查進度 查詢進度 申請進度 申辦進度 查件 已送件 怎麼查進度 沒消息 已經送件 送件進度',11:'客服電話',13:'平板開通',14:'無統編 沒統編 沒有統一編號 個人戶',15:'籌備 試營運',16:'加盟 展店 第二家店 第二間店 開第二家 新增門市 加盟店 直營店 連鎖品牌 申請分店',
  18:'佣金 抽幾趴 抽多少',20:'解約 退租 停用 取消合作 違約金',22:'審核 退件 AML 洗錢防制',25:'賣光 缺貨 下架',26:'休假 放假 店休 關店',27:'忘記密碼 登不進去',28:'對帳 金額不對 少收到 入帳金額 少匯',36:'沒收到錢 未入帳 沒入帳 沒有入帳 沒收到款項 錢沒進來 沒收到款 沒收到匯款 雙週 雙周 匯款 收帳日 退匯 撥款',29:'存摺 銀行',30:'統一編號',33:'歷史訂單',35:'登入後台 後台登入 網址 管理後台 登入商家後台'
 };
 const normalize=(v:string)=>v.normalize('NFKC').toLowerCase().replace(/統一編號/g,'統編').replace(/臺/g,'台').replace(/沒有收到/g,'沒收到').replace(/[？?！!]/g,'').replace(/帐号|帳戶號碼/g,'帳號');

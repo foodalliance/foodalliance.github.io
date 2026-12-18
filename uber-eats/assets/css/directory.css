@@ -337,3 +337,18 @@
  .short-tools .crumb>span[aria-current]::before{content:'↳ ';color:#719384}
  .short-tools .crumb span:nth-last-child(2){display:none}
 }
+
+/* Keep both locations visible together on a phone. */
+.branch-sheet{border:1px solid #d4e4da;border-radius:18px;overflow:hidden;background:#fff}
+.branch-sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(.92rem,1.35vw,1.07rem);line-height:1.55}
+.branch-sheet caption{background:#104534;color:white;padding:17px 18px;font-size:1.12rem;font-weight:700;text-align:left}
+.branch-sheet svg{display:inline-block;vertical-align:-3px;margin-right:5px}
+.branch-sheet :is(th,td){padding:13px 4px;text-align:center;border-bottom:1px solid #e2ede6}
+.branch-sheet tr>:first-child{width:25%}
+.branch-sheet tr>:last-child{background:#eef9f1;color:#005836;font-weight:700}
+.branch-sheet tbody tr:last-child>*{border:0}
+.branch-guide.column-body{padding-top:0}
+.merchant-note{border-left:4px solid #008553;margin:18px 0;background:#f0f8f2;color:#123f30;padding:16px 20px;line-height:1.85;border-radius:0 12px 12px 0;font-size:1.06rem;user-select:text;overflow-wrap:anywhere}
+.merchant-note a{display:block;font-size:.92rem;margin-top:8px}
+.refer-share{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#006339;margin-bottom:12px}
+@media(max-width:400px){.branch-sheet :is(th,td){font-size:clamp(13px,3.7vw,15px);padding:11px 2px}}

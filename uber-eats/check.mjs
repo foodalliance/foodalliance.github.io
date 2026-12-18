@@ -343,6 +343,10 @@ assert.ok(graph.get(editing).has(blog+'menu-update/'));
 for(const term of ['主旨：修改銀行帳號','國際匯款代碼','末兩碼','新銀行帳戶存摺封面','平台註冊的商家電話','方便聯繫時間'])assert.ok(files.get(blog+'bank-change/').html.includes(term));
 
 const contactPage=blog+'merchant-signup-contact/';
+const branchPage=blog+'new-branch/';
+for(const from of [base,faq,blog,contactPage,base+'getting-started/'])assert.ok(graph.get(from).has(branchPage),'Missing branch link on '+from);
+for(const id of ['branch','refer'])assert.ok(files.get(contactPage).ids.includes(id));
+for(const dest of [blog+'store-info/',blog+'application-time/',contactPage,phoneLink(signup.phone)])assert.ok(graph.get(branchPage).has(dest),dest);
 const tracePage=blog+'missing-payment/';
 for(const path of ['new-store','existing','pin','mobile','chat','email','device'])assert.ok(files.get(blog+'merchant-support/').ids.includes(path));
 for(const path of ['missing','sent','returned','draft'])assert.ok(files.get(tracePage).ids.includes(path));

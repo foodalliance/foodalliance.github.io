@@ -16,6 +16,7 @@ const actions:Record<Mode,Action>={
 };
 // Assign a mode or override individual fields without duplicating article markup.
 const overrides:Partial<Record<Page,Partial<Action>&{mode?:Mode}>>={
+ newBranch:{mode:'branch'},
  menuBatch:{mode:'support'},
  menuOrder:{mode:'guide'}
 };
