@@ -338,18 +338,29 @@
  .short-tools .crumb span:nth-last-child(2){display:none}
 }
 
-/* Keep both locations visible together on a phone. */
-.branch-sheet{border:1px solid #d4e4da;border-radius:18px;overflow:hidden;background:#fff}
-.branch-sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(.92rem,1.35vw,1.07rem);line-height:1.55}
-.branch-sheet caption{background:#104534;color:white;padding:17px 18px;font-size:1.12rem;font-weight:700;text-align:left}
-.branch-sheet svg{display:inline-block;vertical-align:-3px;margin-right:5px}
-.branch-sheet :is(th,td){padding:13px 4px;text-align:center;border-bottom:1px solid #e2ede6}
-.branch-sheet tr>:first-child{width:25%}
-.branch-sheet tr>:last-child{background:#eef9f1;color:#005836;font-weight:700}
-.branch-sheet tbody tr:last-child>*{border:0}
 .branch-guide.column-body{padding-top:0}
 .merchant-note{border-left:4px solid #008553;margin:18px 0;background:#f0f8f2;color:#123f30;padding:16px 20px;line-height:1.85;border-radius:0 12px 12px 0;font-size:1.06rem;user-select:text;overflow-wrap:anywhere}
 .merchant-note a{display:block;font-size:.92rem;margin-top:8px}
 .refer-share{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#006339;margin-bottom:12px}
-@media(max-width:400px){.branch-sheet :is(th,td){font-size:clamp(13px,3.7vw,15px);padding:11px 2px}}
 .short-intro:has(.branch-sheet) h1{max-width:9.6em;text-wrap:wrap}
+.branch-sheet{border:1px solid #c8ddd0;border-radius:16px;overflow:hidden;background:#f7fbf8}
+.short-article .branch-sheet h2{font-size:clamp(1rem,1.6vw,1.25rem);background:#104534;color:white;padding:18px;display:flex;gap:10px;align-items:center;margin:0}
+.branch-sheet a{padding:18px;display:flex;gap:14px;align-items:center;font-weight:700;font-size:1.1rem}
+.branch-sheet a+a{border-top:1px solid #d7e4db}
+.branch-sheet a:hover{background:#e4f5eb}
+.branch-sheet svg{flex:none}
+.branch-sheet a svg{color:#007247;width:21px}
+.branch-sheet a:after{content:'↓';color:#007247;margin-left:auto}
+.branch-sheet small{display:block;margin-top:5px;color:#45564c;line-height:1.55;font-weight:400;font-size:.94rem}
+.branch-policy{border-block:1px solid #d6e5d8;margin:20px 0;padding:4px 0 10px}
+.branch-policy summary{font-size:1.06rem;font-weight:700;color:#06653b;padding:14px 0;cursor:pointer}
+.branch-policy[open]{padding-bottom:18px}
+.referral-lead{background:#eff8f2;border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:18px}
+.referral-lead h3{color:#005536;margin-top:0}
+.referral-lead blockquote{padding:15px 17px;background:white;border-left:3px solid #008451;margin:16px 0;line-height:1.75;user-select:text}
+.help-body .referral-lead a.btn{color:white;text-decoration:none;min-height:48px}
+.reward-steps{list-style:none;padding:0;counter-reset:reward;margin:16px 0 28px}
+.reward-steps li{position:relative;counter-increment:reward;padding:3px 0 16px 44px;font-size:1.1rem}
+.reward-steps li:before{content:counter(reward);position:absolute;top:1px;left:0;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#006c43;color:white;font-weight:700}
+.reward-steps p{margin-top:5px}
+@media(max-width:480px){.branch-sheet a{padding:14px 12px;gap:10px;font-size:1rem}.branch-sheet small{font-size:.89rem}.referral-lead .btn{width:100%;font-size:1rem;padding-inline:8px}}

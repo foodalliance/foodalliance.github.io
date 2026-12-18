@@ -1,43 +1,41 @@
-import {Store} from 'lucide-react';
+import {MapPin,Store,CalendarDays,Utensils} from 'lucide-react';
 import {url} from '../../site';
 import {ShortArticle} from '../../shared/short-article';
 import {SignupLinks} from './signup-contact';
 
-const example=[
- ['地點','台北大安店','新竹東區店'],
- ['開幕','營業中','下月試營運'],
- ['簽約','總部','待總部確認'],
- ['供餐','06:00–14:00','07:00–13:00'],
- ['蛋餅','35 元','40 元'],
- ['炸物','全天供應','暫時不賣']
-];
 export default function NewBranch(){
  return <ShortArticle page="newBranch" lead={<>
-  <p>原店繼續營業，準備開第二家店？先把新店地區、預計開幕日和想參考的原店告訴專員。專員會和您確認簽約窗口、需要的資料，以及哪些菜單內容可以沿用。</p>
+  <p><b>開新分店，要為新店另外申請一個接單帳號。</b>Uber Eats 以實際接單、出餐的店點為單位。即使負責人相同，兩家店也不能共用同一個接單帳號。</p>
+  <p>假設原店在台北，新店開在高雄。若只用台北店的帳號，外送員會依訂單到台北取餐。顧客能點哪些店也受外送距離限制，在高雄無法從台北店下單外送。</p>
   <SignupLinks/>
-  <p className="service-note">原店搬到新地址，沒有多開一家？請看<a href={url('storeInfo')}>原店地址變更說明</a>。</p>
- </>} visual={<div className="branch-sheet">
-  <table><caption><Store size={20} aria-hidden="true"/> 早餐店展店範例</caption>
-   <thead><tr><th scope="col">核對項目</th><th scope="col">原店</th><th scope="col">新分店</th></tr></thead>
-   <tbody>{example.map(([key,a,b])=><tr key={key}><th scope="row">{key}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
-  </table>
+ </>} visual={<div role="navigation" className="branch-sheet" aria-label="分店申辦重點">
+  <h2><Store aria-hidden="true" size={22}/> 開第二家店，先看這三件事</h2>
+  <a href="#owner"><MapPin aria-hidden="true"/><span>新分店要準備什麼？<small>提供分店資料，重新簽約</small></span></a>
+  <a href="#menu-differences"><Utensils aria-hidden="true"/><span>菜單和照片要重做嗎？<small>請專員複製原店菜單，缺照片再補拍</small></span></a>
+  <a href="#timing"><CalendarDays aria-hidden="true"/><span>開幕前多久要辦？<small>建議至少預留一週，另計補件與拍攝時間</small></span></a>
  </div>}>
   <div className="column-body help-body branch-guide">
-   <h2 id="contact">第一則 LINE，這樣說就可以</h2>
-   <blockquote className="merchant-note">您好，我們是台北大安區的早餐店，預計下個月在新竹市東區開第二家。新店是加盟店，想參考原店菜單，部分品項和價格會調整。請問要怎麼辦理？</blockquote>
-   <p>開幕日還沒定，可以先說預計月份。若打算一次開多家，每家店各列一行，寫上店名、地區、預計開幕日和主要聯絡人。</p>
-   <h2 id="owner">直營店、加盟店，誰負責申請？</h2>
-   <dl>
-    <div><dt>直營分店</dt><dd>先問總部是否已有統一的申辦窗口。若由總部簽約、店長負責現場接單，請分別確認誰核對合約與收款資料、誰安排設備和試單。</dd></div>
-    <div><dt>加盟分店</dt><dd>先向品牌確認由總部或加盟主簽約、誰管理菜單與售價。若總部已送件，先向原窗口<a href={url('applicationTime','stages')}>詢問進度</a>，避免重複申請。</dd></div>
-   </dl>
-   <h2 id="menu-differences">能沿用原店的菜單嗎？</h2>
-   <p>可以先拿原店菜單當範本，請專員確認哪些內容能沿用。若有好幾家分店，請指明要參考哪一家。即使兩店招牌相同，也要分開確認帳號、合約與收款設定。</p>
-   <p>以表中的早餐店為例，新竹店晚一小時開、早一小時收。除了把蛋餅改成 40 元，還要檢查早餐套餐裡是否仍能加購炸物。若只移除單點炸物，顧客可能還是能從套餐選到。</p>
-   <h2 id="opening-check">開賣前，用顧客的角度看一次</h2>
-   <p>先在後台確認選到新分店，再核對地址、<a href={url('editing')+'hours/'}>供餐時段</a>、價格和加購選項。若由總部或收銀系統管理菜單，請先和管理人確認修改方式。</p>
-   <p>準備開賣時，確認<a href={url('frontdesk','activate')}>接單平板已開通</a>。在供餐時段用顧客 App 選擇新店附近的外送地址，找到正確分店，把一份套餐加進購物車，檢查總價與選項即可，不必送出訂單。</p>
-   <p>身邊也有朋友準備開店？<a href={url('signupContact','refer')}>把申辦專員的聯絡方式轉給他</a>。</p>
+   <h2 id="owner">原店已經簽約，分店還要再簽嗎？</h2>
+   <p>要。新增分店的流程和第一次申請相同。先提供<b>分店店名、完整地址、預計開幕日</b>，再依分店的申辦身分備齊資料、簽署合約並上傳文件。專員可以協助設定，也可以<a href={url('aml','upload')}>自行上傳</a>。</p>
+   <p>直營店或加盟店可先向總部確認由誰簽約。如果總部已經送件，請向原窗口<a href={url('applicationTime','stages')}>詢問進度</a>。若原店只是搬家，請看<a href={url('storeInfo')}>變更營業地址</a>。</p>
+   <h2 id="menu-differences">請專員複製菜單，省下重新建檔的時間</h2>
+   <p>告訴申辦專員要複製哪一家分店的菜單，再一次列出新店有差異的地方。這樣能減少來回確認，也能省下上架後逐項改價、調整套餐的時間。</p>
+   <blockquote className="merchant-note">例如「請複製台北大安店的菜單。高雄左營店早上七點開始供餐，蛋餅改成 40 元，不賣炸物，套餐裡的炸物加購也請一起拿掉。」</blockquote>
+   <p><b>照片夠用，可以省去重拍。</b>若原店餐點照和分店實際餐點相符、可供沿用，請專員一併確認。若新品或招牌餐還缺照片，可以趁申辦時<a href={url('photos')}>安排補拍</a>。</p>
+   <h2 id="timing">多久能上線？建議至少預留一週</h2>
+   <p>最影響進度的是資料多久能備齊。就算已簽約、不必拍照，仍要等文件上傳、系統審核及菜單建置完成，才會安排寄送平板。把物流時間也算進去，<b>一週是建議預留的時間，不能保證七天內上線。</b></p>
+   <p>建議不要提前超過兩個月正式送件。開幕日還不確定，可以先談合作、準備菜單。收到平板不必當天就開通。若裝修延期，請儘早告知專員，重新確認寄送及開通安排。</p>
+   <details className="branch-policy"><summary>一直沒接到訂單，兩個月後會自動解約嗎？</summary>
+    <p>台灣商家主條款第 14 條沒有列出「兩個月沒有訂單就自動解約」的規定。店家正常上線但沒人下單，和店家申請暫時下線，是兩種情況。</p>
+    <p>已營業的店若因裝修等原因要暫時下線，依台灣《商家營業時間調整》說明，暫時下線以兩個月為限，預計達兩個月以上須先辦理解約。請事先向<a href={url('merchantHelp','chat')}>商家客服</a>確認日期。</p>
+    <p>另依《Uber Eats 優食店家條款與細則》第 5 條設備押金規定，若連續 45 日以上未使用 Uber Eats 應用程式，須在 10 日內返還適用的借用設備。這項規定看的是使用狀況，不是訂單筆數。實際適用條件請核對已簽署的合約。</p>
+   </details>
+   <h2 id="contact">想趕上開幕，第一則 LINE 怎麼說？</h2>
+   <blockquote className="merchant-note">您好，我們原店是【店名／分店】，想申請【新分店店名】，地址是【完整地址】，預計【日期】開幕。想複製原店菜單，請協助確認申辦資料和時程。</blockquote>
+   <p>若新分店由家人擔任不同的負責人，請一開始就告訴專員是哪家店推薦，先確認<a href={url('signupContact','refer')}>1,000 元店家推薦獎金資格</a>。</p>
+   <SignupLinks/>
+   <h2 id="opening-check">開始接單前，確認畫面顯示的是新分店</h2>
+   <p>登入平板核對店名和取餐地址，確認廚房準備好再依<a href={url('frontdesk','activate')}>平板開通教學</a>操作。用顧客 App 選擇新店附近的外送地址，找到新分店，檢查供餐時段、價格及套餐加購選項。</p>
   </div>
  </ShortArticle>
 }

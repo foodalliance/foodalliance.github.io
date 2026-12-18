@@ -133,10 +133,10 @@ export function ShopFeedback(){
    </div>
    <div className="voice-contact"><div>
     <h3>第一次申請，或準備開分店？</h3>
-    <p>先傳店名和營業地區。開第二家店前，先看<a className="text-link" style={{display:'inline'}} href={url('newBranch')}>分店申辦與菜單對照表</a>。</p>
+    <p>先傳店名和營業地區。開第二家店前，先看<a className="text-link" style={{display:'inline'}} href={url('newBranch')}>分店申辦流程與時間</a>。</p>
    </div><div>
     <LineLink intent="signup">加 LINE 找申辦專員</LineLink>
-    <a className="text-link" href={url('signupContact','refer')}>想介紹朋友申辦？</a>
+    <a className="text-link" href={url('signupContact','refer')}>推薦店家加入，怎麼領 1,000 元？</a>
    </div></div>
    {selected!==null&&<PhotoViewer photos={voices} initial={selected} startFit close={()=>select(null)}/>}
   </div>

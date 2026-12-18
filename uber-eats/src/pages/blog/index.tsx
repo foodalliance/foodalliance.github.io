@@ -3,11 +3,11 @@ import {ArrowRight,Search,X,ArrowUp} from 'lucide-react';
 import {support,articles,columns,columnTopics,liveTopics,image,url,type Article} from '../../site';
 
 const aliases:Partial<Record<Article,string>>={
- newBranch:'第二家店 第二間店 新增門市 加開分店 申請分店 連鎖品牌 加盟店 直營 展店 沿用菜單',
+ newBranch:'第二家店 第二間店 分店帳號 接單帳號 複製菜單 新增門市 加開分店 申請分店 連鎖品牌 加盟店 直營 展店 沿用菜單',
  applicationTime:'申請多久 申辦多久 幾天上線 查件 補件 已送件 查進度 申請進度 申辦進度 申請時間',
  breakfast:'早餐店 早午餐 蛋餅 漢堡',lunchRush:'忙不過來 尖峰時段 暫停接單 午餐時間',
  combo:'套餐 組合餐 換飲料 加購 升級',
- signupContact:'推薦朋友 介紹朋友 轉介紹 業務電話 申辦專線 加入專線 窗口 分店 重新申請 業務LINE 申請電話',
+ signupContact:'獎金 推薦獎金 推薦店家 推薦餐廳 1000 1,000 推薦朋友 介紹朋友 轉介紹 業務電話 申辦專線 加入專線 窗口 分店 重新申請 業務LINE 申請電話',
  hotpot:'火鍋 小火鍋 刷刷鍋 涮涮鍋 肉盤 菜盤 肉品 加價 湯底 換肉',
  luwei:'滷味 滷菜 鹵味 分袋 分裝 分碗 兩碗 自選菜單 火鍋料 第一碗 第二碗 辣度',
  teaOptions:"珍奶 珍珠奶茶 冰塊 冷熱 溫度 多層選項 重複選取 布丁 手搖飲 加料 甜度 冰量",

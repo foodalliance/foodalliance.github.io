@@ -18,14 +18,14 @@ export const columnTopics = {
 export const articles = {
   newBranch:{
     slug:'blog/new-branch',label:'新增分店',section:'blog',topic:'opening',category:columnTopics.opening,
-    headline:'Uber Eats 新增分店，該怎麼申請？',title:'Uber Eats 新增分店怎麼申請？直營、加盟與原店菜單核對指南',
-    description:'開第二家店，先確認直營或加盟的簽約窗口。用早餐店展店範例對照兩家門市的價格、供餐時段和品項，附聯絡申辦專員的 LINE 範例。',
+    headline:'Uber Eats 新增分店，該怎麼申請？',title:'Uber Eats 新增分店怎麼申請？接單帳號、菜單複製與開幕前申辦時間',
+    description:'每家分店需另辦接單帳號。了解要準備的分店資料、如何請專員複製菜單與沿用照片，以及文件審核、平板寄送需要預留的時間。',
     cover:'merchants/kitchen.webp',width:1220,height:915,published:'2026-12-19'
   },
   signupContact:{
     slug:'blog/merchant-signup-contact',label:'申辦專員',section:'blog',topic:'opening',category:columnTopics.opening,
     headline:'想加入 Uber Eats，怎麼找申辦專員？',title:'Uber Eats 商家申辦專員 LINE 與電話｜新店申請、新增分店與重新合作',
-    description:'第一次開店、增加分店或想重新合作？查看本站申辦專員的 LINE 和電話、第一次聯絡範例與申辦流程。已合作店家另有訂單及帳款客服入口。',
+    description:'查看新店與分店申辦專員 LINE、電話和聯絡範例。朋友介紹的新店請先告知推薦店名，查看 1,000 元推薦獎金的資格、審核及入帳方式。',
     cover:'hero/owner.webp',width:1536,height:1024,published:'2026-12-18'
   },
   merchantHelp:{

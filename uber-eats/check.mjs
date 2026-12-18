@@ -387,3 +387,9 @@ for(const path of standalone){
  assert.ok(doc.includes('walk-result')&&doc.includes('walk-fix'),path);
 }
 assert.ok(files.get(editing+'prices/').html.includes('/maps/edit.svg'));
+
+const branchHtml=files.get(branchPage).html;
+for(const term of ['接單帳號','複製原店菜單','至少預留一週','暫時下線','返還適用的借用設備'])assert.ok(branchHtml.includes(term),term);
+const referHtml=files.get(contactPage).html.split('id="refer"')[1].split('</article>')[0];
+for(const term of ['1,000 元','推薦店名','負責人','雲端廚房','次月審核','貨款'])assert.ok(referHtml.includes(term),term);
+assert.doesNotMatch(referHtml.replace(/<[^>]+>/g,''),/github\.io|https?:\/\//);
