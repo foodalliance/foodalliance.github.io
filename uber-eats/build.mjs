@@ -111,6 +111,7 @@ for(const {page,topic} of routes){
    ...(page==='privacy'?[await stylesheet('assets/css/privacy-policy.css')]:[]),
    ...(post||page==='faq'?[await stylesheet('assets/css/articles.css')]:[]),
    ...(page==='guides'||page==='blog'||post?.section==='blog'?[await stylesheet('assets/css/directory.css')]:[]),
+   ...(page==='paymentTrace'?[await stylesheet('assets/css/payment-mobile.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';
