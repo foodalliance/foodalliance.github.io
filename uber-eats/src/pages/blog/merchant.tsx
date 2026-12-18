@@ -5,7 +5,7 @@ import {Phone,MessageCircle,Mail,ChevronRight,Tablet} from 'lucide-react';
 import {ShortArticle} from '../../shared/short-article';
 import {dial,support,articles,image,url,SUPPORT_PHONE} from '../../site';
 import {SignupLinks} from './signup-contact';
-import {Store,Headphones,Wallet,ArrowDown} from 'lucide-react';
+import {Store,Headphones,Wallet,ArrowDown,ChevronDown,CalendarDays} from 'lucide-react';
 import {LineLink,event} from '../../shared/contact';
 
 function Photo({id,alt}:{id:'storeInfo'|'paymentTrace'|'breakfast'|'menuBatch'|'bankChange';alt:string}){
@@ -212,8 +212,13 @@ function PaymentCalendar(){
    <div className="pay-result">預計 11/26（四）或 11/27（五）入帳</div>
   </figure>
   <p>假設您在 <strong>11/9 和 11/22</strong> 各接了一筆訂單，兩筆都算在這一期。圖中 11/12、11/13 的綠格是上一期的預計入帳日。11/23 起的訂單則算下一期。</p>
-  <details id="annual"><summary>點選查看 2026 年全年收帳日曆</summary>
-   <p>綠色是預計入帳日。點圖開啟原圖，可用雙指放大查看各月份。</p>
+  <details id="annual"><summary>
+    <span className="annual-thumb" aria-hidden="true" style={{backgroundImage:'url('+calendar+')'}}/>
+    <span className="annual-label">2026 年收帳日曆<small>綠色日期為預計入帳日</small>
+     <strong><span>點選查看全年日曆</span><ChevronDown size={17}/></strong>
+    </span>
+   </summary>
+   <p>點圖開啟原圖，可用雙指放大查看各月份。</p>
    <a href={calendar} target="_blank" rel="noopener"><img loading="lazy" src={calendar} width="1151" height="1536" alt="2026 年 Uber Eats 商家收帳日年曆，點選另開原圖"/></a>
   </details>
  </section>
@@ -222,7 +227,9 @@ export function PaymentTrace(){
  return <ShortArticle page="paymentTrace" lead={<>
   <p>先核對分店和付款期間，再看後台是否有撥款紀錄。查單筆款項不用重新提供完整銀行帳號。</p>
   <div className="trace-links">
-   <a href="#calendar">雙週匯款怎麼算？看 2026 收帳日曆 <ChevronRight/></a>
+   <a className="trace-schedule" href="#calendar">
+    <CalendarDays aria-hidden="true"/><span>雙週匯款怎麼算？<small>看 2026 收帳日曆與實例</small></span><ChevronRight/>
+   </a>
    <a href="#missing">查不到撥款紀錄 <ChevronRight/></a>
    <a href="#sent">已撥款，銀行沒入帳 <ChevronRight/></a>
    <a href="#returned">付款異常或退匯 <ChevronRight/></a>
