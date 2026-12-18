@@ -28,9 +28,11 @@ export default function SignupContact(){
    <h2>專員可以協助哪些事？</h2>
    <p>專員會協助整理申請資料、建立菜單、安排拍攝及核對上線設定。店家親自確認費用並簽署電子合約，依通知完成身分驗證。實際開通時間以審核與設定進度為準。</p>
    <p>申辦時可提出免費借用接單平板的需求，也能安排<a href={url('photos')}>免費拍攝 5 道餐點和 1 張封面</a>，或提供自己的餐點照。</p>
+   <h3>文件上傳可以請專員幫忙嗎？</h3>
+   <p>可以。申請文件需要上傳到系統，您可以請專員協助設定及上傳，也可以依照<a href={url('aml','upload')}>圖文教學自行上傳</a>。登入密碼和驗證碼請由本人輸入。</p>
    <p><a href={url('join','process')}>查看申辦流程圖解</a>　<a href={url('join','fees')}>簽約前確認費用</a></p>
    <h2>已經送件，還要再申請嗎？</h2>
-   <p>先找原申辦窗口，不用重複填寫。依照<a href={url('applicationTime')}>申請進度與補件說明</a>確認目前進度。請勿透過申辦 LINE 傳送密碼、驗證碼或完整銀行資料。</p>
+   <p>先找原申辦窗口，不用重複填寫。依照<a href={url('applicationTime')}>申請進度與補件說明</a>確認目前進度。</p>
    <a className="service-return" href={url('merchantHelp')}>已合作店家請找商家客服 <ArrowRight size={18}/></a>
   </div>
  </ShortArticle>

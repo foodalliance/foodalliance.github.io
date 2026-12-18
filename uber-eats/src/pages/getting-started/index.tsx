@@ -23,7 +23,7 @@ export default function Join(actions:ActionProps){
     <span><Icon size={28} aria-hidden="true"/></span>
     <h3>{i+1}. {title}</h3><p>{body}</p>
    </li>)}</ol>
-   <p>如需補件或本人驗證，請依平台通知辦理。證件及收款資料請依指定方式提供，勿傳送密碼或驗證碼。</p>
+   <p>申請文件可請專員協助設定及上傳，或依照<a href={url('aml','upload')}>教學自行上傳</a>。如需本人驗證，請依通知親自完成。</p>
   </section>
   <section id="prepare" className="help-first">
    <div className="wrap"><div><h2>還沒整理好菜單？</h2><p>菜單還能再調整，不用等資料備齊。傳一句「我在桃園開早餐店，想加入 Uber Eats」，專員會告訴你接下來要準備什麼。</p></div>

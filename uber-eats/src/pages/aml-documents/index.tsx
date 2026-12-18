@@ -51,7 +51,7 @@ const lessons:Lesson[]=[
  {id:'checklist',short:'我的文件清單',heading:'我的店要準備哪些文件？',body:<>
   <div className="aml-consult">
    <div><h3>不確定要交哪些資料？讓專員幫你看</h3>
-    <p>沒有統編也可以先問。傳店名和營業地區，專員會確認適用的申辦方式，再告訴你需要哪幾項。第一次聯絡不用傳證件或存摺。</p>
+    <p>沒有統編也可以先問。傳店名和營業地區，專員會確認適用的申辦方式，再告訴你需要哪幾項。後續設定及上傳文件也可請專員協助。</p>
    </div>
    <LineLink intent="documents">加 LINE 找新店申辦專員</LineLink>
   </div>
@@ -250,7 +250,7 @@ export default function AMLDocuments(){
     <div className="tutorial-title">
      <span className="eyebrow"><ShieldCheck size={22} aria-hidden="true"/>Uber Eats 商家身分驗證</span>
      <h1>洗錢防制文件<br/><span>設定與上傳教學</span></h1>
-     <p>新店不用先讀完整份教學。沒有統編，也能先請專員確認申請方式。已收到補件通知，再依通知查看對應步驟。</p>
+     <p>新店可以請申辦專員協助設定及上傳文件。想自己操作，可直接看「後台上傳步驟」。</p>
      <LineLink intent="documents">加 LINE 請專員協助</LineLink>
      <div className="operation-jumps" role="navigation" aria-label="文件教學快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={20} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}

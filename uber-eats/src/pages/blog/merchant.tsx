@@ -151,7 +151,7 @@ export function BankChange(){
  <div className="column-body help-body">
   <h2 id="draft">修改銀行帳號信件範本</h2>
   <p>這份範本適用於同一家店更換收款帳戶。第一次設定請看<a href={url('aml','bank')}>新店收款教學</a>。如果只是找不到款項，請用<a href={url('paymentTrace')}>查帳範本</a>。</p>
-  <p><strong>舊帳號只填末兩碼，新帳號填完整台幣帳號。</strong> 請在自己的郵件程式填寫，附上新存摺封面，寄出前核對收件人為 {support.payment}。請勿將個資傳給申辦 LINE。</p>
+  <p><strong>舊帳號只填末兩碼，新帳號填完整台幣帳號。</strong> 請在自己的郵件程式填寫，附上新存摺封面，寄出前核對收件人為 {support.payment}。</p>
   <CopyLetter to={payment} title="修改銀行帳號" body={bankBody}/>
   <h2 id="after">寄出後，照這個順序確認</h2>
   <dl>
@@ -191,10 +191,38 @@ ${callback}
   <p>收到完成通知後，核對門市、取餐地點與聯絡資料。若仍有出入，回覆原信並指出哪一項沒有更新。</p>
  </div></ShortArticle>
 }
+function PaymentCalendar(){
+ const calendar=image('backend/payment-2026.webp');
+ // The source runs Sunday to Saturday. Clip the original cells into Monday-first rows.
+ return <section id="calendar" className="pay-example">
+  <h2>雙週匯款，哪一天會收到錢？</h2>
+  <p>全台商家每兩週匯款一次。從第一週的週一到第二週的週日，<strong>連續 14 天的訂單合併結算一次</strong>。Uber Eats 通常在結算後的週一撥款，銀行作業約需 3～5 天，常見週四入帳。遇到假日可能順延，實際入帳日以銀行為準。</p>
+  <figure className="pay-nov">
+   <figcaption>2026 年 11 月<span>這兩週的訂單一起結算</span></figcaption>
+   <div className="pay-days" aria-hidden="true">{Array.from('一二三四五六日',d=><span key={d}>{d}</span>)}</div>
+   {['第一週　11/9（一）至 11/15（日）','第二週　11/16（一）至 11/22（日）','結算後　11/23（一）撥款'].map((label,row)=><div key={row}>
+    <div className="pay-label">{label}</div>
+    <div className={'pay-days pay-row row-'+row} aria-hidden="true">
+     {Array.from({length:7},(_,col)=>{
+      const day=9+row*7+col;
+      return <span key={day} style={{backgroundImage:'url('+calendar+')',backgroundPosition:((421+(day-1)%7*44.65)/11.08)+'% '+((1190+Math.floor((day-1)/7)*42.9)/14.95)+'%'}}/>;
+     })}
+    </div>
+   </div>)}
+   <div className="pay-result">預計 11/26（四）或 11/27（五）入帳</div>
+  </figure>
+  <p>假設您在 <strong>11/9 和 11/22</strong> 各接了一筆訂單，兩筆都算在這一期。圖中 11/12、11/13 的綠格是上一期的預計入帳日。11/23 起的訂單則算下一期。</p>
+  <details id="annual"><summary>點選查看 2026 年全年收帳日曆</summary>
+   <p>綠色是預計入帳日。點圖開啟原圖，可用雙指放大查看各月份。</p>
+   <a href={calendar} target="_blank" rel="noopener"><img loading="lazy" src={calendar} width="1151" height="1536" alt="2026 年 Uber Eats 商家收帳日年曆，點選另開原圖"/></a>
+  </details>
+ </section>
+}
 export function PaymentTrace(){
  return <ShortArticle page="paymentTrace" lead={<>
   <p>先核對分店和付款期間，再看後台是否有撥款紀錄。查單筆款項不用重新提供完整銀行帳號。</p>
   <div className="trace-links">
+   <a href="#calendar">雙週匯款怎麼算？看 2026 收帳日曆 <ChevronRight/></a>
    <a href="#missing">查不到撥款紀錄 <ChevronRight/></a>
    <a href="#sent">已撥款，銀行沒入帳 <ChevronRight/></a>
    <a href="#returned">付款異常或退匯 <ChevronRight/></a>
@@ -207,8 +235,9 @@ export function PaymentTrace(){
   <div><b>03</b><span>付款設定 → 帳戶資訊<small>核對收款戶名及帳號末兩碼</small></span></div>
  </figure>}>
  <div className="column-body help-body trace-body">
-  <h2>先確認這一期是否已到入帳時間</h2>
-  <p>台灣商家一般採雙週撥款。若當期週一撥款，常見入帳時間是週四或週五，實際仍看銀行作業與當期通知。新店首次收款，先確認銀行帳戶已完成設定及驗證。</p>
+  <PaymentCalendar/>
+  <h2>到了預計入帳日，怎麼查帳？</h2>
+  <p>新店首次收款，先確認銀行帳戶已完成設定及驗證。</p>
   <p>依照<a href={url('backend','sign-in')}>商家後台登入教學</a>進入正確門市，點「付款」選取期間，查看付款狀態與每日訂單。再到「付款設定」下方核對收款帳戶。</p>
   <h2 id="missing">查不到撥款紀錄</h2>
   <p>先用一筆已完成的訂單日期核對帳期，確認分店及期間選對。若有訂單卻沒有對應付款，查看註冊信箱有沒有銀行驗證或補件通知。新店可先查<a href={url('aml','bank')}>收款帳戶設定</a>。</p>
@@ -219,7 +248,7 @@ export function PaymentTrace(){
   <h2 id="returned">付款異常或退匯</h2>
   <p>核對收款戶名、銀行和帳號。剛換過銀行請先看<a href={url('bankChange','after')}>換帳戶後的核對步驟</a>。收到退匯通知時，回覆原信詢問原因、是否須補件及重新撥款時間。</p>
   <h2 id="draft">寄信查詢未入帳款項</h2>
-  <p>用店家登記的信箱寄給帳務客服。每一期分開列出日期與金額，查不到的欄位填「無法查看」。只填帳號末兩碼，截圖請遮住無關交易和完整帳號。不要將銀行資料傳給申辦 LINE。</p>
+  <p>用店家登記的信箱寄給帳務客服。每一期分開列出日期與金額，查不到的欄位填「無法查看」。只填帳號末兩碼，截圖請遮住無關交易和完整帳號。</p>
   <CopyLetter to={payment} title="【店名／分店】商家帳款未入帳查詢" body={`帳務客服您好，想請您協助確認以下款項的撥款狀態。
 
 ${identity}

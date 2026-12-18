@@ -225,3 +225,20 @@
  .signup-call{font-size:.88rem}
  .urgent-order .call-tips{font-size:.86rem}
 }
+
+/* Monthly example clipped from the original 1151 × 1536 calendar. */
+.pay-example{scroll-margin-top:92px}
+.pay-example .pay-nov{margin:24px auto 18px;max-width:510px;background:white;border:1px solid #d3e2da;border-radius:16px;padding:clamp(10px,3vw,22px);font-variant-numeric:tabular-nums}
+.pay-nov figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:20px;font-weight:800;color:#122c21;gap:4px;margin:0 0 14px}
+.pay-nov figcaption span,.pay-label{font-size:14px;font-weight:700;color:#165697}
+.pay-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14px;color:#52665b;position:relative}
+.pay-row span{display:block;aspect-ratio:43/41;background-size:2676.744186% 3746.341463%;background-repeat:no-repeat}
+.pay-label{margin:11px 0 5px}
+.pay-row:before,.row-2:after{content:"";position:absolute;inset:-2px;border:3px solid #2261aa;border-radius:8px;pointer-events:none}
+.row-2:before{right:85.714%;border-color:#ae5a00}
+.pay-nov>div:has(.row-2) .pay-label{color:#914800}
+.row-2:after{left:42.857%;right:28.571%;border-color:#004a30}
+.pay-result{margin-top:16px;text-align:center;background:#e5f6ec;color:#004a30;padding:10px 4px;font-weight:750;font-size:clamp(13px,3.8vw,17px);border-radius:8px}
+.pay-example details{margin:20px 0;background:#f3faf6;border:1px solid #c5dfd0;border-radius:10px;padding:14px}
+.pay-example summary{cursor:pointer;font-weight:750;color:#00633e}
+.pay-example details img{width:100%;height:auto;display:block}

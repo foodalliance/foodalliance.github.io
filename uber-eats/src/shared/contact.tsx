@@ -49,7 +49,7 @@ function LinePanel(){
    <img className="qr" src={image(signup.qr)} width="220" height="220" alt="商家申辦專員的 LINE 加好友 QR Code"/>
    <p className="scan-label">掃描 QR Code 加入好友</p>
    <LineLink variant="line wide">開啟 LINE 聊天</LineLink>
-   <p className="line-help">傳店名和地區即可，免附證件或銀行資料。</p>
+   <p className="line-help">先告訴專員店名和營業地區即可。</p>
    </div>
  </div>
 }
@@ -111,7 +111,7 @@ function RequestForm({done,setDone}:{done:boolean;setDone:(done:boolean)=>void})
      <p>確認後，請複製到 LINE 貼上傳送。</p>
      <textarea aria-label="預約訊息" value={draft} rows={7} readOnly ref={area}/>
      <button className="btn dark wide" onClick={copy}><Copy size={18}/>複製預約訊息</button>
-     <p role="status">{status||'尚未傳送。請勿附上證件或銀行資料。'}</p>
+     <p role="status">{status||'尚未傳送。請確認手機號碼與方便接聽的時段。'}</p>
      <LineLink variant="line wide" intent="callback">開啟 LINE 聊天</LineLink>
      <button type="button" className="text-link" onClick={()=>setDone(false)}>修改預約資料</button>
    </div>}

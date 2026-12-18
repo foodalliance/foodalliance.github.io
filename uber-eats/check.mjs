@@ -322,3 +322,10 @@ for(const href of [tracePage,blog+'general-email/',blog+'menu-update/',blog+'ban
  assert.ok(!body.includes(phoneLink(signup.phone)),href);
  assert.ok(body.includes('聯絡商家客服'),href);
 }
+
+// 文件上傳可請專員協助或自行操作，申辦文案不指定或禁止透過 LINE 傳文件。
+for (const [href,{html}] of files) {
+ const copy=html.replace(/<[^>]+>/g,'');
+ assert.doesNotMatch(copy,/(?:請勿|不要|不用|免附|不需要|請透過|請用)(?:將|傳|透過|附上)?[^。！？]{0,23}(?:證件|存摺|銀行資料|個資)[^。！？]{0,12}LINE|(?:請勿透過|請透過|請用)申辦 LINE[^。！？]{0,30}(?:文件|銀行資料|證件)/i,href);
+}
+assert.ok(files.get(contactPage).html.includes('圖文教學自行上傳'));
