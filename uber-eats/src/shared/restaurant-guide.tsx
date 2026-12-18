@@ -1,7 +1,7 @@
-import {image} from '../site';
+import {image,url} from '../site';
 'use client';
 import {useRef,useState} from 'react';
-import {Check, ClipboardCheck, Copy, Quote, ZoomIn} from 'lucide-react';
+import {Check, ClipboardCheck, Copy, Quote, ZoomIn, ChevronDown} from 'lucide-react';
 import {LineLink} from './contact';
 import {PhotoViewer} from './guide-viewer';
 
@@ -64,30 +64,48 @@ export function Preparation(){
   </div>
  </section>
 }
-const reviewPhoto={
- title:'店家回饋',src:image('proof/store-review.jpg'),
- credit:'店家 LINE 回饋',
- description:'店家與申辦專員的 LINE 對話節錄。'
-};
+
+// Only anonymized source excerpts belong here. The first three appear before expansion.
+const voices=[
+ {id:'new-store',title:'再開新店',height:323,quote:'想說剛好新店要申請就找你們了',description:'店家提到，先前不懂的地方都得到耐心回覆，這次開新店又來聯絡。'},
+ {id:'referral',title:'介紹親友',height:313,quote:'你服務這麼好，一定要推薦',description:'店家已把申辦專員的 LINE 轉給開早餐店的親戚。'},
+ {id:'reviews',title:'後台操作',height:336,quote:'您真的非常專業！超級厲害！敬佩！',description:'店家想看顧客評論，專員說明如何從後台找到意見回饋。'},
+ {id:'friend',title:'朋友開店',height:168,quote:'如果我的朋友要加UberEats 我會讓他們聯絡您',description:'釐清客服回信問題後，店家表示願意介紹想加入的朋友。'},
+ {id:'online',title:'網路推薦',height:316,quote:'我到時候在網路上幫你推幫你推',description:'店家肯定服務態度，表示願意在網路上分享。'},
+ {id:'return',title:'再次合作',height:153,quote:'我也覺得你的服務很讚',description:'店家提到，未來有機會再加入時還會找同一位專員。'}
+].map(v=>({...v,src:image('proof/'+v.id+'.png'),alt:v.quote,credit:'店家 LINE 對話節錄'}));
+
 export function ShopFeedback(){
- const [expanded,show]=useState(false);
- return <section className="feedback-strip" id="feedback" aria-labelledby="feedback-title">
-    <div className="wrap feedback-content">
-      <div>
-       <h2 className="eyebrow" id="feedback-title"><Quote size={22} fill="currentColor"/>店家回饋</h2>
-       <h3>店家怎麼看專員的服務？</h3>
-       <div className="voices">
-        <blockquote>「您的服務真的非常專業！超級厲害！敬佩！」</blockquote>
-        <blockquote>「遇到問題這位業務依然很細心也很有耐心的解說，重點完全不會消失。」</blockquote>
-        <blockquote>「如果我的朋友要加 Uber Eats，我會讓他們聯絡您。」</blockquote>
-       </div>
-       <p>節錄自店家 LINE 訊息，點圖可查看三則原文。</p>
-      </div>
-      <button className="review-photo" aria-label="放大店家回饋原圖" aria-haspopup="dialog" onClick={()=>show(true)}>
-        <img src={reviewPhoto.src} alt="店家 LINE 申辦心得對話截圖" loading="lazy" width="1024" height="576"/>
-        <span><ZoomIn size={17}/>看完整回饋</span>
-      </button>
-    </div>
-    {expanded&&<PhotoViewer photos={[reviewPhoto]} close={()=>show(false)}/>}
+ const [selected,select]=useState<number|null>(null);
+ function card(v:typeof voices[number]){
+  return <figure key={v.id} id={'voice-'+v.id}>
+   <figcaption>{v.title}</figcaption>
+   <blockquote>「{v.quote}」</blockquote>
+   <button type="button" aria-label={'放大對話，'+v.title} aria-haspopup="dialog" onClick={()=>select(voices.indexOf(v))}>
+    <img src={v.src} alt={v.description} loading="lazy" width="550" height={v.height}/>
+    <span><ZoomIn size={17} aria-hidden="true"/>放大對話</span>
+   </button>
+  </figure>
+ }
+ return <section className="shop-voices" id="feedback" aria-labelledby="feedback-title">
+  <div className="wrap">
+   <div className="voice-head"><div>
+    <span className="eyebrow"><Quote size={20} fill="currentColor"/>店家回饋</span>
+    <h2 id="feedback-title">店家怎麼看申辦專員的服務？</h2>
+   </div><p>節錄自店家 LINE 對話，點圖可放大。</p></div>
+   <div className="voice-grid">{voices.slice(0,3).map(card)}</div>
+   {voices.length>3&&<details className="voice-more">
+    <summary><span>再看 {voices.length-3} 則店家回饋</span><span>收起更多回饋</span><ChevronDown size={19}/></summary>
+    <div className="voice-grid">{voices.slice(3).map(card)}</div>
+   </details>}
+   <div className="voice-contact"><div>
+    <h3>第一次申請，或準備開分店？</h3>
+    <p>先傳店名和營業地區。開分店時，也可以告訴專員哪些餐點要沿用原店菜單。</p>
+   </div><div>
+    <LineLink intent="signup">加 LINE 找申辦專員</LineLink>
+    <a className="text-link" href={url('signupContact','refer')}>想介紹朋友申辦？</a>
+   </div></div>
+   {selected!==null&&<PhotoViewer photos={voices} initial={selected} startFit close={()=>select(null)}/>}
+  </div>
  </section>
 }

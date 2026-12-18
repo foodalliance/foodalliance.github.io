@@ -56,6 +56,7 @@ export default function Join(actions:ActionProps){
    </div>
   </section>
   <div className="wrap optional-join">
+   <details><summary>開分店或介紹朋友，怎麼聯絡？</summary><p>新增分店時，先告訴專員新店地址、開幕時間和菜單差異。想介紹朋友，可把<a className="text-link" href={url('signupContact','refer')}>申辦專員的聯絡方式</a>傳給他。</p><a className="text-link" href={url('home','feedback')}>查看店家回饋</a></details>
    <details><summary>想先準備？依店況看範例、複製 LINE 訊息</summary><Preparation/></details>
    <details><summary>已簽約，收到文件上傳通知？</summary>
     <p>不確定要交哪份？<LineLink inline intent="documents">請專員幫忙確認</LineLink>，也可以依通知查看教學。</p>

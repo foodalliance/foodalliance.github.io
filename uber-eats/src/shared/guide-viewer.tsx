@@ -54,7 +54,7 @@ export function PhotoViewer({photos,initial=0,close,select,startFit=false}:{
    <div className="image-head"><strong>{photo.credit}</strong>
      <button className="icon-btn" aria-label="關閉圖片" onClick={close}><X size={22}/></button>
    </div>
-   {photos.length>1&&<div className="image-picks" role="group" aria-label="選擇教學畫面">
+   {photos.length>1&&<div className="image-picks" role="group" aria-label="選擇圖片">
      {photos.map((p,i)=><button key={p.src} aria-pressed={i===index} onClick={()=>flip(i)}>{p.title}</button>)}
    </div>}
    <div className="image-viewport" ref={viewport}>
