@@ -86,10 +86,10 @@ const followUp:Partial<Record<Page,Entry[]>>={
  storeInfo:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['backend','後台登入教學','sign-in']],
  paymentTrace:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['aml','檢查補件','review']],
  merchantHelp:[['bankChange','更換收款帳戶'],['menuBatch','整批修改菜單'],['guides','平板操作教學']],
- bankChange:[['merchantHelp','商家客服'],['aml','首次設定帳戶','bank'],['blog','所有專欄']],
+ bankChange:[['merchantHelp','商家客服'],['aml','首次設定帳戶','bank'],['paymentTrace','查核未入帳款項']],
  menuBatch:[['editing','自己調整菜單'],['merchantHelp','商家客服'],['breakfast','早餐店菜單範例']],
  breakfast:[['lunchRush','尖峰接單安排'],['teaOptions','飲料選項設計'],['join','專人協助申辦']],
- applicationTime:[['join','聯絡新店專員','prepare'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
+ applicationTime:[['signupContact','聯絡新店申辦專員'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
  join:[['menu','菜單與售價'],['photos','挑選拍攝餐點'],['applicationTime','送件後的下一步','stages']],
  aml:[['join','專員協助申辦','prepare'],['backend','上線前檢查','setup'],['applicationTime','補件與進度','stages']],
  photos:[['join','準備店家資料'],['editing','自己換餐點照片','photos'],['menu','調整餐點與售價']],
@@ -100,9 +100,11 @@ const followUp:Partial<Record<Page,Entry[]>>={
  editing:[['menuOrder','解決排序問題'],['teaOptions','設計飲料選項'],['operations','設定餐點售完','availability']],
  menuOrder:[['editing','調整餐點順序','categories'],['editing','找菜單客服','help'],['guides','其他操作問題','trouble']],
  faq:[['join','專員協助申辦'],['guides','商家操作指南'],['frontdesk','平板開通電話','activate']],
- lunchRush:[['operations','忙碌模式與暫停接單','busy'],['editing','設定菜單時段','hours'],['blog','所有專欄']],
+ lunchRush:[['operations','忙碌模式與暫停接單','busy'],['editing','設定菜單時段','hours'],['breakfast','早餐店的外送安排']],
+ hotpot:[['combo','套餐加價與換購'],['luwei','滷味分碗與分組'],['menuBatch','請客服協助改菜單']],
+ luwei:[['hotpot','鍋物必選與加價'],['teaOptions','多組選項設計'],['menuBatch','請客服協助改菜單']],
  combo:[['editing','菜單設定全攻略'],['teaOptions','飲料選項設計'],['menuBatch','請客服改菜單']],
- teaOptions:[['editing','設定甜度與加料','modifiers'],['editing','檢查必選規則','rules'],['blog','所有專欄']]
+ teaOptions:[['editing','設定甜度與加料','modifiers'],['editing','檢查必選規則','rules'],['combo','套餐與飲料加購']]
 };
 export function Related({page}:{page:Page}){
  const links=followUp[page] ?? (page in articles ? [

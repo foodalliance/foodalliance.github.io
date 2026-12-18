@@ -58,6 +58,11 @@ function metadata(key,href,post,data,topic){
  if(key!=='home'){
    const crumbs={'@type':'BreadcrumbList','@id':href+'#breadcrumbs',itemListElement:path.map((k,i)=>({
      '@type':'ListItem',position:i+1,name:i===path.length-1?data.label:pages[k].label,item:i===path.length-1?href:ORIGIN+url(k)}))};
+   if(post?.section==='blog'){
+    const trail=crumbs.itemListElement;
+    trail.splice(2,0,{'@type':'ListItem',position:3,name:post.category,item:ORIGIN+url('blog',post.topic)});
+    trail[3].position=4;
+   }
    graph.push(crumbs);
    if(!post)primary.breadcrumb={'@id':crumbs['@id']};
  }

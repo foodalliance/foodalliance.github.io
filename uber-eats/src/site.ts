@@ -13,7 +13,7 @@ export const image = (name:string) => BASE + 'assets/images/' + name;
 export const dishes = ['braised-pork-rice','bubble-tea','egg-sandwich','strawberry-croissant'];
 // Only categories with published articles are shown in the navigation.
 export const columnTopics = {
-  service:'客服與帳務', opening:'開店與申辦', strategy:'外送經營策略', menu:'菜單設計', stores:'店型與案例', market:'餐飲市場觀察', news:'平台動態'
+  opening:'開店與申辦', menu:'菜單設計', stores:'店型與案例', strategy:'外送經營策略', service:'客服與帳務', market:'餐飲市場觀察', news:'平台動態'
 } as const;
 export const articles = {
   signupContact:{

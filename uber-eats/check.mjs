@@ -199,7 +199,21 @@ for(const [href,{html}] of files){
    assert.equal(post.mainEntityOfPage,href);
    assert.ok(html.includes('<h1>'+post.headline+'</h1>')&&html.includes('dateTime="'+(post.dateModified??post.datePublished)+'"'));
    assert.equal(crumbs['@type'],'BreadcrumbList');
-   assert.deepEqual(crumbs.itemListElement.map(x=>x.item),[base,href.startsWith(blog)?blog:hub,href]);
+   const trail=crumbs.itemListElement;
+   if(href.startsWith(blog)){
+    const category=trail[2].item;
+    assert.ok(category.startsWith(blog+'#')&&files.get(blog).ids.includes(category.split('#')[1]));
+    assert.deepEqual(trail.map(x=>x.item),[base,blog,category,href]);
+    assert.deepEqual(trail.map(x=>x.position),[1,2,3,4]);
+    assert.equal(trail[2].name,post.articleSection);
+    const article=html.split('<article')[1].split('</article>')[0];
+    assert.ok(article.split('href="'+category.slice(origin.length)+'"').length>=3,href);
+    const group=files.get(blog).html.split('id="'+category.split('#')[1]+'"')[1].split('</section>')[0];
+    assert.ok(group.includes('href="'+href.slice(origin.length)+'"'),href);
+    const next=html.split('aria-label="相關主題"')[1].split('</div></div>')[0];
+    const targets=[...next.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(targets.length>=2&&targets.length<=3&&!targets.includes(href.slice(origin.length)),href);
+   }else assert.deepEqual(trail.map(x=>x.item),[base,hub,href]);
    assert.ok(html.includes('property="og:image" content="'+post.image[0]+'"'));
    assert.ok(post.image[0].startsWith(base)&&(await stat(post.image[0].slice(base.length))).size);
  }
@@ -236,7 +250,7 @@ for(const [href,{html}] of files){
  if(href!==base){
   const trail=nodes.find(n=>n['@type']==='BreadcrumbList').itemListElement;
   assert.equal(trail[0].item,base);assert.equal(trail.at(-1).item,href);
-  trail.forEach((x,i)=>assert.ok(x.position===i+1 && x.name && files.has(x.item),href));
+  trail.forEach((x,i)=>assert.ok(x.position===i+1 && x.name && (files.has(x.item)||x.item.startsWith(blog+"#")&&files.get(blog).ids.includes(x.item.slice(blog.length+1))),href));
  }
  if(primary.datePublished){
   assert.equal(primary.author.name,primary.publisher.name);
