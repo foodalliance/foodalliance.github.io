@@ -1,0 +1,37 @@
+import {Phone,ArrowRight} from 'lucide-react';
+import {dial,image,signup,url} from '../../site';
+import {LineLink,event} from '../../shared/contact';
+import {ShortArticle} from '../../shared/short-article';
+
+export function SignupLinks(){
+ return <div className="signup-links">
+  <LineLink intent="signup">加 LINE 找申辦專員</LineLink>
+  <a className="signup-call" href={dial(signup.phone)} onClick={()=>event('click_phone')}>
+   <Phone size={17} aria-hidden="true"/>新店申辦專線 {signup.phone}
+  </a>
+ </div>
+}
+
+export default function SignupContact(){
+ return <ShortArticle page="signupContact" lead={<>
+  <p>先傳店名、營業地區和販售品項。本站專員會說明合作費用、需要的資料，以及從申請到上線的步驟。</p>
+  <SignupLinks/>
+  <p className="service-note">已接單的店家有訂單、帳款或設備問題？請直接<a href={url('merchantHelp')}>聯絡商家客服</a>。</p>
+ </>} visual={<img className="signup-photo" src={image('hero/owner.webp')} width="1536" height="1024" alt="餐廳店主在櫃檯準備外送餐點"/>}>
+  <div className="column-body help-body">
+   <h2>第一次聯絡，怎麼說？</h2>
+   <dl>
+    <div><dt>第一次申請</dt><dd>「我在桃園市中壢區開早餐店，店名是晨光早餐，預計下個月開幕，想了解合作費用。」菜單還沒定案也可以先談。</dd></div>
+    <div><dt>同品牌再開分店</dt><dd>「原本有台北店，下個月要在新竹開第二間，新店的菜單有些不同。」先說新分店的位置、開幕時間，以及由總部或分店負責簽約。</dd></div>
+    <div><dt>重新合作或接手店面</dt><dd>「這個店址以前有加入過，現在換我經營。」說明原店是否已停止合作、經營者是否變更，先確認適用的辦理方式。請勿傳送前店主的帳密。</dd></div>
+   </dl>
+   <h2>專員可以協助哪些事？</h2>
+   <p>專員會協助整理申請資料、建立菜單、安排拍攝及核對上線設定。店家親自確認費用並簽署電子合約，依通知完成身分驗證。實際開通時間以審核與設定進度為準。</p>
+   <p>申辦時可提出免費借用接單平板的需求，也能安排<a href={url('photos')}>免費拍攝 5 道餐點和 1 張封面</a>，或提供自己的餐點照。</p>
+   <p><a href={url('join','process')}>查看申辦流程圖解</a>　<a href={url('join','fees')}>簽約前確認費用</a></p>
+   <h2>已經送件，還要再申請嗎？</h2>
+   <p>先找原申辦窗口，不用重複填寫。依照<a href={url('applicationTime')}>申請進度與補件說明</a>確認目前進度。請勿透過申辦 LINE 傳送密碼、驗證碼或完整銀行資料。</p>
+   <a className="service-return" href={url('merchantHelp')}>已合作店家請找商家客服 <ArrowRight size={18}/></a>
+  </div>
+ </ShortArticle>
+}

@@ -16,9 +16,15 @@ export const columnTopics = {
   service:'客服與帳務', opening:'開店與申辦', strategy:'外送經營策略', menu:'菜單設計', stores:'店型與案例', market:'餐飲市場觀察', news:'平台動態'
 } as const;
 export const articles = {
+  signupContact:{
+    slug:'blog/merchant-signup-contact',label:'申辦專員',section:'blog',topic:'opening',category:columnTopics.opening,
+    headline:'想加入 Uber Eats，怎麼找申辦專員？',title:'Uber Eats 商家申辦專員 LINE 與電話｜新店申請、新增分店與重新合作',
+    description:'第一次開店、增加分店或想重新合作？查看本站申辦專員的 LINE 和電話、第一次聯絡範例與申辦流程。已合作店家另有訂單及帳款客服入口。',
+    cover:'hero/owner.webp',width:1536,height:1024,published:'2026-12-18'
+  },
   merchantHelp:{
     slug:'blog/merchant-support',label:'商家客服',section:'blog',topic:'service',category:columnTopics.service,
-    headline:'Uber Eats 商家客服怎麼聯絡？',title:'Uber Eats 台灣商家客服電話、線上客服、Email 與 PIN 碼說明',
+    headline:'Uber Eats 商家客服中心',title:'Uber Eats 台灣商家客服電話、線上客服、Email 與 PIN 碼說明',
     description:'正在出餐卻遇到問題？直接撥打商家專線、開啟線上客服，或按問題選擇菜單、帳務和營運信箱。附沒有 PIN 碼及手機打不通的處理方式。',
     cover:'frontdesk/orders.png',width:637,height:498,published:'2026-12-15'
   },
@@ -100,7 +106,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

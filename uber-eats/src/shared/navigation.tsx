@@ -8,14 +8,14 @@ import {brand,pages,articles,columnTopics,liveTopics,url,type Page} from '../sit
 type Entry=[page:Page,label:string,anchor?:string];
 const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'申辦指南',section:'join',links:[
-   ['home','申辦總覽（首頁）'],['join','申辦流程圖解'],['faq','申辦條件與設備','fees'],
+   ['home','申辦總覽（首頁）'],['join','申辦流程圖解'],['signupContact','申辦專員 LINE 與電話'],['faq','申辦條件與設備','fees'],
    ['aml','已簽約・文件驗證'],['photos','免費餐點拍攝'],['menu','上架後能調整什麼？'],
    ['home','店家回饋','feedback'],['faq','已送件，詢問進度','progress']
  ]},
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
    ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
-   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','商家實用工具'],['merchantHelp','商家客服']
+   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','商家實用工具']
  ]},
  {label:'商家專欄',section:'blog',links:[
    ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
@@ -33,7 +33,7 @@ export function SiteHeader({page}:{page:Page}){
  const [open,setOpen]=useState(false);
  const header=useRef<HTMLElement>(null);
  const toggle=useRef<HTMLButtonElement>(null);
- const section=sectionOf(page);
+ const section=page==='merchantHelp'?'support':sectionOf(page);
  function close(){
    header.current?.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
    setOpen(false);
@@ -71,15 +71,17 @@ export function SiteHeader({page}:{page:Page}){
       </a>)}
      </div>
     </details>)}
+    <a href={url('merchantHelp')} aria-current={page==='merchantHelp'?'page':undefined}>聯絡客服</a>
     <a href={url('faq')} aria-current={page==='faq'?'page':undefined}>常見問題</a>
    </nav>
-   <LineLink variant="line header-cta" intent="signup">{isSupportPage(page)?"新店申辦":"免費諮詢"}</LineLink>
+   <LineLink variant="line header-cta" intent="signup">{(isSupportPage(page)||page==='signupContact'||section==='guides')?"新店申辦" :"免費諮詢"}</LineLink>
    <noscript><a className="text-link menu-fallback" href={url('guides')}>操作教學</a></noscript>
   </div>
  </header>
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
+ signupContact:[['join','申請流程圖解'],['applicationTime','查申請進度'],['merchantHelp','已合作商家客服']],
  generalEmail:[['merchantHelp','商家客服'],['backend','後台登入教學','sign-in'],['menuBatch','整批修改菜單']],
  storeInfo:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['backend','後台登入教學','sign-in']],
  paymentTrace:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['aml','檢查補件','review']],
@@ -114,7 +116,7 @@ export function Related({page}:{page:Page}){
 }
 const footerLinks:Entry[]=[
  ['home','申辦總覽'],['join','申辦指南'],['guides','操作教學'],['blog','商家專欄'],
- ['faq','常見問題'],['aml','文件浮水印','watermark'],['tools','照片縮圖與轉檔']
+ ['merchantHelp','聯絡客服'],['faq','常見問題'],['aml','文件浮水印','watermark'],['tools','照片縮圖與轉檔']
 ];
 function FooterLinks(){
  return <div className="foot-links" role="navigation" aria-label="頁尾導覽">

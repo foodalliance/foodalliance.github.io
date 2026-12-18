@@ -1,4 +1,4 @@
-/* Four parent links remain fixed as the guide and article collections grow. */
+/* The support center stays visible outside the dropdowns. */
 .sr-only{position:absolute;width:1px;height:1px;border:0;overflow:hidden;padding:0;clip-path:inset(50%);white-space:nowrap}
 .site-header .header-content{max-width:1320px}
 .site-header .header-cta{background:#00783e;--line-ink:#00783e;gap:8px;padding-inline:20px}
@@ -127,3 +127,13 @@
 .resources input,.resources select{font:inherit;width:100%;display:block;margin-top:6px;border:1px solid #b6cbbf;background:white;border-radius:10px;padding:10px;box-sizing:border-box}
 .resources form .btn{color:white;background:#006838;cursor:pointer}
 .resources [role=status]:not(:empty){padding:12px 0}
+#nav>a[aria-current=page]{color:#006c39}
+.reader-service{background:#f2f7f4;color:#19392b}
+.reader-service .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 36px;padding-block:26px}
+.reader-service p{line-height:1.8}
+.reader-service a{display:inline-block;font-weight:700;color:#006335;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:861px) and (max-width:1050px){
+ .site-header #nav{gap:1.2vw}
+ .site-header .brand-role{display:none}
+ .site-header .header-cta{padding-inline:14px}
+}

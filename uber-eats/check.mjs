@@ -177,7 +177,7 @@ for(const [href,{html}] of files){
  graph.set(href,links);
  for(const url of [base,hub,blog,faq,privacy,...external])assert.ok(links.has(url),href+' must include '+url);
  const nav=html.match(/<nav id="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
- assert.ok(nav&&nav.includes('申辦指南')&&nav.includes('操作教學')&&nav.includes('商家專欄')&&nav.includes('常見問題'));
+ assert.ok(nav&&nav.includes('聯絡客服')&&nav.includes('申辦指南')&&nav.includes('操作教學')&&nav.includes('商家專欄')&&nav.includes('常見問題'));
  assert.ok(nav.match(/<a href="([^"]+)"/)?.[1]===new URL(base).pathname&&nav.includes('申辦總覽（首頁）'),'Missing overview: '+href);
  assert.doesNotMatch(html,/商家短篇教學/);
  if(href===faq)assert.ok(html.includes('操作問題排解')&&html.includes('id="progress"')&&links.has(menuOrder));
@@ -308,3 +308,17 @@ assert.ok(graph.get(editing).has(blog+'menu-update/'));
  }
 }
 for(const term of ['主旨：修改銀行帳號','國際匯款代碼','末兩碼','新銀行帳戶存摺封面','平台註冊的商家電話','方便聯繫時間'])assert.ok(files.get(blog+'bank-change/').html.includes(term));
+
+const contactPage=blog+'merchant-signup-contact/';
+const tracePage=blog+'missing-payment/';
+for(const path of ['new-store','existing','pin','mobile','chat','email','device'])assert.ok(files.get(blog+'merchant-support/').ids.includes(path));
+for(const path of ['missing','sent','returned','draft'])assert.ok(files.get(tracePage).ids.includes(path));
+for(const href of [base,contactPage,blog+'merchant-support/',base+'getting-started/']){
+ assert.ok(graph.get(href).has(phoneLink(signup.phone)));
+ assert.ok(graph.get(href).has(contactPage));
+}
+for(const href of [tracePage,blog+'general-email/',blog+'menu-update/',blog+'bank-change/',blog+'store-info/']){
+ const body=files.get(href).html.split('</noscript>').at(-1);
+ assert.ok(!body.includes(phoneLink(signup.phone)),href);
+ assert.ok(body.includes('聯絡商家客服'),href);
+}

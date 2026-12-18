@@ -29,7 +29,8 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['設定甜度、冰量與加料選項','editing','drinks','飲料 加購 套餐 必選 選填']
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[
-   ['商家客服專線、線上客服與信箱','merchantHelp','',support.phone.replaceAll('-','')+' 0080 PIN 碼 電話 手機打不通 客服電話 Email 個資'],
+   ['商家客服專線、線上客服與信箱','merchantHelp','',support.phone.replaceAll('-','')+' 0080 找客服 聯繫客服 訂單客服 PIN 碼 電話 手機打不通 客服電話 Email 個資'],
+   ['沒收到款項，怎麼查帳？','paymentTrace','','沒收到錢 沒入帳 未入帳 收不到款項 撥款 退匯 對帳 查帳'],
    ['更換收款銀行帳戶','bankChange','','換銀行 帳務 收款帳戶'],
    ['大量調價與修改菜單','menuBatch','','整批 菜單客服 菜單修改'],
    ...guidePosts.map((k):Task=>[articles[k].headline,k,'',('keywords' in articles[k] ? String(articles[k].keywords) : articles[k].description)]),

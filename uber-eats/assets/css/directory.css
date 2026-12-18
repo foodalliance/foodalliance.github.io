@@ -177,3 +177,51 @@
 .choice-text b{display:block;color:#00603d}
 .menu-letter .mail-switch button{padding:4px 0}
 @media(max-width:440px){.menu-letter .mail-switch button{font-size:.92rem}.menu-letter .mail-template{padding:13px}.choice-options button{padding-inline:12px}}
+
+/* Merchant support and new-store contacts */
+.support-routing{display:grid;gap:10px}
+.support-routing a,.trace-links a,.signup-call,.service-return{display:flex;align-items:center;gap:12px;color:#005b32;font-weight:700}
+.support-routing a{padding:14px 18px;border:1px solid #c8ddd1;border-radius:14px;font-size:1.08rem}
+.support-routing a:first-child{background:#103b2c;color:#fff;border-color:#103b2c}
+.support-routing a:hover,.trace-links a:hover{box-shadow:inset 0 0 0 2px #4fbd81}
+.support-routing small,.payment-map small{display:block;font-size:.91rem;font-weight:450;margin-top:3px}
+.support-routing a:first-child small{color:#d3f3de}
+.support-routing svg,.signup-call svg,.trace-links svg{flex:none}
+.support-routing svg:last-child,.trace-links svg{margin-left:auto;width:18px}
+.urgent-order{margin-top:23px}
+.urgent-order .help-call{max-width:none;margin:10px 0 6px;font-size:clamp(1rem,4.4vw,1.2rem);min-height:52px;gap:8px}
+.urgent-order .call-tips{justify-content:space-around;gap:6px;font-size:.94rem}
+.urgent-order .call-tips a{padding:10px 0}
+#existing,#new-store,.trace-body h2,.help-body h2{scroll-margin-top:18px}
+.signup-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;border:1px solid #caddd1;border-radius:18px;padding:clamp(20px,3.2vw,40px);margin:0 auto 30px}
+.signup-panel h2{margin-bottom:9px}
+.signup-links{display:grid;gap:4px;width:min(100%,340px);justify-items:stretch}
+.signup-links .btn{margin:0;padding-inline:22px;font-size:1.04rem;min-height:52px}
+.signup-call{justify-content:center;font-size:.97rem;min-height:46px;gap:6px;text-decoration:underline;text-underline-offset:4px}
+.short-intro .signup-links{margin:18px 0 10px}
+.signup-photo{width:100%;height:auto;border-radius:18px}
+.short-article p.service-note{font-size:.95rem}
+.service-return{padding-block:20px}
+.trace-links{display:grid;margin-top:20px}
+.trace-links a{min-height:50px;border-top:1px solid #dbe6df;padding:4px 8px}
+.trace-links a:last-child{border-bottom:1px solid #dbe6df}
+.payment-map{padding:clamp(20px,3vw,38px);background:#f1f8f3;border-radius:20px}
+.short-article .payment-map figcaption{font-size:1.13rem;color:#103b2c;font-weight:750;text-align:left;margin:0 0 20px}
+.payment-map div{display:flex;align-items:center;gap:14px;position:relative;font-weight:700}
+.payment-map div+div{margin-top:26px}
+.payment-map div:not(:last-child):after{content:"";position:absolute;left:18px;top:50%;height:calc(100% + 26px);width:2px;background:#9cc9ac}
+.payment-map b{background:#08693c;color:white;display:grid;place-items:center;border-radius:50%;width:38px;height:38px;flex:none;z-index:1}
+.payment-map small{color:#365544;line-height:1.7}
+.trace-body h2:target{color:#006939}
+@media(max-width:860px){
+ .signup-panel{grid-template-columns:1fr;gap:18px}
+ .signup-panel .signup-links{justify-self:center}
+ .short-intro:has(.support-routing){gap:12px;padding-bottom:22px}
+ .short-intro:has(.support-routing) h1{margin-bottom:18px}
+ .support-routing a{padding:11px 14px}
+}
+@media(max-width:375px){
+ .signup-panel{padding:16px}
+ .signup-call{font-size:.88rem}
+ .urgent-order .call-tips{font-size:.86rem}
+}

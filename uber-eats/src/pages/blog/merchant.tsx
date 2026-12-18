@@ -4,7 +4,9 @@ import {MenuMail,CopyLetter} from '../../shared/menu-mail';
 import {Phone,MessageCircle,Mail,ChevronRight,Tablet} from 'lucide-react';
 import {ShortArticle} from '../../shared/short-article';
 import {dial,support,articles,image,url,SUPPORT_PHONE} from '../../site';
-import {LineLink} from '../../shared/contact';
+import {SignupLinks} from './signup-contact';
+import {Store,Headphones,Wallet,ArrowDown} from 'lucide-react';
+import {LineLink,event} from '../../shared/contact';
 
 function Photo({id,alt}:{id:'storeInfo'|'paymentTrace'|'breakfast'|'menuBatch'|'bankChange';alt:string}){
  const a=articles[id];
@@ -12,17 +14,32 @@ function Photo({id,alt}:{id:'storeInfo'|'paymentTrace'|'breakfast'|'menuBatch'|'
 }
 export function MerchantHelp(){
  return <ShortArticle page="merchantHelp" lead={<>
-  <p>正在處理訂單？備好店名、註冊電話和訂單編號，直接打商家專線。忙線時可稍後再撥，或改用線上客服。</p>
-  <a className="help-call" href={dial(SUPPORT_PHONE)}><Phone size={23}/>{SUPPORT_PHONE}</a>
-  <div className="call-tips"><a href="#pin">找不到 PIN 碼？</a><a href="#mobile">手機打不通？</a></div>
- </>} visual={<div role="navigation" className="help-options" aria-label="商家客服管道">
+  <div className="support-routing">
+   <a href="#new-store"><Store/><span>我要加入 Uber Eats<small>新店、分店申辦</small></span><ArrowDown/></a>
+   <a href="#existing"><Headphones/><span>我已經是合作商家<small>訂單、帳款與設備</small></span><ArrowDown/></a>
+  </div>
+  <div className="urgent-order">
+   <b>正在出餐，訂單有問題？</b>
+   <a className="help-call" href={dial(SUPPORT_PHONE)} onClick={()=>event('support_phone')}><Phone size={20}/>商家客服 {SUPPORT_PHONE}</a>
+   <div className="call-tips"><a href="#pin">找不到 PIN 碼？</a><a href="#mobile">手機打不通？</a></div>
+  </div>
+ </>} visual={<div id="existing" role="navigation" className="help-options" aria-label="已合作商家客服管道">
    <a href="#chat"><MessageCircle/><span>24 小時線上客服<small>用接單平板或商家後台對談</small></span><ChevronRight/></a>
-   <a href="#email"><Mail/><span>寄 Email 給客服<small>一般問題、帳務與菜單修改</small></span><ChevronRight/></a>
+   <a href={url('paymentTrace')}><Wallet/><span>沒收到款項<small>查付款狀態、退匯及帳務信箱</small></span><ChevronRight/></a>
+   <a href="#email"><Mail/><span>寄 Email 給客服<small>一般客服、帳務、菜單修改</small></span><ChevronRight/></a>
    <a href="#device"><Tablet/><span>平板故障<small>設備廠商電話與登入排解</small></span><ChevronRight/></a>
  </div>}>
+ <section id="new-store" className="signup-panel">
+  <div>
+   <h2>新店申辦與新增分店</h2>
+   <p>加 LINE 傳店名和營業地區，本站申辦專員會說明合作方式，協助準備資料、建立菜單及安排上線。</p>
+   <p><a href={url('signupContact')}>第一次聯絡要準備什麼？</a>　<a href={url('join','process')}>查看申辦流程</a></p>
+  </div>
+  <SignupLinks/>
+ </section>
  <div className="column-body help-body">
   <h2 id="pin">電話要 PIN 碼，去哪裡找？</h2>
-  <p>在接單平板打開有問題的訂單，點「聯絡支援」。如果畫面列出專線與一次性 PIN 碼，就依語音輸入這筆訂單的 PIN。</p>
+  <p>準備店名、註冊電話和訂單編號。在接單平板打開有問題的訂單，點「聯絡支援」。如果畫面列出專線與一次性 PIN 碼，就依語音輸入這筆訂單的 PIN。</p>
   <figure className="story-shot"><img src={image('frontdesk/first-order.png')} alt="平板訂單明細中的訂單編號及餐點位置" width="1068" height="543" loading="lazy"/><figcaption>先核對訂單編號，再聯絡支援。此圖示範訂單明細，未顯示 PIN 碼。</figcaption></figure>
   <h3>手邊沒有 PIN 碼怎麼辦？</h3>
   <p>以下是店家實際撥打經驗。聽到對應選項再按鍵，語音或順序可能調整。</p>
@@ -46,7 +63,7 @@ export function MerchantHelp(){
     <a href={url('menuBatch')}>請客服改菜單｜教學與範本 <ChevronRight/></a></div>
   </div>
   <h2 id="device">平板設備客服</h2>
-  <p>螢幕損壞或無法開機，請撥設備廠商 <a href={dial(support.device)}>{support.device}</a>。若忘記密碼，請看<a href={url('backend','users')}>重設接單密碼</a>。</p>
+  <p>螢幕損壞或無法開機，請撥設備廠商 <a href={dial(support.device)} onClick={()=>event('support_phone')}>{support.device}</a>。若忘記密碼，請看<a href={url('backend','users')}>重設接單密碼</a>。</p>
   <p className="refs">本站提供新店申辦協助。訂單、帳款及個資變更請直接聯絡上方商家客服。</p>
  </div></ShortArticle>
 }
@@ -175,14 +192,35 @@ ${callback}
  </div></ShortArticle>
 }
 export function PaymentTrace(){
- return <ShortArticle page="paymentTrace" visual={<Photo id="paymentTrace" alt="商家管理後台首頁示意"/>} lead={<>
- <p>先確認哪個門市、哪一期沒有入帳。只查一筆款項時，不需要填寫整套新銀行資料。</p><a href="#draft" className="text-link">複製查帳信件</a></>}>
- <div className="column-body help-body">
-  <h2>先看「付款」頁的紀錄</h2>
-  <p>跟著<a href={url('backend','sign-in')}>後台登入教學</a>選對分店，進入「付款」選取帳款期間，核對付款狀態、實付金額與收款帳號末碼。若後台已有撥款紀錄，請比對銀行入帳明細，撥款日與入帳日可能不同。</p>
-  <h2 id="draft">查詢未入帳款項</h2>
-  <p>若有多筆款項，請按期列出日期和金額。附上截圖時，請在信中註明要查哪一筆。</p>
-  <CopyLetter to={payment} title="商家帳款未入帳查詢" body={`帳務客服您好，想請您協助確認以下款項的撥款狀態。
+ return <ShortArticle page="paymentTrace" lead={<>
+  <p>先核對分店和付款期間，再看後台是否有撥款紀錄。查單筆款項不用重新提供完整銀行帳號。</p>
+  <div className="trace-links">
+   <a href="#missing">查不到撥款紀錄 <ChevronRight/></a>
+   <a href="#sent">已撥款，銀行沒入帳 <ChevronRight/></a>
+   <a href="#returned">付款異常或退匯 <ChevronRight/></a>
+   <a href="#draft">複製帳務客服信件 <ChevronRight/></a>
+  </div>
+ </>} visual={<figure className="payment-map">
+  <figcaption>商家後台查帳路徑</figcaption>
+  <div><b>01</b><span>選分店<small>確認門市名稱及分店</small></span></div>
+  <div><b>02</b><span>付款 → 選擇期間<small>看付款狀態、日期與實付金額</small></span></div>
+  <div><b>03</b><span>付款設定 → 帳戶資訊<small>核對收款戶名及帳號末兩碼</small></span></div>
+ </figure>}>
+ <div className="column-body help-body trace-body">
+  <h2>先確認這一期是否已到入帳時間</h2>
+  <p>台灣商家一般採雙週撥款。若當期週一撥款，常見入帳時間是週四或週五，實際仍看銀行作業與當期通知。新店首次收款，先確認銀行帳戶已完成設定及驗證。</p>
+  <p>依照<a href={url('backend','sign-in')}>商家後台登入教學</a>進入正確門市，點「付款」選取期間，查看付款狀態與每日訂單。再到「付款設定」下方核對收款帳戶。</p>
+  <h2 id="missing">查不到撥款紀錄</h2>
+  <p>先用一筆已完成的訂單日期核對帳期，確認分店及期間選對。若有訂單卻沒有對應付款，查看註冊信箱有沒有銀行驗證或補件通知。新店可先查<a href={url('aml','bank')}>收款帳戶設定</a>。</p>
+  <p>如果已停止合作或無法登入，整理原店名、最後接單日期與缺少的帳期，直接<a href="#draft">寄信給帳務客服</a>，註明無法登入。</p>
+  <h2 id="sent">後台已撥款，銀行沒入帳</h2>
+  <p>用這期的<strong>實付金額</strong>查銀行明細。撥款日與入帳日可能不同，記得往後查看幾天。若已超過當期預計入帳時間，請客服協助追查匯款結果。</p>
+  <p>如果有入帳但金額較低，先比對同一期帳款摘要中的服務費與訂單調整。若只對某筆有疑問，請列出訂單編號、日期及差額。</p>
+  <h2 id="returned">付款異常或退匯</h2>
+  <p>核對收款戶名、銀行和帳號。剛換過銀行請先看<a href={url('bankChange','after')}>換帳戶後的核對步驟</a>。收到退匯通知時，回覆原信詢問原因、是否須補件及重新撥款時間。</p>
+  <h2 id="draft">寄信查詢未入帳款項</h2>
+  <p>用店家登記的信箱寄給帳務客服。每一期分開列出日期與金額，查不到的欄位填「無法查看」。只填帳號末兩碼，截圖請遮住無關交易和完整帳號。不要將銀行資料傳給申辦 LINE。</p>
+  <CopyLetter to={payment} title="【店名／分店】商家帳款未入帳查詢" body={`帳務客服您好，想請您協助確認以下款項的撥款狀態。
 
 ${identity}
 商家負責人姓名：
@@ -198,8 +236,7 @@ ${identity}
 ${callback}
 
 請協助確認原因、預計入帳時間及是否需補件，謝謝！`}/>
-  <h2>最近剛換過銀行嗎？</h2>
-  <p>先看<a href={url('bankChange','after')}>換帳戶後的核對步驟</a>，確認新存摺已通過驗證。若遇到退匯，請在同一串信件中詢問重新撥款的日期。</p>
+  <p>已經有案件編號？請回覆原信補充資料，並保留往來紀錄。若是正在進行中的訂單，請改用<a href={url('merchantHelp','chat')}>線上真人客服</a>。</p>
  </div></ShortArticle>
 }
 export function Breakfast(){

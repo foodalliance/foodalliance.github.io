@@ -15,6 +15,7 @@ export default function Join(actions:ActionProps){
  return <>
   <Intro actions={actions} title="想加入 Uber Eats？專員陪你辦到上線" lead="先傳店名和營業地區，沒有統編也可以先問。資料整理、送件和菜單建檔都能請專員協助，電子合約由你親自簽署。" cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 找新店申辦專員">
    <a href="#fees" className="text-link">先看合作費用</a>
+   <a href={url('signupContact')} className="text-link">申辦專員 LINE 與電話</a>
   </Intro>
   <section id="process" className="wrap handoff">
    <h2>從第一則訊息到開始接單</h2>

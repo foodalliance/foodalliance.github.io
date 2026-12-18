@@ -3,6 +3,7 @@ import {ArrowRight} from 'lucide-react';
 import {support,articles,columns,columnTopics,liveTopics,image,url,type Article} from '../../site';
 
 const aliases:Partial<Record<Article,string>>={
+ signupContact:'業務電話 申辦專線 加入專線 窗口 分店 重新申請 業務LINE 申請電話',
  hotpot:'火鍋 小火鍋 刷刷鍋 涮涮鍋 肉盤 菜盤 肉品 加價 湯底 換肉',
  luwei:'滷味 滷菜 鹵味 分袋 分裝 分碗 兩碗 自選菜單 火鍋料 第一碗 第二碗 辣度',
  teaOptions:"珍奶 珍珠奶茶 冰塊 冷熱 溫度 多層選項 重複選取 布丁 手搖飲 加料 甜度 冰量", 

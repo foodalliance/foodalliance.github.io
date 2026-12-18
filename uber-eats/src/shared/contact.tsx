@@ -6,8 +6,11 @@ import {dial,signup,image,LINE_URL,CONTACT_PHONE,PHONE_TIMES,PHONE_RE,normalizeP
 
 // Optional event hooks never contain a name, phone number, or message.
 export function event(name:string,intent?:LineIntent){
- const root=window as Window & { dataLayer?: Array<{event:string;line_intent?:LineIntent}> };
- try{(root.dataLayer ||= []).push(intent?{event:name,line_intent:intent}:{event:name})}catch{}
+ const root=window as Window & { dataLayer?: Array<{event:string;line_intent?:LineIntent;contact_source?:string}> };
+ const contactSource=document.getElementById('root')?.dataset.page;
+ const fromSupport=contactSource==='merchantHelp'||contactSource==='signupContact'||contactSource==='paymentTrace';
+ const detail=fromSupport&&['click_line','click_phone','support_phone'].includes(name)?{contact_source:contactSource}:{};
+ try{(root.dataLayer ||= []).push({event:name,...(intent?{line_intent:intent}:{}),...detail})}catch{}
 }
 export type ContactType='form'|'proof'|null;
 

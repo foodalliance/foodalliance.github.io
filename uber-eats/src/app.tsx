@@ -1,5 +1,6 @@
 'use client';
 import {ArticleActions} from './shared/article-actions';
+import SignupContact from './pages/blog/signup-contact';
 import Hotpot from './pages/blog/hotpot';
 import Luwei from './pages/blog/luwei';
 import {useEffect,useState,useRef,type MouseEvent, type ComponentType} from 'react';
@@ -28,7 +29,7 @@ import Combo from './pages/blog/combo';
 import {LunchRush,TeaOptions} from './pages/blog/columns';
 import {StoreInfo,PaymentTrace,MerchantHelp,MenuBatch,BankChange,Breakfast} from './pages/blog/merchant';
 import {GeneralEmail} from './pages/blog/general-email';
-const screens:Record<Page,ComponentType<ActionProps>>={generalEmail:GeneralEmail,storeInfo:StoreInfo,paymentTrace:PaymentTrace,merchantHelp:MerchantHelp,menuBatch:MenuBatch,bankChange:BankChange,breakfast:Breakfast,applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:()=> <MenuEditing/>,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,combo:Combo,teaOptions:TeaOptions,luwei:Luwei,hotpot:Hotpot};
+const screens:Record<Page,ComponentType<ActionProps>>={signupContact:SignupContact,generalEmail:GeneralEmail,storeInfo:StoreInfo,paymentTrace:PaymentTrace,merchantHelp:MerchantHelp,menuBatch:MenuBatch,bankChange:BankChange,breakfast:Breakfast,applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:()=> <MenuEditing/>,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,combo:Combo,teaOptions:TeaOptions,luwei:Luwei,hotpot:Hotpot};
 export function App({page,topic}:{page:Page;topic?:string}){
  const Screen=screens[page];
  const policy=page==='privacy';
@@ -78,7 +79,7 @@ export function App({page,topic}:{page:Page;topic?:string}){
    <SiteHeader page={page}/>
    <main id="primary">
 
-     <noscript><div id="apply" className="wrap no-script">請直接<a className="text-link" href={LINE_URL}>加入 LINE</a> 或使用 <PhoneLink signup={tutorial}/>。</div></noscript>
+     <noscript><div id="apply" className="wrap no-script">請直接<a className="text-link" href={LINE_URL}>加 LINE 申辦新店</a> 或使用 <PhoneLink signup={tutorial}/>。</div></noscript>
      {page!=='home'&&!tutorial&&!policy&&page!=='aml'&&<div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦總覽（首頁）</a><span aria-hidden="true">／</span><span>{pages[page].label}</span></div>}
      {page==="editing"&&topic?<MenuEditing topic={topic}/>:<Screen actionBar={actionBar} showForm={showForm} proof={proof}/>}
      <Related page={page}/>
