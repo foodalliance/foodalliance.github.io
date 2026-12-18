@@ -352,3 +352,4 @@
 .merchant-note a{display:block;font-size:.92rem;margin-top:8px}
 .refer-share{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#006339;margin-bottom:12px}
 @media(max-width:400px){.branch-sheet :is(th,td){font-size:clamp(13px,3.7vw,15px);padding:11px 2px}}
+.short-intro:has(.branch-sheet) h1{max-width:9.6em;text-wrap:wrap}
