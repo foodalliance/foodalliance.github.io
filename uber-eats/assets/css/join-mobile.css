@@ -1,0 +1,68 @@
+/* Getting started only. Keep the native viewport, header and pinch zoom. */
+@media (max-width:850px){
+ .page-intro{display:grid;grid-template-columns:56fr 44fr;gap:0 4%;align-items:start;padding:15px 0 20px;border-bottom:1px solid #d4e4da}
+ .page-intro>div{display:contents}
+ .page-intro h1{font-size:clamp(18px,5.45vw,32px);line-height:1.3;letter-spacing:-.04em;align-self:end}
+ .page-intro p{grid-column:1;margin:10px 0 0;line-height:1.65;color:#35483f;font-size:clamp(14px,3.7vw,16px);text-wrap:pretty}
+ .page-intro img{grid-area:1/2/3/3;align-self:stretch;min-height:0;height:100%;min-width:0;aspect-ratio:auto;object-position:28% center;border-radius:14px}
+ .page-intro .learn-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:16px}
+ .page-intro .learn-actions .btn{grid-column:1/-1;font-size:16px;min-height:47px}
+ .page-intro .text-link{display:flex;align-items:center;justify-content:center;min-height:42px;line-height:1.4;text-align:center;font-size:14px}
+ .handoff,.fee-guide,.optional-join{padding-block:24px}
+ .handoff h2,.fee-guide h2,.help-first h2{font-size:clamp(20px,5.25vw,27px);letter-spacing:-.035em}
+ .handoff ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 5%;margin:18px 0}
+ .handoff li{padding:0}
+ .handoff li>span{position:static;width:40px;height:40px}
+ .handoff li svg{width:22px}
+ .handoff li:not(:last-child):after{border:none;border-top:1px dashed #a0c7af;left:50px;top:20px;width:calc(100% - 50px);height:0}
+ .handoff li:nth-child(even):after{display:none}
+ .handoff h3{font-size:clamp(15px,4vw,18px);line-height:1.4;margin:9px 0 5px;text-wrap:pretty}
+ .handoff p,.help-first p,.fee-guide dd,.fee-guide p,.join-status p{font-size:clamp(14px,3.68vw,16px);line-height:1.65;text-wrap:pretty}
+ .handoff>p{padding:12px 14px;background:#eff8f2;border-radius:10px}
+ .help-first .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding-block:24px}
+ .help-first .wrap>div,.fee-lead{display:contents}
+ .help-first p,.fee-lead p{grid-column:1/-1;margin:0}
+ .help-first .btn.line,.fee-lead .btn.line{grid-column:2;grid-row:1;font-size:14px;min-height:44px;gap:5px;padding-inline:12px}
+ .fee-guide{grid-template-columns:1fr auto;align-items:center;gap:14px}
+ .fee-guide>div:last-child{grid-column:1/-1}
+ .fee-guide dl>div{display:grid;grid-template-columns:34fr 66fr;gap:5%;padding-block:13px}
+ .fee-guide dl div+div{margin:0;padding-top:13px}
+ .fee-guide dt,.fee-guide summary,.optional-join summary{font-size:16px;line-height:1.5;text-wrap:pretty}
+ .fee-guide dd{margin:0}
+ .fee-guide dt{max-width:6.1em;text-wrap:balance}
+ .fee-guide dl>div:first-child dt{max-width:5.2em}
+ .fee-guide summary,.optional-join summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+ .fee-guide summary::-webkit-details-marker,.optional-join summary::-webkit-details-marker{display:none}
+ .fee-guide summary:after,.optional-join summary:after{content:"+";flex:none;font-size:22px;font-weight:450;line-height:1}
+ .fee-guide details[open]>summary:after,.optional-join details[open]>summary:after{content:"−"}
+ .fee-guide details{margin-top:10px;padding:13px 15px;border-radius:10px}
+ .optional-join{padding-top:0}
+ .optional-join summary{padding-block:16px}
+ .join-status .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding-block:22px}
+ .join-status strong{font-size:16px}
+ .join-status a{font-size:14px;line-height:2.5}
+}
+@media(min-width:570px) and (max-width:850px){
+ .page-intro{grid-template-columns:51fr 49fr}
+ .page-intro .learn-actions{grid-column:1;grid-row:3}
+ .page-intro img{grid-row:1/4;object-position:33% center}
+ .page-intro .text-link{font-size:13px}
+ .handoff ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:3%}
+ .handoff li:nth-child(2):after{display:block}
+ .handoff h3{font-size:16px}
+ .handoff li p{font-size:15px}
+ .help-first .wrap,.fee-guide{grid-template-columns:1fr 1fr}
+ .help-first .btn.line,.fee-lead .btn.line{justify-self:end;font-size:16px;padding-inline:20px}
+ .fee-guide dl>div{grid-template-columns:30fr 70fr}
+}
+@media(max-width:479px){
+ .help-first .wrap,.fee-guide{grid-template-columns:1fr}
+ .help-first .btn.line,.fee-lead .btn.line{grid-area:auto;font-size:15px}
+ .fee-guide dl>div{gap:12px}
+ .fee-guide dt{font-size:15px}
+}
+@media(max-width:359px){
+ .page-intro .text-link,.join-status a{font-size:13px}
+ .page-intro{grid-template-columns:59fr 41fr}
+ .handoff h3{font-size:14px;text-wrap:balance}
+}
