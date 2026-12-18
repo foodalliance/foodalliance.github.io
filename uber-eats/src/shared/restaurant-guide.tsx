@@ -1,7 +1,7 @@
 import {image,url} from '../site';
 'use client';
-import {useRef,useState} from 'react';
-import {Check, ClipboardCheck, Copy, Quote, ZoomIn, ChevronDown} from 'lucide-react';
+import {useRef,useState,useEffect} from 'react';
+import {Check, ClipboardCheck, Copy, Quote, ZoomIn, ChevronLeft, ChevronRight, Pause, Play} from 'lucide-react';
 import {LineLink} from './contact';
 import {PhotoViewer} from './guide-viewer';
 
@@ -65,39 +65,76 @@ export function Preparation(){
  </section>
 }
 
-// Only anonymized source excerpts belong here. The first three appear before expansion.
+// Use one excerpt per conversation. Short excerpts omit personal information and expired offers.
 const voices=[
- {id:'new-store',title:'再開新店',height:323,quote:'想說剛好新店要申請就找你們了',description:'店家提到，先前不懂的地方都得到耐心回覆，這次開新店又來聯絡。'},
- {id:'referral',title:'介紹親友',height:313,quote:'你服務這麼好，一定要推薦',description:'店家已把申辦專員的 LINE 轉給開早餐店的親戚。'},
- {id:'reviews',title:'後台操作',height:336,quote:'您真的非常專業！超級厲害！敬佩！',description:'店家想看顧客評論，專員說明如何從後台找到意見回饋。'},
- {id:'friend',title:'朋友開店',height:168,quote:'如果我的朋友要加UberEats 我會讓他們聯絡您',description:'釐清客服回信問題後，店家表示願意介紹想加入的朋友。'},
- {id:'online',title:'網路推薦',height:316,quote:'我到時候在網路上幫你推幫你推',description:'店家肯定服務態度，表示願意在網路上分享。'},
- {id:'return',title:'再次合作',height:153,quote:'我也覺得你的服務很讚',description:'店家提到，未來有機會再加入時還會找同一位專員。'}
-].map(v=>({...v,src:image('proof/'+v.id+'.png'),alt:v.quote,credit:'店家 LINE 對話節錄'}));
+ {id:'new-store',file:'new-store.png',title:'再開新店',quote:'想說剛好新店要申請就找你們了',description:'開新店時，店家想到先前耐心回覆問題的申辦專員。'},
+ {id:'referral',file:'referral.png',title:'介紹親友',quote:'你服務這麼好，一定要推薦',description:'店家肯定服務，表示一定要推薦。'},
+ {id:'online',file:'online.png',title:'網路推薦',quote:'你真的服務態度很不錯',description:'店家表示願意在網路上分享服務經驗。'},
+ {id:'reviews',file:'reviews.png',title:'後台操作',quote:'您真的非常專業！超級厲害！敬佩！',description:'店家想看顧客評論，專員說明如何從後台找到意見回饋。'},
+ {id:'friend',file:'friend.png',title:'朋友開店',quote:'如果我的朋友要加UberEats 我會讓他們聯絡您',description:'釐清客服回信問題後，店家表示願意介紹想加入的朋友。'},
+ {id:'return',file:'return.png',title:'再次合作',quote:'我也覺得你的服務很讚',description:'店家提到，未來有機會再加入時還會找同一位專員。'}
+].map(v=>({...v,src:image('proof/'+v.file),alt:v.quote,credit:'店家 LINE 對話節錄'}));
 
 export function ShopFeedback(){
  const [selected,select]=useState<number|null>(null);
- function card(v:typeof voices[number]){
-  return <figure key={v.id} id={'voice-'+v.id}>
-   <figcaption>{v.title}</figcaption>
-   <blockquote>「{v.quote}」</blockquote>
-   <button type="button" aria-label={'放大對話，'+v.title} aria-haspopup="dialog" onClick={()=>select(voices.indexOf(v))}>
-    <img src={v.src} alt={v.description} loading="lazy" width="550" height={v.height}/>
-    <span><ZoomIn size={17} aria-hidden="true"/>放大對話</span>
-   </button>
-  </figure>
+ const [playing,play]=useState(false);
+ const [visible,show]=useState(false);
+ const [hover,hold]=useState(false);
+ const [first,setFirst]=useState(0);
+ const [shown,setShown]=useState(1);
+ const track=useRef<HTMLDivElement>(null);
+ function measure(){
+  const el=track.current!;
+  const step=el.children[1].getBoundingClientRect().left-el.children[0].getBoundingClientRect().left;
+  return {el,step,at:Math.round(el.scrollLeft/step),last:Math.round((el.scrollWidth-el.clientWidth)/step)};
  }
- return <section className="shop-voices" id="feedback" aria-labelledby="feedback-title">
+ function move(by:number){
+  const {el,step,at,last}=measure();
+  const next=at+by;
+  el.scrollTo({left:step*(next>last?0:next<0?last:next),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ useEffect(()=>{
+  const el=track.current!;
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  const preference=()=>play(!media.matches);
+  preference();
+  media.addEventListener('change',preference);
+  const observer=new IntersectionObserver(([entry])=>show(entry.isIntersecting),{threshold:.25});
+  observer.observe(el);
+  const resize=new ResizeObserver(()=>{const {at,last}=measure();setFirst(at);setShown(voices.length-last)});
+  resize.observe(el);
+  return ()=>{observer.disconnect();resize.disconnect();media.removeEventListener('change',preference)};
+ },[]);
+ useEffect(()=>{
+  if(!playing||!visible||hover||selected!==null)return;
+  const id=window.setInterval(()=>{if(!document.hidden)move(1)},6000);
+  return ()=>window.clearInterval(id);
+ },[playing,visible,hover,selected]);
+ return <section className="shop-voices" id="feedback" aria-labelledby="feedback-title" aria-roledescription="輪播">
   <div className="wrap">
-   <div className="voice-head"><div>
-    <span className="eyebrow"><Quote size={20} fill="currentColor"/>店家回饋</span>
-    <h2 id="feedback-title">店家怎麼看申辦專員的服務？</h2>
-   </div><p>節錄自店家 LINE 對話，點圖可放大。</p></div>
-   <div className="voice-grid">{voices.slice(0,3).map(card)}</div>
-   {voices.length>3&&<details className="voice-more">
-    <summary><span>再看 {voices.length-3} 則店家回饋</span><span>收起更多回饋</span><ChevronDown size={19}/></summary>
-    <div className="voice-grid">{voices.slice(3).map(card)}</div>
-   </details>}
+   <div className="voice-head">
+    <span className="eyebrow"><Quote size={19} fill="currentColor"/>店家回饋</span>
+    <h2 id="feedback-title">聽聽店家怎麼說</h2>
+    <p>LINE 對話節錄・左右滑動，點圖放大</p>
+   </div>
+   <div className="voice-grid" ref={track} tabIndex={0} id="voice-list" role="group" aria-label="店家對話，使用左右方向鍵切換"
+    onScroll={()=>setFirst(measure().at)} onPointerDown={()=>play(false)} onWheel={()=>play(false)}
+    onMouseEnter={()=>hold(true)} onMouseLeave={()=>hold(false)} onFocus={()=>play(false)}
+    onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();play(false);move(e.key==='ArrowRight'?1:-1)}}}>
+    {voices.map((v,i)=><figure key={v.id} id={'voice-'+v.id}>
+     <figcaption><span>{v.title}</span><ZoomIn size={19} aria-hidden="true"/></figcaption>
+     <blockquote>「{v.quote}」</blockquote>
+     <button type="button" aria-label={'放大對話，'+v.title} aria-haspopup="dialog" onClick={()=>{play(false);select(i)}}>
+      <img src={v.src} alt={v.description} loading="lazy" decoding="async"/>
+     </button>
+    </figure>)}
+   </div>
+   <div className="voice-controls">
+    <button aria-label="上一則回饋" aria-controls="voice-list" onClick={()=>{play(false);move(-1)}}><ChevronLeft/></button>
+    <span className="voice-progress" aria-hidden="true">{voices.map((v,i)=><i key={v.id} className={i>=first&&i<first+shown?'active':''}/>)}</span>
+    <button aria-label="下一則回饋" aria-controls="voice-list" onClick={()=>{play(false);move(1)}}><ChevronRight/></button>
+    <button aria-label={playing?'暫停輪播':'播放輪播'} aria-controls="voice-list" onClick={()=>play(!playing)}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
+   </div>
    <div className="voice-contact"><div>
     <h3>第一次申請，或準備開分店？</h3>
     <p>先傳店名和營業地區。開分店時，也可以告訴專員哪些餐點要沿用原店菜單。</p>

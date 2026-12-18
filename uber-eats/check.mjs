@@ -284,7 +284,7 @@ const recruitment=files.get(base).html.split('<main id="primary">')[1].split('</
 assert.doesNotMatch(recruitment,/href="[^"]*(?:aml-documents|getting-started\/#prepare)/);
 for(const term of ['申辦圖解','沒有統編','本日售完','暫停接單'])assert.ok(recruitment.includes(term),term);
 const feedback=recruitment.split('id="feedback"')[1].split("</section>")[0];
-const voiceImages=[...feedback.matchAll(/src="([^"]+proof\/[^"]+.png)"/g)].map(m=>m[1]);
+const voiceImages=[...feedback.matchAll(/src="([^"]+proof\/[^"]+\.(?:png|webp))"/g)].map(m=>m[1]);
 assert.ok(voiceImages.length>=6);
 assert.equal(new Set(voiceImages).size,voiceImages.length);
 assert.equal((feedback.match(/<blockquote>/g)||[]).length,voiceImages.length);
