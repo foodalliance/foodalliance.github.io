@@ -256,3 +256,46 @@
 #annual p{margin:16px;padding:0;font-size:15px}
 #annual img{width:100%;height:auto;display:block}
 @media(max-width:360px){#annual .annual-thumb{width:28%}#annual .annual-label{font-size:16px}#annual small{font-size:13px}}
+
+/* Guide directory and direct sharing */
+.guide-popular{flex-wrap:wrap;gap:0 13px;padding-left:0}
+.guide-popular button{font-size:14px}
+.lesson-finder{margin:0 0 28px;scroll-margin-top:20px}
+.finder-title,.finder-title h2,.finder-row,.finder-row a{display:flex;align-items:center}
+.finder-title{justify-content:space-between;margin:0 0 16px}
+.finder-title h2{gap:10px;font-size:1.4rem}
+.finder-title svg,.finder-title span{color:#00673e}
+.finder-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.finder-columns section{padding:16px 18px 6px;border-radius:16px;background:#f1f8f4;min-width:0}
+.finder-columns h3{color:#075638;font-size:1.08rem;margin-bottom:11px}
+.finder-row{gap:6px;border-top:1px solid #d9e8df;min-height:56px}
+.directory .finder-row a{flex:1;min-width:0;min-height:54px;padding:10px 0;line-height:1.45;gap:6px;border:0;justify-content:space-between;font-weight:550}
+.finder-row a:hover{color:#00673e;text-decoration:underline}
+.finder-row a svg{flex:none;color:#5d7c6a}
+.directory .copy-lesson button{background:#e1f1e8;color:#005839;min-width:44px;min-height:44px;border-radius:12px}
+.directory .copy-lesson button:hover{background:#c6ead6}
+.directory .copy-lesson button span{display:none}
+.directory .copy-lesson label{white-space:normal;width:min(255px,75vw)}
+.directory .copy-lesson [role=status]:not(:empty){top:100%}
+.directory-grid section{border-radius:16px;padding:20px 18px 6px}
+@media(max-width:1000px){
+ .finder-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .directory-intro .wrap{padding-block:18px 10px;gap:14px}
+ .directory-intro h1{margin:8px 0 6px;font-size:26px}
+ .directory-intro p{line-height:1.5;font-size:15px}
+ .directory-shortcuts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+ .directory-shortcuts a{font-size:14px;gap:2px}
+ .directory{padding-top:10px}
+ .finder-columns{grid-template-columns:1fr;gap:14px}
+ .finder-title h2{font-size:20px}
+ .guide-popular{font-size:0;gap:0;justify-content:space-between}
+ .guide-popular button{min-width:38px}
+ .directory .finder-row a{font-size:15px}
+}
+#daily-guides{scroll-margin-top:18px}
+@media(max-width:680px){
+ .directory-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ .directory-shortcuts a{border-bottom:1px solid #deebe3}
+}

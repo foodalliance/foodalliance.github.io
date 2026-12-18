@@ -332,3 +332,15 @@ for (const [href,{html}] of files) {
  assert.doesNotMatch(copy,/(?:請勿|不要|不用|免附|不需要|請透過|請用)(?:將|傳|透過|附上)?[^。！？]{0,23}(?:證件|存摺|銀行資料|個資)[^。！？]{0,12}LINE|(?:請勿透過|請透過|請用)申辦 LINE[^。！？]{0,30}(?:文件|銀行資料|證件)/i,href);
 }
 assert.ok(files.get(contactPage).html.includes('圖文教學自行上傳'));
+
+// Every menu lesson keeps its standalone URL, original anchor and directory path.
+const standalone=urls.filter(href=>href.startsWith(editing)&&href!==editing);
+assert.equal(standalone.length,15);
+for(const href of standalone){
+ const slug=href.slice(editing.length,-1);
+ assert.ok(graph.get(hub).has(href)&&graph.get(editing).has(href),href);
+ const page=files.get(href).html;
+ assert.ok(page.includes('menu-editing/#'+slug+'"')&&page.includes('guides/#menu-lessons'),slug);
+ const related=page.split('class="topic-next"')[1].split('</nav>')[0];
+ assert.equal(standalone.filter(other=>other!==href&&related.includes(new URL(other).pathname+'"')).length,2);
+}

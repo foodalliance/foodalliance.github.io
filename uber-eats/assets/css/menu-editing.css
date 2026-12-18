@@ -299,3 +299,23 @@
 .menu-topic .topic-steps{margin-top:32px;padding-top:24px;border-top:1px solid #dce6de}
 .menu-topic .topic-steps h2{font-size:1.25rem;line-height:1.5;margin:0 0 18px}
 .menu-topic>a:first-child{color:#00643b;font-weight:700}
+
+.menu-topic .topic-next{padding:20px;border-radius:15px;background:#f1f8f4;margin:16px 0}
+.menu-topic .topic-next h2{font-size:1.15rem;color:#173629;margin:0 0 10px}
+.menu-topic .topic-next a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:51px;padding:9px 0;border-top:1px solid #d4e7dc;color:#00643b;font-weight:650}
+.menu-topic .lesson-heading .copy-lesson button{border-radius:10px;background:#e6f5ec;padding:0 10px}
+.menu-topic .copy-lesson button span{display:inline;font-size:14px;white-space:nowrap}
+@media(max-width:550px){
+ .menu-topic .lesson-heading{flex-wrap:wrap;gap:10px}
+ .menu-topic .lesson-heading h1{flex:1 1 100%}
+ .menu-topic .copy-lesson label,.menu-topic .copy-lesson [role=status]:not(:empty){left:0;right:auto}
+}
+.menu-topic .topic-share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0;max-width:100%}
+.menu-topic .topic-share>button{display:flex;align-items:center;gap:7px;min-height:44px;border-radius:10px;padding-inline:12px;background:#006b40;color:white;font-size:14px;font-weight:650}
+.menu-topic .topic-share>span{flex-basis:100%;color:#814600;font-size:14px}
+.menu-topic .topic-share .copy-lesson [role=status]:not(:empty){position:static;background:none;box-shadow:none;padding:0;color:#00643b;font-size:14px}
+@media(max-width:760px){
+ .menu-topic .lesson-heading{flex-wrap:wrap}
+ .menu-topic .lesson-heading h1{flex-basis:100%}
+ .menu-topic .topic-share .copy-lesson label{left:0;right:auto}
+}

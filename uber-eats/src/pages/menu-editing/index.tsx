@@ -1,9 +1,10 @@
 import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
-import {CalendarClock,ChevronRight,ChevronDown,ClipboardList,ImageIcon,ListChecks,Plus,ReceiptText,SlidersHorizontal,Tags,Utensils} from 'lucide-react';
+import {Share2,CalendarClock,ChevronRight,ChevronDown,ClipboardList,ImageIcon,ListChecks,Plus,ReceiptText,SlidersHorizontal,Tags,Utensils} from 'lucide-react';
 import {LineLink} from '../../shared/contact';
 import {articles,image,url} from '../../site';
 import {LessonGuide, imageSizes, type Lesson} from '../../shared/tutorial';
 import {PhotoViewer} from '../../shared/guide-viewer';
+import {topicInfo,topicPath as topicUrl} from '../../shared/menu-topics';
 import {CopyLesson} from '../../shared/copy-lesson';
 
 
@@ -64,7 +65,7 @@ function GuideImage({file,caption,alt}:{file:string;caption:string;alt:string}){
  return <MenuPhoto file={'menu/brunch/'+file+'.webp'} caption={caption} alt={alt}/>
 }
 const SingleTopic=createContext(false);
-const topicUrl=(id:string)=>url('editing')+id+'/';
+
 function More({id,title,children}:{id?:string;title:string;children:ReactNode}){
  if(useContext(SingleTopic))return <div className="topic-steps" id={id}><h2>{title}</h2>{children}</div>
  return <details className="brunch-more" id={id}><summary><span><span className="show-more">點選查看</span><span className="show-less">收合</span>{title}教學</span><Plus size={19} aria-hidden="true"/></summary>{children}</details>
@@ -385,6 +386,20 @@ const descriptions:Record<string,string>={
 };
 export const menuTopics=lessons.map(({id,heading})=>({id,label:heading,slug:'menu-editing/'+id,title:heading+'｜Uber Eats 商家菜單教學',description:descriptions[id]}));
 
+function TopicShare({id,title}:{id:string;title:string}){
+ const [enabled,enable]=useState(false);
+ const [failed,fail]=useState(false);
+ useEffect(()=>enable(typeof navigator.share==='function'),[]);
+ if(!enabled)return null;
+ async function share(){
+  fail(false);
+  try{await navigator.share({title,url:new URL(topicUrl(id),location.origin).href})}
+  catch(error){if(!(error instanceof DOMException&&error.name==='AbortError'))fail(true)}
+ }
+ return <><button type="button" onClick={share}><Share2 size={17}/>分享教學</button>
+ {failed&&<span role="status">請改用「複製連結」</span>}</>;
+}
+
 export default function MenuEditing({topic}:{topic?:string}){
  useEffect(()=>{
   const reveal=()=>{
@@ -410,10 +425,15 @@ export default function MenuEditing({topic}:{topic?:string}){
   <article className="order-guide menu-editor menu-topic wrap">
    <a href={url('editing',current.id)}>← 回菜單設定全攻略</a>
    <section className="lesson" id={current.id}>
-    <div className="lesson-heading"><h1>{current.heading}</h1><CopyLesson lesson={current} page="editing" href={topicUrl(current.id)}/></div>
+    <div className="lesson-heading"><h1>{current.heading}</h1><div className="topic-share"><CopyLesson lesson={current} page="editing" href={topicUrl(current.id)}/><TopicShare id={current.id} title={current.heading}/></div></div>
     <p className="topic-login">先<a href={url('backend','login')}>登入商家後台</a>，確認分店後選擇「價目表」。</p>
     {current.body}
    </section>
+   <nav className="topic-next" aria-label="相關操作教學">
+    <h2>接著看</h2>
+    {topicInfo[current.id][2].map(id=><a key={id} href={topicUrl(id)}>{topicInfo[id][0]}<ChevronRight size={17}/></a>)}
+    <a href={url('guides','menu-lessons')}>全部 15 篇菜單教學<ChevronRight size={17}/></a>
+   </nav>
    <a className="topic-return" href={url('editing')}>查看完整菜單教學與目錄 →</a>
   </article>
  </SingleTopic.Provider>
