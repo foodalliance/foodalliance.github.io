@@ -311,6 +311,12 @@ assert.ok(graph.get(blog+'merchant-support/').has(support));
 assert.ok(graph.get(faq).has(blog+'merchant-support/'));
 assert.ok(files.get(faq).html.includes('backend/#sign-in'));
 assert.ok(files.get(back).html.includes('href="https://restaurant.uber.com"'));
+const recentList=files.get(blog).html.split('id="latest"')[1].split('</section>')[0];
+const issueDates=[...recentList.matchAll(/<a href="([^"]+)" class="post-row"><time dateTime="([^"]+)"/g)].map(([,path,date])=>{
+ assert.ok(files.get(origin+path).html.includes('"datePublished":"'+date+'"'));
+ return date;
+});
+assert.ok(issueDates.length>0&&issueDates.every((d,i)=>!i||d<issueDates[i-1]));
 for(const anchor of ['featured','latest','service','stores'])assert.ok(files.get(blog).ids.includes(anchor));
 for(const slug of ['menu-update','bank-change','store-info','missing-payment','general-email']){
  const href=blog+slug+'/';

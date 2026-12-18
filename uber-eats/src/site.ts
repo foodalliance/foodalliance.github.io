@@ -106,7 +106,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

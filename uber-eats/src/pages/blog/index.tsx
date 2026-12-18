@@ -17,6 +17,12 @@ const aliases:Partial<Record<Article,string>>={
 };
 const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/沒有收到/g,'沒收到').replace(/[？?！!、，,。-]/g,'').replace(/\s+/g,'');
 const picks:Article[]=['applicationTime','breakfast','paymentTrace'];
+// The columns list is newest first. Prefer titles not already featured.
+const dates=[...new Set(columns.map(k=>articles[k].published))];
+const recent=dates.slice(0,4).map(date=>{
+ const day=columns.filter(k=>articles[k].published===date);
+ return day.find(k=>!picks.includes(k))??day[0];
+});
 // Publish rankings only after receiving a measured, dated list of article views.
 function ranking(data?:{period:string;views:Partial<Record<Article,number>>}){
  if(!data)return null;
@@ -54,8 +60,8 @@ export default function Blog(){
   const text=normalize([a.headline,a.description,a.category,a.title,aliases[k]].join(' '));
   return words.every(w=>text.includes(w));
  });
- const row=(k:Article)=><a key={k} href={url(k)} className="post-row">
-  <time dateTime={articles[k].published}>{articles[k].published.replaceAll('-','.')}</time>
+ const row=(k:Article,dated=false)=><a key={k} href={url(k)} className="post-row">
+  {dated&&<time dateTime={articles[k].published}>{articles[k].published.replaceAll('-','.')}</time>}
   <span>{articles[k].headline}</span><ArrowRight aria-hidden="true" size={18}/>
  </a>;
  return <div className="wrap journal" id="directory" onClickCapture={e=>{
@@ -71,19 +77,19 @@ export default function Blog(){
   </div>
   {words.length?<section className="matches">
    <div className="journal-heading"><h2 role="status">找到 {results.length} 篇文章</h2><button className="text-link" onClick={()=>search('')}>顯示全部文章</button></div>
-   {results.map(row)}
+   {results.map(k=>row(k))}
    {!results.length&&<p>試試「申辦」「退匯」等關鍵字。要找平板或後台的操作步驟，請看<a className="text-link" href={url('guides')}>操作教學</a>，也可以查看<a className="text-link" href={url('faq')}>常見問題</a>。</p>}
   </section>:<>
    <nav className="topics" aria-label="專欄分類"><a href="#catalog">全部 {columns.length} 篇</a>
     {liveTopics.map(t=><a key={t} href={'#'+t}>{columnTopics[t]}</a>)}
    </nav>
-   <section id="featured"><div className="journal-heading"><h2>精選文章</h2><a className="text-link" href="#latest">看最新文章</a></div>
+   <section id="featured"><div className="journal-heading"><h2>精選文章</h2><a className="text-link" href="#latest">近期選讀</a></div>
     <div className="picks">{picks.map(k=>{
      const a=articles[k];
      return <a href={url(k)} key={k}><img src={image(a.cover)} alt="" width={a.width} height={a.height}/><div><span>{a.category}</span><h3>{a.headline}</h3></div></a>
     })}</div>
    </section>
-   <section id="latest"><h2>最新文章</h2>{columns.slice(0,3).map(row)}</section>
+   <section id="latest"><h2>近期選讀</h2>{recent.map(k=>row(k,true))}</section>
    {ranking()}
    <div id="catalog"><h2>文章目錄</h2><span>{liveTopics.length} 個主題 · {columns.length} 篇文章</span></div>
    {liveTopics.map(topic=>{
@@ -91,7 +97,7 @@ export default function Blog(){
     return <section id={topic} className="journal-group" key={topic}>
      <div className="journal-heading"><h3>{columnTopics[topic]} <small>{items.length} 篇</small></h3>
       <a href="#directory">回頂端 <ArrowUp size={16} aria-hidden="true"/></a></div>
-     <div>{items.map(row)}</div>
+     <div>{items.map(k=>row(k))}</div>
     </section>
    })}
   </>}
