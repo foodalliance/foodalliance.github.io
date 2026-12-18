@@ -272,11 +272,6 @@
 .directory .finder-row a{flex:1;min-width:0;min-height:54px;padding:10px 0;line-height:1.45;gap:6px;border:0;justify-content:space-between;font-weight:550}
 .finder-row a:hover{color:#00673e;text-decoration:underline}
 .finder-row a svg{flex:none;color:#5d7c6a}
-.directory .copy-lesson button{background:#e1f1e8;color:#005839;min-width:44px;min-height:44px;border-radius:12px}
-.directory .copy-lesson button:hover{background:#c6ead6}
-.directory .copy-lesson button span{display:none}
-.directory .copy-lesson label{white-space:normal;width:min(255px,75vw)}
-.directory .copy-lesson [role=status]:not(:empty){top:100%}
 .directory-grid section{border-radius:16px;padding:20px 18px 6px}
 @media(max-width:1000px){
  .finder-columns{grid-template-columns:repeat(2,minmax(0,1fr))}

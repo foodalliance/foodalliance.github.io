@@ -1,11 +1,11 @@
-import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
+import {walkthroughs} from './standalone';
+import {useEffect,useState,type ReactNode} from 'react';
 import {Share2,CalendarClock,ChevronRight,ChevronDown,ClipboardList,ImageIcon,ListChecks,Plus,ReceiptText,SlidersHorizontal,Tags,Utensils} from 'lucide-react';
 import {LineLink} from '../../shared/contact';
 import {articles,image,url} from '../../site';
 import {LessonGuide, imageSizes, type Lesson} from '../../shared/tutorial';
 import {PhotoViewer} from '../../shared/guide-viewer';
 import {topicInfo,topicPath as topicUrl} from '../../shared/menu-topics';
-import {CopyLesson} from '../../shared/copy-lesson';
 
 
 const screens={
@@ -39,7 +39,7 @@ function MenuPhoto({file,caption,alt,shot,focus,size}:{
    </button>
    <figcaption>{caption}</figcaption>
   </figure>
-  {open&&<PhotoViewer startFit photos={[{title:alt,src,alt,credit:'菜單設定',description:caption,focus}]} close={()=>setOpen(false)}/>}
+  {open&&<PhotoViewer startFit={!shot?.includes("walk-map")||shot.includes("narrow-example")} photos={[{title:alt,src,alt,credit:'菜單設定',description:caption,focus}]} close={()=>setOpen(false)}/>}
  </>
 }
 function Screen({name,note}:{name:keyof typeof screens;note:string}){
@@ -64,10 +64,9 @@ const shortcuts=[
 function GuideImage({file,caption,alt}:{file:string;caption:string;alt:string}){
  return <MenuPhoto file={'menu/brunch/'+file+'.webp'} caption={caption} alt={alt}/>
 }
-const SingleTopic=createContext(false);
+
 
 function More({id,title,children}:{id?:string;title:string;children:ReactNode}){
- if(useContext(SingleTopic))return <div className="topic-steps" id={id}><h2>{title}</h2>{children}</div>
  return <details className="brunch-more" id={id}><summary><span><span className="show-more">點選查看</span><span className="show-less">收合</span>{title}教學</span><Plus size={19} aria-hidden="true"/></summary>{children}</details>
 }
 const checks=[
@@ -105,8 +104,8 @@ function LocationMap({name,caption,focus}:{name:string;caption:string;focus:[num
 function Route({children}:{children:ReactNode}){
  return <p className="menu-route"><a href={url('editing','menu-location')}>價目表</a> › {children}</p>
 }
-function makeLessons(single:boolean):Lesson[]{
- const link=(id:string)=>single?url('editing',id):'#'+id;
+function makeLessons():Lesson[]{
+ const link=(id:string)=>'#'+id;
  return [
 
  {id:'switch-menu',level:'',short:'找到價目表',heading:'先找到要改的餐點',body:<>
@@ -366,7 +365,7 @@ function makeLessons(single:boolean):Lesson[]{
 ];
 
 }
-const lessons=makeLessons(false);
+const lessons=makeLessons();
 const descriptions:Record<string,string>={
  'switch-menu':'切換分店和菜單，從概覽搜尋品名，找到右側編輯區。',
  'prices':'以豬排堡從 60 元調到 65 元為例，核對外送、自取和加蛋的價格。',
@@ -384,7 +383,76 @@ const descriptions:Record<string,string>={
  'help':'逐步排查餐點消失、無法加購、價格錯誤與照片未更新等問題。',
  'examples':'從套餐、飲料、滷味與火鍋四種案例，找到適合店裡的菜單設定。'
 };
-export const menuTopics=lessons.map(({id,heading})=>({id,label:heading,slug:'menu-editing/'+id,title:heading+'｜Uber Eats 商家菜單教學',description:descriptions[id]}));
+export const menuTopics=lessons.map(({id})=>({id,label:walkthroughs[id].title,slug:'menu-editing/'+id,title:walkthroughs[id].title+'｜商家菜單教學',description:descriptions[id]}));
+
+const positions:Record<string,[string,number,number]>={
+ overview:['① 左側價目表　② 上方概覽　③ 按品名開啟編輯欄',.31,.52],
+ edit:['① 右側編輯品項　② 價格欄　③ 右上角儲存',.885,.55],
+ items:['① 餐點分頁　② 點現有品名　③ 找不到才新增',.29,.39],
+ menus:['① 菜單分頁　② 點現有菜單　③ 另建菜單的入口',.3,.45],
+ hours:['① 午餐時段　② 晚餐時段。兩段分別指定星期。',.4,.57],
+ categories:['① 類別分頁　② 查看所屬菜單　③ 新增類別',.34,.44],
+ groups:['① 自訂項目　② 建立新群組　③ 點現有群組',.35,.38],
+ panel:['右側面板的三個入口依序為編輯選項、新增至商品、自訂規則。',.86,.53],
+ general:['① 一般分頁　② 核對選項名稱與單點售價',.86,.55],
+ price:['① 選「價格」　② 右欄填加購價 15 元，左側仍是單點 20 元。',.88,.58],
+ assign:['① 搜尋要套用的商品　② 核對已選商品。圖中以漢堡為例。',.86,.39],
+ limits:['① 數量下限　② 最大數量　③ 能否重複選取。圖中為選填一份的設定。',.86,.48]
+};
+function WalkImage({name}:{name:string}){
+ const pos=positions[name];
+ if(pos)return <MenuPhoto shot="location-map walk-map" file={"menu/brunch/maps/"+name+".svg"} alt={pos[0]} size={[1280,660]} caption={pos[0]} focus={[pos[1],pos[2]]}/>;
+ const screen=screens[name as keyof typeof screens];
+ if(screen){
+  const note:Record<string,string>={
+   off15:'綠框 ③ 是這個類別的新增餐點入口。',
+   off18:'① 相片上傳區　② 餐點說明欄',
+   off20:'看綠框 ④「餐點已售完？」。上方是販售與價格設定，下方是溫度及飲食屬性。',
+   off25:'右上角的「⋯」可開啟刪除選單，僅在永久下架時使用。',
+   intro14:'這裡以冷飲為例，勾選要顯示此類別的菜單。',
+   intro12:'第一段下方的「新增更多日期和時段」可再加入晚餐。'
+  };
+  return <MenuPhoto shot="location-map walk-map" file={'menu/brunch/tw/'+name+'.png'} size={[screen[0],screen[1]]} alt={screen[2]} caption={note[name]} focus={name==='off20'?[.33,.55]:focusPoints[name as keyof typeof screens]}/>
+ }
+ const phone:Record<string,string>={
+  'customer-choice':'飲料還沒選，先看套餐基本價 95 元。',
+  'customer-extras':'鮮奶茶、加蛋及起司都選了，合計 135 元。',
+  'customer-cart':'核對購物車裡的三項選擇與 135 元小計。'
+ };
+ const caption=phone[name]||'核對照片裁切和餐點說明，再儲存。';
+ return <MenuPhoto shot="location-map walk-map narrow-example" file={'menu/brunch/'+name+'.webp'} size={phone[name]?[784,1536]:undefined} alt={caption} caption={caption}/>;
+}
+function ExtraHelp({id}:{id:string}){
+ switch(id){
+  case 'prices':return <a href={topicUrl('options')}>查看完整加購定價步驟</a>;
+  case 'photos':return <><a href={url('photos')}>餐點拍攝與照片範例</a>　<a href={url('editing','photo-detail')}>照片規格與退件排查</a></>;
+  case 'stock':return <a href={url('operations','availability')}>改用平板設定售完與補貨</a>;
+  case 'categories':return <a href={url('menuOrder')}>檢查菜單自動排序</a>;
+  case 'hours':return <a href={url('operations','holiday')}>設定臨時店休</a>;
+  case 'extras':return <a href={url('teaOptions','nested')}>看冷熱飲與冰量分流圖</a>;
+  case 'help':return <><a href={url('menuBatch')}>菜單客服信件範本</a>　<a href={url('backend','help')}>檢查登入權限</a></>;
+  case 'switch-menu':return <a href={url('backend','help')}>查看帳號與分店權限</a>;
+  default:return null;
+ }
+}
+function Walkthrough({id}:{id:string}){
+ const story=walkthroughs[id];
+ return <>
+  <p className="story-lead">{story.intro}</p>
+  <p className="story-entry">先<a href={url('backend','login')}>登入商家後台</a>，確認分店，點左側「價目表」。<small>點圖可放大查看操作位置。</small></p>
+  {story.steps.map(([title,body,figure,anchor],i)=>
+   <section className="walk-step" key={title} id={anchor}>
+    <h2><span>{String(i+1).padStart(2,'0')}</span>{title}</h2>
+    <p>{body}</p>
+    {figure&&<WalkImage name={figure}/>}
+   </section>)}
+  {id==='start'&&<nav className="brunch-map" aria-label="菜單五層操作">{levels.map(([key,label,example],i)=><a key={key} href={topicUrl(key)}><b>0{i+1}</b><span><strong>{label}</strong><small>{example}</small></span><ChevronRight size={18}/></a>)}</nav>}
+  {id==='examples'&&<nav className="case-grid" aria-label="店型實例">{cases.map(([page,title,question])=><a key={page} href={url(page)}><img src={image(articles[page].cover)} loading="lazy" width={articles[page].width} height={articles[page].height} alt=""/><span><strong>{title}</strong><span>{question}</span></span><ChevronRight size={19}/></a>)}</nav>}
+  <section className="walk-result"><h2>怎麼確認設定正確？</h2><p>{story.verify}</p></section>
+  {id==='check'&&<ReviewList/>}
+  <section className="walk-fix"><h2>結果跟預期不同？</h2><p>{story.fix} <ExtraHelp id={id}/></p></section>
+ </>
+}
 
 function TopicShare({id,title}:{id:string;title:string}){
  const [enabled,enable]=useState(false);
@@ -397,7 +465,7 @@ function TopicShare({id,title}:{id:string;title:string}){
   catch(error){if(!(error instanceof DOMException&&error.name==='AbortError'))fail(true)}
  }
  return <><button type="button" onClick={share}><Share2 size={17}/>分享教學</button>
- {failed&&<span role="status">請改用「複製連結」</span>}</>;
+ {failed&&<span role="status">請使用瀏覽器的分享功能。</span>}</>;
 }
 
 export default function MenuEditing({topic}:{topic?:string}){
@@ -420,14 +488,13 @@ export default function MenuEditing({topic}:{topic?:string}){
   return ()=>{window.removeEventListener('hashchange',reveal);document.removeEventListener('click',repeat)};
  },[]);
 
- const current=topic&&makeLessons(true).find(l=>l.id===topic);
- if(current)return <SingleTopic.Provider value={true}>
+ const current=topic&&lessons.find(l=>l.id===topic);
+ if(current)return (
   <article className="order-guide menu-editor menu-topic wrap">
    <a href={url('editing',current.id)}>← 回菜單設定全攻略</a>
    <section className="lesson" id={current.id}>
-    <div className="lesson-heading"><h1>{current.heading}</h1><div className="topic-share"><CopyLesson lesson={current} page="editing" href={topicUrl(current.id)}/><TopicShare id={current.id} title={current.heading}/></div></div>
-    <p className="topic-login">先<a href={url('backend','login')}>登入商家後台</a>，確認分店後選擇「價目表」。</p>
-    {current.body}
+    <div className="lesson-heading"><h1>{walkthroughs[current.id].title}</h1><div className="topic-share"><TopicShare id={current.id} title={walkthroughs[current.id].title}/></div></div>
+    <Walkthrough id={current.id}/>
    </section>
    <nav className="topic-next" aria-label="相關操作教學">
     <h2>接著看</h2>
@@ -436,7 +503,7 @@ export default function MenuEditing({topic}:{topic?:string}){
    </nav>
    <a className="topic-return" href={url('editing')}>查看完整菜單教學與目錄 →</a>
   </article>
- </SingleTopic.Provider>
+ )
  return <div className="order-guide menu-editor">
   <section id="menu-location" className="tutorial-hero">
    <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦首頁</a><span aria-hidden="true">／</span><a href={url('guides')}>操作教學</a><span aria-hidden="true">／</span><span>菜單編輯</span></div>
@@ -455,6 +522,6 @@ export default function MenuEditing({topic}:{topic?:string}){
     <LocationMap name="overview" caption="① 價目表　② 概覽　③ 點餐點名稱，右邊就會出現編輯區。" focus={[0.17,0.33]}/>
    </div>
   </section>
-  <LessonGuide lessons={lessons.map(l=>({...l,body:<>{l.body}<a className="topic-link" href={topicUrl(l.id)}>開啟單篇教學 · {l.short} →</a></>}))} next="operations" action={lesson=><CopyLesson page="editing" lesson={lesson} href={topicUrl(lesson.id)}/>}/>
+  <LessonGuide lessons={lessons.map(l=>({...l,body:<>{l.body}<a className="topic-link" href={topicUrl(l.id)}>開啟單篇教學 · {l.short} →</a></>}))} next="operations"/>
  </div>
 }

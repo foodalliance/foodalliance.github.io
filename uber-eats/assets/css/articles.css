@@ -3,7 +3,6 @@
 .short-tools,.short-meta,.short-index p,.switch-example,.switch-example span{display:flex;align-items:center}
 .short-tools{justify-content:space-between;gap:6px;padding-block:16px}
 .short-tools .crumb{margin:0;font-size:.88rem;gap:7px}
-.short-tools .copy-lesson button{padding-inline:9px}
 .short-meta,.short-index p{color:#00723c;font-weight:700;font-size:.96rem;gap:14px}
 .short-meta time,.short-index time{font-size:.88rem;color:#616b65;line-height:1;border-left:1px solid #cfd8d2;padding-left:14px;font-weight:400}
 .short-intro,.order-settings{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1fr);align-items:center;gap:5.5%}
@@ -85,8 +84,6 @@
 }
 @media(max-width:480px){
  .short-tools .crumb{gap:3px;font-size:clamp(.71rem,3.5vw,.83rem)}
- .short-tools .copy-lesson button{background:none;padding:0;min-width:36px}
- .short-tools .copy-lesson button span{display:none}
 }
 .article-credit{display:flex;flex-wrap:wrap;gap:4px 16px;margin:-6px 0 18px;font-size:.9rem;color:#526259}
 .article-credit a{text-decoration:underline;text-underline-offset:3px}

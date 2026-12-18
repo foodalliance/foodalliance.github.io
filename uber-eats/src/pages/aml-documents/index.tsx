@@ -4,7 +4,6 @@ import {
  Files, FileUp, Landmark, Lightbulb, ListChecks, Plus, ShieldCheck, Stamp, Users
 } from 'lucide-react';
 import {support,image,pages,url} from '../../site';
-import {CopyLesson} from '../../shared/copy-lesson';
 import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
 import {LineLink} from '../../shared/contact';
 import {StoreChecklist} from './checklist';
@@ -262,6 +261,6 @@ export default function AMLDocuments(){
     </div>
    </div>
   </section>
-  <LessonGuide lessons={lessons} next="backend" action={lesson=><CopyLesson page="aml" lesson={lesson}/>}/>
+  <LessonGuide lessons={lessons} next="backend"/>
  </div>
 }

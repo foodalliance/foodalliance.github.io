@@ -172,7 +172,7 @@ const recommendations={
  backend:['接著看後台教學','怎麼登入後台、查報表和對帳？'],
  editing:['接著看菜單編輯','怎麼改售價、設加料和調整供應時段？']
 };
-export function LessonGuide({lessons,next,action}:{lessons:Lesson[];next:keyof typeof recommendations;action?:(lesson:Lesson)=>ReactNode}){
+export function LessonGuide({lessons,next}:{lessons:Lesson[];next:keyof typeof recommendations}){
  const [label,heading]=recommendations[next];
  return <div className="wrap tutorial-content">
    <LessonIndex lessons={lessons}/>
@@ -180,7 +180,6 @@ export function LessonGuide({lessons,next,action}:{lessons:Lesson[];next:keyof t
     {lessons.map((lesson,i)=><section className="lesson" id={lesson.id} aria-labelledby={lesson.id+'-title'} key={lesson.id} tabIndex={-1}>
      <div className="lesson-heading">
       <h2 id={lesson.id+'-title'}>{lesson.level!==''&&<span aria-hidden="true">{lesson.level??number(i)}</span>}{lesson.heading}</h2>
-      {action?.(lesson)}
      </div>
      {lesson.body}
     </section>)}

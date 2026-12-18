@@ -1,4 +1,3 @@
-import {CopyLesson} from '../../shared/copy-lesson';
 import {
  CalendarDays, CalendarOff, ChevronDown, ChevronRight, Clock3, History,
  Plus, Settings, ShoppingBag, Tablet, Timer, Utensils
@@ -132,6 +131,6 @@ export default function OrderManagement(){
     </div>
    </div>
   </section>
-  <LessonGuide lessons={lessons} next="backend" action={lesson=><CopyLesson page="operations" lesson={lesson}/>}/>
+  <LessonGuide lessons={lessons} next="backend"/>
  </div>
 }

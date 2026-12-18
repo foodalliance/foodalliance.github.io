@@ -344,3 +344,12 @@ for(const href of standalone){
  const related=page.split('class="topic-next"')[1].split('</nav>')[0];
  assert.equal(standalone.filter(other=>other!==href&&related.includes(new URL(other).pathname+'"')).length,2);
 }
+
+for(const {html} of files.values())assert.doesNotMatch(html,/copy-lesson|複製連結|複製網址/);
+for(const path of standalone){
+ const doc=files.get(path).html;
+ assert.ok((doc.match(/class="walk-step"/g)||[]).length>=3,path);
+ assert.ok((doc.match(/location-map walk-map/g)||[]).length>=2,path);
+ assert.ok(doc.includes('walk-result')&&doc.includes('walk-fix'),path);
+}
+assert.ok(files.get(editing+'prices/').html.includes('/maps/edit.svg'));

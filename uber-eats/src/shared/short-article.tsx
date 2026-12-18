@@ -1,6 +1,5 @@
 import type {ReactNode} from 'react';
 import {articles, updatedDates, pages, url, type Article} from '../site';
-import {CopyLesson} from './copy-lesson';
 
 export function ShortArticle({page,lead,visual,children}:{
  page:Article;lead:ReactNode;visual:ReactNode;children:ReactNode
@@ -15,7 +14,7 @@ export function ShortArticle({page,lead,visual,children}:{
     <a href={url(post.section)}>{pages[post.section].label}</a><span aria-hidden="true">／</span>
     <span aria-current="page">{post.label}</span>
    </div>
-   <CopyLesson page={page} lesson={{id:'',short:post.label}}/>
+
   </div>
   <div className="short-intro">
    <div>

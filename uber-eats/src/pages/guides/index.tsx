@@ -1,6 +1,5 @@
 import {useEffect,useState} from 'react';
 import {ArrowRight,ArrowUpRight,CalendarDays,ClipboardList,Monitor,Search,Tablet,Utensils,X} from 'lucide-react';
-import {CopyLesson} from '../../shared/copy-lesson';
 import {topicPath,topicGroups,topicInfo} from '../../shared/menu-topics';
 import {support,articles,guidePosts,url,type Page} from '../../site';
 
@@ -64,7 +63,7 @@ export default function Guides(){
   <section className="directory-intro">
    <div className="wrap">
     <div><a href={url('home')}>申辦首頁</a><h1>商家操作指南</h1>
-     <p>查平板接單、店休、菜單與帳款。點標題看教學，點右側鏈結圖示複製網址。</p></div>
+     <p>查平板接單、店休、菜單與帳款。點選下方主題，直接查看圖文教學。</p></div>
     <div role="search"><div className="guide-search"><Search aria-hidden="true" size={22}/>
      <input type="search" aria-label="搜尋操作教學" placeholder="例如「賣完了」或「怎麼改價」" value={q} onChange={e=>search(e.target.value)}/>
      {q&&<button type="button" aria-label="清除搜尋" onClick={()=>search('')}><X size={20}/></button>}
@@ -88,7 +87,7 @@ export default function Guides(){
       <h3>{group.title}</h3>
       {group.ids.map(id=><div className="finder-row" key={id}>
        <a href={topicPath(id)}>{topicInfo[id][0]}<ArrowUpRight size={16} aria-hidden="true"/></a>
-       <CopyLesson page="editing" lesson={{id,short:topicInfo[id][0]}} href={topicPath(id)}/>
+
       </div>)}
      </section>)}
     </div>
@@ -96,7 +95,7 @@ export default function Guides(){
    <div className="directory-grid" id="daily-guides">
    {matches.map(g=><section key={g.title} hidden={!g.links.length} id={g.icon===ClipboardList?'trouble':undefined}>
     <h2><g.icon size={24}/>{g.title}</h2>
-    {g.links.map(([title,page,hash])=><div className="finder-row" key={title}><a href={url(page,hash)}>{title}<ArrowUpRight size={16} aria-hidden="true"/></a><CopyLesson page={page} lesson={{short:title,id:hash}}/></div>)}
+    {g.links.map(([title,page,hash])=><div className="finder-row" key={title}><a href={url(page,hash)}>{title}<ArrowUpRight size={16} aria-hidden="true"/></a></div>)}
    </section>)}
    </div>
   </div>

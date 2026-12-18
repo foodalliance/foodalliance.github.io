@@ -308,12 +308,6 @@ html:has(.order-guide){scroll-behavior:auto}
 .operation-jumps svg{color:#00743b}
 .operation-jumps svg:last-child{margin-left:auto}
 .order-guide .lesson-heading{display:flex;gap:12px;align-items:center;justify-content:space-between}
-.copy-lesson{position:relative;flex:none}
-.copy-lesson button{display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:#286140;font-weight:600;font-size:.9rem;border-radius:8px}
-.copy-lesson button:hover{background:#eff8f2}
-.copy-lesson [role=status]:not(:empty),.copy-lesson label{position:absolute;right:0;z-index:2;border-radius:9px;padding:8px 12px;box-shadow:0 4px 16px #04241426;font-size:.93rem;white-space:nowrap;color:white;background:#0e3826}
-.copy-lesson label{width:min(285px,80vw);padding:14px}
-.copy-lesson input{display:block;width:100%;margin-top:8px;padding:6px;color:#122d1f;border-radius:4px;border:0;font-size:1rem}
 .lesson .operation-path{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#366047;margin-top:9px;font-weight:600}
 .operation-path svg{color:#60806a}
 .operation-path svg:first-child,.lesson .operation-path b{color:#00763c}
@@ -345,8 +339,6 @@ html:has(.order-guide){scroll-behavior:auto}
  .operation-jumps{margin-top:18px}
  .device-operations{width:88%}
  .order-guide .lesson-heading{gap:4px}
- .copy-lesson button{border-radius:50%;background:#eff8f2}
- .copy-lesson button span{display:none}
  .order-guide .lesson-heading h2{letter-spacing:-.025em;text-wrap:balance}
  .order-guide .lesson-heading h2 span{flex-shrink:0}
  .lesson .operation-path{gap:4px;font-size:.94rem;line-height:1.55}
@@ -371,7 +363,6 @@ html:has(.order-guide){scroll-behavior:auto}
  .holiday-key svg{display:none}
 }
 @media print{
- .copy-lesson,.operation-jumps{display:none}
  .holiday-key,.holiday-key small{background:white;color:black}
  .order-guide .lesson-heading,.operation-path{break-after:avoid}
 }
