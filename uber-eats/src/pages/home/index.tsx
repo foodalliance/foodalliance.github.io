@@ -5,7 +5,7 @@ import {PricePreview} from '../../shared/menu-guide';
 import {ShopFeedback} from '../../shared/restaurant-guide';
 import {Questions} from '../../shared/questions';
 import type {ActionProps} from '../../shared/types';
-import {dishes,image,url} from '../../site';
+import {dial,signup,dishes,image,url} from '../../site';
 
 const features=[
  ['0 元上架','免費申辦與諮詢'],
@@ -45,7 +45,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
            <p className="hero-desc">傳店名和地區，專員幫你辦到上線。<br/>免費借平板、拍攝 <b>5 道餐點＋1 張封面</b>。</p>
            <div ref={actionBar} className="actions hero-actions">
             <LineLink intent="signup">加 LINE 找專員申辦</LineLink>
-            <a href="tel:0921151220" onClick={()=>event("click_phone")} className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
+            <a href={dial(signup.phone)} onClick={()=>event("click_phone")} className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
            </div>
            <div role="navigation" className="hero-paths" aria-label="申辦常用連結">
              <a href={url('join','fees')}>合作費用</a>
@@ -54,7 +54,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>
             <span className="bites" aria-hidden="true">{[0,2,1,3].map(i=><img key={i} src={image('dishes/thumbs/'+dishes[i]+'.webp')} alt="" width="42" height="42"/>)}</span>
-            <span className="friends">LINE 好友 <b>12,000+</b></span>
+            <span className="friends">LINE 好友 <b>{signup.friends}</b></span>
             <span className="look"><ZoomIn size={17}/>查看截圖</span>
            </button>
          </div>

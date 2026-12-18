@@ -1,3 +1,4 @@
+import qrcode from 'qrcode-generator';
 import {build} from 'esbuild';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -15,7 +16,15 @@ const [nodeRender,browser]=await Promise.all([
 ]);
 const mod={exports:{}};
 new Function('module','exports','require',nodeRender.outputFiles[0].text)(mod,mod.exports,require);
-const {render,ORIGIN,BASE,OPERATOR,pages,pageKeys,articles,url,image}=mod.exports;
+const {render,brand,signup,ORIGIN,BASE,OPERATOR,pages,pageKeys,articles,url,image}=mod.exports;
+// Build the QR code locally from the same URL as every signup button.
+if(!/^https:\/\/(lin\.ee|line\.me)\//.test(signup.line))throw Error('Invalid LINE link');
+const qr=qrcode(0,'M');
+qr.addData(signup.line);
+qr.make();
+const qrFile=join('assets/images',signup.qr);
+await mkdir(dirname(qrFile),{recursive:true});
+await writeFile(qrFile,qr.createSvgTag({cellSize:1,margin:4,scalable:true}));
 const cssFiles=['globals','merchant','guide','pages','tutorials'].map(name=>'assets/css/'+name+'.css');
 const fingerprint=buf=>createHash('sha256').update(buf).digest('hex').slice(0,10);
 const js=browser.outputFiles[0].contents;
@@ -33,9 +42,9 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"',
 const siteMap=[];
 const home=ORIGIN+url('home');
 const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,url:ORIGIN+url('about')};
-const site={'@type':'WebSite','@id':home+'#website',name:'Uber Eats 商家申辦指南',url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
+const site={'@type':'WebSite','@id':home+'#website',name:brand.name,url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
 function metadata(key,href,post,data,topic){
- const cover=ORIGIN+image(data.cover);
+ const cover=ORIGIN+image(data.cover||brand.defaultCover);
  const section=post?.section ?? (key==='aml'?'join':['frontdesk','operations','backend','editing'].includes(key)?'guides':null);
  const path=['home',...(section?[section]:[]),key];
  if(topic)path.push(key);
@@ -82,17 +91,17 @@ for(const {page,topic} of routes){
    // Fit the two-column menu handbook on phones and leave pinch zoom unrestricted.
    page==="editing"&&!topic?'<meta name="viewport" content="width=980,user-scalable=yes">':'<meta name="viewport" content="width=device-width,initial-scale=1">',
    '<meta name="format-detection" content="telephone=no">',
-   '<meta name="theme-color" content="#113728">',
+   '<meta name="theme-color" content="'+escape(brand.theme)+'">',
    '<meta name="referrer" content="strict-origin-when-cross-origin">',
    '<title>'+title+'</title>',
    '<meta name="description" content="'+description+'">',
    '<link rel="canonical" href="'+href+'">',
-   '<link rel="icon" href="'+BASE+'assets/favicon.svg">',
+   '<link rel="icon" href="'+BASE+escape(brand.icon)+'">',
    '<meta property="og:locale" content="zh_TW">',
    '<meta property="og:title" content="'+title+'">',
    '<meta property="og:description" content="'+description+'">',
    '<meta property="og:url" content="'+href+'">',
-   '<meta property="og:image" content="'+ORIGIN+image(data.cover)+'">',
+   '<meta property="og:image" content="'+ORIGIN+image(data.cover||brand.defaultCover)+'">',
    ...metadata(page,href,post,data,topic),
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,

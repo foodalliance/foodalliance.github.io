@@ -1,8 +1,9 @@
+import {OPERATOR} from '../../site';
 export default function PrivacyPolicy(){
   return <div className="policy">
     <article className="policy-text" aria-labelledby="policy-title">
       <h1 id="policy-title">隱私權政策</h1>
-      <p>歡迎您使用本網站之「加入 Uber Eats 商家」招募／申請協助與諮詢服務（以下簡稱「本網站」）。本網站由 <strong>餐聯設備顧問企業社</strong> 營運。我們非常重視您的隱私與個人資料保護，特此說明本網站如何蒐集、處理與利用您的個人資料，請您詳閱以下內容。</p>
+      <p>歡迎您使用本網站之「加入 Uber Eats 商家」招募／申請協助與諮詢服務（以下簡稱「本網站」）。本網站由 <strong>{OPERATOR}</strong> 營運。我們非常重視您的隱私與個人資料保護，特此說明本網站如何蒐集、處理與利用您的個人資料，請您詳閱以下內容。</p>
       <hr/>
       <section id="scope">
         <h2>一、適用範圍</h2>

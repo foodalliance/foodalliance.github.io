@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {ArrowDown, ArrowRight, ChevronDown, Laptop, List, Phone, Tablet, ZoomIn} from 'lucide-react';
-import {image, pages, SUPPORT_PHONE, url} from '../site';
+import {dial,image, pages, SUPPORT_PHONE, url} from '../site';
 import {PhotoViewer} from './guide-viewer';
 
 type Tool='frontdesk'|'backend';
@@ -10,7 +10,7 @@ const tools={
 };
 
 export function SupportPhone(){
- return <a className="support-phone" href={'tel:'+SUPPORT_PHONE.replaceAll('-','')} aria-label={'撥打 Uber Eats 商家客服 '+SUPPORT_PHONE}>
+ return <a className="support-phone" href={dial(SUPPORT_PHONE)} aria-label={'撥打 Uber Eats 商家客服 '+SUPPORT_PHONE}>
   <Phone size={21} strokeWidth={2.1}/>{SUPPORT_PHONE}
  </a>
 }

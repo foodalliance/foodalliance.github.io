@@ -9,8 +9,13 @@ const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.ok(urls.length>1,'No guide pages in sitemap');
 const base=urls[0];
 const files=new Map();
-const external=new Set(['https://lin.ee/BhAYZtu','tel:0921151220']);
-const support='tel:00801857210';
+const {signup,brand,support:desk,base:prefix,origin}=JSON.parse(await readFile('src/settings.json','utf8'));
+const phoneLink=value=>'tel:'+value.replace(/[^0-9+]/g,'');
+const external=new Set([signup.line,phoneLink(signup.phone)]);
+const support=phoneLink(desk.phone);
+assert.equal(base, new URL(prefix,origin).href);
+assert.ok((await stat('assets/images/'+signup.qr)).size);
+assert.ok((await stat(brand.icon)).size);
 const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
 const editing=base+'menu-editing/';
 const aml=base+'aml-documents/';
@@ -28,13 +33,16 @@ for(const href of urls){
   assert.ok(href.startsWith(base)&&href.endsWith('/'),href);
   const html=await readFile(href.slice(base.length)+'index.html','utf8');
   assert.equal((html.match(/<h1\b/g)||[]).length,1,'Check the H1 on '+href);
+  assert.ok(html.includes('property="og:site_name" content="'+brand.name+'"'),href);
+  assert.ok(html.includes('aria-label="'+brand.logo+' '+brand.accent+' '+brand.role+'首頁"'),href);
+  assert.ok(html.includes('href="'+signup.line+'"'),href);
   const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title&&!titles.has(title),'Title: '+href);titles.add(title);
   assert.ok(html.includes('<link rel="canonical" href="'+href+'"'),href);
   const footer=html.match(/<footer id="footer">([\s\S]*?)<\/footer>/)?.[1];
   assert.ok(footer,'Missing footer on '+href);
   const legalText=footer.replace(/<[^>]+>/g,'').replace(/\s+/g,'');
-  assert.equal(legalText,'©2025餐聯設備顧問企業社AllRightsReservedUberEats合作通路夥伴網站說明隱私權政策');
+  assert.equal(legalText,('©'+brand.copyright+brand.operator+brand.rights+brand.partner+'網站說明隱私權政策').replace(/\s+/g,''));
   assert.ok(footer.includes('href="'+new URL(base+'about/').pathname+'"'));
   assert.ok(html.includes('href="'+new URL(base+'tools/').pathname+'"'));
   assert.doesNotMatch(html,/forminator|1174_shortcode/i);
@@ -68,7 +76,7 @@ for(const href of urls){
 for(const [href,{html}] of files){
  const links=new Set();
  for(const [,path] of html.matchAll(/\s(?:href|src|srcSet|imagesrcset)="([^"]+)"/gi)){
-   if(href===blog+'merchant-support/'&&path==='tel:0277249362')continue;
+   if(href===blog+'merchant-support/'&&path===phoneLink(desk.device))continue;
    if(href===back&&path==='https://restaurant.uber.com')continue;
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
    if(external.has(path)){links.add(path);continue}
@@ -86,7 +94,7 @@ for(const [href,{html}] of files){
  }
  if(href===front){
    assert.ok(html.includes('order-management/#availability'));
-   assert.ok(links.has(support)&&html.includes('0080-185-7210'));
+   assert.ok(links.has(support)&&html.includes(desk.phone));
    for(const tag of ['wifi','login','activate','status','first-order'])assert.ok(files.get(front).ids.includes(tag));
    assert.ok(html.includes('backend/#users')&&html.includes('backend/#setup'));
  }
@@ -180,7 +188,7 @@ for(const [href,{html}] of files){
    const main=html.split('<main id="primary">')[1].split('</main>')[0];
    assert.ok(main.includes('data-line="progress"')&&main.includes('href="#apply"'));
    assert.ok(main.split('id="line"')[0].includes('data-line='),'No contextual LINE CTA on '+href);
-   for(const [tag] of main.matchAll(/<a [^>]*data-line="[^"]+"[^>]*>/g))assert.ok(tag.includes('href="https://lin.ee/BhAYZtu"')&&tag.includes('rel="noopener noreferrer"'),tag);
+   for(const [tag] of main.matchAll(/<a [^>]*data-line="[^"]+"[^>]*>/g))assert.ok(tag.includes('href="'+signup.line+'"')&&tag.includes('rel="noopener noreferrer"'),tag);
  }
  if([base,base+'menu/',editing,back].includes(href))assert.ok(links.has(menuOrder),'Missing menu order link on '+href);
  if(posts.includes(href)){
@@ -220,7 +228,7 @@ for(const [href,{html}] of files){
  const nodes=JSON.parse(blocks[0][1])['@graph'];
  const primary=nodes[0];
  assert.equal(primary.url,href);
- assert.equal(primary.publisher.name,'餐聯設備顧問企業社');
+ assert.equal(primary.publisher.name,brand.operator);
  assert.equal(nodes.find(n=>n['@type']==='WebSite').url,base);
  assert.ok(primary.description && !descriptions.has(primary.description),href);
  descriptions.add(primary.description);
@@ -275,7 +283,8 @@ for (const [path,count] of [[base,5],[faq,35]]) {
 }
 const helpArticle=files.get(blog+'merchant-support/').html;
 assert.doesNotMatch(helpArticle,/mail-template|複製整封信/);
-assert.match(helpArticle,/一般客服信箱<\/b><span>tw-eats@uber.com/);
+assert.ok(helpArticle.includes('一般客服信箱</b><span>'+desk.general));
+assert.ok(helpArticle.includes(desk.payment)&&helpArticle.includes(phoneLink(desk.device)));
 assert.doesNotMatch(helpArticle.split('<article')[1].split('</article>')[0],/地址|負責人/);
 assert.ok(graph.get(blog+'merchant-support/').has(support));
 assert.ok(graph.get(faq).has(blog+'merchant-support/'));
@@ -287,12 +296,13 @@ for(const slug of ['menu-update','bank-change','store-info','missing-payment','g
  assert.equal(graph.get(blog+'merchant-support/').has(href),slug!=='store-info');
  assert.match(files.get(href).html,/<pre>主旨：/);
 }
-assert.doesNotMatch(files.get(editing).html,/mail-template|複製整封信|tw-eats-menu@uber.com/);
+assert.doesNotMatch(files.get(editing).html,/mail-template|複製整封信/);
+assert.ok(!files.get(editing).html.includes(desk.menu));
 assert.ok(graph.get(editing).has(blog+'menu-update/'));
 {
  const address=blog+'menu-update/';
  for(const id of ['draft','try','verify','menu-email'])assert.ok(files.get(address).ids.includes(id));
- assert.ok(files.get(address).html.includes('tw-eats-menu@uber.com'));
+ assert.ok(files.get(address).html.includes(desk.menu));
  for(const term of ['平台完整店名','申請時的電話','申請時的 Email','蜂蜜檸檬','紅茶 +10 元','豆干小菜 +10 元','海帶 +20 元','加辣 +0 元']){
   assert.ok(files.get(address).html.includes(term),term);
  }

@@ -1,7 +1,8 @@
+import {support} from '../site';
 import {useState,useEffect,type ReactNode} from 'react';
 import {Copy} from 'lucide-react';
 
-const email='tw-eats-menu@uber.com';
+const email=support.menu;
 const subject='菜單修改';
 const header='店名：【平台完整店名，含分店】\n電話：【申請時的電話】\nEmail：【申請時的 Email】\n\n您好，我是【餐廳名稱】，請協助修改菜單，內容如下：\n\n';
 const sample='「蜂蜜檸檬」新增甜度選項（必選 1 項）\n正常／半糖／無糖\n\n「豬排套餐」新增加購選項（非必選，最多 2 樣）\n紅茶 +10 元／豆干小菜 +10 元／海帶 +20 元\n\n「炸雞排」新增加辣選項（非必選，最多 1 樣）\n加辣 +0 元';

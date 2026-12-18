@@ -1,11 +1,12 @@
-export const ORIGIN = 'https://foodalliance.github.io';
-export const BASE = '/uber-eats/';
+import settings from './settings.json';
+
+export const {brand,signup,support,origin:ORIGIN,base:BASE}=settings;
+export const LINE_URL=signup.line;
+export const SUPPORT_PHONE=support.phone;
+export const CONTACT_PHONE=signup.phone;
+export const OPERATOR=brand.operator;
+export const dial=(number:string)=>'tel:'+number.replace(/[^0-9+]/g,'');
 export const PHONE_TIMES = ['皆可','上午','下午','晚上'] as const;
-export const LINE_URL = 'https://lin.ee/BhAYZtu';
-// Taiwan merchant support handles stores that have already applied.
-export const SUPPORT_PHONE = '0080-185-7210';
-export const CONTACT_PHONE = '0921151220';
-export const OPERATOR = '餐聯設備顧問企業社';
 export const normalizePhone = (v:string) => v.trim().normalize('NFKC').replace(/[\s()-]/g,'').replace(/^\+8860?/, '0');
 export const PHONE_RE = /^09\d{8}$/;
 export const image = (name:string) => BASE + 'assets/images/' + name;
@@ -178,12 +179,12 @@ export const pages = {
     cover:'merchants/kitchen.webp'
   },
   ...articles,
-  about:{slug:'about',label:'網站說明',title:'網站說明與聯絡方式｜餐聯設備顧問企業社',description:'了解餐聯設備顧問企業社的 Uber Eats 商家申辦協助服務，以及新店申辦、進度查詢和既有商家客服聯絡方式。',cover:'merchants/storefront.jpg'},
+  about:{slug:'about',label:'網站說明',title:'網站說明與聯絡方式｜'+OPERATOR,description:'了解'+OPERATOR+'的 Uber Eats 商家申辦協助服務，以及新店申辦、進度查詢和既有商家客服聯絡方式。',cover:'merchants/storefront.jpg'},
   tools:{slug:'tools',label:'商家實用工具',title:'免費商家工具｜餐點照片縮圖、圖片轉檔與文件浮水印',description:'手機也能調整照片大小、轉換 JPG、PNG、WebP 或將圖片存為 PDF，並為申辦文件加上用途浮水印。檔案只在裝置上處理。',cover:'merchants/kitchen.webp'},
   privacy: {
     slug:'privacy-policy',label:'隱私權政策',
     title:'隱私權政策（Privacy Policy）｜'+OPERATOR+'・Uber Eats 商家申辦協助',
-    description:'了解餐聯設備顧問企業社如何處理商家諮詢資料、網站瀏覽紀錄與 Cookie，以及使用文件工具、外部連結時的注意事項。',
+    description:'了解'+OPERATOR+'如何處理商家諮詢資料、網站瀏覽紀錄與 Cookie，以及使用文件工具、外部連結時的注意事項。',
     cover:'merchants/storefront.jpg'
   }
 } as const;

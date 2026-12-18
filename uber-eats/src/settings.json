@@ -1,0 +1,32 @@
+{
+  "origin": "https://foodalliance.github.io",
+  "base": "/uber-eats/",
+  "brand": {
+    "name": "Uber Eats 商家申辦指南",
+    "logo": "Uber",
+    "accent": "Eats",
+    "role": "商家申辦",
+    "operator": "餐聯設備顧問企業社",
+    "partner": "Uber Eats 合作通路夥伴",
+    "copyright": "2025",
+    "rights": "All Rights Reserved",
+    "icon": "assets/favicon.svg",
+    "theme": "#113728",
+    "defaultCover": "merchants/storefront.jpg"
+  },
+  "signup": {
+    "phone": "0921151220",
+    "line": "https://lin.ee/BhAYZtu",
+    "qr": "proof/line.svg",
+    "proof": "proof/line-friends.jpg",
+    "friends": "12,000+",
+    "snapshot": "12,055"
+  },
+  "support": {
+    "phone": "0080-185-7210",
+    "device": "02-7724-9362",
+    "general": "tw-eats@uber.com",
+    "payment": "tw-eats-payment@uber.com",
+    "menu": "tw-eats-menu@uber.com"
+  }
+}

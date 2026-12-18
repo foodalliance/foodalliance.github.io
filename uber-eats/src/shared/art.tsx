@@ -1,8 +1,8 @@
-import {url} from '../site';
+import {brand,url} from '../site';
 export function Logo(){
-  return <a className="brand" href={url('home')} aria-label="Uber Eats 商家申辦首頁">
-    <span className="brand-name">Uber <b>Eats</b></span>
-    <span className="brand-role">商家申辦</span>
+  return <a className="brand" href={url('home')} aria-label={brand.logo+" "+brand.accent+" "+brand.role+"首頁"}>
+    <span className="brand-name">{brand.logo} <b>{brand.accent}</b></span>
+    <span className="brand-role">{brand.role}</span>
   </a>
 }
 export function LineIcon(){

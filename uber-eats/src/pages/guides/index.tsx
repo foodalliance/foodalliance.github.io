@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {ArrowRight,ArrowUpRight,CalendarDays,ClipboardList,Monitor,Search,Tablet,Utensils,X} from 'lucide-react';
-import {articles,guidePosts,url,type Page} from '../../site';
+import {support,articles,guidePosts,url,type Page} from '../../site';
 
 type Task=[title:string,page:Page,hash:string,keywords:string];
 const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
@@ -29,7 +29,7 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['設定甜度、冰量與加料選項','editing','drinks','飲料 加購 套餐 必選 選填']
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[
-   ['商家客服專線、線上客服與信箱','merchantHelp','','00801857210 0080 PIN 碼 電話 手機打不通 客服電話 Email 個資'],
+   ['商家客服專線、線上客服與信箱','merchantHelp','',support.phone.replaceAll('-','')+' 0080 PIN 碼 電話 手機打不通 客服電話 Email 個資'],
    ['更換收款銀行帳戶','bankChange','','換銀行 帳務 收款帳戶'],
    ['大量調價與修改菜單','menuBatch','','整批 菜單客服 菜單修改'],
    ...guidePosts.map((k):Task=>[articles[k].headline,k,'',('keywords' in articles[k] ? String(articles[k].keywords) : articles[k].description)]),

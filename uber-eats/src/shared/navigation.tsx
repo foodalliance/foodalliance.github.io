@@ -1,8 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,ChevronDown,Menu,X} from 'lucide-react';
 import {Logo} from './art';
+import {isSupportPage} from './article-actions';
 import {LineLink} from './contact';
-import {articles,columnTopics,liveTopics,url,type Page} from '../site';
+import {brand,pages,articles,columnTopics,liveTopics,url,type Page} from '../site';
 
 type Entry=[page:Page,label:string,anchor?:string];
 const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
@@ -72,7 +73,7 @@ export function SiteHeader({page}:{page:Page}){
     </details>)}
     <a href={url('faq')} aria-current={page==='faq'?'page':undefined}>常見問題</a>
    </nav>
-   <LineLink variant="line header-cta" intent="signup">{page==="generalEmail"||page==="storeInfo"||page==="paymentTrace"||page==="merchantHelp"||page==="bankChange"||page==="menuBatch"?"新店申辦":"免費諮詢"}</LineLink>
+   <LineLink variant="line header-cta" intent="signup">{isSupportPage(page)?"新店申辦":"免費諮詢"}</LineLink>
    <noscript><a className="text-link menu-fallback" href={url('guides')}>操作教學</a></noscript>
   </div>
  </header>
@@ -111,10 +112,25 @@ export function Related({page}:{page:Page}){
   <div>{links.map(([target,label,id])=><a key={url(target,id)} href={url(target,id)}>{label}<ArrowRight aria-hidden="true" size={16}/></a>)}</div>
  </div>
 }
-export function FooterLinks(){
+const footerLinks:Entry[]=[
+ ['home','申辦總覽'],['join','申辦指南'],['guides','操作教學'],['blog','商家專欄'],
+ ['faq','常見問題'],['aml','文件浮水印','watermark'],['tools','照片縮圖與轉檔']
+];
+function FooterLinks(){
  return <div className="foot-links" role="navigation" aria-label="頁尾導覽">
-  <a href={url('home')}>申辦總覽</a><a href={url('join')}>申辦指南</a>
-  <a href={url('guides')}>操作教學</a><a href={url('blog')}>商家專欄</a>
-  <a href={url('faq')}>常見問題</a><a href={url('aml','watermark')}>文件浮水印</a><a href={url('tools')}>照片縮圖與轉檔</a>
+  {footerLinks.map(([target,label,id])=><a key={target} href={url(target,id)}>{label}</a>)}
  </div>
+}
+
+export function SiteFooter({page}:{page:Page}){
+ const policy=page==='privacy';
+ return <>
+   {!policy&&<FooterLinks/>}
+   <footer id="footer">
+    <div className="legal-mini">
+     <div>© {brand.copyright} {brand.operator} <span>{brand.rights}</span></div>
+     <div><span>{brand.partner}</span><a href={url('about')}>{pages.about.label}</a><a href={url('privacy')} aria-current={policy?'page':undefined}>{pages.privacy.label}</a></div>
+    </div>
+   </footer>
+ </>
 }

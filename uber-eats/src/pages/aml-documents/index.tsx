@@ -3,7 +3,7 @@ import {
  ArrowRight, Check, ChevronDown, CircleAlert, FileCheck2,
  Files, FileUp, Landmark, Lightbulb, ListChecks, Plus, ShieldCheck, Stamp, Users
 } from 'lucide-react';
-import {image,pages,url} from '../../site';
+import {support,image,pages,url} from '../../site';
 import {CopyLesson} from '../../shared/copy-lesson';
 import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
 import {LineLink} from '../../shared/contact';
@@ -237,7 +237,7 @@ const lessons:Lesson[]=[
    <p>提供欄位名稱和問題即可。若需畫面協助，請先遮住個資再截圖。完整文件由你在指定的驗證管道提交。</p>
    <LineLink intent="documents">LINE 詢問申辦專員</LineLink>
   </div>
-  <p>已上線店家收到補件通知，可從管理後台聯繫商家客服。台灣商家客服信箱為 <b className="aml-mail">tw-eats@uber.com</b>，收款帳戶更正可洽 <b className="aml-mail">tw-eats-payment@uber.com</b>。先確認處理管道，需要哪些附件依個案指示辦理。</p>
+  <p>已上線店家收到補件通知，可從管理後台聯繫商家客服。台灣商家客服信箱為 <b className="aml-mail">{support.general}</b>，收款帳戶更正可洽 <b className="aml-mail">{support.payment}</b>。先確認處理管道，需要哪些附件依個案指示辦理。</p>
   <p className="lesson-hint">本頁參考 Uber Eats 台灣商家洗錢防制驗證、實質受益人、發票和銀行帳戶教學，以及《洗錢防制法》第 8 條與第三方支付相關規定。後台畫面與證件樣本取自台灣官方教學，登記文件為本站已遮蔽範例。實際要求依商家後台及審核通知為準。</p>
  </>}
 ];

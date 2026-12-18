@@ -1,0 +1,41 @@
+import {articles,dial,signup,url,type Page} from '../site';
+import {LineLink,PhoneLink,event} from './contact';
+
+type Mode='signup'|'branch'|'guide'|'support';
+type Action={heading:string;lead:string;button:string};
+const standard:Action={
+ heading:'準備申辦新店或新增分店？',
+ lead:'傳店名和地區給專員，先了解適合的方案。',
+ button:'加 LINE 找申辦專員'
+};
+const actions:Record<Mode,Action>={
+ signup:standard,
+ branch:{heading:'準備新增分店？',lead:'傳分店名稱與營業地區，請專員說明申辦流程。',button:'加 LINE 詢問展店'},
+ guide:{...standard},
+ support:{...standard}
+};
+// Assign a mode or override individual fields without duplicating article markup.
+const overrides:Partial<Record<Page,Partial<Action>&{mode?:Mode}>>={
+ menuBatch:{mode:'support'},
+ menuOrder:{mode:'guide'}
+};
+export function isSupportPage(page:Page){
+ return overrides[page]?.mode==='support'||(page in articles && articles[page as keyof typeof articles].topic==='service');
+}
+export function ArticleActions({page}:{page:Page}){
+ const override=overrides[page];
+ const mode=override?.mode??(isSupportPage(page)?'support':page in articles?'signup':'guide');
+ const action={...actions[mode],...override};
+ return <section className="reader-end" id="line">
+  <div className="wrap">
+   <div><h2>{action.heading}</h2>
+    <p>{action.lead}已合作的店家可查閱<a href={url('merchantHelp')}>商家客服聯繫方式</a>。</p>
+    <PhoneLink signup/>
+   </div>
+   <div className="reader-buttons">
+    <LineLink intent="signup">{action.button}</LineLink>
+    <a href={dial(signup.phone)} className="text-link" onClick={()=>event('click_phone')}>電話諮詢</a>
+   </div>
+  </div>
+ </section>
+}

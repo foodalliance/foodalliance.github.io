@@ -2,7 +2,7 @@
 import {useEffect,useState,useRef, type FormEvent, type ReactNode} from 'react';
 import {Copy, Phone, X} from 'lucide-react';
 import {LineIcon} from './art';
-import {image,LINE_URL,CONTACT_PHONE,PHONE_TIMES,PHONE_RE,normalizePhone,url} from '../site';
+import {dial,signup,image,LINE_URL,CONTACT_PHONE,PHONE_TIMES,PHONE_RE,normalizePhone,url} from '../site';
 
 // Optional event hooks never contain a name, phone number, or message.
 export function event(name:string,intent?:LineIntent){
@@ -23,7 +23,7 @@ export function LineLink({children,variant='line',intent='consult',inline=false}
 }
 
 export function PhoneLink({signup=false}:{signup?:boolean}){
- return <a className="phone-link" href={'tel:'+CONTACT_PHONE} onClick={()=>event('click_phone')}>
+ return <a className="phone-link" href={dial(CONTACT_PHONE)} onClick={()=>event('click_phone')}>
    <Phone aria-hidden="true" size={20}/>{signup?'申辦諮詢':'電話諮詢'} <strong>{CONTACT_PHONE}</strong>
  </a>
 }
@@ -35,15 +35,15 @@ function LinePanel(){
  },[]);
  return <div className="line-panel">
    <figure className="proof-figure">
-     <a className="proof-link" href={image('proof/line-friends.jpg')} target="_blank" rel="noopener noreferrer" aria-label="開啟 LINE 帳號原始截圖">
-      <img className="proof-shot" src={image('proof/line-friends.jpg')} width="461" height="793" alt="UberEats 全台餐廳申請窗口，LINE 個人檔案顯示好友人數 12,055"/>
+     <a className="proof-link" href={image(signup.proof)} target="_blank" rel="noopener noreferrer" aria-label="開啟 LINE 帳號原始截圖">
+      <img className="proof-shot" src={image(signup.proof)} width="461" height="793" alt={'UberEats 全台餐廳申請窗口，LINE 個人檔案顯示好友人數 '+signup.snapshot}/>
      </a>
      <figcaption>點圖放大 LINE 帳號截圖</figcaption>
    </figure>
    <div className="line-details">
    <h2 id="dialog-title">確認 LINE 申辦窗口</h2>
-   <p className="proof-description">截圖當時有 <strong>12,055</strong> 位好友。<br/>最新人數及活動以 LINE 為準。</p>
-   <img className="qr" src={image('proof/line.svg')} width="220" height="220" alt="商家申辦專員的 LINE 加好友 QR Code"/>
+   <p className="proof-description">截圖當時有 <strong>{signup.snapshot}</strong> 位好友。<br/>最新人數及活動以 LINE 為準。</p>
+   <img className="qr" src={image(signup.qr)} width="220" height="220" alt="商家申辦專員的 LINE 加好友 QR Code"/>
    <p className="scan-label">掃描 QR Code 加入好友</p>
    <LineLink variant="line wide">開啟 LINE 聊天</LineLink>
    <p className="line-help">傳店名和地區即可，免附證件或銀行資料。</p>

@@ -2,6 +2,19 @@
 
 網站根目錄為 `/uber-eats/`。每頁會預先產生完整 HTML，網址可直接分享、重新整理。網址與網站地圖使用 `src/site.ts`。主選單和相關連結由 `src/shared/navigation.tsx` 管理。
 
+## 全站共用設定
+
+| 調整項目 | 修改來源 |
+|---|---|
+| 網域、品牌名稱、文字標誌、頁尾、預設分享圖及聯絡資訊 | [src/settings.json](./src/settings.json) |
+| 桌機與手機主選單、相關連結、頁尾選單 | [src/shared/navigation.tsx](./src/shared/navigation.tsx) |
+| 品牌標誌結構、全站色彩 | [src/shared/art.tsx](./src/shared/art.tsx)、[assets/css/globals.css](./assets/css/globals.css) |
+| 申辦、展店、操作、客服文章結尾 | [src/shared/article-actions.tsx](./src/shared/article-actions.tsx) 中的 actions 和 overrides |
+| 個別頁面的標題、摘要、網址及分享圖 | [src/site.ts](./src/site.ts)，菜單單篇沿用 menuTopics |
+| 隱私權政策正文 | [src/pages/privacy-policy/index.tsx](./src/pages/privacy-policy/index.tsx) |
+
+安裝鎖定版本的依賴後執行 `npm run check`。建置時會根據 signup.line 自動產生加好友 QR Code。變更帳號時另核對好友截圖和數字。請一併發布產生的 HTML、JS、QR Code 及有更新的網站地圖，驗證網頁與掃碼結果。選單、頁尾與文章結尾共用設定，不需逐篇修改。獨立文章如需改寫結尾，可在 overrides 指定 mode、heading、lead 或 button。測試站沒有收件後台，未接入 Google 表單。
+
 ## 分頁和內容
 
 | 內容 | 網址 | 可編輯的頁面 |
@@ -66,7 +79,7 @@
 - 菜單編輯各段皆可複製連結。常用段落有 [供應時段](https://foodalliance.github.io/uber-eats/menu-editing/#hours)、[餐點](https://foodalliance.github.io/uber-eats/menu-editing/#items)、[售價](https://foodalliance.github.io/uber-eats/menu-editing/#prices)、[照片](https://foodalliance.github.io/uber-eats/menu-editing/#photos)、[自訂項目](https://foodalliance.github.io/uber-eats/menu-editing/#modifiers)、[數量規則](https://foodalliance.github.io/uber-eats/menu-editing/#rules)、[顧客端檢查](https://foodalliance.github.io/uber-eats/menu-editing/#check)、[問題排查與信件範本](https://foodalliance.github.io/uber-eats/menu-editing/#help)。檢查表只保留在瀏覽器本頁，範本複製到剪貼簿，不會發送信件。
 - 文件驗證常用段落有 [店家清單](https://foodalliance.github.io/uber-eats/aml-documents/#checklist)、[發票資訊](https://foodalliance.github.io/uber-eats/aml-documents/#invoice)、[收款證明](https://foodalliance.github.io/uber-eats/aml-documents/#bank)、[登記文件](https://foodalliance.github.io/uber-eats/aml-documents/#registration)、[實質受益人](https://foodalliance.github.io/uber-eats/aml-documents/#ownership)、[本機浮水印](https://foodalliance.github.io/uber-eats/aml-documents/#watermark)、[後台上傳](https://foodalliance.github.io/uber-eats/aml-documents/#upload)。提醒店家只在正式管道送件。
 - 教學目錄會依各分頁的 `lessons` 自動產生。保留既有段落 id，避免從 LINE 傳過的網址失效。更新圖片時請同步檢查 `src/shared/tutorial.tsx` 的圖檔尺寸及說明。
-- `SUPPORT_PHONE` 是既有商家客服電話，僅在前台開通段落顯示撥號按鈕。新店申辦沿用 `CONTACT_PHONE`。網站不收取登入資訊，不連到官方申請表。
+- 商家客服電話取自 `support.phone`，設備維修使用 `support.device`，申辦使用 `signup.phone`。網站不收取登入資訊，不連到官方申請表。
 
 ### 教學內容維護
 
@@ -108,11 +121,11 @@ npm run check
 python3 -m http.server 8000 --directory .. --bind 127.0.0.1
 ```
 
-既有輸出檔由 [build.mjs](./build.mjs) 產生，直接編輯會在下次建置時被覆蓋。更換網址時請同步更新 `ORIGIN` 和 `BASE`。若正式移除舊頁，需另外處理原本的輸出資料夾與既有外部連結。
+既有輸出檔由 [build.mjs](./build.mjs) 產生，直接編輯會在下次建置時被覆蓋。更換網址時請同步更新 `origin` 和 `base`。若正式移除舊頁，需另外處理原本的輸出資料夾與既有外部連結。
 
 ## 聯絡與隱私
 
-每頁共用 `src/app.tsx` 的版權、隱私權政策連結、通路身分及網站說明連結，商標聲明集中於網站說明頁，可使用 `#footer` 直達。版權年份沿用原站的 2025。營運名稱集中於 `src/site.ts` 的 `OPERATOR`。營運或合作關係如有變動，請同步核對頁尾與 `check.mjs` 的文字檢查。
+頁尾版權、通路身分、網站說明與隱私權政策連結由 `src/shared/navigation.tsx` 的 SiteFooter 輸出。隱私權政策頁保留精簡頁尾，沒有行銷區塊。變更營運名稱會連動政策正文，必須核對原文與內容檢查。
 
 政策正文及條列直接沿用[原站隱私權政策](https://tw-delivery.com/privacy-policy/)，保留既有段落錨點。政策頁列入網站地圖，略過主選單、相關主題與大型申辦區塊。預約視窗的政策連結另開分頁，保留使用者尚未送出的輸入。
 
