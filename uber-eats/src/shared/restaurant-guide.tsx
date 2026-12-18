@@ -67,12 +67,12 @@ export function Preparation(){
 
 // Use one excerpt per conversation. Short excerpts omit personal information and expired offers.
 const voices=[
- {id:'new-store',file:'new-store.png',title:'再開新店',quote:'想說剛好新店要申請就找你們了',description:'開新店時，店家想到先前耐心回覆問題的申辦專員。'},
- {id:'referral',file:'referral.png',title:'介紹親友',quote:'你服務這麼好，一定要推薦',description:'店家肯定服務，表示一定要推薦。'},
- {id:'online',file:'online.png',title:'網路推薦',quote:'你真的服務態度很不錯',description:'店家表示願意在網路上分享服務經驗。'},
- {id:'reviews',file:'reviews.png',title:'後台操作',quote:'您真的非常專業！超級厲害！敬佩！',description:'店家想看顧客評論，專員說明如何從後台找到意見回饋。'},
- {id:'friend',file:'friend.png',title:'朋友開店',quote:'如果我的朋友要加UberEats 我會讓他們聯絡您',description:'釐清客服回信問題後，店家表示願意介紹想加入的朋友。'},
- {id:'return',file:'return.png',title:'再次合作',quote:'我也覺得你的服務很讚',description:'店家提到，未來有機會再加入時還會找同一位專員。'}
+ {id:'referral',file:'chat-20.webp',title:'介紹親友',quote:'你服務這麼好，一定要推薦',description:'店家肯定服務，表示一定要推薦。'},
+ {id:'new-store',file:'chat-16.webp',title:'再開新店',quote:'想說剛好新店要申請就找你們了',description:'開新店時，店家想到先前耐心回覆問題的申辦專員。'},
+ {id:'online',file:'chat-15.webp',title:'網路推薦',quote:'你真的服務態度很不錯',description:'店家表示願意在網路上分享服務經驗。'},
+ {id:'reviews',file:'chat-17.webp',title:'後台操作',quote:'您真的非常專業！超級厲害！敬佩！',description:'店家想看顧客評論，專員說明如何從後台找到意見回饋。'},
+ {id:'friend',file:'chat-19.webp',title:'朋友開店',quote:'如果我的朋友要加UberEats 我會讓他們聯絡您',description:'釐清客服回信問題後，店家表示願意介紹想加入的朋友。'},
+ {id:'introduce',file:'chat-18.webp',title:'再次介紹',quote:'我會再多介紹 因您服務真的很好',description:'店家收到推薦獎金的提醒後，表示願意繼續介紹。'}
 ].map(v=>({...v,src:image('proof/'+v.file),alt:v.quote,credit:'店家 LINE 對話節錄'}));
 
 export function ShopFeedback(){
