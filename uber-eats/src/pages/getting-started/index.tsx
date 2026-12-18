@@ -6,7 +6,7 @@ import {pages,url} from '../../site';
 
 import {MessageCircle,Files,FilePenLine,Store} from 'lucide-react';
 const flow=[
- {icon:MessageCircle,title:'用 LINE 說說店況',body:'傳店名、地區和餐點類型。專員會確認申請方式，說明費率、月費及優惠期限。'},
+ {icon:MessageCircle,title:'先說明店況',body:'傳店名、地區和餐點類型。專員會確認申請方式，說明費率、月費及優惠期限。'},
  {icon:Files,title:'專員整理資料',body:'把現有菜單拍照傳給專員，套餐和加購也可以一起說。確認方案後依指引提供資料，由專員協助建檔。'},
  {icon:FilePenLine,title:'你親簽電子合約',body:'核對店名、費用和合約內容，確認後親自簽署。專員接著協助送審、追蹤進度。'},
  {icon:Store,title:'核對菜單，開始接單',body:'專員協助設定售價、接單時段，安排平板和拍攝。審核通過並完成開通後，就能開始接單。'}
@@ -15,7 +15,9 @@ export default function Join(actions:ActionProps){
  return <>
   <Intro actions={actions} title="想加入 Uber Eats？專員陪你辦到上線" lead="先傳店名和營業地區，沒有統編也可以先問。資料整理、送件和菜單建檔都能請專員協助，電子合約由你親自簽署。" cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 找新店申辦專員">
    <a href="#fees" className="text-link">先看合作費用</a>
-   <a href={url('signupContact')} className="text-link">申辦專員 LINE 與電話</a>
+   <a href={url('signupContact')} className="text-link">申辦專員與電話</a>
+   <a href="#process" className="text-link">看申請流程</a>
+   <a href={url('applicationTime')} className="text-link">已送件，怎麼問進度？</a>
   </Intro>
   <section id="process" className="wrap handoff">
    <h2>從第一則訊息到開始接單</h2>
@@ -44,6 +46,15 @@ export default function Join(actions:ActionProps){
     <details><summary>外送菜單可以另外定價嗎？</summary><p>可以依合作條件調整平台售價。先把食材、包材與平台服務費算進去，再決定每道菜的價格。總部統一管理或串接 POS 的門市，請先確認誰能修改。</p><a className="text-link" href={url('menu')}>看調價和套餐範例</a></details>
    </div>
   </section>
+  <section className="wrap join-decisions" aria-labelledby="before-sign">
+   <h2 id="before-sign">申請前，先看你的店況</h2>
+   <div>
+    <article><h3>還沒開幕或沒有統編</h3><p>先說明營業地區、餐點類型和預計開幕日。沒有統編，可請專員確認是否適用個人名義申辦。</p><a className="text-link" href={url('signupContact','first-contact')}>看第一次聯絡範例</a></article>
+    <article><h3>已有門市，想再開分店</h3><p>準備新店地址，確認由總部或分店簽約。若沿用原菜單，先標出新店不同的價格和供應時段。</p><a className="text-link" href={url('signupContact','branch')}>看分店申辦範例</a></article>
+    <article><h3>有菜單，還沒有餐點照</h3><p>可先選出五道招牌餐點，和專員討論免費拍攝餐點照及一張店家封面照，也能自備照片。</p><a className="text-link" href={url('photos')}>看拍攝準備與範例</a></article>
+    <article><h3>店裡沒有接單設備</h3><p>申辦時可提出免費借用平板的需求，先確認借用及歸還方式。收到設備後，再連上 Wi-Fi 並登入。</p><a className="text-link" href={url('frontdesk')}>看平板登入與開通教學</a></article>
+   </div>
+  </section>
   <div className="wrap optional-join">
    <details><summary>想先準備？依店況看範例、複製 LINE 訊息</summary><Preparation/></details>
    <details><summary>已簽約，收到文件上傳通知？</summary>
@@ -52,8 +63,8 @@ export default function Join(actions:ActionProps){
    </details>
   </div>
   <div className="join-status"><div className="wrap">
-   <div><strong>已經送件？不用重填。</strong><p>告訴專員店名、地區和大約送件時間即可。</p></div>
-   <div><LineLink inline intent="progress">用 LINE 詢問進度</LineLink><br/><a className="text-link" href={url('applicationTime')}>看各階段的下一步</a></div>
+   <div><strong>已經送件？不用重填。</strong><p>本站無法即時查件。請備妥店名、地區和送件日期，向原申辦窗口確認。</p></div>
+   <div><a className="text-link" href={url('applicationTime','stages')}>看詢問範本</a></div>
   </div></div>
  </>
 }

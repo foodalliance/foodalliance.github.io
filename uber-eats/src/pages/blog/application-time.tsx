@@ -14,7 +14,7 @@ function Stage({stage}:{stage:typeof stages[number]}){
  const [feedback,setFeedback]=useState('');
  const message='您好，我是【縣市、行政區】的【店名／分店】。'+stage.ask;
  async function copy(){
-  try{await navigator.clipboard.writeText(message);setFeedback('已複製，貼到 LINE 後請替換【】內的文字。')}
+  try{await navigator.clipboard.writeText(message);setFeedback('已複製，傳送前請替換【】內的文字。')}
   catch{setFeedback('請長按或選取上方範本，手動複製。')}
  }
  return <details onToggle={()=>setFeedback('')}>
@@ -34,16 +34,15 @@ export default function ApplicationTime(){
   <img src={image(post.cover)} width={post.width} height={post.height} alt="準備開始營業的街邊咖啡店"/>
  </figure>} lead={<>
   <p>「下週五試營運，現在申請來得及嗎？」光看送件日期，還不能確定哪天能接單。菜單是否定案、文件是否需要補件，以及門市能否開通，都會影響上線時間。</p>
-  <p>已經送過申請，先查原件進度，不用再填一次。還在籌備的店家，可以先把預計開幕日告訴專員。</p>
-  <LineLink intent="progress">用 LINE 詢問申請進度</LineLink>
+  <p><strong>本站無法即時查件。</strong>已送件請找原申辦窗口，提供分店名稱、地區與大約送件日期，不用重填申請。</p>
   <p><a className="text-link" href="#stages">查看 4 種情況與詢問範本 ↓</a></p>
  </>}>
   <div className="column-body">
    <h2 id="stages">你目前到哪一步？</h2>
-   <p>選擇最接近的情況，查看下一步和詢問範本。這裡無法查到個別案件的審核結果。</p>
+   <p>本站無法即時查件。選擇目前的情況，查看下一步，或使用範本詢問原申辦窗口。</p>
    <div className="application-stages">{stages.map(stage=><Stage key={stage.title} stage={stage}/>)}</div>
-   <p>貼到 LINE 後，請把【】換成店家資料。日期記不清楚可寫「上週三左右」。請保管好密碼及簡訊驗證碼。</p>
-   <LineLink intent="progress">聯絡專員查進度</LineLink>
+   <p>傳給原申辦窗口前，請把【】換成店家資料。日期記不清楚可寫「上週三左右」。請保管好密碼及簡訊驗證碼。</p>
+   <p>找不到原窗口？先翻找申請時的簡訊、信件或通訊紀錄。若當初透過本站申辦，可<a href={url('signupContact')}>查看本站申辦專員的聯絡方式</a>。</p>
    <h2>還沒送件，開幕前能先做什麼？</h2>
    <p>假設週五試營運只賣午餐，先圈出午餐能穩定供應的品項、價格和接單時間。晚餐還沒決定，可以先跟專員討論午餐菜單，並確認<a href={url('photos')}>餐點拍攝安排</a>。</p>
    <p>第一次申請可先看<a href={url('join','process')}>申辦流程圖解</a>。實際上線日期仍要依審核結果與門市開通狀態確認。</p>

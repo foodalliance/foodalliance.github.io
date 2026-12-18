@@ -50,7 +50,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
            <div role="navigation" className="hero-paths" aria-label="申辦常用連結">
              <a href="#fees">合作費用</a>
              <a href="#steps">申辦圖解</a>
-             <a href={url('applicationTime','stages')}>查申請進度</a>
+             <a href={url('applicationTime','stages')}>申請進度說明</a>
              <a href="#feedback">店家回饋</a>
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>

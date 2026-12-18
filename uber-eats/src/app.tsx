@@ -95,7 +95,7 @@ export function App({page,topic}:{page:Page;topic?:string}){
           <a href={dial(signup.phone)} className="btn white" onClick={()=>event('click_phone')}><Phone size={21}/>電話諮詢</a>
          </div>
          <a href="#apply" className="text-link" style={{color:"white"}} onClick={showForm}>用 LINE 留言請專員回電</a>
-         <p className="already-sent">已經送件？<LineLink inline intent="progress">用 LINE 詢問進度</LineLink>，不用重複申請。</p>
+         <p className="already-sent">已經送件？<a className="text-link" style={{color:"white"}} href={url('applicationTime')}>看進度說明與詢問範本</a>，不用重複申請。</p>
          <p className="proof-caption">截圖當時有 {signup.snapshot} 位好友，最新人數及活動以 LINE 頁面為準。</p>
         </div>
         <button className="profile-visual" aria-label="放大 LINE 好友人數截圖" aria-haspopup="dialog" onClick={proof}>

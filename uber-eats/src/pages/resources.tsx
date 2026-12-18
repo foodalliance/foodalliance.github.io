@@ -8,7 +8,7 @@ export function About(){
   <strong>商家服務</strong><h1>網站說明與聯絡方式</h1>
   <p>{OPERATOR}為 Uber Eats 合作通路夥伴（Channel Partner），提供新店申辦、文件準備、菜單建檔與上架協助。</p>
   <section><h2>想申辦或確認進度？</h2>
-   <p>第一次聯絡時，告訴專員店名與所在縣市即可。已經申請過的店家，請先<a href={url('faq','progress')}>查詢申辦進度</a>，避免重複送件。</p>
+   <p>第一次聯絡時，告訴專員店名與所在縣市即可。已經申請過的店家，請先<a href={url('applicationTime')}>看申辦進度說明</a>，避免重複送件。</p>
    <LineLink/> <PhoneLink signup/>
   </section>
   <h2>營業中的訂單需要協助？</h2><p>請依照<a href={url('merchantHelp')}>商家客服聯絡說明</a>尋求支援。申辦專員無法代為處理即時訂單。</p>

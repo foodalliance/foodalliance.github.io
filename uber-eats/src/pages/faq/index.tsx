@@ -8,7 +8,7 @@ export default function FAQ(actions:ActionProps){
  return <>
   <div className="wrap faq-top" ref={actions.actionBar}>
    <h1>商家常見問題</h1>
-   <div><a href="#progress">查申請進度</a><a href={url('merchantHelp')}>找商家客服</a><a href="#articles">操作問題排解</a></div>
+   <div><a href={url('applicationTime')}>申請進度說明</a><a href={url('merchantHelp')}>找商家客服</a><a href="#articles">操作問題排解</a></div>
   </div>
   <div className="faq-page"><Questions showForm={actions.showForm}/></div>
   <section className="wrap short-index" id="articles" aria-labelledby="articles-title">

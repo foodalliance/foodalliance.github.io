@@ -186,7 +186,7 @@ for(const [href,{html}] of files){
  }
  if([base,base+'menu/',base+'food-photos/',base+'getting-started/',aml,faq].includes(href)){
    const main=html.split('<main id="primary">')[1].split('</main>')[0];
-   assert.ok(main.includes('data-line="progress"')&&main.includes('href="#apply"'));
+   assert.ok(main.includes('href="'+new URL(blog).pathname+'application-time/')&&main.includes('href="#apply"'));
    assert.ok(main.split('id="line"')[0].includes('data-line='),'No contextual LINE CTA on '+href);
    for(const [tag] of main.matchAll(/<a [^>]*data-line="[^"]+"[^>]*>/g))assert.ok(tag.includes('href="'+signup.line+'"')&&tag.includes('rel="noopener noreferrer"'),tag);
  }
@@ -258,7 +258,9 @@ const progressArticle=blog+'application-time/';
 for(const source of [base,blog,faq,base+'getting-started/']){
  assert.ok(graph.get(source).has(progressArticle),'Missing progress link on '+source);
 }
-assert.ok(files.get(progressArticle).html.includes('data-line="progress"'));
+for(const path of [faq,base+'getting-started/',progressArticle])assert.ok(files.get(path).html.includes('本站無法即時查件'),path);
+assert.equal((files.get(progressArticle).html.match(/複製詢問範本/g)||[]).length,4);
+for(const {html} of files.values())assert.doesNotMatch(html,/data-line="progress"|href="[^"]*faq\/#progress"/);
 for(const [href,{html}] of files){
  for(const [tag] of html.matchAll(/<img\s[^>]*>/g))assert.match(tag,/\salt="/,href);
  assert.doesNotMatch(html,/name="robots" content="[^"]*noindex/);
@@ -274,7 +276,7 @@ assert.equal((recruitment.match(/<b>專員<\/b>/g)||[]).length,3);
 assert.equal((recruitment.match(/id="question-\d+"[^>]*>[\s\S]*?<a class="text-link" href=/g)||[]).length,7);
 const checklist=files.get(aml).html.split('id="checklist"')[1];
 assert.ok(checklist.includes('data-line="documents"') && checklist.indexOf('data-line="documents"')<checklist.indexOf('class="store-types"'));
-for (const [path,count] of [[base,7],[faq,35]]) {
+for (const [path,count] of [[base,7],[faq,36]]) {
  const markup=files.get(path).html;
  const ids=[...markup.matchAll(/id="question-(\d+)"/g)].map(m=>Number(m[1]));
  assert.equal(ids.length,count);
@@ -282,6 +284,8 @@ for (const [path,count] of [[base,7],[faq,35]]) {
  if(path===faq){
   for(let n=1;n<=count;n++)assert.ok(ids.includes(n));
   assert.match(markup,/type="search"/);
+  for(const [item] of markup.matchAll(/<details[^>]*id="question-\d+"[\s\S]*?<\/details>/g))
+   assert.ok(item.includes('href="'+new URL(base).pathname),item);
  }else assert.ok(markup.includes('查看全部問題'));
 }
 const helpArticle=files.get(blog+'merchant-support/').html;

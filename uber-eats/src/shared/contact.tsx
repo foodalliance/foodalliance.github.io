@@ -14,7 +14,7 @@ export function event(name:string,intent?:LineIntent){
 }
 export type ContactType='form'|'proof'|null;
 
-type LineIntent='signup'|'progress'|'documents'|'photos'|'callback'|'consult';
+type LineIntent='signup'|'documents'|'photos'|'callback'|'consult';
 export function LineLink({children,variant='line',intent='consult',inline=false}:{
  children?:ReactNode;variant?:string;intent?:LineIntent;inline?:boolean
 }){
@@ -105,7 +105,7 @@ function RequestForm({done,setDone}:{done:boolean;setDone:(done:boolean)=>void})
     </fieldset>
     {error&&<p role="alert" className="field-error">{error}</p>}
     <button type="submit" className="btn dark wide">產生 LINE 預約訊息</button>
-    <p className="small">本站不儲存預約草稿，詳見<a href={url('privacy')} rel="noopener noreferrer" target="_blank" aria-label="隱私權政策（另開分頁）">隱私權政策</a>。已申請過可直接<LineLink inline intent="progress">用 LINE 確認進度</LineLink>。</p>
+    <p className="small">本站不儲存預約草稿，詳見<a href={url('privacy')} rel="noopener noreferrer" target="_blank" aria-label="隱私權政策（另開分頁）">隱私權政策</a>。已送件請看<a href={url('applicationTime')}>進度說明與詢問範本</a>，不用再預約。</p>
    </form>
    {done&&<div className="draft-review">
      <p>確認後，請複製到 LINE 貼上傳送。</p>

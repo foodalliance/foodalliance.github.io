@@ -10,7 +10,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'申辦指南',section:'join',links:[
    ['home','申辦總覽（首頁）'],['join','申辦流程圖解'],['signupContact','申辦專員 LINE 與電話'],['faq','申辦條件與設備','fees'],
    ['aml','已簽約・文件驗證'],['photos','免費餐點拍攝'],['menu','上架後能調整什麼？'],
-   ['home','店家回饋','feedback'],['faq','已送件，詢問進度','progress']
+   ['home','店家回饋','feedback'],['applicationTime','已送件，怎麼問進度？']
  ]},
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
@@ -81,7 +81,7 @@ export function SiteHeader({page}:{page:Page}){
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
- signupContact:[['join','申請流程圖解'],['applicationTime','查申請進度'],['merchantHelp','已合作商家客服']],
+ signupContact:[['join','申請流程圖解'],['applicationTime','申請進度說明'],['merchantHelp','已合作商家客服']],
  generalEmail:[['merchantHelp','商家客服'],['backend','後台登入教學','sign-in'],['menuBatch','整批修改菜單']],
  storeInfo:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['backend','後台登入教學','sign-in']],
  paymentTrace:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['aml','檢查補件','review']],
@@ -90,8 +90,8 @@ const followUp:Partial<Record<Page,Entry[]>>={
  menuBatch:[['editing','自己調整菜單'],['merchantHelp','商家客服'],['breakfast','早餐店菜單範例']],
  breakfast:[['lunchRush','尖峰接單安排'],['teaOptions','飲料選項設計'],['join','專人協助申辦']],
  applicationTime:[['join','聯絡新店專員','prepare'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
- join:[['menu','菜單與售價'],['photos','挑選拍攝餐點'],['faq','查詢送件進度','progress']],
- aml:[['join','專員協助申辦','prepare'],['backend','上線前檢查','setup'],['faq','補件與進度','progress']],
+ join:[['menu','菜單與售價'],['photos','挑選拍攝餐點'],['applicationTime','送件後的下一步','stages']],
+ aml:[['join','專員協助申辦','prepare'],['backend','上線前檢查','setup'],['applicationTime','補件與進度','stages']],
  photos:[['join','準備店家資料'],['editing','自己換餐點照片','photos'],['menu','調整餐點與售價']],
  menu:[['editing','菜單編輯完整教學'],['menuOrder','解決排序問題'],['photos','安排免費拍攝']],
  frontdesk:[['operations','店休與餐點售完'],['backend','重設平板密碼','users'],['guides','所有操作教學']],
