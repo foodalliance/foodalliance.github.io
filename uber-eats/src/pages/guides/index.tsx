@@ -47,6 +47,26 @@ function accepts(query:string,source:string){
  const parts=plain.split(/(?:要|可以|幫我|想)/).filter(t=>t.length>=2);
  return text.includes(plain)||(parts.length>1&&parts.every(t=>text.includes(t)));
 }
+// Prioritize specific merchant tasks before falling back to the directory keyword search.
+function directResults(term:string):[string,string][] | undefined {
+ const q=simplify(term);
+ if(/^(查|查詢|看|追蹤)?(申辦|申請|審核|送件|開店)?進度(查詢)?$/.test(q))
+  return [['查申請進度、補件與開通準備',url('applicationTime')]];
+ if(/^(平板|店家|門市)?(無法接單|不能接單|接不了單|接不到單|沒辦法接單|無法上線|離線|不接單)$/.test(q))
+  return [
+   ['平板離線或連不上網路，檢查 Wi-Fi',url('frontdesk','wifi')],
+   ['顯示暫停、已關閉或無法使用，確認接單狀態',url('frontdesk','status')],
+   ['顯示營業中，顧客卻沒有餐點可選',topicPath('help')]
+  ];
+ if(/^(午休|中午休息|中午店休|午休時間)$/.test(q))
+  return [['今天臨時午休，用平板暫停接單',url('operations','busy')],['每天固定午休，設定分段供餐',topicPath('hours')]];
+ if(/^(已經|已)?(售完|賣完|賣光|缺貨)$/.test(q))
+  return [['用平板立即設為售完或恢復供應',url('operations','availability')],['從後台檢查售完同步、恢復供應與下架',topicPath('stock')]];
+ if(/^(改|設定)?(加蛋|加購|加料|加價)(費用|價|金額|加價)?$/.test(q))
+  return [['設定加蛋等加購選項的價格與數量',topicPath('options')],['建立加料群組，讓顧客選配料',topicPath('modifiers')]];
+ if(/^(改菜單|菜單修改|編輯菜單|菜單編輯)$/.test(q))
+  return [['自己修改餐點、價格與分類',url('editing')],['請菜單客服一次修改多個品項',url('menuBatch')]];
+}
 export default function Guides(){
  const [q,search]=useState('');
  useEffect(()=>{
@@ -58,7 +78,8 @@ export default function Guides(){
  const matches=groups.map(group=>({...group,links:group.links.filter(([title,, ,keywords])=>accepts(key,title+' '+keywords)||normalize(group.title)===key)}));
  const sections=topicGroups.map(group=>({...group,ids:group.ids.filter(id=>accepts(key,topicInfo[id][0]+' '+topicInfo[id][1])||key===normalize(group.title)||['菜單','菜單教學','菜單編輯'].includes(key))}));
  const topics=sections.flatMap(s=>s.ids);
- const count=topics.length+matches.reduce((n,g)=>n+g.links.length,0);
+ const direct=directResults(key);
+ const count=direct?.length??(topics.length+matches.reduce((n,g)=>n+g.links.length,0));
  return <>
   <section className="directory-intro">
    <div className="wrap">
@@ -72,14 +93,18 @@ export default function Guides(){
    </div>
   </section>
   <div className="wrap directory">
-   <div className="directory-shortcuts">
+   {!key&&<div className="directory-shortcuts">
     <a href={url('editing')}>菜單設定全攻略 <ArrowRight size={18}/></a>
     <a href={url('frontdesk')}>平板開通 <ArrowRight size={18}/></a>
     <a href="#daily-guides" onClick={()=>search('')}>接單與店休 <ArrowRight size={18}/></a>
     <a href="#trouble"  onClick={()=>{search('');requestAnimationFrame(()=>document.getElementById('trouble')?.scrollIntoView())}}>我遇到操作問題 <ArrowRight size={18}/></a>
-   </div>
-   <div role="status">{key&&(count?'找到 '+count+' 項操作教學':'找不到這個詞。可以換個關鍵字，或查看全部操作教學。')}</div>
+   </div>}
+   <div role="status">{key&&(count?'找到 '+count+' 項相關教學':'找不到這個詞。可以換個關鍵字，或查看全部操作教學。')}</div>
    {key&&<button className="text-link clear-guide" onClick={()=>search('')}>顯示全部教學</button>}
+   {key&&!count&&<div className="finder-row"><a href={url('merchantHelp')}>聯絡商家客服 <ArrowRight size={18}/></a></div>}
+   {direct?<section className="lesson-finder" aria-label="相關教學">
+    {direct.map(([label,href])=><div className="finder-row" key={href}><a href={href}>{label}<ArrowUpRight size={16} aria-hidden="true"/></a></div>)}
+   </section>:<>
    {topics.length>0&&<section id="menu-lessons" className="lesson-finder">
     <div className="finder-title"><h2><Utensils size={21}/>菜單單篇教學</h2><span>{topics.length} 篇</span></div>
     <div className="finder-columns">
@@ -98,6 +123,7 @@ export default function Guides(){
     {g.links.map(([title,page,hash])=><div className="finder-row" key={title}><a href={url(page,hash)}>{title}<ArrowUpRight size={16} aria-hidden="true"/></a></div>)}
    </section>)}
    </div>
+   </>}
   </div>
  </>
 }
