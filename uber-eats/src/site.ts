@@ -114,8 +114,8 @@ export const liveTopics=(Object.keys(columnTopics) as (keyof typeof columnTopics
 export const pages = {
   home: {
     slug:'', label:'申辦首頁',
-    title:'加入 Uber Eats 商家｜專員協助上架、免費借用平板與餐點拍攝',
-    description:'台灣餐飲商家申辦 Uber Eats，先傳店名和地區給專員，菜單還沒定案也能詢問。了解免費借用平板、拍攝 5 張餐點照和 1 張封面照、菜單管理與上線流程。',
+    title:'Uber Eats 商家申請｜台灣新店與分店申辦流程、費用及專員聯絡方式',
+    description:'台灣餐廳、小吃店與飲料店如何加入 Uber Eats？查看申請三步驟、合作費用與店家回饋。免上架費，可請專員協助送件、建立菜單、免費借用平板及安排 5 道餐點與 1 張封面拍攝。',
     cover:'hero/owner.webp'
   },
   join: {

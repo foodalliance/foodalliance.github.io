@@ -269,9 +269,12 @@ assert.doesNotMatch(recruitment,/href="[^"]*(?:aml-documents|getting-started\/#p
 for(const term of ['申辦圖解','沒有統編','本日售完','暫停接單'])assert.ok(recruitment.includes(term),term);
 assert.equal((recruitment.match(/<blockquote>/g)||[]).length,3);
 assert.ok(files.get(base+'getting-started/').html.includes('id="process"'));
+assert.equal((recruitment.match(/<b>店家<\/b>/g)||[]).length,3);
+assert.equal((recruitment.match(/<b>專員<\/b>/g)||[]).length,3);
+assert.equal((recruitment.match(/id="question-\d+"[^>]*>[\s\S]*?<a class="text-link" href=/g)||[]).length,7);
 const checklist=files.get(aml).html.split('id="checklist"')[1];
 assert.ok(checklist.includes('data-line="documents"') && checklist.indexOf('data-line="documents"')<checklist.indexOf('class="store-types"'));
-for (const [path,count] of [[base,5],[faq,35]]) {
+for (const [path,count] of [[base,7],[faq,35]]) {
  const markup=files.get(path).html;
  const ids=[...markup.matchAll(/id="question-(\d+)"/g)].map(m=>Number(m[1]));
  assert.equal(ids.length,count);

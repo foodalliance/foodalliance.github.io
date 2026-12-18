@@ -53,11 +53,13 @@ const groups=[
  {id:'support',title:'商家客服',numbers:[11,35,13,33]}
 ];
 const quick=[
- {n:1,q:'加入 Uber Eats 要多少錢？',a:'諮詢、菜單建檔和上架免費。接單會有平台服務費，月費及優惠依合作方案而定。'},
- {n:14,q:'沒有統編也能申請嗎？',a:'可以先問。告訴專員店名、地區和賣什麼，確認能否用個人名義申辦，資格依平台審核結果而定。'},
- {n:9,q:'多久可以開始接單？',a:'要看資料是否齊全、菜單建檔及審核進度。趕著開幕，可以先把希望接單的日期告訴專員。'},
- {n:2,q:'外送菜單可以自己定價嗎？',a:'可以依合作條件在後台調整。若菜單由總部或收銀系統管理，請先確認修改方式。'},
- {n:8,q:'申請文件要自己上傳嗎？',a:'申請文件可以請專員協助設定及上傳，也可以自己在商家後台操作。'}
+ {n:1,q:'加入 Uber Eats 要多少錢？',a:'免上架費。接單後的平台服務費、每月系統維護費與適用條件，以簽署的合作方案為準。',href:url('join','fees'),label:'了解合作費用'},
+ {n:14,q:'沒有統編也能申請嗎？',a:'可以先請專員依店況確認能否以個人名義申辦。先說明營業地區和販售品項，實際資格依平台審核結果而定。',href:url('signupContact'),label:'第一次聯絡要準備什麼'},
+ {n:9,q:'申請後多久可以開始接單？',a:'要看資料是否齊全、審核進度及門市設定。若有試營運日期，可先告訴專員。已送件的店家可向原窗口確認進度。',href:url('applicationTime','stages'),label:'依申請階段查看下一步'},
+ {n:8,q:'申請文件要自己上傳嗎？',a:'可以請專員協助設定和上傳，也可以自行登入商家後台操作。電子合約和本人驗證仍由您親自完成。',href:url('join','process'),label:'查看申辦流程與分工'},
+ {n:3,q:'接單需要自己買平板嗎？',a:'申辦時可以提出免費借用接單平板的需求。請向專員確認借用與歸還方式。',href:url('frontdesk'),label:'看平板開通教學'},
+ {n:2,q:'外送菜單可以自己定價嗎？',a:'可依合作條件設定餐點售價。若由總部或收銀系統統一管理，先確認調價窗口。',href:url('menu'),label:'看調價與套餐範例'},
+ {n:6,q:'已有合作門市，想再開分店怎麼辦？',a:'先告訴專員新分店地址、預計開幕日，以及菜單是否沿用原店。加盟店也請先確認由總部或分店簽約。',href:url('signupContact'),label:'聯絡分店申辦專員'}
 ];
 const related:Record<number,[string,string]>={
  11:[url('merchantHelp'),'查看客服電話、線上客服與信箱'],35:[url('backend','sign-in'),'後台登入教學與網址'],28:[url('paymentTrace'),'看查帳步驟與信件範本'],18:[url('join','fees'),'查看費用說明'],19:[url('join','process'),'看申辦流程'],
@@ -124,9 +126,9 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
   return ()=>{cancelAnimationFrame(frame);window.removeEventListener('hashchange',reveal)};
  },[onHome]);
  if(onHome)return <section className="wrap quick-faq" id="faq">
-  <h2>老闆們最常問</h2>
-  <div className="questions">{quick.map(({n,q,a})=><details name="faq" id={'question-'+n} key={n}>
-    <summary>{q}<Plus size={22} aria-hidden="true"/></summary><p>{a}</p>
+  <h2>Uber Eats 商家申請常見問題</h2>
+  <div className="questions">{quick.map(({n,q,a,href,label})=><details name="faq" id={'question-'+n} key={n}>
+    <summary>{q}<Plus size={22} aria-hidden="true"/></summary><p>{a} <a className="text-link" href={href}>{label}</a></p>
   </details>)}</div>
   <div className="quick-more"><a className="text-link" href={url('faq')}>查看全部問題<ChevronRight size={17}/></a>
    <LineLink intent="signup">加 LINE 問申辦專員</LineLink></div>

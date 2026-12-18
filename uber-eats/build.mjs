@@ -113,6 +113,7 @@ for(const {page,topic} of routes){
    ...(page==='guides'||page==='blog'||post?.section==='blog'?[await stylesheet('assets/css/directory.css')]:[]),
    ...(page==='paymentTrace'?[await stylesheet('assets/css/payment-mobile.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
+   ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';

@@ -8,15 +8,15 @@ import type {ActionProps} from '../../shared/types';
 import {dial,signup,dishes,image,url} from '../../site';
 
 const features=[
- ['0 元上架','免費申辦與諮詢'],
- ['專員協助','菜單建檔到上線'],
- ['免費借用平板','專員教你接單'],
+ ['免上架費','申辦諮詢免費'],
+ ['專員建菜單','套餐加購一起設'],
+ ['免費借用平板','專員教您接單'],
  ['免費拍攝','5 張餐點＋1 張封面']
 ];
 const steps=[
- {headline:'先說店名和營業地區',copy:'還沒有統編、菜單也沒定案？可以先用 LINE 詢問，專員會依店況確認申請方式。'},
- {headline:'資料交給專員，合約自己簽',copy:'確認方案後，照專員指引提供資料，電子合約由你親自簽署。專員協助送件、建菜單和安排拍攝。'},
- {headline:'核對菜單，準備接單',copy:'審核通過後，專員陪你核對餐點、價格和營業時間，帶你熟悉接單平板的操作。'}
+ {headline:'聯絡專員，確認費用',owner:'告訴專員店名、地區和賣什麼。',agent:'確認申請方式，說明每筆費用和每月支出。'},
+ {headline:'準備資料，親簽合約',owner:'核對方案、親簽電子合約，依通知完成本人驗證。',agent:'協助設定、上傳文件及送件。您也可自行操作。'},
+ {headline:'審核通過，開店接單',owner:'確認餐點、售價和接單時段。',agent:'協助建立菜單、安排拍攝，教您使用平板接單。'}
 ];
 const photography=[
  ['挑出店裡的招牌菜','選好 5 道招牌餐點，再交給專員安排免費拍攝，連店家封面照一起拍好。'],
@@ -38,19 +38,20 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
        </div>
        <div className="wrap hero-inner">
          <div className="hero-content">
-           <div className="eyebrow"><Store size={22} strokeWidth={2.2}/>台灣餐飲商家・免上架費</div>
-           <h1>加入 <span className="hero-name">Uber <em>Eats</em></span><br/>專員幫你<span className="underline">上架<svg viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true">
+           <div className="eyebrow"><Store size={22} strokeWidth={2.2}/>台灣商家申辦・免上架費</div>
+           <h1>加入 <span className="hero-name">Uber <em>Eats</em></span><br/>專員陪您<span className="underline">上線<svg viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true">
              <path fill="currentColor" d="M2 16Q75 0 138 3C176 3 208 6 228 10Q232 12 227 14C167 7 87 9 8 21Q1 22 2 16Z"/>
             </svg></span></h1>
-           <p className="hero-desc">傳店名和地區，專員幫你辦到上線。<br/>免費借平板、拍攝 <b>5 道餐點＋1 張封面</b>。</p>
+           <p className="hero-desc">先傳店名和地區，菜單還沒做好也能問。<br/>專員幫您算費用、建菜單、安排拍攝。</p>
            <div ref={actionBar} className="actions hero-actions">
             <LineLink intent="signup">加 LINE 找專員申辦</LineLink>
             <a href={dial(signup.phone)} onClick={()=>event("click_phone")} className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
            </div>
            <div role="navigation" className="hero-paths" aria-label="申辦常用連結">
-             <a href={url('join','fees')}>合作費用</a>
-             <a href={url('join','process')}>申辦圖解</a>
+             <a href="#fees">合作費用</a>
+             <a href="#steps">申辦圖解</a>
              <a href={url('applicationTime','stages')}>查申請進度</a>
+             <a href="#feedback">店家回饋</a>
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>
             <span className="bites" aria-hidden="true">{[0,2,1,3].map(i=><img key={i} src={image('dishes/thumbs/'+dishes[i]+'.webp')} alt="" width="42" height="42"/>)}</span>
@@ -68,16 +69,34 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
      <section id="steps" className="steps wrap">
        <div className="steps-image"><img loading="lazy" width="1448" height="1086" src={image("merchants/kitchen.webp")} alt="餐盒店老闆在出餐前確認平板訂單"/></div>
        <div className="steps-content">
-         <span className="eyebrow"><ClipboardList size={21}/>申辦流程</span>
-         <h2>三步驟，專員陪你上線</h2>
-         <ol>{steps.map(({headline,copy},i)=><li key={headline}>
-           <span aria-hidden="true">{i+1}</span><div><h3>{headline}</h3><p>{copy}</p></div>
+         <span className="eyebrow"><ClipboardList size={21}/>新店與分店申請</span>
+         <h2>Uber Eats <span>商家申請三步驟</span></h2>
+         <ol>{steps.map(({headline,owner,agent},i)=><li key={headline}>
+           <span aria-hidden="true">{i+1}</span><div><h3>{headline}</h3><p><b>店家</b>{owner}</p><p><b>專員</b>{agent}</p></div>
          </li>)}</ol>
-         <div className="learn-actions" id="prepare"><LineLink intent="signup">加 LINE 請專員協助申辦</LineLink></div>
+         <div className="learn-actions" id="prepare"><LineLink intent="signup">加 LINE 找申辦專員</LineLink><a className="text-link" href={url("join","process")}>看完整申辦流程</a></div>
        </div>
      </section>
-     <PricePreview/>
+     <section id="fees" className="home-fees" aria-labelledby="fees-title">
+      <div className="wrap">
+       <div>
+        <h2 id="fees-title">免上架費，接單後怎麼算？</h2>
+        <p>諮詢、菜單建檔和上架都免費。簽約前，可以拿店裡一道招牌餐點，請專員依合作方案算給您看。</p>
+        <LineLink intent="signup">用 LINE 問合作費用</LineLink>
+       </div>
+       <div className="fee-example">
+        <h3>假設一份便當賣 120 元</h3>
+        <dl>
+         <div><dt>每筆訂單</dt><dd>外送和外帶自取，各扣多少平台服務費？</dd></div>
+         <div><dt>每月支出</dt><dd>有沒有系統維護費？從哪個月開始計收？</dd></div>
+         <div><dt>合作期限</dt><dd>如果有期間限定的方案，到期後如何計費？</dd></div>
+        </dl>
+        <a className="text-link" href={url('join','fees')}>查看合作費用說明 <ArrowRight size={16}/></a>
+       </div>
+      </div>
+     </section>
      <ShopFeedback/>
+     <PricePreview/>
      <section id="photos" className="photography" aria-labelledby="photo-title">
       <div className="wrap photo-content">
        <div className="photo-title">
@@ -98,12 +117,13 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
       </div>
      </section>
 
+     <Questions showForm={showForm} onHome/>
      <div className="wrap quick-guides" id="orders">
       <h2><Tablet aria-hidden="true"/>已經收到平板了？</h2>
       <a href={url('frontdesk')}>登入與開通<ArrowRight size={17}/></a>
       <a href={url('operations')}>接單與店休<ArrowRight size={17}/></a>
       <a href={url('guides')}>商家操作指南<ArrowRight size={17}/></a>
+      <a href={url("merchantHelp")}>聯絡商家客服<ArrowRight size={17}/></a>
      </div>
-     <Questions showForm={showForm} onHome/>
  </>
 }
