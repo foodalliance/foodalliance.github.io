@@ -76,7 +76,7 @@ export default function SignupContact(){
    <dl>
     <div><dt>原店繼續營業，另外開分店</dt><dd>每間門市都需要自己的接單帳號。請先<a href={url('newBranch')}>查看分店流程並填表</a>，再加 LINE 告知新店開幕日和想沿用哪間店的菜單。</dd></div>
     <div><dt>原店已結束合作，想再加入</dt><dd>告訴專員原店名、之前停止合作的時間和預計重新營業日，確認這次要準備哪些資料。</dd></div>
-    <div><dt>接手別人的店面</dt><dd>先看品牌是否相同、最後一次接單是哪天，再<a href={url('takeover')}>判斷要重新申辦或向客服申請變更負責人</a>。</dd></div>
+    <div><dt>接手別人的店面</dt><dd>不確定是否需要重新申辦？請先<LineLink inline intent="signup">加 LINE 找申辦專員確認</LineLink>。交接前也可以看看<a href={url('takeover')}>頂讓申辦與雙週拆帳範例</a>。</dd></div>
    </dl>
    <h2 id="relocation">店面搬家，可以用新店點簽約嗎？</h2>
    <p>符合平台規範時，專員可以協助新店點另行簽約。請先透過 LINE 說明搬遷計畫，並告知原店是否繼續營業。</p>

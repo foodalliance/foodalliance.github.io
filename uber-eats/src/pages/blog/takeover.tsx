@@ -9,19 +9,19 @@ export default function Takeover(){
   <p>先問原店主兩件事：<b>接手後還用同一個品牌嗎？上一次接到 Uber Eats 訂單是哪一天？</b> 即使地址、設備都沒變，也要先確認合約和收款帳戶的交接安排。</p>
  </>} visual={<div role="navigation" className="branch-sheet" aria-label="頂讓交接重點">
   <h2><ClipboardList aria-hidden="true" size={22}/>接手店面，先看你的情況</h2>
-  <a href="#reapply"><Store aria-hidden="true"/><span>換成另一家店，或已很久沒接單<small>聯絡申辦專員重新申請</small></span></a>
+  <a href="#reapply"><Store aria-hidden="true"/><span>換成另一家店，或不確定要不要重辦<small>先加 LINE 聯絡申辦專員</small></span></a>
   <a href="#owner"><Mail aria-hidden="true"/><span>品牌相同，當月仍有接單<small>寄信給商家客服申請變更負責人</small></span></a>
   <a href="#payment"><CalendarDays aria-hidden="true"/><span>交接前後都在接單<small>看一筆雙週款項如何分給兩位店主</small></span></a>
  </div>}>
   <div className="column-body help-body branch-guide">
    <h2 id="reapply">什麼情況要重新申辦？</h2>
-   <p>原本是「小巷早餐」，接手後換成自己的「好日早午餐」，店名和品牌都換了，即使昨天還有訂單，也要以新店重新申辦。另一種情況是<b>原店已經很久沒接到 Uber Eats 訂單</b>，即使沿用原品牌，也請聯絡申辦專員重新申請。</p>
-   <p>聯絡時，說明原店名、新店名、地區、最後接單時間和預計開幕日。你可以這樣寫：</p>
-   <blockquote className="merchant-note" style={{marginInline:0}}>你好，我接手台中北區的小巷早餐，原店上週還有接單。接下來會改成好日早午餐，預計下個月 1 日開幕，想重新申辦 Uber Eats。</blockquote>
-   <p><LineLink intent="signup">加 LINE 聯絡專員重新申辦</LineLink></p>
+   <p>原本是「小巷早餐」，接手後換成自己的「好日早午餐」，店名和品牌都換了，即使昨天還有訂單，也要以新店重新申辦。</p>
+   <p><b>不確定是否需要重新申辦？</b> 即使沿用原品牌，只要不清楚原店的接單情況或合約狀態，都可以先加 LINE，請申辦專員確認適用的申請方式。</p>
+   <p>聯絡時，請說明店名、地區、是否沿用原品牌及預計交接日。若知道最後接單時間，也可以一起告知。你可以這樣寫：</p>
+   <blockquote className="merchant-note" style={{marginInline:0}}>你好，我預計下週接手台中北區的小巷早餐，會沿用原品牌，但不清楚原店最後一次接單的時間。想請你幫我確認是否需要重新申辦 Uber Eats。</blockquote>
+   <p><LineLink intent="signup">加 LINE 找專員確認申辦方式</LineLink></p>
    <h2 id="owner">沿用原品牌，這個月還有接單呢？</h2>
    <p>例如接手後仍叫「小巷早餐」，這個月也接過 Uber Eats 訂單，只有經營者更換。請直接寄信至商家客服 <b style={{overflowWrap:"anywhere"}}>{support.general}</b> 申請變更負責人。只改聯絡電話或信箱，合約仍未完成交接。</p>
-   <p><b>剛好跨月交接？</b> 若原店上月 31 日還有接單，本月 1 日尚未開門，不能只看本月訂單數就認定已停業很久。遇到這種情況，請向客服確認原店合約狀態。</p>
    <h2 id="payment">交接日到了，這筆錢會匯給誰？</h2>
    <p>如果兩位店主接續營業，<b>交接日不一定是結算日。</b> Uber Eats 採雙週匯款，店家無法指定在交接當天撥款。款項會匯入撥款當下系統中已生效的收款帳戶，平台不會依你們約定的交接日自動拆成兩筆。</p>
    <p>假設這期從週一算起，第二週的週一開店前換人經營。雙方依報表核對後，確認這期共可收 30,000 元。</p>
