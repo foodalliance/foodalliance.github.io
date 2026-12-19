@@ -160,7 +160,7 @@ export function BankChange(){
    <div><dt>3　再到「文件」上傳新存摺</dt><dd>確認變更後，在商家後台的「文件」分頁上傳新存摺封面，供洗錢防制驗證。寄信時附過照片，這一步仍要做。<a href={url('aml','upload')}>看文件上傳圖解</a></dd></div>
    <div><dt>4　確認文件通過，再查下一期撥款</dt><dd>依店家辦理經驗，文件審核通常約 2～3 天，通過後預計於下一個撥款週期收到款項。若需補件、遇到結算截止或銀行作業延遲，入帳可能順延。請以後台付款狀態與帳務客服回覆為準。</dd></div>
   </dl>
-  <p>若門市同時頂讓或更換負責人，請先<a href={url('storeInfo')}>聯繫營運客服確認換約</a>，說明交接日與帳款歸屬。</p>
+  <p>若門市同時頂讓或更換負責人，請先看<a href={url('takeover','payment')}>交接當期的帳款怎麼拆分</a>，和對方約好對帳時間。</p>
  </div></ShortArticle>
 }
 
@@ -195,7 +195,7 @@ ${callback}
   <h3>寄出後，怎麼確認已更新？</h3>
   <p>收到客服回覆後，請核對門市名稱和新的聯絡方式。若仍有出入，直接回覆原信，指出需要再確認的欄位。</p>
   <h2>如果是搬家或接手店面呢？</h2>
-  <p>更新聯絡方式不會完成換約。搬家前請先<a href={url('signupContact','relocation')}>確認新店點能否另行簽約</a>。若是頂讓，請在交接前<a href={url('signupContact','branch')}>向申辦專員說明經營者變動</a>，並另行確認收款安排。</p>
+  <p>更新聯絡方式不會完成換約。搬家前請先<a href={url('signupContact','relocation')}>確認新店點能否另行簽約</a>。若是頂讓，請先<a href={url('takeover')}>確認要重新申辦或變更負責人</a>，並約好交接當期如何拆帳。</p>
  </div></ShortArticle>
 }
 function PaymentCalendar(){

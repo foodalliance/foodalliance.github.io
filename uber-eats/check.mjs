@@ -323,7 +323,7 @@ assert.equal((recruitment.match(/<b>專員<\/b>/g)||[]).length,3);
 assert.equal((recruitment.match(/id="question-\d+"[^>]*>[\s\S]*?<a class="text-link" href=/g)||[]).length,7);
 const checklist=files.get(aml).html.split('id="checklist"')[1];
 assert.ok(checklist.includes('data-line="documents"') && checklist.indexOf('data-line="documents"')<checklist.indexOf('class="store-types"'));
-for (const [path,count] of [[base,7],[faq,38]]) {
+for (const [path,count] of [[base,7],[faq,39]]) {
  const markup=files.get(path).html;
  const ids=[...markup.matchAll(/id="question-(\d+)"/g)].map(m=>Number(m[1]));
  assert.equal(ids.length,count);

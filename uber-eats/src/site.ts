@@ -16,6 +16,12 @@ export const columnTopics = {
   opening:'開店與申辦', menu:'菜單設計', stores:'店型與案例', strategy:'外送經營策略', service:'客服與帳務', market:'餐飲市場觀察', news:'平台動態'
 } as const;
 export const articles = {
+  takeover:{
+    slug:'blog/store-takeover',label:'店面頂讓',section:'blog',topic:'opening',category:columnTopics.opening,
+    headline:'店面頂讓，Uber Eats 要重新申請嗎？',title:'店面頂讓，Uber Eats 要重新申請嗎？變更負責人與雙週帳款拆帳範例',
+    description:'接手餐廳後要重新申辦，還是寄信給客服變更負責人？從品牌和最後接單時間判斷，再用 30,000 元的雙週撥款範例看新舊店主如何拆帳。',
+    cover:'hero/owner.webp',width:1536,height:1024,published:'2026-12-19'
+  },
   referral:{
     slug:'blog/merchant-referral-bonus',label:'店家推薦獎金',section:'blog',topic:'opening',category:columnTopics.opening,
     headline:'Uber Eats 店家推薦獎金 1,000 元怎麼領？',title:'Uber Eats 店家推薦獎金 1,000 元怎麼領？推薦資格、LINE 登記與入帳時間',
