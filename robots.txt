@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://foodalliance.github.io/delivery/sitemap.xml
+Sitemap: https://foodalliance.github.io/uber-eats/sitemap.xml

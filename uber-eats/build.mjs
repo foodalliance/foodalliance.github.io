@@ -55,6 +55,10 @@ const stylesheet=async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerpri
 const styles=(await Promise.all(cssFiles.map(stylesheet))).join('\n');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const siteMap=[];
+// Only the GitHub preview mirrors of existing WordPress pages are excluded.
+// Keep links and the pages themselves working, including on direct visits.
+const previewOnly=new Set(['about','privacy','tools','frontdesk','backend','operations','aml','photos','lunchRush','menuOrder']);
+const excludeFromSearch=key=>ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/' && previewOnly.has(key);
 const home=ORIGIN+url('home');
 const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,url:ORIGIN+url('about')};
 const site={'@type':'WebSite','@id':home+'#website',name:brand.name,url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
@@ -84,7 +88,7 @@ function metadata(key,href,post,data,topic){
  graph.push(site);
  return [
    '<meta property="og:site_name" content="'+site.name+'">',
-   '<meta name="robots" content="max-image-preview:large">',
+   excludeFromSearch(key)?'<meta name="robots" content="noindex, follow">':'<meta name="robots" content="max-image-preview:large">',
    '<meta property="og:type" content="'+(post?'article':'website')+'">',
    ...(post?[
     '<meta property="article:published_time" content="'+post.published+'">',
@@ -143,7 +147,7 @@ for(const {page,topic} of routes){
  const html=head+'\n<div id="root" data-page="'+page+'"'+(topic?' data-topic="'+topic.id+'"':'')+'>'+markup.slice(preloads.length)+'</div>\n</body>\n</html>\n';
  await writeFile(join(dir,'index.html'),html);
  const last=mod.exports.updatedDates[page]??post?.published;
- siteMap.push('  <url><loc>'+href+'</loc>'+(last?'<lastmod>'+last+'</lastmod>':'')+'</url>');
+ if(!excludeFromSearch(page))siteMap.push('  <url><loc>'+href+'</loc>'+(last?'<lastmod>'+last+'</lastmod>':'')+'</url>');
  console.log("Built "+href);
 }
 const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...siteMap,'</urlset>',''];

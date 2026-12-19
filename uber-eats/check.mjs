@@ -1,15 +1,39 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFile,stat} from 'node:fs/promises';
+import {readFile,stat,readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 const xml=await readFile('sitemap.xml','utf8');
-const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.ok(urls.length>1,'No guide pages in sitemap');
-const base=urls[0];
+const listed=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const files=new Map();
 const {signup,brand,support:desk,base:prefix,origin}=JSON.parse(await readFile('src/settings.json','utf8'));
+const base=new URL(prefix,origin).href;
+const preview=base==='https://foodalliance.github.io/uber-eats/';
+const hidden=new Set((preview?['about','privacy-policy','tools','frontdesk','backend','order-management','aml-documents','food-photos','blog/lunch-rush','articles/menu-order']:[]).map(slug=>base+slug+'/'));
+assert.ok(listed.length>1 && listed.includes(base));
+assert.equal(new Set(listed).size,listed.length,'Duplicate sitemap URL');
+async function htmlInventory(dir=''){
+ const found=[];
+ for(const item of await readdir(dir||'.',{withFileTypes:true})){
+  if(item.name.startsWith('.')||item.name==='node_modules')continue;
+  if(item.isDirectory())found.push(...await htmlInventory(dir+item.name+'/'));
+  else if(item.name.endsWith('.html')){
+   assert.equal(item.name,'index.html','Unreviewed public HTML: '+dir+item.name);
+   found.push(base+dir);
+  }
+ }
+ return found;
+}
+const urls=await htmlInventory();
+assert.deepEqual(new Set(listed),new Set(urls.filter(url=>!hidden.has(url))),'Sitemap must match indexable pages');
+for(const url of hidden)assert.ok(urls.includes(url),url);
+if(preview){
+ const robots=await readFile('../robots.txt','utf8');
+ assert.ok(robots.split(/\r?\n/).includes('Sitemap: '+base+'sitemap.xml'));
+ assert.match(robots,/User-agent: \*\s+Allow: \/\s/);
+}
+console.log('Search coverage:',urls.length,'pages,',listed.length,'listed,',hidden.size,'noindex');
 const phoneLink=value=>'tel:'+value.replace(/[^0-9+]/g,'');
 const branchForm='https://forms.gle/xYbE3sHyHGh6vvdy9';
 const external=new Set([signup.line,phoneLink(signup.phone)]);
@@ -266,7 +290,7 @@ for(const [href,{html}] of files){
    assert.equal(new Date(d).toISOString().slice(0,10),d);
   }
   assert.ok(last>=primary.datePublished && html.includes('dateTime="'+last+'"'));
-  assert.ok(xml.includes('<loc>'+href+'</loc><lastmod>'+last+'</lastmod>'));
+  if(!hidden.has(href))assert.ok(xml.includes('<loc>'+href+'</loc><lastmod>'+last+'</lastmod>'));
  }
 }
 console.log('Checked JSON-LD, share images, dates, breadcrumbs and unique descriptions.');
@@ -279,7 +303,8 @@ assert.equal((files.get(progressArticle).html.match(/複製詢問範本/g)||[]).
 for(const {html} of files.values())assert.doesNotMatch(html,/data-line="progress"|href="[^"]*faq\/#progress"/);
 for(const [href,{html}] of files){
  for(const [tag] of html.matchAll(/<img\s[^>]*>/g))assert.match(tag,/\salt="/,href);
- assert.doesNotMatch(html,/name="robots" content="[^"]*noindex/);
+ const directives=[...html.matchAll(/<meta name="robots" content="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(directives,[hidden.has(href)?'noindex, follow':'max-image-preview:large'],href);
 }
 
 const recruitment=files.get(base).html.split('<main id="primary">')[1].split('</main>')[0];
