@@ -111,6 +111,7 @@ for(const {page,topic} of routes){
  const head=[
    '<!doctype html>', '<html lang="zh-Hant-TW">', '<head>',
    '<meta charset="utf-8">',
+   ...(page==='tools'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
    ...(page==='converter'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:">`]:[]),
    ...(page==='aml'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
    // Fit the two-column menu handbook on phones and leave pinch zoom unrestricted.
@@ -133,6 +134,7 @@ for(const {page,topic} of routes){
    await stylesheet('assets/css/navigation.css'),
    ...(page==='aml'?[await stylesheet('assets/css/aml-documents.css')]:[]),
    ...(page==='converter'?[await stylesheet('assets/css/converter.css')]:[]),
+   ...(page==='tools'?[await stylesheet('assets/css/photo-resizer.css')]:[]),
    ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),
    ...(page==='privacy'?[await stylesheet('assets/css/privacy-policy.css')]:[]),
    ...(post||page==='faq'?[await stylesheet('assets/css/articles.css')]:[]),

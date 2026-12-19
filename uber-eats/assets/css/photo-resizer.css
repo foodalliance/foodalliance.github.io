@@ -1,0 +1,32 @@
+.photo-resizer{padding:clamp(15px,3.6vw,28px);border:1px solid #d9e6dd;border-radius:16px;background:#f8fbf9;line-height:1.6}
+.photo-resizer h2{font-size:1.2rem;margin:24px 0 10px}
+.photo-resizer h2:first-child{margin-top:0}
+.photo-resizer .pr-options,.photo-resizer .pr-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.photo-resizer .pr-options button,.photo-resizer .pr-modes button{grid-column:auto;text-align:left;min-width:0;color:#192f23;background:white;border:1px solid #bdcec3;border-radius:10px;padding:12px;font:inherit;cursor:pointer}
+.photo-resizer button[aria-pressed="true"]{border:2px solid #08733c;background:#e8f5ec}
+.photo-resizer .pr-options button:last-child{grid-column:1/-1}
+.photo-resizer button strong,.photo-resizer button span{display:block}
+.photo-resizer button span{font-size:.86rem;color:#486052;line-height:1.5;margin-top:4px}
+.photo-resizer .pr-help{font-size:.9rem;color:#4c6054;margin:8px 0 16px}
+.photo-resizer .pr-custom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.photo-resizer .pr-custom label{grid-column:auto}.photo-resizer .pr-custom p{grid-column:1/-1;margin:0}
+.photo-resizer .pr-file{display:block;font-weight:650}
+.photo-resizer .pr-file input[hidden]{display:none}.photo-resizer .pr-pick{width:100%;background:white;color:#006838;border:1px solid #9eb8a7;border-radius:9px;min-height:48px;padding:10px;font:inherit;font-weight:650;cursor:pointer}
+.photo-resizer .pr-list{display:flex;gap:7px;overflow:auto;padding:3px 2px;margin:12px 0}
+.photo-resizer .pr-list button{flex:0 0 auto;max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:9px 12px;border:1px solid #bdcec3;border-radius:8px;font:inherit;font-size:.9rem;min-height:44px}
+.photo-resizer .pr-view{padding:12px;background:white;border:1px solid #dce6de;border-radius:10px}
+.photo-resizer .pr-frame{position:relative;overflow:hidden;max-width:100%;width:min(100%,400px);margin:0 auto;background:#f0f3f1}
+.photo-resizer .pr-frame img{display:block;position:absolute;max-width:none;max-height:none;object-fit:fill}
+.photo-resizer .pr-dimensions{text-align:center;font-size:.88rem;margin:10px 0}
+.photo-resizer .pr-adjust{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.photo-resizer .pr-adjust label{grid-column:auto;font-size:.9rem}.photo-resizer .pr-adjust input[type=range]{padding:0;accent-color:#08733c;border:0}
+.photo-resizer .pr-link{background:none;border:0;color:#006838;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;font:inherit;cursor:pointer}
+.photo-resizer .pr-warning{font-size:.9rem;background:#fff5df;color:#63470a;border-left:3px solid #d6ad45;padding:9px 11px;margin:8px 0}
+.photo-resizer .pr-actions{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.photo-resizer .pr-results .btn,.photo-resizer .pr-actions .btn{background:#006838;color:white;min-height:44px}
+.photo-resizer .pr-output{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #dce6de;padding:12px 0;min-width:0}
+.photo-resizer .pr-output>div{min-width:0;overflow-wrap:anywhere}
+.photo-resizer .pr-output span,.photo-resizer .pr-output small{display:block;font-size:.85rem;color:#4c6054}
+.photo-resizer .pr-output small{color:#63470a}
+.photo-resizer .pr-output .btn{flex-shrink:0}
+@media(max-width:550px){.photo-resizer .pr-modes{grid-template-columns:1fr}.photo-resizer .pr-options button{padding:10px}.photo-resizer .pr-options span{font-size:.78rem}}

@@ -441,3 +441,27 @@ for(const label of ['常用檔案互轉器','JPG','PNG','WebP','PDF',"connect-sr
 for(const from of [base,base+'tools/',base+'guides/'])assert.ok(graph.get(from).has(converterPage));
 const version=JSON.parse(await readFile('package.json','utf8')).dependencies['pdfjs-dist'];
 for(const file of ['pdf','pdf.worker','cmaps','standard_fonts','wasm'])assert.ok((await stat('assets/js/pdf-'+version+'/'+file+'.js')).size>0);
+
+// Photo presets preserve the existing tools URL and work entirely on-device.
+const photoTool=files.get(base+'tools/').html;
+for(const label of ['餐點照片尺寸調整','550 × 440','2880 × 2304','自動裁切（5:4）','不裁切（保留原比例）','1.9 MB',"connect-src 'none'",'multiple=""','photo-resizer.css']){
+ assert.ok(photoTool.includes(label),label);
+}
+
+const {transform:transformPhoto}=await import('esbuild');
+const {code:photoCode}=await transformPhoto(await readFile('src/pages/photo-resizer-engine.ts','utf8'),{loader:'ts',format:'esm'});
+const {geometry:photoGeometry,photoNotes:photoWarnings,defaultPosition:photoCenter}=await import('data:text/javascript;base64,'+Buffer.from(photoCode).toString('base64'));
+const cropMeal=photoGeometry(1200,700,'meal','crop',1600,photoCenter);
+assert.deepEqual([cropMeal.width,cropMeal.height],[550,440]);
+assert.equal(cropMeal.sw/cropMeal.sh,5/4);
+const keepMeal=photoGeometry(1200,700,'meal','fit',1600,photoCenter);
+assert.deepEqual([keepMeal.sx,keepMeal.sy,keepMeal.sw,keepMeal.sh,keepMeal.width,keepMeal.height],[0,0,1200,700,550,321]);
+const cropCover=photoGeometry(4000,3000,'cover','crop',1600,photoCenter);
+assert.deepEqual([cropCover.width,cropCover.height],[2880,2304]);
+const smallCover=photoGeometry(1000,800,'cover','crop',1600,photoCenter);
+assert.deepEqual([smallCover.width,smallCover.height],[1000,800]);
+assert.ok(photoWarnings(smallCover,'cover').length);
+assert.ok(photoWarnings(keepMeal,'meal').some(note=>note.includes('不是建議的 5:4')));
+assert.equal(photoGeometry(1200,700,'meal','crop',1600,{x:0,y:50,zoom:1}).sx,0);
+assert.equal(photoGeometry(1200,700,'meal','crop',1600,{x:100,y:50,zoom:1}).sx,325);
+console.log('Verified photo preset geometry, crop positions, no upscaling and warnings.');
