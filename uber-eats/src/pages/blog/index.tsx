@@ -3,6 +3,7 @@ import {ArrowRight,Search,X,ArrowUp} from 'lucide-react';
 import {support,articles,columns,columnTopics,liveTopics,image,url,type Article} from '../../site';
 
 const aliases:Partial<Record<Article,string>>={
+ referral:'介紹朋友 推薦朋友 推薦店家 商家推薦 推薦餐廳 推薦人 被推薦人 轉介紹 家人開店 推薦資格 推薦獎勵金 推薦獎金 獎金入帳 推薦登記 連鎖品牌 虛擬廚房',
  newBranch:'分店申辦 第二家店 第二間店 分店帳號 接單帳號 複製菜單 新增門市 加開分店 申請分店 連鎖品牌 加盟店 直營 展店 沿用菜單',
  applicationTime:'申請多久 申辦多久 幾天上線 查件 補件 已送件 查進度 申請進度 申辦進度 申請時間',
  breakfast:'早餐店 早午餐 蛋餅 漢堡',lunchRush:'忙不過來 尖峰時段 暫停接單 午餐時間',
@@ -57,17 +58,21 @@ export default function Blog(){
  }
  const words=query.trim().split(/\s+/).map(normalize).filter(Boolean);
  const results=columns.filter(k=>{
+  if(k==='signupContact'&&/推薦|介紹|獎金|家人|廚房|1000/.test(words.join(''))&&matches('referral'))return false;
+  return matches(k);
+ });
+ function matches(k:Article){
   const a=articles[k];
   const text=normalize([a.headline,a.description,a.category,a.title,aliases[k]].join(' '));
   return words.every(w=>text.includes(w));
- });
- const intent=/推薦|介紹|獎金|家人|廚房|1,?000/.test(query.normalize('NFKC'))?'refer':/搬|遷|換店面|新店址|另店簽約/.test(query)?'relocation':'';
+ }
+ const intent=/搬|遷|換店面|新店址|另店簽約/.test(query)?'relocation':'';
  const row=(k:Article,dated=false)=>{
   const section=k==='signupContact'?intent:'';
-  const title=section==='refer'?'店家推薦獎金怎麼申請？資格與入帳時間':section==='relocation'?'店面搬家，可以用新店點簽約嗎？':articles[k].headline;
+  const title=section==='relocation'?'店面搬家，可以用新店點簽約嗎？':articles[k].headline;
   return <a key={k} href={section?url(k,section):url(k)} className="post-row">
   {dated&&<time dateTime={articles[k].published}>{articles[k].published.replaceAll('-','.')}</time>}
-  <span>{title}{!dated&&!section&&k==='newBranch'&&<small>分店申請表、菜單沿用與開幕時程</small>}{!dated&&!section&&k==='signupContact'&&<small>專員 LINE、店面搬遷與推薦獎金</small>}</span><ArrowRight aria-hidden="true" size={18}/>
+  <span>{title}{!dated&&!section&&k==='newBranch'&&<small>分店申請表、菜單沿用與開幕時程</small>}{!dated&&!section&&k==='signupContact'&&<small>專員 LINE、店面搬遷與重新合作</small>}</span><ArrowRight aria-hidden="true" size={18}/>
  </a>};
  return <div className="wrap journal" id="directory" onClickCapture={e=>{
   if((e.target as Element).closest('a'))remember(query);

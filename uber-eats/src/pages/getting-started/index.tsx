@@ -56,7 +56,7 @@ export default function Join(actions:ActionProps){
    </div>
   </section>
   <div className="wrap optional-join">
-   <details><summary>朋友介紹我申請，要先告訴專員嗎？</summary><p>要。申請前請用 LINE 告訴專員推薦店名和分店名，方便協助登記。符合條件並通過公司審核後，推薦店家可獲得 1,000 元。</p><a className="text-link" href={url('signupContact','refer')}>確認推薦資格與 LINE 訊息範例</a></details>
+   <details><summary>朋友介紹我申請，要先告訴專員嗎？</summary><p>要。申請前請用 LINE 告訴專員推薦店名和分店名，方便協助登記。符合條件並通過公司審核後，推薦店家可獲得 1,000 元。</p><a className="text-link" href={url('signupContact','refer')}>確認推薦資格與 LINE 訊息範例</a><p><a href={url('referral')} className="text-link">店家推薦獎金怎麼領？看登記流程與審核時間</a></p></details>
    <details><summary>想先準備？依店況看範例、複製 LINE 訊息</summary><Preparation/></details>
    <details><summary>已簽約，收到文件上傳通知？</summary>
     <p>不確定要交哪份？<LineLink inline intent="documents">請專員幫忙確認</LineLink>，也可以依通知查看教學。</p>

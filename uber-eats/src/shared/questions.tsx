@@ -66,7 +66,7 @@ const quick=[
  {n:6,q:'已有合作門市，想再開分店怎麼辦？',a:'新分店要另辦接單帳號並簽約。建議至少預留一週，先填分店申請表，再加 LINE 聯絡專員。',href:url('newBranch'),label:'看分店申請流程與時程'}
 ];
 const related:Record<number,[string,string]>={
- 37:[url('signupContact','relocation'),'看搬遷聯絡範例'],38:[url('signupContact','refer'),'查推薦條件與獎金入帳時間'],
+ 37:[url('signupContact','relocation'),'看搬遷聯絡範例'],38:[url('referral'),'查推薦條件與獎金入帳時間'],
  1:[url('join','fees'),'看簽約前要確認的費用'],2:[topicPath('prices'),'看修改價格圖解'],3:[url('frontdesk'),'看平板登入教學'],
  4:[url('photos'),'看免費拍攝與自備照片說明'],5:[url('join','prepare'),'看菜單準備範例'],6:[url('signupContact','first-contact'),'看不同店型的聯絡範例'],
  7:[topicPath('hours'),'看供應時段設定'],8:[url('aml','upload'),'看自行上傳教學'],9:[url('applicationTime'),'了解影響上線時間的因素'],

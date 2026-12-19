@@ -29,8 +29,9 @@ import Combo from './pages/blog/combo';
 import {LunchRush,TeaOptions} from './pages/blog/columns';
 import {StoreInfo,PaymentTrace,MerchantHelp,MenuBatch,BankChange,Breakfast} from './pages/blog/merchant';
 import {GeneralEmail} from './pages/blog/general-email';
+import Referral from './pages/blog/referral';
 import NewBranch from './pages/blog/new-branch';
-const screens:Record<Page,ComponentType<ActionProps>>={newBranch:NewBranch,signupContact:SignupContact,generalEmail:GeneralEmail,storeInfo:StoreInfo,paymentTrace:PaymentTrace,merchantHelp:MerchantHelp,menuBatch:MenuBatch,bankChange:BankChange,breakfast:Breakfast,applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:()=> <MenuEditing/>,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,combo:Combo,teaOptions:TeaOptions,luwei:Luwei,hotpot:Hotpot};
+const screens:Record<Page,ComponentType<ActionProps>>={referral:Referral,newBranch:NewBranch,signupContact:SignupContact,generalEmail:GeneralEmail,storeInfo:StoreInfo,paymentTrace:PaymentTrace,merchantHelp:MerchantHelp,menuBatch:MenuBatch,bankChange:BankChange,breakfast:Breakfast,applicationTime:ApplicationTime,tools:Tools,about:About,home:Home,join:Join,photos:Photos,menu:MenuPage,frontdesk:Frontdesk,operations:OrderManagement,backend:Backend,editing:()=> <MenuEditing/>,aml:AMLDocuments,faq:FAQ,privacy:PrivacyPolicy,menuOrder:MenuOrder,guides:Guides,blog:Blog,lunchRush:LunchRush,combo:Combo,teaOptions:TeaOptions,luwei:Luwei,hotpot:Hotpot};
 export function App({page,topic}:{page:Page;topic?:string}){
  const Screen=screens[page];
  const policy=page==='privacy';

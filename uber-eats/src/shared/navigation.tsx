@@ -81,6 +81,7 @@ export function SiteHeader({page}:{page:Page}){
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
+ referral:[['signupContact','申辦專員 LINE 與電話'],['join','新店申請流程'],['newBranch','分店申請與菜單沿用']],
  newBranch:[['join','完整申辦流程','process'],['menu','菜單與售價'],['applicationTime','送件後查進度']],
  signupContact:[['join','申請流程圖解'],['applicationTime','申請進度說明'],['merchantHelp','已合作商家客服']],
  generalEmail:[['merchantHelp','商家客服'],['backend','後台登入教學','sign-in'],['menuBatch','整批修改菜單']],

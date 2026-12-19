@@ -404,3 +404,9 @@ assert.ok(files.get(contactPage).ids.includes('relocation'));
 assert.ok(!graph.get(branchPage).has(infoPage));
 for(const term of ['部分連鎖品牌','無法由業務','最終以公司審核結果為準'])assert.ok(referHtml.includes(term),term);
 for(const {html} of files.values())assert.doesNotMatch(html,/原地址、新地址|變更營業地址|地址修改範本|改店名教學|更改店名教學/);
+
+const referralPage=blog+'merchant-referral-bonus/';
+for(const from of [faq,blog,contactPage,branchPage,base+'getting-started/'])assert.ok(graph.get(from).has(referralPage),from);
+assert.ok(files.get(base+'getting-started/').html.includes('朋友介紹我申請，要先告訴專員嗎？'));
+assert.ok(files.get(base+'getting-started/').html.includes('merchant-signup-contact/#refer'));
+for(const id of ['eligibility','register','payout'])assert.ok(files.get(referralPage).ids.includes(id));

@@ -84,6 +84,7 @@ export default function SignupContact(){
    <LineLink inline intent="signup">加 LINE 確認新店點資格</LineLink>
    <h2 id="refer">推薦店家加入，誰能領 1,000 元？</h2>
    <Referral/>
+   <p>想知道新店完成首單後，哪個月才會審核？<a href={url('referral','payout')}>看推薦獎金入帳時間範例</a>。</p>
    <a className="service-return" href={url('home','feedback')}>看看其他店家的 LINE 回饋 <ArrowRight size={18}/></a>
   </div>
  </ShortArticle>

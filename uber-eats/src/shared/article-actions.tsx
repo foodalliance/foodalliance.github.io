@@ -27,6 +27,12 @@ export function ArticleActions({page}:{page:Page}){
  const override=overrides[page];
  const mode=override?.mode??(isSupportPage(page)?'support':page in articles?'signup':'guide');
  const action={...actions[mode],...override};
+ if(page==='referral')return <section className="reader-end" id="line">
+  <div className="wrap">
+   <div><h2>準備介紹朋友開店？</h2><p>把這篇文章和你的完整店名傳給朋友，讓新店直接聯絡專員。</p><PhoneLink signup/></div>
+   <div className="reader-buttons"><LineLink intent="signup">加 LINE 找申辦專員</LineLink><a className="text-link" href="#register">回看 LINE 訊息範例</a></div>
+  </div>
+ </section>;
  if(page==='signupContact')return null;
  if(mode==='support'||mode==='guide')return <section className="reader-service" id="line">
   <div className="wrap">

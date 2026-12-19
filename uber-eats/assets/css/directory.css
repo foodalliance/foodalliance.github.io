@@ -392,3 +392,7 @@
  .reward-steps li:before{width:27px;height:27px;top:3px}
  .branch-guide .merchant-note,.refer-pair section{padding:14px}
 }
+
+[data-page="referral"] .short-intro h1{max-width:10.7em;word-break:keep-all}
+[data-page="referral"] .refer-pair h3{margin:0}
+[data-page="referral"] .refer-pair button{margin-top:16px;font-size:1rem}

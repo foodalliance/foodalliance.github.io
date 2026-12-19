@@ -20,7 +20,7 @@ export default function NewBranch(){
    <details className="branch-policy">
     <summary>原店搬家或家人介紹，填表前要確認什麼？</summary>
     <p><b>原店要搬家？</b> 搬遷前，請先<a href={url('signupContact','relocation')}>確認新店點能否另行簽約</a>。</p>
-    <p><b>家人介紹你開店？</b> 兩店負責人不同時，可先<a href={url('signupContact','refer')}>查看推薦獎金條件</a>，申辦前用 LINE 告知推薦店名。</p>
+    <p><b>家人介紹你開店？</b> 兩店負責人不同時，可先<a href={url('referral','eligibility')}>查看推薦獎金條件</a>，申辦前用 LINE 告知推薦店名。</p>
    </details>
    <ol className="reward-steps">
     <li><a href="https://forms.gle/xYbE3sHyHGh6vvdy9" target="_blank" rel="noopener noreferrer">先填寫分店申請表單</a><p>請填新分店的店名和完整地址，方便專員確認實際取餐地點。</p></li>
