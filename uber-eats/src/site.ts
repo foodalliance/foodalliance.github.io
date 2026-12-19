@@ -20,7 +20,7 @@ export const articles = {
     slug:'blog/merchant-referral-bonus',label:'店家推薦獎金',section:'blog',topic:'opening',category:columnTopics.opening,
     headline:'Uber Eats 店家推薦獎金 1,000 元怎麼領？',title:'Uber Eats 店家推薦獎金 1,000 元怎麼領？推薦資格、LINE 登記與入帳時間',
     description:'推薦朋友加入 Uber Eats，誰能領 1,000 元？用早餐店推薦家人開麵店的例子，說明加盟店與雲端廚房限制、LINE 登記方式，以及首筆外送後多久審核與入帳。',
-    cover:'hero/owner.webp',width:1536,height:1024,published:'2026-12-19'
+    cover:'merchants/support-email.webp',width:1050,height:700,published:'2026-12-19'
   },
   newBranch:{
     slug:'blog/new-branch',label:'新增分店',section:'blog',topic:'opening',category:columnTopics.opening,

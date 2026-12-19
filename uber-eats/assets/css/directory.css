@@ -394,5 +394,41 @@
 }
 
 [data-page="referral"] .short-intro h1{max-width:10.7em;word-break:keep-all}
-[data-page="referral"] .refer-pair h3{margin:0}
-[data-page="referral"] .refer-pair button{margin-top:16px;font-size:1rem}
+[data-page="referral"] .short-intro{padding-bottom:0}
+.referral-photo{display:block;width:100%;height:auto;border-radius:20px}
+.referral-jump{display:grid;grid-template-columns:repeat(3,1fr);background:#edf7f1;border-radius:14px;padding:12px 0;margin:30px 0 48px}
+.referral-jump a{display:flex;align-items:center;justify-content:center;gap:14px;color:#005e3c;font-size:1.1rem;font-weight:700;min-height:44px}
+.referral-jump a+a{border-left:1px solid #c2dccd}
+.referral-jump a:hover{color:#002d1e;text-decoration:underline;text-underline-offset:5px}
+.referral-jump svg:last-child{width:17px}
+.referral-body .refer-pair section{background:#f5f8f6;border:1px solid #d9e5dd}
+.referral-body .refer-pair section+section{background:#eef8f1}
+.referral-body .refer-pair h3{margin:0 0 4px}
+.referral-body .refer-pair p{font-size:1rem}
+.referral-body .refer-pair blockquote{margin:15px 0 20px;border:0;border-radius:0 14px 14px;padding:16px;box-shadow:0 1px 4px #1136220b}
+.referral-body .refer-pair button{font-size:1rem}
+.referral-timeline{list-style:none;padding:0;margin:28px 0 32px}
+.referral-timeline li{position:relative;display:grid;grid-template-columns:100px 1fr;gap:40px}
+.referral-timeline li+li{padding-top:0}
+.referral-timeline li:not(:last-child){padding-bottom:26px}
+.referral-timeline li:before,.referral-timeline li:after{content:"";position:absolute;left:119px;top:13px;width:2px;bottom:-13px;background:#afdbc4}
+.referral-timeline li:last-child:before{display:none}
+.referral-timeline li:after{height:12px;width:12px;background:#008452;top:8px;left:114px;border-radius:50%;box-shadow:0 0 0 4px #e1f4e9}
+.referral-timeline li>b{color:#006540;text-align:right;font-size:1.12rem;line-height:28px}
+.referral-timeline h3{margin:0 0 6px;line-height:28px}
+@media(max-width:800px){
+ [data-page="referral"] .short-intro{gap:18px}
+ .referral-photo{border-radius:14px}
+ .referral-jump{margin:14px 0 30px;padding:10px 0}
+ .referral-jump a{flex-direction:column;gap:5px;font-size:clamp(.88rem,4vw,1rem)}
+ .referral-jump svg{width:21px;height:21px}
+ .referral-jump svg:last-child{display:none}
+ .referral-timeline{margin:20px 0}
+ .referral-timeline li{display:block;padding-left:28px}
+ .referral-timeline li:before{left:7px}
+ .referral-timeline li:after{left:2px}
+ .referral-timeline li>b{font-size:1rem}
+ .referral-timeline h3{font-size:1.13rem}
+ .referral-timeline li:not(:last-child){padding-bottom:16px}
+}
+.referral-body .refer-pair{margin-top:18px}
