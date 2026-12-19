@@ -25,7 +25,7 @@ export const articles = {
   signupContact:{
     slug:'blog/merchant-signup-contact',label:'申辦專員',section:'blog',topic:'opening',category:columnTopics.opening,
     headline:'想加入 Uber Eats，怎麼找申辦專員？',title:'Uber Eats 商家申辦專員 LINE 與電話｜新店申請、新增分店與重新合作',
-    description:'查看新店與分店申辦專員 LINE、電話和聯絡範例。朋友介紹的新店請先告知推薦店名，查看 1,000 元推薦獎金的資格、審核及入帳方式。',
+    description:'新店、分店或店面搬遷，透過 LINE 聯絡申辦專員確認簽約方式。查看 1,000 元推薦獎金的連鎖品牌限制、資格審核與入帳方式。',
     cover:'hero/owner.webp',width:1536,height:1024,published:'2026-12-18'
   },
   merchantHelp:{
@@ -41,9 +41,9 @@ export const articles = {
     cover:'merchants/support-email.webp',width:1050,height:700,published:'2026-12-15'
   },
   storeInfo:{
-    slug:'blog/store-info',label:'商家資料變更',section:'blog',topic:'service',category:columnTopics.service,
-    headline:'店裡換電話、信箱或地址，怎麼通知客服？',title:'Uber Eats 商家資料變更｜聯絡電話、信箱及地址修改範本',
-    description:'用分店更換電話的例子說明如何區分原始資料和要更新的項目，附營運客服聯繫範本與商家頂讓換約提醒。',
+    slug:'blog/store-info',label:'電話與信箱更新',section:'blog',topic:'service',category:columnTopics.service,
+    headline:'門市換電話或聯絡信箱，怎麼通知客服？',title:'Uber Eats 商家聯絡電話與信箱更新｜客服寄信範本',
+    description:'門市換電話或聯絡信箱時，如何向營運客服說明要更新的聯絡方式？附分店電話及信箱更新範本。',
     cover:'merchants/interior.jpg',width:720,height:960,published:'2026-12-15'
   },
   paymentTrace:{
@@ -112,7 +112,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={signupContact:'2026-12-19',applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

@@ -166,20 +166,22 @@ export function BankChange(){
 
 export function StoreInfo(){
  return <ShortArticle page="storeInfo" visual={<Photo id="storeInfo" alt="餐廳門市內的用餐環境"/>} lead={<>
- <p>換了門市電話、搬家或更改聯絡信箱？把原本的登記資料和想換的新資料分開寫，客服才知道要修改哪一家分店。</p><a className="text-link" href="#draft">直接複製資料變更範本</a></>}>
+ <p>換了門市電話或聯絡信箱？請註明是哪一家分店，以及要更新的聯絡方式。</p><a className="text-link" href="#draft">查看電話與信箱更新範本</a>
+ <p>準備搬到新店面營業？請先<a href={url('signupContact','relocation')}>找申辦專員確認新店點能否另行簽約</a>。</p></>}>
  <div className="column-body help-body">
   <h2>先說清楚要換哪支電話</h2>
-  <p>例如「中山店的取餐聯絡電話要換成新號碼，負責人電話、登入信箱和其他分店都維持原樣」。如果是搬家，請寫出原地址、新地址及希望切換的日期。</p>
-  <h2 id="draft">商家資料變更範本</h2>
+  <p>例如「中山店的取餐聯絡電話要換成新號碼，負責人電話、登入信箱和其他分店都維持原樣」。</p>
+  <h2 id="draft">電話與信箱更新範本</h2>
   <p>只填要變更的項目。若舊電話已停用，請註明並留下能接聽的號碼。客服可能需要另外核對戶名及帳號末兩碼。</p>
-  <CopyLetter to={support.general} title="商家資料變更" body={`營運客服您好，請協助更新下列門市資料。
+  <CopyLetter to={support.general} title="更新門市聯絡電話或信箱" body={`營運客服您好，請協助更新本店的聯絡電話或信箱。
 
 ${identity}
 
-【希望變更的內容】
-要修改的項目：
-原本的資料：
-更新後的資料：
+【聯絡方式】
+原聯絡電話：
+新聯絡電話：
+原聯絡信箱：
+新聯絡信箱：
 希望生效日期：
 其他分店是否維持原樣：
 
@@ -188,7 +190,7 @@ ${callback}
 請協助確認變更方式及所需文件，謝謝！`}/>
   <h2>店面頂讓或更換負責人</h2>
   <p>請另列交接日期、原負責人與新負責人的聯絡方式，先確認換約和收款安排。單純更新電話不代表已經完成換約。</p>
-  <p>收到完成通知後，核對門市、取餐地點與聯絡資料。若仍有出入，回覆原信並指出哪一項沒有更新。</p>
+  <p>收到完成通知後，核對該門市的電話與信箱。若仍有出入，回覆原信並指出哪一項沒有更新。</p>
  </div></ShortArticle>
 }
 function PaymentCalendar(){

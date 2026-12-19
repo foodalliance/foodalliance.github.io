@@ -18,11 +18,12 @@ export default function NewBranch(){
   <div className="column-body help-body branch-guide">
    <h2 id="owner">原店已經簽約，分店還要再簽嗎？</h2>
    <p>要。新增分店和第一次申請一樣，都需要提供分店資料並簽署合約。若總部已經送件，請向原窗口<a href={url('applicationTime','stages')}>詢問進度</a>，不用重複填表。</p>
+   <p><b>原店要搬家，沒有多開一家？</b> 請先<a href={url('signupContact','relocation')}>聯絡申辦專員確認新店點資格</a>。符合平台規範時，可按新店另行簽約。</p>
    <ol className="reward-steps">
     <li><a href="https://forms.gle/xYbE3sHyHGh6vvdy9" target="_blank" rel="noopener noreferrer">先填寫分店申請表單</a><p>請填寫新分店的店名和完整地址。直營店或加盟店可先向總部確認由誰簽約。</p></li>
     <li><LineLink inline intent="signup">填完後，加 LINE 聯絡申辦專員</LineLink><p>告訴專員「我已填好分店申請表」，並附上分店名稱和預計開幕日。若想複製菜單，也請註明要複製哪一家店的菜單。</p></li>
    </ol>
-   <p>接著請依分店的申辦身分備齊資料、簽署合約並上傳文件。專員可以協助設定，也可以<a href={url('aml','upload')}>自行上傳</a>。若原店只是搬家，請看<a href={url('storeInfo')}>變更營業地址</a>。</p>
+   <p>接著請依分店的申辦身分備齊資料、簽署合約並上傳文件。專員可以協助設定，也可以<a href={url('aml','upload')}>自行上傳</a>。</p>
    <h2 id="menu-differences">請專員複製菜單，省下重新建檔的時間</h2>
    <p>告訴申辦專員要複製哪一家分店的菜單，再一次列出新店有差異的地方。這樣能減少來回確認，也能省下上架後逐項改價、調整套餐的時間。</p>
    <blockquote className="merchant-note">例如「請複製台北大安店的菜單。高雄左營店早上七點開始供餐，蛋餅改成 40 元，不賣炸物，套餐裡的炸物加購也請一起拿掉。」</blockquote>
@@ -37,7 +38,7 @@ export default function NewBranch(){
    </details>
    <h2 id="contact">想趕上開幕，第一則 LINE 怎麼說？</h2>
    <blockquote className="merchant-note">您好，我們原店是【店名／分店】，已填好【新分店店名】的分店申請表，地址是【完整地址】，預計【日期】開幕。想複製原店菜單，請協助確認申辦資料和時程。</blockquote>
-   <p>若新分店由家人擔任不同的負責人，請一開始就告訴專員是哪家店推薦，先確認<a href={url('signupContact','refer')}>1,000 元店家推薦獎金資格</a>。</p>
+   <p>若新分店由家人擔任不同的負責人，請一開始就告訴專員是哪家店推薦，先確認<a href={url('signupContact','refer')}>1,000 元店家推薦獎金資格</a>。部分連鎖品牌無法由業務簽約，不適用推薦獎金。最終以公司審核結果為準。</p>
    <SignupLinks/>
    <h2 id="opening-check">開始接單前，確認畫面顯示的是新分店</h2>
    <p>登入平板核對店名和取餐地址，確認廚房準備好再依<a href={url('frontdesk','activate')}>平板開通教學</a>操作。用顧客 App 選擇新店附近的外送地址，找到新分店，檢查供餐時段、價格及套餐加購選項。</p>

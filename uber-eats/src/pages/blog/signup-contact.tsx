@@ -22,7 +22,8 @@ function Referral(){
   catch(e){if(!(e instanceof DOMException&&e.name==='AbortError'))setShare(false)}
  }
  return <div className="referral-info">
-  <p>已合作的店家介紹新店加入 Uber Eats，符合活動資格並通過審核後，<b>推薦店家可獲得 1,000 元推薦獎金。</b></p>
+  <p>已合作的店家推薦新店加入 Uber Eats，符合活動條件並通過公司審核後，可獲得 <b>1,000 元推薦獎金</b>。</p>
+  <p><b>推薦的是連鎖品牌嗎？</b>部分連鎖品牌無法由業務專員辦理簽約，這類店家加入時，推薦人無法獲得獎金。請先提供品牌與分店名稱，讓專員確認。<b>是否發放獎金，最終以公司審核結果為準。</b></p>
   <div className="referral-lead">
    <h3>先用 LINE 告知推薦店名</h3>
    <p>透過本站專員辦理時，請新店在第一則訊息就寫清楚是哪家 Uber Eats 店家介紹的。連鎖店請加上分店名，方便專員協助登記。</p>
@@ -39,7 +40,7 @@ function Referral(){
   <ol className="reward-steps">
    <li><b>新店完成外送訂單</b><p>新店要實際接單並完成外送。只有簽約、收到平板或開通，還沒達到領獎條件。</p></li>
    <li><b>接單滿一個月，次月審核</b><p>新店完成首筆外送訂單並持續營運滿一個月後，系統於次月審核。若任一方過早解約，將無法獲得獎金。</p></li>
-   <li><b>併入推薦店家的貨款</b><p>審核通過後，獎金會隨推薦店家的 Uber Eats 貨款一起匯入。實際資格與發放時間依當期活動及系統審核結果為準。</p></li>
+   <li><b>併入推薦店家的貨款</b><p>審核通過後，獎金會隨推薦店家的 Uber Eats 貨款一起匯入。是否符合資格及實際發放時間，最終以公司審核結果為準。</p></li>
   </ol>
   <h3>我是推薦人，怎麼介紹朋友？</h3>
   <p>把專員的 LINE 和你的店名、分店名一起傳給朋友，讓朋友自己聯絡。</p>
@@ -62,7 +63,11 @@ export default function SignupContact(){
     <div id="branch"><dt>同品牌再開分店</dt><dd>「原本有台北店，下個月要在新竹開第二間，新店的菜單有些不同。」每個新店點都要另辦接單帳號。請提供分店店名、地址及預計開幕日，並告知要複製哪家店的菜單。<a href={url('newBranch')}>看分店申辦流程與時間</a></dd></div>
     <div><dt>重新合作或接手店面</dt><dd>「這個店址以前有加入過，現在換我經營。」說明原店是否已停止合作、經營者是否變更，先確認適用的辦理方式。請勿傳送前店主的帳密。</dd></div>
    </dl>
-   <h2 id="refer">推薦店家加入，怎麼領 1,000 元？</h2>
+   <h2 id="relocation">店面搬家，可以用新店點簽約嗎？</h2>
+   <p>要先確認新店點是否符合平台規範。請透過 LINE 告訴申辦專員原店名稱、新店所在地區、預計開幕日，以及原店是否繼續營業。符合條件時，專員可協助以新店點另行簽約。</p>
+   <blockquote className="merchant-note">您好，我們是【原店名】，預計【日期】搬到【縣市、行政區】，原店會停止營業。想請您確認新店點能否另行簽約。</blockquote>
+   <div className="signup-links"><LineLink intent="signup">加 LINE 確認新店點資格</LineLink></div>
+   <h2 id="refer">推薦店家加入，哪些情況能領 1,000 元？</h2>
    <Referral/>
    <SignupLinks/>
    <p><a href={url('home','feedback')}>看看其他店家的 LINE 回饋</a></p>

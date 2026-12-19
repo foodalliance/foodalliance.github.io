@@ -348,7 +348,7 @@ const contactPage=blog+'merchant-signup-contact/';
 const branchPage=blog+'new-branch/';
 for(const from of [base,faq,blog,contactPage,base+'getting-started/'])assert.ok(graph.get(from).has(branchPage),'Missing branch link on '+from);
 for(const id of ['branch','refer'])assert.ok(files.get(contactPage).ids.includes(id));
-for(const dest of [blog+'store-info/',blog+'application-time/',contactPage,phoneLink(signup.phone)])assert.ok(graph.get(branchPage).has(dest),dest);
+for(const dest of [blog+'application-time/',contactPage,phoneLink(signup.phone)])assert.ok(graph.get(branchPage).has(dest),dest);
 const tracePage=blog+'missing-payment/';
 for(const path of ['new-store','existing','pin','mobile','chat','email','device'])assert.ok(files.get(blog+'merchant-support/').ids.includes(path));
 for(const path of ['missing','sent','returned','draft'])assert.ok(files.get(tracePage).ids.includes(path));
@@ -398,3 +398,9 @@ assert.doesNotMatch(referHtml.replace(/<[^>]+>/g,''),/github\.io|https?:\/\//);
 
 const branchSteps=branchHtml.split('id="owner"')[1].split('id="menu-differences"')[0];
 assert.deepEqual([...branchSteps.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),[branchForm,signup.line]);
+const infoPage=blog+'store-info/';
+for(const from of [branchPage,infoPage])assert.ok(files.get(from).html.includes('merchant-signup-contact/#relocation'));
+assert.ok(files.get(contactPage).ids.includes('relocation'));
+assert.ok(!graph.get(branchPage).has(infoPage));
+for(const term of ['部分連鎖品牌','無法由業務','最終以公司審核結果為準'])assert.ok(referHtml.includes(term),term);
+for(const {html} of files.values())assert.doesNotMatch(html,/原地址、新地址|變更營業地址|地址修改範本|改店名教學|更改店名教學/);
