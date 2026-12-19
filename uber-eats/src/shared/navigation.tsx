@@ -15,7 +15,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
    ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
-   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','商家實用工具']
+   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','餐點照片縮圖'],['converter','常用檔案互轉器']
  ]},
  {label:'商家專欄',section:'blog',links:[
    ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
@@ -24,7 +24,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
 
 export function sectionOf(page:Page){
  if(page in articles)return articles[page as keyof typeof articles].section;
- if(['tools','frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
+ if(['converter','tools','frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
  if(['join','aml','photos','menu'].includes(page))return 'join';
  return page;
 }
@@ -81,6 +81,7 @@ export function SiteHeader({page}:{page:Page}){
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
+ converter:[['tools','調整照片尺寸'],['aml','文件加浮水印','watermark'],['join','新店申請流程']],
  referral:[['signupContact','申辦專員 LINE 與電話'],['join','新店申請流程'],['newBranch','分店申請與菜單沿用']],
  newBranch:[['join','完整申辦流程','process'],['menu','菜單與售價'],['applicationTime','送件後查進度']],
  signupContact:[['join','申請流程圖解'],['applicationTime','申請進度說明'],['merchantHelp','已合作商家客服']],
@@ -120,7 +121,7 @@ export function Related({page}:{page:Page}){
 }
 const footerLinks:Entry[]=[
  ['home','申辦總覽'],['join','申辦指南'],['guides','操作教學'],['blog','商家專欄'],
- ['merchantHelp','聯絡客服'],['faq','常見問題'],['aml','文件浮水印','watermark'],['tools','照片縮圖與轉檔']
+ ['merchantHelp','聯絡客服'],['faq','常見問題'],['aml','文件浮水印','watermark'],['tools','照片縮圖'],['converter','常用檔案互轉器']
 ];
 function FooterLinks(){
  return <div className="foot-links" role="navigation" aria-label="頁尾導覽">

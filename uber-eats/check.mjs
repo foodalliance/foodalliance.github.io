@@ -410,3 +410,9 @@ for(const from of [faq,blog,contactPage,branchPage,base+'getting-started/'])asse
 assert.ok(files.get(base+'getting-started/').html.includes('朋友介紹我申請，要先告訴專員嗎？'));
 assert.ok(files.get(base+'getting-started/').html.includes('merchant-signup-contact/#refer'));
 for(const id of ['eligibility','register','payout'])assert.ok(files.get(referralPage).ids.includes(id));
+const converterPage=base+'file-converter/';
+const converterHtml=files.get(converterPage).html;
+for(const label of ['常用檔案互轉器','JPG','PNG','WebP','PDF',"connect-src 'none'","worker-src 'self'",'multiple=""'])assert.ok(converterHtml.includes(label),label);
+for(const from of [base,base+'tools/',base+'guides/'])assert.ok(graph.get(from).has(converterPage));
+const version=JSON.parse(await readFile('package.json','utf8')).dependencies['pdfjs-dist'];
+for(const file of ['pdf','pdf.worker','cmaps','standard_fonts','wasm'])assert.ok((await stat('assets/js/pdf-'+version+'/'+file+'.js')).size>0);

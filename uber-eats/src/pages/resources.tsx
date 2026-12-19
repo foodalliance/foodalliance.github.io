@@ -49,6 +49,7 @@ export function Tools(){
  return <article className="resources">
   <strong>商家實用工具</strong><h1>餐點照片縮圖與轉檔</h1>
   <p>選一張 JPG、PNG 或 WebP 圖片，依原比例縮小，尺寸較小的照片會保留原尺寸。圖片只在你的裝置處理，不會上傳。</p>
+  <p>要合併多張照片或將 PDF 轉成圖片？請用<a href={url('converter')}>常用檔案互轉器</a>。</p>
   <form onSubmit={convert} onChange={()=>{setResult('');setStatus('')}}>
    <fieldset disabled={busy}>
     <label>選擇照片（上限 15 MB）<input name="photo" required type="file" accept="image/jpeg,image/png,image/webp"/></label>

@@ -1,6 +1,6 @@
 import qrcode from 'qrcode-generator';
 import {build} from 'esbuild';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,copyFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
@@ -35,6 +35,21 @@ const notices=await Promise.all(['react','react-dom','lucide-react','scheduler']
  const loc=require.resolve(pkg+'/package.json');
  return pkg+'\n'+(await readFile(join(dirname(loc),'LICENSE'),'utf8')).trim();
 }));
+// Keep the PDF reader, decoder and CJK font maps on this origin. Load only on demand.
+const pdfRoot='node_modules/pdfjs-dist';
+const pdfOut='assets/js/pdf-'+JSON.parse(await readFile(pdfRoot+'/package.json','utf8')).version;
+await mkdir(pdfOut,{recursive:true});
+for(const name of ['pdf','pdf.worker'])await copyFile(pdfRoot+'/legacy/build/'+name+'.min.mjs',pdfOut+'/'+name+'.js');
+for(const pkg of ['fflate','pdfjs-dist'])notices.push(pkg+'\n'+await readFile('node_modules/'+pkg+'/LICENSE','utf8'));
+for(const dir of ['cmaps','standard_fonts','wasm']){
+ const files={};
+ for(const file of (await readdir(pdfRoot+'/'+dir)).sort()){
+  const path=pdfRoot+'/'+dir+'/'+file;
+  if(file.startsWith('LICENSE'))notices.push(dir+'/'+file+'\n'+await readFile(path,'utf8'));
+  else if(/\.(bcmap|pfb|ttf|wasm)$/.test(file)&&!file.includes('quickjs'))files[file]=(await readFile(path)).toString('base64');
+ }
+ await writeFile(pdfOut+'/'+dir+'.js','export default '+JSON.stringify(files)+';');
+}
 await writeFile('THIRD-PARTY-NOTICES.txt',notices.join('\n\n')+'\n');
 const stylesheet=async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerprint(await readFile(f))+'">';
 const styles=(await Promise.all(cssFiles.map(stylesheet))).join('\n');
@@ -92,6 +107,7 @@ for(const {page,topic} of routes){
  const head=[
    '<!doctype html>', '<html lang="zh-Hant-TW">', '<head>',
    '<meta charset="utf-8">',
+   ...(page==='converter'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:">`]:[]),
    ...(page==='aml'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
    // Fit the two-column menu handbook on phones and leave pinch zoom unrestricted.
    page==="editing"&&!topic?'<meta name="viewport" content="width=980,user-scalable=yes">':'<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -112,6 +128,7 @@ for(const {page,topic} of routes){
    preloads,styles,
    await stylesheet('assets/css/navigation.css'),
    ...(page==='aml'?[await stylesheet('assets/css/aml-documents.css')]:[]),
+   ...(page==='converter'?[await stylesheet('assets/css/converter.css')]:[]),
    ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),
    ...(page==='privacy'?[await stylesheet('assets/css/privacy-policy.css')]:[]),
    ...(post||page==='faq'?[await stylesheet('assets/css/articles.css')]:[]),

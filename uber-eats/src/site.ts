@@ -198,6 +198,7 @@ export const pages = {
   },
   ...articles,
   about:{slug:'about',label:'網站說明',title:'網站說明與聯絡方式｜'+OPERATOR,description:'了解'+OPERATOR+'的 Uber Eats 商家申辦協助服務，以及新店申辦、進度查詢和既有商家客服聯絡方式。',cover:'merchants/storefront.jpg'},
+  converter:{slug:'file-converter',label:'常用檔案互轉器',title:'免費常用檔案互轉器｜圖片合併 PDF、PDF 轉 JPG、PNG、WebP',description:'把多張菜單照片依序合成一份 PDF，將 PDF 逐頁轉成圖片，或批次互轉 JPG、PNG 和 WebP。手機、電腦皆可使用，檔案只在瀏覽器內處理。',cover:'merchants/support-email.webp'},
   tools:{slug:'tools',label:'商家實用工具',title:'免費商家工具｜餐點照片縮圖、圖片轉檔與文件浮水印',description:'手機也能調整照片大小、轉換 JPG、PNG、WebP 或將圖片存為 PDF，並為申辦文件加上用途浮水印。檔案只在裝置上處理。',cover:'merchants/kitchen.webp'},
   privacy: {
     slug:'privacy-policy',label:'隱私權政策',
