@@ -50,13 +50,13 @@ export default function Join(actions:ActionProps){
    <h2 id="before-sign">申請前，先看你的店況</h2>
    <div>
     <article><h3>還沒開幕或沒有統編</h3><p>先說明營業地區、餐點類型和預計開幕日。沒有統編，可請專員確認是否適用個人名義申辦。</p><a className="text-link" href={url('signupContact','first-contact')}>看第一次聯絡範例</a></article>
-    <article><h3>已有門市，想再開分店</h3><p>新店點須另辦接單帳號並簽約。可請專員複製原店菜單，預留至少一週辦理。</p><a className="text-link" href={url('newBranch')}>看分店申請與開幕時程</a></article>
+    <article><h3>已有門市，想再開分店</h3><p>每家分店都要另辦接單帳號並簽約。建議至少預留一週，先填分店申請表，再用 LINE 聯絡專員。</p><a className="text-link" href={url('newBranch')}>看分店申請與開幕時程</a></article>
     <article><h3>有菜單，還沒有餐點照</h3><p>可先選出五道招牌餐點，和專員討論免費拍攝餐點照及一張店家封面照，也能自備照片。</p><a className="text-link" href={url('photos')}>看拍攝準備與範例</a></article>
     <article><h3>店裡沒有接單設備</h3><p>申辦時可提出免費借用平板的需求，先確認借用及歸還方式。收到設備後，再連上 Wi-Fi 並登入。</p><a className="text-link" href={url('frontdesk')}>看平板登入與開通教學</a></article>
    </div>
   </section>
   <div className="wrap optional-join">
-   <details><summary>開分店或介紹朋友，怎麼聯絡？</summary><p>新增分店時，先告訴專員新店地址、開幕時間和菜單差異。請朋友申請前先透過 LINE 告知推薦店名。<a className="text-link" href={url('signupContact','refer')}>看 1,000 元推薦獎金條件</a>。</p><a className="text-link" href={url('home','feedback')}>查看店家回饋</a></details>
+   <details><summary>朋友介紹我申請，要先告訴專員嗎？</summary><p>要。申請前請用 LINE 告訴專員推薦店名和分店名，方便協助登記。符合條件並通過公司審核後，推薦店家可獲得 1,000 元。</p><a className="text-link" href={url('signupContact','refer')}>確認推薦資格與 LINE 訊息範例</a></details>
    <details><summary>想先準備？依店況看範例、複製 LINE 訊息</summary><Preparation/></details>
    <details><summary>已簽約，收到文件上傳通知？</summary>
     <p>不確定要交哪份？<LineLink inline intent="documents">請專員幫忙確認</LineLink>，也可以依通知查看教學。</p>

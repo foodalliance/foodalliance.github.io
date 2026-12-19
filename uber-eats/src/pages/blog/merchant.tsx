@@ -166,13 +166,17 @@ export function BankChange(){
 
 export function StoreInfo(){
  return <ShortArticle page="storeInfo" visual={<Photo id="storeInfo" alt="餐廳門市內的用餐環境"/>} lead={<>
- <p>換了門市電話或聯絡信箱？請註明是哪一家分店，以及要更新的聯絡方式。</p><a className="text-link" href="#draft">查看電話與信箱更新範本</a>
- <p>準備搬到新店面營業？請先<a href={url('signupContact','relocation')}>找申辦專員確認新店點能否另行簽約</a>。</p></>}>
- <div className="column-body help-body">
-  <h2>先說清楚要換哪支電話</h2>
-  <p>例如「中山店的取餐聯絡電話要換成新號碼，負責人電話、登入信箱和其他分店都維持原樣」。</p>
-  <h2 id="draft">電話與信箱更新範本</h2>
-  <p>只填要變更的項目。若舊電話已停用，請註明並留下能接聽的號碼。客服可能需要另外核對戶名及帳號末兩碼。</p>
+ <p>門市換了電話或信箱，請寄信給營運客服，寫清楚門市名稱、要更新的聯絡方式和希望生效的日期。</p>
+ <a className="text-link" href="#draft">直接使用客服信件範本</a></>}>
+ <div className="column-body help-body store-guide">
+  <h2>同一間店有好幾支電話，怎麼寫才清楚？</h2>
+  <p>在新舊資料旁註明用途，並說明哪些聯絡方式要保留。多家分店共用信箱時，也要寫清楚這次涉及哪些門市。</p>
+  <dl>
+   <div><dt>只換取餐電話</dt><dd>中山店的取餐電話從今天起改用新號碼，舊號碼已停用。負責人電話和其他分店的取餐電話都不變。</dd></div>
+   <div><dt>只換聯絡信箱</dt><dd>請從下個月 1 日起，將中山店的營運通知寄到新信箱。其他分店仍使用原信箱。</dd></div>
+  </dl>
+  <h2 id="draft">寄給營運客服的信怎麼寫？</h2>
+  <p>把範本中的門市資料填好，刪掉不需要更新的欄位，並留下能接聽的電話，方便客服核對。</p>
   <CopyLetter to={support.general} title="更新門市聯絡電話或信箱" body={`營運客服您好，請協助更新本店的聯絡電話或信箱。
 
 ${identity}
@@ -188,9 +192,10 @@ ${identity}
 ${callback}
 
 請協助確認變更方式及所需文件，謝謝！`}/>
-  <h2>店面頂讓或更換負責人</h2>
-  <p>請另列交接日期、原負責人與新負責人的聯絡方式，先確認換約和收款安排。單純更新電話不代表已經完成換約。</p>
-  <p>收到完成通知後，核對該門市的電話與信箱。若仍有出入，回覆原信並指出哪一項沒有更新。</p>
+  <h3>寄出後，怎麼確認已更新？</h3>
+  <p>收到客服回覆後，請核對門市名稱和新的聯絡方式。若仍有出入，直接回覆原信，指出需要再確認的欄位。</p>
+  <h2>如果是搬家或接手店面呢？</h2>
+  <p>更新聯絡方式不會完成換約。搬家前請先<a href={url('signupContact','relocation')}>確認新店點能否另行簽約</a>。若是頂讓，請在交接前<a href={url('signupContact','branch')}>向申辦專員說明經營者變動</a>，並另行確認收款安排。</p>
  </div></ShortArticle>
 }
 function PaymentCalendar(){

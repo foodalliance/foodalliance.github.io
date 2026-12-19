@@ -132,11 +132,14 @@ export function ShopFeedback(){
     <button aria-label={playing?'暫停輪播':'播放輪播'} aria-controls="voice-list" onClick={()=>play(!playing)}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
    </div>
    <div className="voice-contact"><div>
-    <h3>第一次申請，或準備開分店？</h3>
-    <p>先傳店名和營業地區。開第二家店前，先看<a className="text-link" style={{display:'inline'}} href={url('newBranch')}>分店申辦流程與時間</a>。</p>
+    <h3>也想為自己的店申請外送？</h3>
+    <p>第一次申請，先用 LINE 告訴專員店名、地區和主要餐點。</p>
+    <div className="voice-options">
+     <a className="text-link" href={url('newBranch')}>開分店怎麼申請？</a>
+     <a className="text-link" href={url('signupContact','refer')}>推薦朋友能領 1,000 元嗎？</a>
+    </div>
    </div><div>
     <LineLink intent="signup">加 LINE 找申辦專員</LineLink>
-    <a className="text-link" href={url('signupContact','refer')}>查看 1,000 元推薦獎金資格與限制</a>
    </div></div>
    {selected!==null&&<PhotoViewer photos={voices} initial={selected} startFit close={()=>select(null)}/>}
   </div>

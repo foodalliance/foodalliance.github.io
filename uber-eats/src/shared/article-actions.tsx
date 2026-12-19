@@ -10,7 +10,7 @@ const standard:Action={
 };
 const actions:Record<Mode,Action>={
  signup:standard,
- branch:{heading:'準備新增分店？',lead:'傳分店名稱與營業地區，請專員說明申辦流程。',button:'加 LINE 詢問展店'},
+ branch:{heading:'分店申請表填好了嗎？',lead:'填好後，請用 LINE 告訴專員分店名稱和預計開幕日。',button:'加 LINE 聯絡申辦專員'},
  guide:{...standard},
  support:{...standard}
 };
@@ -31,13 +31,13 @@ export function ArticleActions({page}:{page:Page}){
  if(mode==='support'||mode==='guide')return <section className="reader-service" id="line">
   <div className="wrap">
    {page!=='merchantHelp'&&<a href={url('merchantHelp')}>訂單、帳款或設備問題？聯絡商家客服 →</a>}
-   <p>準備開分店或推薦朋友加入？ <LineLink inline intent="signup">加 LINE 找申辦專員</LineLink></p>
+   {page==='storeInfo'?<p>準備另開分店？ <a href={url('newBranch')}>查看分店申請步驟</a></p>:<p>準備開分店或推薦朋友加入？ <LineLink inline intent="signup">加 LINE 找申辦專員</LineLink></p>}
   </div>
  </section>;
  return <section className="reader-end" id="line">
   <div className="wrap">
    <div><h2>{action.heading}</h2>
-    <p>{action.lead}已合作的店家可查閱<a href={url('merchantHelp')}>商家客服聯繫方式</a>。</p>
+    <p>{action.lead}{mode==='branch'?<a href="#owner">回到分店申請步驟</a>:<>已合作的店家可查閱<a href={url('merchantHelp')}>商家客服聯繫方式</a>。</>}</p>
     <PhoneLink signup/>
    </div>
    <div className="reader-buttons">

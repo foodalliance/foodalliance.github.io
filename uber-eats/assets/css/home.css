@@ -140,3 +140,10 @@
  .voice-contact .btn{width:100%}
 }
 @media(max-width:580px){.voice-grid figure{flex-basis:100%}.voice-grid{--gap:12px;padding-top:12px}}
+
+.voice-options{display:flex;flex-wrap:wrap;column-gap:20px}
+@media(max-width:540px){
+ .voice-options{display:grid;margin-top:6px}
+ .voice-contact .voice-options a{justify-content:space-between;border-bottom:1px solid #d6e3da;text-decoration:none}
+ .voice-options a:after{content:'→'}
+}
