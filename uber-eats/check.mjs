@@ -10,7 +10,7 @@ const files=new Map();
 const {signup,brand,support:desk,base:prefix,origin}=JSON.parse(await readFile('src/settings.json','utf8'));
 const base=new URL(prefix,origin).href;
 const preview=base==='https://foodalliance.github.io/uber-eats/';
-const hidden=new Set((preview?['about','privacy-policy','tools','frontdesk','backend','order-management','aml-documents','food-photos','blog/lunch-rush','articles/menu-order']:[]).map(slug=>base+slug+'/'));
+const hidden=new Set((preview?['about','privacy-policy']:[]).map(slug=>base+slug+'/'));
 assert.ok(listed.length>1 && listed.includes(base));
 assert.equal(new Set(listed).size,listed.length,'Duplicate sitemap URL');
 async function htmlInventory(dir=''){

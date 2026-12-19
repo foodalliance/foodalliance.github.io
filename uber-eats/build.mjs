@@ -55,9 +55,9 @@ const stylesheet=async f=>'<link rel="stylesheet" href="'+BASE+f+'?v='+fingerpri
 const styles=(await Promise.all(cssFiles.map(stylesheet))).join('\n');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const siteMap=[];
-// Only the GitHub preview mirrors of existing WordPress pages are excluded.
+// On the preview site, exclude only the privacy and site information pages.
 // Keep links and the pages themselves working, including on direct visits.
-const previewOnly=new Set(['about','privacy','tools','frontdesk','backend','operations','aml','photos','lunchRush','menuOrder']);
+const previewOnly=new Set(['about','privacy']);
 const excludeFromSearch=key=>ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/' && previewOnly.has(key);
 const home=ORIGIN+url('home');
 const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,url:ORIGIN+url('about')};
