@@ -11,6 +11,7 @@ const base=urls[0];
 const files=new Map();
 const {signup,brand,support:desk,base:prefix,origin}=JSON.parse(await readFile('src/settings.json','utf8'));
 const phoneLink=value=>'tel:'+value.replace(/[^0-9+]/g,'');
+const branchForm='https://forms.gle/xYbE3sHyHGh6vvdy9';
 const external=new Set([signup.line,phoneLink(signup.phone)]);
 const support=phoneLink(desk.phone);
 assert.equal(base, new URL(prefix,origin).href);
@@ -66,7 +67,7 @@ for(const href of urls){
     assert.ok(!html.includes('id="line"'),'Keep the policy free of the promotional banner');
   }
   const checked=href===privacy?html.replace('LINE ID（或顯示名稱）',''):html;
-  const copy=checked;
+  const copy=href===blog+'new-branch/' ? checked.replace('href="'+branchForm+'"','') : checked;
   assert.doesNotMatch(html,/mailto:|merchants\.ubereats\.com|開啟草稿/);
   assert.doesNotMatch(copy,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
@@ -79,6 +80,7 @@ for(const [href,{html}] of files){
    if(href===blog+'merchant-support/'&&path===phoneLink(desk.device))continue;
    if(href===back&&path==='https://restaurant.uber.com')continue;
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
+   if(href===blog+'new-branch/'&&path===branchForm){links.add(path);continue}
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
    assert.ok(link.href.startsWith(base),'Unexpected path on '+href+' : '+path);
@@ -393,3 +395,6 @@ for(const term of ['接單帳號','複製原店菜單','至少預留一週','暫
 const referHtml=files.get(contactPage).html.split('id="refer"')[1].split('</article>')[0];
 for(const term of ['1,000 元','推薦店名','負責人','雲端廚房','次月審核','貨款'])assert.ok(referHtml.includes(term),term);
 assert.doesNotMatch(referHtml.replace(/<[^>]+>/g,''),/github\.io|https?:\/\//);
+
+const branchSteps=branchHtml.split('id="owner"')[1].split('id="menu-differences"')[0];
+assert.deepEqual([...branchSteps.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),[branchForm,signup.line]);
