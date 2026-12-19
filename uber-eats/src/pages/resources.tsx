@@ -1,4 +1,5 @@
-import {OPERATOR,url} from '../site';
+import {OPERATOR,url,image} from '../site';
+import {ArrowRight,FileText,Images} from 'lucide-react';
 import {LineLink,PhoneLink} from '../shared/contact';
 import PhotoResizer from './photo-resizer';
 
@@ -16,12 +17,23 @@ export function About(){
 }
 
 export function Tools(){
- return <article className="resources">
-  <strong>商家實用工具</strong><h1>餐點照片尺寸調整</h1>
-  <p>直接選擇 Uber Eats 餐點照或封面照的建議尺寸，可自動裁切，也可以保留完整照片。照片可一次多選並逐張預覽調整。</p>
+ return <article className="resources photo-tool-page">
+  <header className="pr-hero">
+   <div className="pr-hero-copy">
+    <p className="pr-eyebrow">商家實用工具</p>
+    <h1>餐點照片尺寸調整</h1>
+    <p>快速將照片調整為 Uber Eats 餐點照或封面照的建議規格。</p>
+   </div>
+   <img src={image('dishes/pork-set.webp')} alt="排骨便當與飲品餐點照" width={1050} height={700} loading="eager"/>
+  </header>
   <PhotoResizer/>
-  <h2>需要合併照片或其他格式？</h2><p>請使用<a href={url('converter')}>常用檔案互轉器</a>，將多張菜單照片合成 PDF、PDF 轉圖片，或批次轉檔。</p>
-  <h2>申辦文件要加註用途？</h2><p>使用<a href={url('aml','watermark')}>文件浮水印工具</a>加上「僅供申請加入 Uber Eats 商家」，記得避開姓名、證號與其他需辨識的欄位。</p>
-  <p><a href={url('photos')}>了解免費餐點拍攝</a>　<a href={url('editing')}>如何更換菜單照片</a></p>
+  <div className="pr-related">
+   <h2>其他實用工具</h2>
+   <div className="pr-related-grid">
+    <a href={url('converter')}><Images size={24} aria-hidden="true"/><div><strong>常用檔案互轉器</strong><span>圖片、PDF 互轉與合併</span></div><ArrowRight size={18} aria-hidden="true"/></a>
+    <a href={url('aml','watermark')}><FileText size={24} aria-hidden="true"/><div><strong>文件浮水印工具</strong><span>為申辦文件加註使用用途</span></div><ArrowRight size={18} aria-hidden="true"/></a>
+   </div>
+   <div className="pr-related-links"><a href={url('photos')}>免費餐點拍攝</a><a href={url('editing')}>如何更換菜單照片</a></div>
+  </div>
  </article>
 }
