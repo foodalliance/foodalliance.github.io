@@ -393,6 +393,10 @@ for(const from of [base,faq,blog,contactPage,base+'getting-started/'])assert.ok(
 for(const id of ['branch','refer'])assert.ok(files.get(contactPage).ids.includes(id));
 for(const dest of [blog+'application-time/',contactPage,phoneLink(signup.phone)])assert.ok(graph.get(branchPage).has(dest),dest);
 const transfer=files.get(blog+'store-takeover/').html;
+const takeoverBody=transfer.split('<article')[1].split('</article>')[0];
+assert.match(takeoverBody,/麥當當/);
+assert.match(takeoverBody,/shop-takeover.webp/);
+assert.doesNotMatch(takeoverBody,/平板|設備|沿用|麥當勞|當月|一定能重簽/);
 for(const anchor of ['reapply','confirm','owner','payment'])assert.ok(transfer.includes('id="'+anchor+'"'));
 assert.doesNotMatch(transfer,/30,000|12,000 元|18,000 元|雙週拆帳/);
 for(const tool of ['tools/','watermark/','file-converter/']){
