@@ -25,7 +25,9 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['第一次登入 Uber Eats Manager','backend','login','後台 歡迎信 帳密 商家登入'],
   ['忘記接單平板密碼','backend','users','前台 重設密碼 登入 帳號 忘記密碼 平板登不進去'],
   ['後台登入失敗、分店與權限','backend','help','後台登不進去 登入失敗 登入不了 無法登入 忘記後台密碼 登不進去 找不到分店 登入 驗證碼 信箱'],
-  ['收款帳戶與發票設定','aml','invoice','帳款 入帳 文件 上傳 銀行 帳號 洗錢防制']
+  ['設定收款帳戶','aml','bank','帳款 入帳 存摺 銀行 帳號'],
+  ['核對發票資訊','aml','invoice','統編 發票 稅籍'],
+  ['上傳洗錢防制文件','aml','upload','文件 上傳 驗證 補件 洗錢防制']
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[
    ['商家客服專線、線上客服與信箱','merchantHelp','',support.phone.replaceAll('-','')+' 0080 找客服 聯繫客服 訂單客服 PIN 碼 電話 手機打不通 客服電話 Email 個資'],
@@ -55,14 +57,25 @@ function accepts(query:string,source:string){
 // Prioritize specific merchant tasks before falling back to the directory keyword search.
 function directResults(term:string):[string,string][] | undefined {
  const q=simplify(term);
+ if(/^(改價|調價|調整售價|修改價格|改價格|漲價)$/.test(q))
+  return [['修改單點售價',topicPath('prices')],['修改加購選項價格',topicPath('options')],['套餐換飲料，設定換購差額',topicPath('extras')],['大量調價，請菜單客服協助',url('menuBatch')]];
+ if(/^(新增餐點|新增品項|新增商品|加一道菜|上新品)$/.test(q))
+  return [['在現有類別快速加一道菜',topicPath('quick-add')],['設定單點或只供加購',topicPath('items')],['先建立新的類別',topicPath('categories')]];
+ if(/^(菜單排序|排序|類別排序|調整順序)$/.test(q))
+  return [['調整類別順序',topicPath('categories')],['顧客看到的餐點順序不同',url('menuOrder')]];
+ if(/^(照片|改照片|換照片|照片尺寸|換圖)$/.test(q))
+  return [['上傳或更換餐點照片',topicPath('photos')],['調整餐點照或封面照尺寸',url('tools')]];
  if(/^(查|查詢|看|追蹤)?(申辦|申請|審核|送件|開店)?進度(查詢)?$/.test(q))
   return [['查申請進度、補件與開通準備',url('applicationTime')]];
- if(/^(平板|店家|門市)?(無法接單|不能接單|接不了單|接不到單|沒辦法接單|無法上線|離線|不接單)$/.test(q))
+ if(/^(平板|店家|門市)?(無法接單|不能接單|接不了單|接不到單|沒辦法接單|無法上線|離線|突然下線|被下線|下線|不接單)$/.test(q))
   return [
    ['平板離線或連不上網路，檢查 Wi-Fi',url('frontdesk','wifi')],
    ['顯示暫停、已關閉或無法使用，確認接單狀態',url('frontdesk','status')],
-   ['顯示營業中，顧客卻沒有餐點可選',topicPath('help')]
+   ['顯示營業中，顧客卻沒有餐點可選',topicPath('help')],
+   ['收到文件補件通知，查看驗證進度',url('aml','review')]
   ];
+ if(/^(店休|公休|休假|休息|假日店休)$/.test(q))
+  return [['指定日期整天不營業',url('operations','holiday')],['今天提早收店或臨時暫停',url('operations','busy')],['每週固定休息日',url('operations','hours')]];
  if(/^(午休|中午休息|中午店休|午休時間)$/.test(q))
   return [['今天臨時午休，用平板暫停接單',url('operations','busy')],['每天固定午休，設定分段供餐',topicPath('hours')]];
  if(/^(已經|已)?(售完|賣完|賣光|缺貨)$/.test(q))
@@ -75,10 +88,21 @@ function directResults(term:string):[string,string][] | undefined {
 export default function Guides(){
  const [q,search]=useState('');
  useEffect(()=>{
-  const clear=()=>{if(location.hash==='#trouble'||location.hash==='#daily-guides')search('')};
-  window.addEventListener('hashchange',clear);
-  return ()=>window.removeEventListener('hashchange',clear);
+  let frame=0;
+  function reveal(){
+   const id=location.hash.slice(1);
+   if(!['trouble','daily-guides','menu-lessons'].includes(id))return;
+   search('');
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));
+  }
+  window.addEventListener('hashchange',reveal);
+  return ()=>{cancelAnimationFrame(frame);window.removeEventListener('hashchange',reveal)};
  },[]);
+ function filter(value:string){
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  search(value);
+ }
  const key=normalize(q);
  const matches=groups.map(group=>({...group,links:group.links.filter(([title,, ,keywords])=>accepts(key,title+' '+keywords)||normalize(group.title)===key)}));
  const sections=topicGroups.map(group=>({...group,ids:group.ids.filter(id=>accepts(key,topicInfo[id][0]+' '+topicInfo[id][1])||key===normalize(group.title)||['菜單','菜單教學','菜單編輯'].includes(key))}));
@@ -89,12 +113,12 @@ export default function Guides(){
   <section className="directory-intro">
    <div className="wrap">
     <div><a href={url('home')}>申辦首頁</a><h1>商家操作指南</h1>
-     <p>查平板接單、店休、菜單與帳款。點選下方主題，直接查看圖文教學。</p></div>
+     <p>查平板接單、店休、菜單與帳款。輸入想做的事，或從下方選擇圖文教學。</p></div>
     <div role="search"><div className="guide-search"><Search aria-hidden="true" size={22}/>
-     <input type="search" aria-label="搜尋操作教學" placeholder="例如「賣完了」或「怎麼改價」" value={q} onChange={e=>search(e.target.value)}/>
+     <input type="search" aria-label="搜尋操作教學" placeholder="例如「賣完了」或「怎麼改價」" value={q} onChange={e=>filter(e.target.value)}/>
      {q&&<button type="button" aria-label="清除搜尋" onClick={()=>search('')}><X size={20}/></button>}
     </div>
-    <div className="guide-popular">常用功能{['改價','賣完','店休','菜單排序','沒收到錢'].map(tag=><button type="button" key={tag} onClick={()=>search(tag)}>{tag}</button>)}</div></div>
+    <div className="guide-popular">常用功能{['改價','新增餐點','賣完','換照片','店休','菜單排序','沒收到錢'].map(tag=><button type="button" key={tag} onClick={()=>filter(tag)}>{tag}</button>)}</div></div>
    </div>
   </section>
   <div className="wrap directory">

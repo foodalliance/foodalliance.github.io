@@ -23,7 +23,7 @@ export default function Photos(actions:ActionProps){
   </div></section>
   <section className="wrap topic-list" id="replace-photo"><h2>自備照片和後續換圖</h2>
     <div>
-     <article><h3>想用自己的照片</h3><p>把餐點原圖和對應的品名一起傳給專員，另外標示哪張想用作封面。挑選能代表店家、份量與實際供餐一致的照片。</p></article>
+     <article><h3>想用自己的照片</h3><p>把餐點原圖和對應的品名一起傳給專員，另外標示哪張想用作封面。挑選能代表店家、份量與實際供餐一致的照片。</p><a className="text-link" href={url('tools')}>調整餐點照與封面照尺寸</a></article>
      <article><h3>上線後想換一張</h3><p>進入商家後台的價目表，找到對應餐點，上傳照片並儲存。若畫面提示送審，請一併提交。審核通過後，客人就能看到新照片。</p><a className="text-link" href={url('editing','photos')}>看換圖步驟和照片規格</a></article>
     </div>
   </section>

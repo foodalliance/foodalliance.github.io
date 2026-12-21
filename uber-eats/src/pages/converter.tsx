@@ -100,6 +100,7 @@ export default function Converter(){
    <p>每次最多 20 個檔案、共 40 頁。單檔上限 50 MB，輸入及輸出各限 100 MB。手機處理多頁 PDF 時，建議分批轉換。</p>
    <p>長邊超過 4,096 像素或超過 1,200 萬像素會等比例縮小。JPG 和 PDF 使用白底。輸出 PDF 為圖片，無法保留可選取的文字、表單或數位簽章。</p>
    <p>不支援加密 PDF、HEIC 或 Office 文件。若只想改變照片尺寸，請用<a href={url('tools')}>照片大小調整</a>。</p>
+   <p>文件需要註明用途？先將 PDF 轉成圖片並下載，再用<a href={url('watermark')}>浮水印工具</a>逐頁調整文字位置，合併成 PDF。</p>
   </div>
  </article>
 }

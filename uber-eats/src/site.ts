@@ -18,8 +18,8 @@ export const columnTopics = {
 export const articles = {
   takeover:{
     slug:'blog/store-takeover',label:'店面頂讓',section:'blog',topic:'opening',category:columnTopics.opening,
-    headline:'店面頂讓，Uber Eats 要重新申請嗎？',title:'店面頂讓，Uber Eats 要重新申請嗎？變更負責人與雙週帳款拆帳範例',
-    description:'接手餐廳後要重新申辦，還是寄信給客服變更負責人？從品牌和最後接單時間判斷，再用 30,000 元的雙週撥款範例看新舊店主如何拆帳。',
+    headline:'店面頂讓，Uber Eats 要重新申請嗎？',title:'店面頂讓，Uber Eats 要重新申請嗎？新店申辦、變更負責人與交接對帳',
+    description:'接手餐廳後要重新申辦，還是變更負責人？依品牌與接單情況找到聯絡窗口，並用交接清單核對訂單、付款期間和退款。',
     cover:'hero/owner.webp',width:1536,height:1024,published:'2026-12-19'
   },
   referral:{
@@ -124,7 +124,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

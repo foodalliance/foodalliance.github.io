@@ -3,7 +3,7 @@ import {ArrowRight,Search,X,ArrowUp} from 'lucide-react';
 import {support,articles,columns,columnTopics,liveTopics,image,url,type Article} from '../../site';
 
 const aliases:Partial<Record<Article,string>>={
- takeover:'頂讓 接手店面 接手餐廳 接手別人的店 轉讓 換老闆 變更負責人 更換負責人 換負責人 換約 拆帳 交接 盤店',
+ takeover:'頂讓 接手店面 接手餐廳 接手別人的店 轉讓 換老闆 變更負責人 更換負責人 換負責人 換約 對帳 交接 盤店',
  referral:'介紹朋友 推薦朋友 推薦店家 商家推薦 推薦餐廳 推薦人 被推薦人 轉介紹 家人開店 推薦資格 推薦獎勵金 推薦獎金 獎金入帳 推薦登記 連鎖品牌 虛擬廚房',
  newBranch:'分店申辦 第二家店 第二間店 分店帳號 接單帳號 複製菜單 新增門市 加開分店 申請分店 連鎖品牌 加盟店 直營 展店 沿用菜單',
  applicationTime:'申請多久 申辦多久 幾天上線 查件 補件 已送件 查進度 申請進度 申辦進度 申請時間',

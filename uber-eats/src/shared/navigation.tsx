@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,ChevronDown,Menu,X,Crop,Stamp,Files} from 'lucide-react';
+import {ArrowRight,ChevronDown,Menu,X,Crop,Stamp,Files,BookOpen,ListChecks,SearchCheck} from 'lucide-react';
+import {topicPath} from './menu-topics';
 import {Logo} from './art';
 import {isSupportPage} from './article-actions';
 import {LineLink} from './contact';
@@ -8,14 +9,13 @@ import {brand,pages,articles,columnTopics,liveTopics,url,type Page} from '../sit
 type Entry=[page:Page,label:string,anchor?:string];
 const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'申辦指南',section:'join',links:[
-   ['home','申辦總覽（首頁）'],['join','申辦流程圖解'],['signupContact','申辦專員 LINE 與電話'],['faq','申辦條件與設備','fees'],
-   ['aml','已簽約・文件驗證'],['photos','免費餐點拍攝'],['menu','上架後能調整什麼？'],
-   ['home','店家回饋','feedback'],['applicationTime','已送件，怎麼問進度？']
+   ['home','申辦總覽（首頁）'],['join','申辦流程圖解'],['faq','申請資格與費用','new-shop'],
+   ['newBranch','新增分店申請'],['photos','免費餐點拍攝'],['aml','洗錢防制文件驗證'],
+   ['applicationTime','查詢申請進度'],['signupContact','聯絡申辦專員']
  ]},
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
-   ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
-   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble']
+   ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理']
  ]},
  {label:'商家專欄',section:'blog',links:[
    ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
@@ -32,23 +32,54 @@ export function sectionOf(page:Page){
 const utilities=[
  ['tools','照片大小調整',Crop],['watermark','浮水印工具',Stamp],['converter','轉檔工具',Files]
 ] as const;
+function MenuLessons({page,topic}:{page:Page;topic?:string}){
+ return <details className="lesson-menu" name="guide-sections">
+  <summary>菜單設定<ChevronDown size={16} aria-hidden="true"/></summary>
+  <div>
+   <a href={url('editing')} aria-current={page==='editing'&&!topic?'page':undefined}><BookOpen size={18} aria-hidden="true"/>菜單設定全攻略</a>
+   <a href={url('guides','menu-lessons')}><ListChecks size={18} aria-hidden="true"/>菜單單篇教學</a>
+   <a href={topicPath('help')} aria-current={topic==='help'?'page':undefined}><SearchCheck size={18} aria-hidden="true"/>菜單問題排解</a>
+  </div>
+ </details>
+}
+
 function UtilityMenu({page}:{page:Page}){
- return <details className="utility-menu">
+ return <details className="utility-menu" name="guide-sections">
   <summary>常用工具<ChevronDown size={16} aria-hidden="true"/></summary>
   <div>{utilities.map(([key,label,Icon])=><a key={key} href={url(key)} aria-current={key===page?'page':undefined}><Icon size={18} aria-hidden="true"/>{label}</a>)}</div>
  </details>
 }
 
-export function SiteHeader({page}:{page:Page}){
+export function SiteHeader({page,topic}:{page:Page;topic?:string}){
  const [open,setOpen]=useState(false);
  const header=useRef<HTMLElement>(null);
  const toggle=useRef<HTMLButtonElement>(null);
- const section=page==='merchantHelp'?'support':sectionOf(page);
+ const section=page==='merchantHelp'?'support':['newBranch','signupContact','applicationTime'].includes(page)?'join':sectionOf(page);
  function close(){
    header.current?.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
    setOpen(false);
  }
  useEffect(()=>{
+   const collapse=(e:Event)=>{
+     const item=e.target;
+     if(!(item instanceof HTMLDetailsElement)||!item.closest('#nav'))return;
+     if(!item.open){
+       item.querySelectorAll('details[open]').forEach(child=>child.removeAttribute('open'));
+       return;
+     }
+     // Also support browsers without native details grouping.
+     item.parentElement?.querySelectorAll(':scope > details[open]').forEach(sibling=>{
+       if(sibling!==item)sibling.removeAttribute('open');
+     });
+     if(item.getAttribute('name')==='guide-sections'){
+       const panel=window.matchMedia('(max-width:860px)').matches?item.closest('#nav'):item.parentElement;
+       if(!panel)return;
+       const frame=panel.getBoundingClientRect(), box=item.getBoundingClientRect();
+       if(box.bottom>frame.bottom)panel.scrollTop+=Math.min(box.bottom-frame.bottom+6,box.top-frame.top);
+     }
+   };
+   const owner=header.current;
+   owner?.addEventListener('toggle',collapse,true);
    const away=(e:Event)=>{if(!header.current?.contains(e.target as Node))close()};
    const escape=(e:KeyboardEvent)=>{
      if(e.key!=='Escape')return;
@@ -62,6 +93,7 @@ export function SiteHeader({page}:{page:Page}){
    document.addEventListener('focusin',away);
    document.addEventListener('keydown',escape);
    return ()=>{
+     owner?.removeEventListener('toggle',collapse,true);
      width.removeEventListener('change',close);
      document.removeEventListener('pointerdown',away);
      document.removeEventListener('focusin',away);
@@ -79,7 +111,11 @@ export function SiteHeader({page}:{page:Page}){
       {g.links.map(([target,label,id])=>
        <a key={url(target,id)} href={url(target,id)} aria-current={!id&&target===page?'page':undefined}>{label}<ArrowRight aria-hidden="true" size={16}/></a>
       )}
-      {g.section==='guides'&&<UtilityMenu page={page}/>}
+      {g.section==='guides'&&<>
+       <MenuLessons page={page} topic={topic}/>
+       <a href={url('guides','trouble')}>操作問題排解<ArrowRight aria-hidden="true" size={16}/></a>
+       <UtilityMenu page={page}/>
+      </>}
      </div>
     </details>)}
     <a href={url('merchantHelp')} aria-current={page==='merchantHelp'?'page':undefined}>聯絡客服</a>

@@ -153,7 +153,7 @@ function makeLessons():Lesson[]{
    <p>先拍一份實際販售的餐點，主體置中，四周留裁切空間。照片裡不要有店標、文字、浮水印或另外收費的配菜。<a href={url('photos')}>看餐點拍攝方式</a>。</p></div><GuideImage file="photo" caption="按「瀏覽檔案」選取餐點照片" alt="香煎豬排堡的瀏覽檔案按鈕和餐點說明欄。"/></div>
    <Screen name="off18" note="上方放相片，下方寫說明。客人點這份餐會拿到什麼，先寫在第一句。"/>
    <p><b>餐點照片</b>　依台灣商家照片指南，建議 550 × 440 像素，最低 320 × 320。準備 JPG 或 PNG，每張不超過 2 MB。畫面若顯示可上傳較大的檔案，仍可先用這個規格。</p>
-   <p><b>店面封面</b>　建議 2880 × 2304 像素。封面可呈現多款招牌菜，單品照則只放該品項實際包含的內容。</p>
+   <p><b>店面封面</b>　建議 2880 × 2304 像素。封面可呈現多款招牌菜，單品照則只放該品項實際包含的內容。<a href={url('tools')}>調整餐點照與封面照尺寸</a></p>
    <p><b>請客服協助時</b>　已上架就用平台完整品名當檔名，例如「香煎豬排堡.jpg」。還沒上架可用「晨光早午餐_香煎豬排堡_漢堡類_65元.jpg」。</p>
    <p><b>照片被退回</b>　先讀退件原因。檢查是否拍到手、浮水印或店標，餐點有沒有被裁掉，背景是否全黑或全白。若是合成照片，另查容器和食物比例有沒有失真。</p>
    <p>要調整同一類別裡的排列順序，回到「概覽」拖曳品項並儲存。</p>
@@ -380,7 +380,7 @@ const descriptions:Record<string,string>={
  'options':'用加蛋示範群組價格和預設數量，確認顧客實際看到的加價。',
  'extras':'設定飲料冰量、共用選項、必選數量和套餐換購差價。',
  'check':'上架前用顧客畫面檢查餐點、選項與套餐說明，無需送出訂單。',
- 'help':'逐步排查餐點消失、無法加購、價格錯誤與照片未更新等問題。',
+ 'help':'整份菜單空白、單品不見或按不了加購？依顧客看到的畫面排查，並整理客服需要的資料。',
  'examples':'從套餐、飲料、滷味與火鍋四種案例，找到適合店裡的菜單設定。'
 };
 export const menuTopics=lessons.map(({id})=>({id,label:walkthroughs[id].title,slug:'menu-editing/'+id,title:walkthroughs[id].title+'｜商家菜單教學',description:descriptions[id]}));
@@ -424,22 +424,41 @@ function WalkImage({name}:{name:string}){
 }
 function ExtraHelp({id}:{id:string}){
  switch(id){
-  case 'prices':return <a href={topicUrl('options')}>查看完整加購定價步驟</a>;
-  case 'photos':return <><a href={url('photos')}>餐點拍攝與照片範例</a>　<a href={url('editing','photo-detail')}>照片規格與退件排查</a></>;
-  case 'stock':return <a href={url('operations','availability')}>改用平板設定售完與補貨</a>;
-  case 'categories':return <a href={url('menuOrder')}>檢查菜單自動排序</a>;
-  case 'hours':return <a href={url('operations','holiday')}>設定臨時店休</a>;
-  case 'extras':return <a href={url('teaOptions','nested')}>看冷熱飲與冰量分流圖</a>;
+  case 'photos':return <><a href={url('photos')}>餐點拍攝範例</a>　<a href={url('editing','photo-detail')}>照片規格與退件排查</a></>;
+  case 'hours':return <a href={url('operations','hours')}>檢查門市接單時間</a>;
   case 'help':return <><a href={url('menuBatch')}>菜單客服信件範本</a>　<a href={url('backend','help')}>檢查登入權限</a></>;
-  case 'switch-menu':return <a href={url('backend','help')}>查看帳號與分店權限</a>;
   default:return null;
  }
 }
+// Each lesson gives the merchant a shortcut to the relevant screen or a companion task.
+function StartingPoint({id}:{id:string}){
+ const routes:Record<string,[string,string,string]>={
+  'switch-menu':['連門市都沒出現？','先檢查分店權限',url('backend','help')],
+  prices:['一次要改整份菜單？','看批次調價的寄信範本',url('menuBatch','draft')],
+  'quick-add':['還沒有適合的類別？','先建立類別',topicUrl('categories')],
+  photos:['上傳前要調整長寬？','先調整照片尺寸',url('tools')],
+  stock:['正忙著出餐？','直接用平板設定售完',url('operations','availability')],
+  start:['已經有菜單，只要加一道菜？','從原類別快速新增',topicUrl('quick-add')],
+  hours:['只有某一天不開店？','設定指定日期店休',url('operations','holiday')],
+  categories:['類別順序正確，客人看到的品項卻不同？','查餐點自動排序',url('menuOrder')],
+  items:['只想把新餐點加進現有類別？','看快速新增步驟',topicUrl('quick-add')],
+  modifiers:['已有加購群組，只想調價？','改群組內的選項價格',topicUrl('options')],
+  options:['還沒看到「漢堡加購」？','先把群組套用到主餐',topicUrl('modifiers')],
+  extras:['熱飲也跳出冰量選擇？','看冷熱飲分流圖',url('teaOptions','nested')],
+  check:['顧客端連餐點都看不到？','先排查供應狀態',topicUrl('help')],
+  help:['整間店都無法接單？','先看平板接單狀態',url('frontdesk','status')],
+  examples:['只想設定一份固定套餐？','看固定與可換購套餐的差別',url('combo')]
+ };
+ const [question,label,href]=routes[id];
+ return <p className="story-entry"><b>{question}</b> <a href={href}>{label} →</a></p>;
+}
+
 function Walkthrough({id}:{id:string}){
  const story=walkthroughs[id];
  return <>
   <p className="story-lead">{story.intro}</p>
-  <p className="story-entry">先<a href={url('backend','login')}>登入商家後台</a>，確認分店，點左側「價目表」。<small>點圖可放大查看操作位置。</small></p>
+  <StartingPoint id={id}/>
+  <p className="walk-entry">{id==='check'?'開啟顧客端 App，選擇正確門市與取餐方式。':<>先<a href={url('backend','sign-in')}>登入商家後台</a>，確認分店，再開啟「價目表」。</>}點圖可放大。</p>
   {story.steps.map(([title,body,figure,anchor],i)=>
    <section className="walk-step" key={title} id={anchor}>
     <h2><span>{String(i+1).padStart(2,'0')}</span>{title}</h2>

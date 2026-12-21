@@ -20,8 +20,8 @@ const lessons:Lesson[]=[
  {id:'sign-in',short:'日後登入',heading:'下次登入，直接開後台',body:<>
    <div className="lesson-split">
     <div>
-      <p>已經有帳號？點下方網址登入 Uber Eats Manager，並存成書籤。</p>
-      <p className="manager-address" dir="ltr"><a href="https://restaurant.uber.com" target="_blank" rel="noopener noreferrer">https://restaurant.uber.com</a></p>
+      <p>已經有帳號？按下方按鈕登入 Uber Eats Manager，可將登入頁存成書籤。</p>
+      <p className="manager-address"><a href="https://restaurant.uber.com" target="_blank" rel="noopener noreferrer">登入商家後台 ↗</a></p>
       <p>輸入有管理權限的信箱，按「繼續」，再依提示完成驗證。若自動帶入其他帳號，先切換回管理門市的帳號。</p>
     </div>
     <TutorialImage file="backend/login.png" caption="後台登入畫面" alt="在電子信箱欄位輸入簽約或受邀的信箱，再按「繼續」。請勿填入隨箱手冊上的平板接單帳號。"/>

@@ -15,7 +15,7 @@
 #nav .nav-links a:after{display:none}
 #nav .nav-links a:hover,#nav .nav-links a:focus-visible{color:#005a2c;background:#e7f4ea}
 #nav .nav-links a svg{color:#358358}
-#nav .nav-links a:not(:hover,:first-child,:focus-visible) svg{visibility:hidden}
+#nav .nav-links>a:not(:hover,:first-child,:focus-visible) svg{visibility:hidden}
 .foot-links,.related a,.quick-guides,.quick-guides h2,.quick-guides a,.reader-end .wrap,.join-status .wrap{display:flex;align-items:center}
 .foot-links{flex-wrap:wrap;justify-content:center;gap:0 clamp(20px,2.9vw,45px);padding:21px 5% 10px;font-size:.91rem;color:#29513b}
 .foot-links a{padding-block:10px}
@@ -139,10 +139,10 @@
 }
 
 /* Utility links stay inside the operations dropdown at every width. */
-#nav .utility-menu{border:0}
-#nav .utility-menu summary{font-size:.98rem;min-height:46px;color:#183f30;padding:9px 13px;border-radius:9px;outline-offset:-3px}
-#nav .utility-menu summary:hover,#nav .utility-menu[open]>summary{color:#006636;background:#eff7f1}
-#nav .utility-menu>div{margin:4px 0 5px 14px;border-left:2px solid #cce3d5;padding-left:6px}
-#nav .utility-menu>div a{justify-content:flex-start;white-space:normal;gap:10px;min-height:45px;padding:8px 10px;color:#284537}
-#nav .utility-menu>div a[aria-current=page]{color:#005933;background:#e7f4ea;font-weight:700}
-#nav .nav-links .utility-menu a svg{visibility:visible;color:#137447;flex:none}
+#nav :is(.utility-menu,.lesson-menu){border:0}
+#nav :is(.utility-menu,.lesson-menu) summary{font-size:.98rem;min-height:46px;color:#183f30;padding:9px 13px;border-radius:9px;outline-offset:-3px;justify-content:space-between}
+#nav :is(.utility-menu,.lesson-menu) summary:hover,#nav :is(.utility-menu,.lesson-menu)[open]>summary{color:#006636;background:#eff7f1}
+#nav :is(.utility-menu,.lesson-menu)>div{margin:4px 0 5px 14px;border-left:2px solid #cce3d5;padding-left:6px}
+#nav :is(.utility-menu,.lesson-menu)>div a{justify-content:flex-start;white-space:normal;gap:10px;min-height:45px;padding:8px 10px;color:#284537}
+#nav :is(.utility-menu,.lesson-menu)>div a[aria-current=page]{color:#005933;background:#e7f4ea;font-weight:700}
+#nav .nav-links :is(.utility-menu,.lesson-menu) a svg{visibility:visible;color:#137447;flex:none}

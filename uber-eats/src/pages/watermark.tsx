@@ -31,6 +31,7 @@ export default function WatermarkPage(){
    <h2>下載前，先放大檢查</h2>
    <p>確認資料、照片、印章和條碼仍清楚可見。浮水印只能註明用途，無法防止轉傳。完成後請按「全部清除」，尤其在共用裝置上。</p>
    <p>原檔是 PDF？可先用<a href={url('converter')}>轉檔工具</a>轉成圖片。HEIC、TIFF 請先另存為 JPG 或 PNG。</p>
+   <p>要處理菜單照片？請用<a href={url('tools')}>照片大小調整</a>，餐點照請保留乾淨的原圖。</p>
    <a className="text-link" href={url('aml','checklist')}>查看洗錢防制文件準備清單 <ArrowRight size={16}/></a>
   </section>
  </article>

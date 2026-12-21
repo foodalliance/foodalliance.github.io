@@ -44,7 +44,7 @@ const faq=[
  ['沒收到帳款，怎麼查？','先核對分店和結算期間，再看後台有沒有撥款紀錄。已撥款就比對預計入帳日，若出現退匯或付款異常，請依提示核對收款資料。'],
  ['店面搬家，可以用新店點簽約嗎？','符合平台規範時可以另行簽約。請先用 LINE 告訴專員原店名、新店地區、預計開幕日，以及原店是否繼續營業。'],
  ['推薦朋友開店，誰可以領 1,000 元？','獎金發給符合資格的推薦店家。請新店申請前用 LINE 告知推薦店名。兩店負責人須不同，部分連鎖品牌不適用，最終以公司審核結果為準。'],
- ['頂讓接手店面，需要重新申辦嗎？','換成不同店家要重新申辦。不確定是否需要重辦，請先加 LINE 聯絡申辦專員。若確認沿用原品牌且當月仍有接單，僅更換負責人，請寄信給商家客服申請變更負責人。']
+ ['頂讓接手店面，需要重新申辦嗎？','改開另一家店，請找專員重新申辦。原店很久沒接單或不確定原店狀態，也請先加 LINE 讓申辦專員確認。若確認沿用原品牌且當月仍有接單，僅更換負責人，請寄信給商家客服申請變更負責人。']
 ];
 
 const groups=[
@@ -67,7 +67,7 @@ const quick=[
  {n:6,q:'已有合作門市，想再開分店怎麼辦？',a:'新分店要另辦接單帳號並簽約。建議至少預留一週，先填分店申請表，再加 LINE 聯絡專員。',href:url('newBranch'),label:'看分店申請流程與時程'}
 ];
 const related:Record<number,[string,string]>={
- 39:[url('takeover'),'看頂讓申辦與拆帳範例'],
+ 39:[url('takeover'),'看頂讓申辦與交接對帳清單'],
  37:[url('signupContact','relocation'),'看搬遷聯絡範例'],38:[url('referral'),'查推薦條件與獎金入帳時間'],
  1:[url('join','fees'),'看簽約前要確認的費用'],2:[topicPath('prices'),'看修改價格圖解'],3:[url('frontdesk'),'看平板登入教學'],
  4:[url('photos'),'看免費拍攝與自備照片說明'],5:[url('join','prepare'),'看菜單準備範例'],6:[url('signupContact','first-contact'),'看不同店型的聯絡範例'],
@@ -162,7 +162,7 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
   {results.map(g=><section key={g.id} id={g.id}>
    <div><h2>{g.title}</h2>
     {g.id==='fees'&&<a href="#apply" onClick={showForm} className="text-link">用 LINE 留言請專員回電</a>}
-    {g.id==='new-shop'&&<LineLink inline intent="signup">請新店申辦專員協助</LineLink>}
+    {g.id==='new-shop'&&<><p><a className="text-link" href="#fees">看費用與平板設備 ↓</a></p><LineLink inline intent="signup">請新店申辦專員協助</LineLink></>}
     {g.id==='progress'&&<p>本站無法即時查件。已送件請找原申辦窗口。<br/><a className="text-link" href={url('applicationTime','stages')}>查看四種詢問範本</a></p>}
     {g.id==='support'&&<p><a className="text-link" href={url('merchantHelp')}>商家專線、線上客服與 Email</a></p>}
    </div>

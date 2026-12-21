@@ -1,40 +1,37 @@
-import {Store,Mail,CalendarDays,ClipboardList} from 'lucide-react';
+import {Store,Mail,ClipboardList,MessageCircle} from 'lucide-react';
 import {support,url} from '../../site';
 import {ShortArticle} from '../../shared/short-article';
 import {LineLink} from '../../shared/contact';
 
 export default function Takeover(){
  return <ShortArticle page="takeover" lead={<>
-  <p>接手一家有做 Uber Eats 的早餐店，明天就要換你開門，原本的平板還能繼續接單嗎？</p>
-  <p>先問原店主兩件事：<b>接手後還用同一個品牌嗎？上一次接到 Uber Eats 訂單是哪一天？</b> 即使地址、設備都沒變，也要先確認合約和收款帳戶的交接安排。</p>
+  <p>接手餐廳時，先確認兩件事。<b>接手後還是同一家店、同一個品牌嗎？原店最近一次接到 Uber Eats 訂單是什麼時候？</b></p>
+  <p>以下是聯絡窗口建議，實際辦理方式以個案確認為準。就算地址和平板都沒換，也要確認合約由誰簽、何時生效，再安排接單。</p>
  </>} visual={<div role="navigation" className="branch-sheet" aria-label="頂讓交接重點">
-  <h2><ClipboardList aria-hidden="true" size={22}/>接手店面，先看你的情況</h2>
-  <a href="#reapply"><Store aria-hidden="true"/><span>換成另一家店，或不確定要不要重辦<small>先加 LINE 聯絡申辦專員</small></span></a>
-  <a href="#owner"><Mail aria-hidden="true"/><span>品牌相同，當月仍有接單<small>寄信給商家客服申請變更負責人</small></span></a>
-  <a href="#payment"><CalendarDays aria-hidden="true"/><span>交接前後都在接單<small>看一筆雙週款項如何分給兩位店主</small></span></a>
+  <h2><ClipboardList aria-hidden="true" size={22}/>先選最接近的情況</h2>
+  <a href="#reapply"><Store aria-hidden="true"/><span>換店名或品牌，改開另一家店<small>找申辦專員重新申請</small></span></a>
+  <a href="#confirm"><MessageCircle aria-hidden="true"/><span>很久沒接單，或不確定原店狀態<small>先請申辦專員確認</small></span></a>
+  <a href="#owner"><Mail aria-hidden="true"/><span>同品牌、當月有接單，只換負責人<small>寄信給商家客服辦理變更</small></span></a>
  </div>}>
   <div className="column-body help-body branch-guide">
-   <h2 id="reapply">什麼情況要重新申辦？</h2>
-   <p>原本是「小巷早餐」，接手後換成自己的「好日早午餐」，店名和品牌都換了，即使昨天還有訂單，也要以新店重新申辦。</p>
-   <p><b>不確定是否需要重新申辦？</b> 即使沿用原品牌，只要不清楚原店的接單情況或合約狀態，都可以先加 LINE，請申辦專員確認適用的申請方式。</p>
-   <p>聯絡時，請說明店名、地區、是否沿用原品牌及預計交接日。若知道最後接單時間，也可以一起告知。你可以這樣寫：</p>
-   <blockquote className="merchant-note" style={{marginInline:0}}>你好，我預計下週接手台中北區的小巷早餐，會沿用原品牌，但不清楚原店最後一次接單的時間。想請你幫我確認是否需要重新申辦 Uber Eats。</blockquote>
-   <p><LineLink intent="signup">加 LINE 找專員確認申辦方式</LineLink></p>
-   <h2 id="owner">沿用原品牌，這個月還有接單呢？</h2>
-   <p>例如接手後仍叫「小巷早餐」，這個月也接過 Uber Eats 訂單，只有經營者更換。請直接寄信至商家客服 <b style={{overflowWrap:"anywhere"}}>{support.general}</b> 申請變更負責人。只改聯絡電話或信箱，合約仍未完成交接。</p>
-   <h2 id="payment">交接日到了，這筆錢會匯給誰？</h2>
-   <p>如果兩位店主接續營業，<b>交接日不一定是結算日。</b> Uber Eats 採雙週匯款，店家無法指定在交接當天撥款。款項會匯入撥款當下系統中已生效的收款帳戶，平台不會依你們約定的交接日自動拆成兩筆。</p>
-   <p>假設這期從週一算起，第二週的週一開店前換人經營。雙方依報表核對後，確認這期共可收 30,000 元。</p>
+   <h2 id="reapply">接手店面，改開自己的店</h2>
+   <p>例如「小巷早餐」頂讓後，你改開「好日早午餐」。即使沿用原有設備，原店最近也有訂單，仍請以新店身分聯絡申辦專員，安排重新申請。</p>
+   <p><a href={url('join','process')}>查看新店申辦流程</a></p>
+   <h2 id="confirm">原店很久沒接單，或查不到紀錄</h2>
+   <p>即使沿用招牌，原店若已停業一段時間，請先讓申辦專員確認是否需要重新申辦。知道最後接單日就一起說明，不清楚也可以先詢問。</p>
+   <blockquote className="merchant-note" style={{marginInline:0}}>你好，我預計下週接手台中北區的「小巷早餐」，會沿用原品牌。原店已經停業一段時間，最後接單日期不確定，想請你協助確認要怎麼申辦。</blockquote>
+   <p><LineLink intent="signup">加 LINE 確認申辦方式</LineLink></p>
+   <h2 id="owner">沿用原品牌，當月仍有接單</h2>
+   <p>如果餐廳持續營業，只有負責人更換，請寄信至商家客服 <b style={{overflowWrap:"anywhere"}}>{support.general}</b> 申請變更負責人。信中說明完整店名、門市及預計交接日，依客服回覆完成身分核對及換約。</p>
+   <p>只更新電話或信箱，無法完成換約。交接前請確認新合約的生效時間及後台使用權限。</p>
+   <h2 id="payment">交接當期，先核對哪些帳款？</h2>
+   <p>交接日和入帳日可能不同。只看銀行入帳金額，無法判斷每筆訂單屬於哪一方。建議雙方交接時一起記下三件事。</p>
    <ol className="reward-steps">
-    <li><b>第一週｜週一至週日，原店主經營</b><p>核對這七天的訂單、費用及調整款後，原店主應分得 18,000 元。</p></li>
-    <li><b>第二週｜週一至週日，新店主經營</b><p>同樣核對後，新店主應分得 12,000 元。兩人各做七天，金額也可能不同。</p></li>
-    <li><b>撥款時｜確認哪個帳戶收到 30,000 元</b><p>若匯入原店主帳戶，原店主再轉 12,000 元給新店主。若匯入新店主帳戶，新店主就要轉 18,000 元給原店主。</p></li>
+    <li><b>交接時間與最後一筆訂單</b><p>記下日期、時間及交接前最後一筆訂單。若還有正在製作的餐點，先確認由誰出餐及核對。</p></li>
+    <li><b>付款期間與收款帳戶</b><p>各自從有權使用的後台核對訂單、費用、付款報表及收款帳戶。若帳戶或款項有疑問，先向帳務客服確認。</p></li>
+    <li><b>後續退款與調整款</b><p>保留對帳紀錄。日後若出現退款或調整，依原訂單和雙方的交接約定核對。</p></li>
    </ol>
-   <h2>交接前，兩位店主先約好三件事</h2>
-   <p><b>訂單從哪一筆開始算？</b> 寫下交接日期、時間和最後一筆由原店主負責的訂單。若午餐時段換手，也要講好已接單但還沒出餐的訂單算誰的。</p>
-   <p><b>誰負責對帳？</b> 雙方各自留存有權查看的訂單與結算明細，約好入帳後幾天內完成轉帳，並保留轉帳紀錄。</p>
-   <p><b>下一期才扣的退款怎麼辦？</b> 例如交接前的訂單在交接後才退款，先約好如何依原訂單核對、補回差額。</p>
-   <p>要確認交接日落在哪一期，可以先看<a href={url('paymentTrace')}>雙週收帳日曆與帳款查詢教學</a>，再和對方約定對帳日。</p>
+   <p><a href={url('paymentTrace')}>查看付款期間與未入帳查詢步驟</a></p>
   </div>
  </ShortArticle>
 }

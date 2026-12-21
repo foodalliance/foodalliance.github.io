@@ -81,7 +81,7 @@ export function App({page,topic}:{page:Page;topic?:string}){
 
  return <>
    <a className="skip" href="#primary">跳到主要內容</a>
-   <SiteHeader page={page}/>
+   <SiteHeader page={page} topic={topic}/>
    <main id="primary">
 
      <noscript><div id="apply" className="wrap no-script">請直接<a className="text-link" href={LINE_URL}>加 LINE 申辦新店</a> 或使用 <PhoneLink signup={tutorial}/>。</div></noscript>

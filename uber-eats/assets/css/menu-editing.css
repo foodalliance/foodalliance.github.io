@@ -321,7 +321,8 @@
 .menu-topic .topic-share:empty{display:none}
 .menu-topic .lesson .story-lead{font-size:clamp(16px,1.4vw,19px);line-height:1.8;color:#31463a}
 .menu-topic .lesson .story-entry{background:#eef8f2;padding:13px 16px;border-radius:9px;margin-top:18px}
-.menu-topic .story-entry small{display:block;color:#40604f;font-size:14px}
+.menu-topic .lesson .walk-entry{margin:14px 0 0;color:#385847;font-size:1rem;line-height:1.75}
+.menu-topic .lesson .story-entry a{font-weight:650;text-underline-offset:3px}
 .menu-topic .walk-step{border-top:1px solid #dfe9e1;margin-top:30px;padding-top:26px;scroll-margin-top:20px}
 .menu-topic .walk-step h2,.menu-topic .walk-result h2,.menu-topic .walk-fix h2{font-size:clamp(20px,2vw,26px);line-height:1.45;gap:10px}
 .menu-topic .walk-step p,.menu-topic .walk-result p,.menu-topic .walk-fix p{margin-top:12px;line-height:1.85}

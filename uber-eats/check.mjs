@@ -57,7 +57,16 @@ let anchorCount=0,assetCount=0;
 for(const href of urls){
   assert.ok(href.startsWith(base)&&href.endsWith('/'),href);
   const html=await readFile(href.slice(base.length)+'index.html','utf8');
-  const toolsMenu=html.match(/<details class="utility-menu">([\s\S]*?)<\/details>/)?.[1];
+  const nav=html.split('id="nav"')[1].split('</nav>')[0];
+  const joinNav=nav.split('<summary>操作教學')[0];
+  assert.ok(joinNav.includes('blog/new-branch/')&&joinNav.includes('faq/#new-shop')&&joinNav.includes('聯絡申辦專員'),href);
+  assert.doesNotMatch(nav,/店家回饋|#feedback|store-takeover|頂讓|申辦條件與設備/);
+  const guideNav=nav.split('<summary>操作教學')[1].split('<summary>商家專欄')[0];
+  assert.deepEqual([...guideNav.matchAll(/<summary>([^<]+)/g)].map(m=>m[1]),['菜單設定','常用工具']);
+  assert.ok(guideNav.includes('操作問題排解')&&guideNav.indexOf('操作問題排解')<guideNav.indexOf('常用工具'),href);
+  const menuLinks=guideNav.split('<summary>菜單設定')[1].split('</details>')[0];
+  assert.deepEqual([...menuLinks.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),['menu-editing/','guides/#menu-lessons','menu-editing/help/'].map(p=>new URL(base+p).pathname+new URL(base+p).hash),href);
+  const toolsMenu=html.match(/<details class="utility-menu" name="guide-sections">([\s\S]*?)<\/details>/)?.[1];
   assert.ok(toolsMenu?.includes('<summary>常用工具'),href);
   assert.deepEqual([...toolsMenu.matchAll(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g)].map(m=>[m[1],m[2].replace(/<[^>]+>/g,'')]),
     [['tools','照片大小調整'],['watermark','浮水印工具'],['file-converter','轉檔工具']].map(([path,label])=>[new URL(path+'/',base).pathname,label]),href);
@@ -383,6 +392,13 @@ const branchPage=blog+'new-branch/';
 for(const from of [base,faq,blog,contactPage,base+'getting-started/'])assert.ok(graph.get(from).has(branchPage),'Missing branch link on '+from);
 for(const id of ['branch','refer'])assert.ok(files.get(contactPage).ids.includes(id));
 for(const dest of [blog+'application-time/',contactPage,phoneLink(signup.phone)])assert.ok(graph.get(branchPage).has(dest),dest);
+const transfer=files.get(blog+'store-takeover/').html;
+for(const anchor of ['reapply','confirm','owner','payment'])assert.ok(transfer.includes('id="'+anchor+'"'));
+assert.doesNotMatch(transfer,/30,000|12,000 元|18,000 元|雙週拆帳/);
+for(const tool of ['tools/','watermark/','file-converter/']){
+ const main=files.get(base+tool).html.split('<main')[1].split('</main>')[0];
+ for(const peer of ['tools/','watermark/','file-converter/'])if(peer!==tool)assert.ok(main.includes('href="'+new URL(base+peer).pathname+'"'),tool+' to '+peer);
+}
 const tracePage=blog+'missing-payment/';
 for(const path of ['new-store','existing','pin','mobile','chat','email','device'])assert.ok(files.get(blog+'merchant-support/').ids.includes(path));
 for(const path of ['missing','sent','returned','draft'])assert.ok(files.get(tracePage).ids.includes(path));
@@ -411,6 +427,7 @@ for(const href of standalone){
  assert.ok(graph.get(hub).has(href)&&graph.get(editing).has(href),href);
  const page=files.get(href).html;
  assert.ok(page.includes('menu-editing/#'+slug+'"')&&page.includes('guides/#menu-lessons'),slug);
+ assert.ok(page.includes('class="story-entry"')&&page.includes('class="walk-entry"'),slug);
  const related=page.split('class="topic-next"')[1].split('</nav>')[0];
  assert.equal(standalone.filter(other=>other!==href&&related.includes(new URL(other).pathname+'"')).length,2);
 }

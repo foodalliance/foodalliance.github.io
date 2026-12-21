@@ -1,3 +1,4 @@
+import {topicPath} from '../shared/menu-topics';
 import {OPERATOR,url,image} from '../site';
 import {Crop,ArrowRight,FileText,Images} from 'lucide-react';
 import {LineLink,PhoneLink} from '../shared/contact';
@@ -38,7 +39,7 @@ export function Tools(){
     <a href={url('converter')}><Images size={24} aria-hidden="true"/><div><strong>常用檔案互轉器</strong><span>圖片、PDF 互轉與合併</span></div><ArrowRight size={18} aria-hidden="true"/></a>
     <a href={url('watermark')}><FileText size={24} aria-hidden="true"/><div><strong>文件浮水印工具</strong><span>為申辦文件加註用途</span></div><ArrowRight size={18} aria-hidden="true"/></a>
    </div>
-   <div className="pr-related-links"><a href={url('photos')}>免費餐點拍攝</a><a href={url('editing')}>如何更換菜單照片</a></div>
+   <div className="pr-related-links"><a href={url('photos')}>免費餐點拍攝</a><a href={topicPath('photos')}>如何更換菜單照片</a></div>
   </div>
  </article>
 }
