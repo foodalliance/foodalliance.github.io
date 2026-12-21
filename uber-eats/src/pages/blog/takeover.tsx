@@ -52,21 +52,18 @@ function HandoverChecklist(){
 export default function Takeover(){
  const {cover,width,height}=articles.takeover;
  return <ShortArticle page="takeover" lead={<>
-  <p>假設你接手了「麥當當」的店面，準備創立自己的品牌「阿禾手作漢堡」。</p>
-  <p><b>同一個地址、同樣賣漢堡，換了老闆和招牌，Uber Eats 需要重新申請嗎？</b></p>
-  <p>如果你正準備接手店面，建議在開幕前先向申辦專員確認，提前安排申請與上線事宜。</p>
+  <p>假設你接手「麥當當」的店面，改開自創品牌「阿禾食堂」。<span style={{whiteSpace:"nowrap"}}>門牌還是 28 號</span>，客人要找的卻是另一家店了。</p>
+  <p><b>同一個地址，還能用新店的名義申請嗎？</b> 建議開幕前先告訴專員原店名、新品牌和預計開店日，確認適合的申辦方式。</p>
   <LineLink intent="signup">加 LINE 詢問申辦專員</LineLink>
  </>} visual={<figure className="handover-photo">
-  <img src={image(cover)} width={width} height={height} alt="同一個 28 號店面，左邊是紅色招牌的麥當當，右邊是綠色招牌的阿禾手作漢堡"/>
-  <figcaption>同一個地址，同樣賣漢堡，卻是兩個不同的品牌。</figcaption>
+  <img src={image(cover)} width={width} height={height} alt="店面交接前後對照，左邊是紅色招牌的麥當當，右邊是綠色招牌的阿禾食堂"/>
+  <figcaption>同一個門牌，從「麥當當」到「阿禾食堂」。</figcaption>
  </figure>}>
   <div className="column-body help-body branch-guide handover-guide">
-   <h2 id="reapply">同樣是漢堡店，為什麼可能需要重新申請？</h2>
-   <p>原本的店家是以「麥當當」的名義與 Uber Eats 簽約。</p>
-   <p>當你接手店面，創立自己的品牌「阿禾手作漢堡」後，這間店已經不再屬於「麥當當」這個品牌，與當初簽約時的情況有所不同。</p>
-   <p>試著從消費者的角度想想。今天你想吃「麥當當」，打開 Uber Eats，卻發現裡面販售的是另一家手作漢堡店的餐點，應該也會感到困惑吧？</p>
-   <p><b>即使地址相同、販售的餐點類似，對消費者而言，這也已經是兩家不同的餐廳。</b></p>
-   <p>因此，接手店面後如果準備經營自己的品牌，就有可能需要重新申辦 Uber Eats。<a href="#confirm">先請專員確認申辦方式</a>。</p>
+   <h2 id="reapply">換了品牌，為什麼要再確認合約？</h2>
+   <p>你和原老闆簽的頂讓合約，處理的是店面交接。原老闆和 Uber Eats 簽的合約，則關係到<b>誰以「麥當當」的名義接單、誰收取餐費</b>。</p>
+   <p>當你接手店面，創立自己的品牌「阿禾食堂」後，這間店已經不再屬於「麥當當」這個品牌，與當初簽約時的情況有所不同。</p>
+   <p>現在要由你以「阿禾食堂」的名義接單，就有可能需要重新簽約。即使你開的也是漢堡店，只要品牌和經營者換了，都建議<a href="#confirm">先請專員確認</a>。</p>
    <p><a href={url('join','process')}>了解新店申辦流程 →</a></p>
 
    <h2 id="confirm">原本的店家已經沒有營業了，還能申請嗎？</h2>
@@ -84,7 +81,7 @@ export default function Takeover(){
    <Inquiry/>
 
    <h2 id="owner">如果店名和品牌都沒有改變呢？</h2>
-   <p>例如，原本就是「阿禾手作漢堡」，接手後仍然經營「阿禾手作漢堡」，餐廳也持續正常營業與接單，只有負責人發生變動。</p>
+   <p>舉另一個例子，假設你接手的店原本就叫「阿禾食堂」，接手後店名和品牌都沒變，餐廳也持續正常營業與接單，只有負責人換成了你。</p>
    <p>這類情況可能涉及負責人變更及合約更換手續，可透過 Uber Eats 商家客服協助辦理。</p>
    <p><b style={{overflowWrap:"anywhere"}}>{support.general}</b><br/><a href={url('generalEmail')}>查看商家客服寄信教學 →</a></p>
    <p>如果原店曾經停止營業，或不確定自己的情況是否適用，建議<a href="#confirm">先向申辦專員確認</a>，再安排後續作業。</p>
