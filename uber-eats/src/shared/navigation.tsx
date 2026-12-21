@@ -1,4 +1,4 @@
-import {Fragment,useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,ChevronDown,Menu,X,Crop,Stamp,Files} from 'lucide-react';
 import {Logo} from './art';
 import {isSupportPage} from './article-actions';
@@ -76,10 +76,10 @@ export function SiteHeader({page}:{page:Page}){
     {groups.map(g=><details key={g.section} name="site-nav" className={section===g.section?'current':''}>
      <summary>{g.label}<ChevronDown size={16} aria-hidden="true"/></summary>
      <div className="nav-links">
-      {g.links.map(([target,label,id])=><Fragment key={url(target,id)}>
-       <a href={url(target,id)} aria-current={!id&&target===page?'page':undefined}>{label}<ArrowRight aria-hidden="true" size={16}/></a>
-       {target==='guides'&&!id&&<UtilityMenu page={page}/>}
-      </Fragment>)}
+      {g.links.map(([target,label,id])=>
+       <a key={url(target,id)} href={url(target,id)} aria-current={!id&&target===page?'page':undefined}>{label}<ArrowRight aria-hidden="true" size={16}/></a>
+      )}
+      {g.section==='guides'&&<UtilityMenu page={page}/>}
      </div>
     </details>)}
     <a href={url('merchantHelp')} aria-current={page==='merchantHelp'?'page':undefined}>聯絡客服</a>
