@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
-import {Check,Upload,ShieldCheck,Download,Image as ImageIcon,ArrowRight} from 'lucide-react';
+import {Lock,LockOpen,Check,Upload,ShieldCheck,Download,Image as ImageIcon,ArrowRight} from 'lucide-react';
 import {image} from '../site';
 import {zipSync} from 'fflate';
 import {readPhoto,makePDF} from './aml-documents/image-export';
-import {defaultPosition,geometry,photoNotes,photoPresets,renderPhoto,type Preset,type CropMode,type PhotoFormat,type PhotoPosition} from './photo-resizer-engine';
+import {allowed,dimensions,type CustomSize,defaultPosition,geometry,photoNotes,photoPresets,renderPhoto,type Preset,type CropMode,type PhotoFormat,type PhotoPosition} from './photo-resizer-engine';
 
 type Photo={file:File;url:string;width:number;height:number;pos:PhotoPosition};
 type Output={name:string;url:string;blob:Blob;width:number;height:number;notes:string[]};
@@ -13,7 +13,7 @@ const fileStem=(name:string)=>name.replace(/\.[^.]*$/,'').replace(/[^\p{L}\p{N}_
 export default function PhotoResizer(){
  const [preset,setPreset]=useState<Preset>('meal');
  const [mode,setMode]=useState<CropMode>('crop');
- const [longest,setLongest]=useState(1600);
+ const [custom,setCustom]=useState<CustomSize>({width:1600,height:1200,locked:true,by:'percent',value:100});
  const [format,setFormat]=useState<PhotoFormat>('jpeg');
  const [photos,setPhotos]=useState<Photo[]>([]);
  const [active,setActive]=useState(0);
@@ -31,8 +31,21 @@ export default function PhotoResizer(){
  const resultSection=useRef<HTMLDivElement>(null);
  const target=preset==='custom'?null:photoPresets[preset];
  const current=photos[active];
- const g=current?geometry(current.width,current.height,preset,mode,longest,current.pos):null;
- const autoCrop=preset!=='custom'&&mode==='crop';
+ const source=current||{width:1600,height:1200};
+ const size=dimensions(source.width,source.height,custom);
+ const valid=!!target||(allowed(size)&&(!custom.locked||custom.value>0)&&photos.every(p=>allowed(dimensions(p.width,p.height,custom))));
+ const g=current&&valid?geometry(current.width,current.height,preset,mode,custom,current.pos):null;
+ const autoCrop=(!!target||!custom.locked)&&mode==='crop';
+ const scale=custom.by==='percent'?custom.value:Math.round(100*size.width/source.width);
+ function resize(by:CustomSize['by'],value:number){
+  clearResults();
+  if(by==='percent'||by==='longest')setCustom({...custom,by,value,locked:true});
+  else setCustom({...custom,...size,by,value,[by]:value});
+ }
+ function lock(){
+  clearResults();
+  setCustom({...custom,...size,locked:!custom.locked,by:'width',value:size.width});
+ }
  const outFormat=target?'jpeg':format;
  useEffect(()=>()=>{[...sourceUrls.current,...resultUrls.current].forEach(u=>URL.revokeObjectURL(u))},[]);
  useEffect(()=>{if(outputs.length)resultSection.current?.scrollIntoView({behavior:'smooth',block:'nearest'})},[outputs]);
@@ -72,13 +85,13 @@ export default function PhotoResizer(){
   setUploadError('');clearResults();sourceUrls.current.forEach(u=>URL.revokeObjectURL(u));sourceUrls.current=[];setPhotos([]);setActive(0);
  }
  async function convert(){
-  if(!photos.length||busy)return;
+  if(!photos.length||busy||!valid)return;
   setBusy(true);clearResults();
   const results:Output[]=[],used=new Set<string>();
   try{
    for(const [i,p] of photos.entries()){
     setStatus('處理第 '+(i+1)+' / '+photos.length+' 張照片…');
-    const crop=geometry(p.width,p.height,preset,mode,longest,p.pos);
+    const crop=geometry(p.width,p.height,preset,mode,custom,p.pos);
     const img=await readPhoto(p.file);
     let data:Blob;
     try{data=await renderPhoto(img,crop,outFormat,!!target)}
@@ -111,7 +124,7 @@ export default function PhotoResizer(){
    <div className={'pr-drop'+(dragging?' is-dragging':'')+(photos.length?' has-photos':'')} onDragOver={e=>{e.preventDefault();if(!busy)setDragging(true)}} onDragLeave={()=>setDragging(false)} onDrop={e=>{e.preventDefault();setDragging(false);void selectFiles(e.dataTransfer.files)}}>
     <input ref={input} hidden disabled={busy} type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>void selectFiles(e.target.files)}/>
     <div className="pr-upload-icon"><Upload size={25} aria-hidden="true"/></div>
-    <div className="pr-drop-copy"><strong>{photos.length?'照片已加入':'加入你要調整的照片'}</strong><p>{photos.length?'可在下方逐張預覽及調整。':'支援 JPG、PNG、WebP，可一次選擇多張。'}</p></div>
+    <div className="pr-drop-copy"><strong>{photos.length?'照片已加入':'加入你要調整的照片'}</strong><p>{photos.length?'可在下方逐張預覽及調整。':'支援 JPG、PNG、WebP，可多選。'}</p></div>
     <button className="pr-pick" type="button" disabled={busy} onClick={()=>input.current?.click()}>{photos.length?'重新選擇照片':'選擇照片'}</button>
     {photos.length===0&&<span className="pr-drag-hint">或將照片拖曳到此處</span>}
    </div>
@@ -126,26 +139,37 @@ export default function PhotoResizer(){
     <div className="pr-step-heading"><span className="pr-step-num">2</span><h2>設定照片尺寸</h2></div>
     <h3>照片用途</h3>
     <div className="pr-options" role="group" aria-label="照片用途">
-     {(['meal','cover','custom'] as const).map(id=><button key={id} type="button" disabled={busy} aria-pressed={preset===id} onClick={()=>choosePreset(id)}><div className="pr-choice-title"><strong>{id==='custom'?'自訂縮圖與轉檔':photoPresets[id].label}</strong><span className="pr-check">{preset===id&&<Check size={15} aria-hidden="true"/>}</span></div>
-      <span className="pr-choice-size">{id==='custom'?'自行選擇像素與格式':photoPresets[id].width+' × '+photoPresets[id].height+' px'}</span></button>)}
+     {(['meal','cover','custom'] as const).map(id=><button key={id} type="button" disabled={busy} aria-pressed={preset===id} onClick={()=>choosePreset(id)}><div className="pr-choice-title"><strong>{id==='custom'?'自訂尺寸與轉檔':photoPresets[id].label}</strong><span className="pr-check">{preset===id&&<Check size={15} aria-hidden="true"/>}</span></div>
+      <span className="pr-choice-size">{id==='custom'?'輸入寬高、放大或縮小':photoPresets[id].width+' × '+photoPresets[id].height+' px'}</span></button>)}
     </div>
-    {target?<><div className="pr-mode-heading"><h3>照片調整方式</h3><span>同一張照片的效果示意</span></div>
+    {!target&&<div className="pr-custom">
+     <div className="pr-axes">
+      <label>寬度（px）<input type="number" inputMode="numeric" min="1" max="8192" disabled={busy} value={(custom.locked&&custom.by==='width'?custom.value:size.width)||''} onChange={e=>resize('width',Number(e.target.value))}/></label>
+      <button type="button" className="pr-ratio" disabled={busy} onClick={lock} aria-label="鎖定原圖比例" aria-pressed={custom.locked} title={custom.locked?'解除比例鎖定':'鎖定原圖比例'}>{custom.locked?<Lock size={19}/>:<LockOpen size={19}/>}</button>
+      <label>高度（px）<input type="number" inputMode="numeric" min="1" max="8192" disabled={busy} value={(custom.locked&&custom.by==='height'?custom.value:size.height)||''} onChange={e=>resize('height',Number(e.target.value))}/></label>
+     </div>
+     <p className="pr-help">{custom.locked?'已鎖定原圖比例，修改任一邊會自動換算。點鎖頭可分別設定寬高。':'已解除鎖定。可自由輸入寬高，再選擇裁切或補白。'}</p>
+     {custom.locked&&<div className="pr-scale">
+      <label>等比例縮放 <strong>{scale}%</strong><input aria-label="等比例縮放" type="range" min="1" max="300" step="1" value={Math.min(300,Math.max(1,scale))} disabled={busy} onChange={e=>resize('percent',Number(e.target.value))}/></label>
+      <div>{[50,100,150,200].map(v=><button key={v} disabled={busy} type="button" aria-pressed={scale===v} onClick={()=>resize('percent',v)}>{v===100?'原尺寸':v+'%'}</button>)}</div>
+     </div>}
+     {custom.locked&&<label>最長邊快速設定<select value={custom.by==='longest'?custom.value:''} disabled={busy} onChange={e=>resize('longest',Number(e.target.value))}><option disabled value="">選擇像素</option>{[800,1200,1600,2400,3200].map(n=><option key={n} value={n}>{n} px</option>)}</select></label>}
+     <label>輸出格式<select disabled={busy} value={format} onChange={e=>{clearResults();setFormat(e.target.value as PhotoFormat)}}><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="pdf">PDF</option></select></label>
+     {!valid?<p role="alert" className="pr-warning">每張照片的寬高需為 1 至 8192 的整數，總像素不可超過 1600 萬。請調小尺寸或分批處理。</p>:<p className="pr-help">{!current?'選好照片後，會依原圖換算尺寸。':photos.length>1&&custom.locked?'每張依自身比例換算，請逐張確認尺寸。':'自訂格式不套用 1.9 MB 限制。'}</p>}
+    </div>}
+    {(target||!custom.locked)&&<><div className="pr-mode-heading"><h3>照片調整方式</h3><span>同一張照片的效果示意</span></div>
      <div className="pr-modes" role="group" aria-label="尺寸調整方式">
-      <button type="button" disabled={busy} aria-pressed={mode==='crop'} aria-label="自動裁切（5:4）" onClick={()=>chooseMode('crop')}>
+      <button type="button" disabled={busy} aria-pressed={mode==='crop'} aria-label={target?'自動裁切（5:4）':'自動裁切'} onClick={()=>chooseMode('crop')}>
        <div className="pr-mode-demo"><div className="pr-demo-crop"><img src={image('dishes/pork-set.webp')} alt="" width={1050} height={700} loading="lazy"/></div></div>
-       <div className="pr-choice-title"><strong>自動裁切</strong><span className="pr-check">{mode==='crop'&&<Check size={15} aria-hidden="true"/>}</span></div><span className="pr-mode-label">5:4 · 裁掉邊緣</span><span className="pr-mode-help">符合建議比例，可調整位置。</span>
+       <div className="pr-choice-title"><strong>自動裁切</strong><span className="pr-check">{mode==='crop'&&<Check size={15} aria-hidden="true"/>}</span></div><span className="pr-mode-label">{target?'5:4':'指定比例'} · 裁掉邊緣</span><span className="pr-mode-help">填滿畫面，可調整位置。</span>
       </button>
       <button type="button" disabled={busy} aria-pressed={mode==='fit'} aria-label="不裁切（保留原比例）" onClick={()=>chooseMode('fit')}>
        <div className="pr-mode-demo"><div className="pr-demo-fit"><img src={image('dishes/pork-set.webp')} alt="" width={1050} height={700} loading="lazy"/></div></div>
-       <div className="pr-choice-title"><strong>不裁切</strong><span className="pr-check">{mode==='fit'&&<Check size={15} aria-hidden="true"/>}</span></div><span className="pr-mode-label">原比例 · 保留全圖</span><span className="pr-mode-help">不變形，尺寸可能不同。</span>
+       <div className="pr-choice-title"><strong>不裁切</strong><span className="pr-check">{mode==='fit'&&<Check size={15} aria-hidden="true"/>}</span></div><span className="pr-mode-label">原比例 · 保留全圖</span><span className="pr-mode-help">等比例縮放，空白處補白。</span>
       </button>
      </div>
-     <div className="pr-format-note"><span><Check size={15} aria-hidden="true"/>JPG</span><span><Check size={15} aria-hidden="true"/>1.9 MB 以內</span><span><Check size={15} aria-hidden="true"/>不強制放大</span></div>
-    </>:<div className="pr-custom">
-     <label>最長邊（像素）<select disabled={busy} value={longest} onChange={e=>{clearResults();setLongest(+e.target.value)}}>{[800,1200,1600,2400,3200].map(n=><option key={n}>{n}</option>)}</select></label>
-     <label>輸出格式<select disabled={busy} value={format} onChange={e=>{clearResults();setFormat(e.target.value as PhotoFormat)}}><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="pdf">PDF</option></select></label>
-     <p className="pr-help">自訂模式保留原比例，不裁切，不套用 2 MB 上傳限制。</p>
-    </div>}
+    </>}
+    {target&&<div className="pr-format-note"><span><Check size={15} aria-hidden="true"/>JPG</span><span><Check size={15} aria-hidden="true"/>1.9 MB 以內</span><span><Check size={15} aria-hidden="true"/>固定輸出尺寸</span></div>}
    </div>
 
    <div className="pr-panel pr-preview-panel">
@@ -154,19 +178,19 @@ export default function PhotoResizer(){
      <div className="pr-compare">
       <div className="pr-compare-item"><div className="pr-compare-label">原始照片</div><div className="pr-preview-stage"><img className="pr-original" src={current.url} alt={'原始照片：'+current.file.name} style={{aspectRatio:current.width+'/'+current.height,maxWidth:Math.min(360,230*current.width/current.height)+'px'}}/></div><span>{current.width} × {current.height} px</span></div>
       <div className="pr-compare-item pr-compare-output"><div className="pr-compare-label">輸出預覽</div><div className="pr-preview-stage"><div className="pr-frame" style={{aspectRatio:g.width+'/'+g.height,maxWidth:Math.min(360,230*g.width/g.height)+'px'}}>
-       <img src={current.url} alt={'照片輸出預覽：'+current.file.name} style={{width:current.width/g.sw*100+'%',height:current.height/g.sh*100+'%',left:-g.sx/g.sw*100+'%',top:-g.sy/g.sh*100+'%'}}/></div></div><span>{g.width} × {g.height} px</span></div>
+       <img src={current.url} alt={'照片輸出預覽：'+current.file.name} style={{width:current.width/g.sw*g.dw/g.width*100+'%',height:current.height/g.sh*g.dh/g.height*100+'%',left:(g.dx-g.sx/g.sw*g.dw)/g.width*100+'%',top:(g.dy-g.sy/g.sh*g.dh)/g.height*100+'%'}}/></div></div><span>{g.width} × {g.height} px</span></div>
      </div>
      <p className="pr-dimensions">原圖 {current.width} × {current.height} px <ArrowRight size={15} aria-hidden="true"/> 輸出 <strong>{g.width} × {g.height} px</strong></p>
      {autoCrop&&<div className="pr-adjust">
       <div className="pr-adjust-title"><h3>微調裁切</h3><button type="button" disabled={busy} className="pr-link" onClick={()=>{clearResults();setPhotos(old=>old.map((p,i)=>i===active?{...p,pos:{...defaultPosition}}:p))}}>重設</button></div>
       <label>水平位置 <input aria-label="水平位置" type="range" min="0" max="100" value={current.pos.x} disabled={busy||g.sw>=current.width-.01} onChange={e=>changePos('x',+e.target.value)}/></label>
       <label>垂直位置 <input aria-label="垂直位置" type="range" min="0" max="100" value={current.pos.y} disabled={busy||g.sh>=current.height-.01} onChange={e=>changePos('y',+e.target.value)}/></label>
-      <label className="pr-zoom">放大裁切 <span>{current.pos.zoom.toFixed(1)}×</span><input aria-label="放大裁切" type="range" min="1" max="2" step=".05" value={current.pos.zoom} disabled={busy} onChange={e=>changePos('zoom',+e.target.value)}/></label>
+      <label className="pr-zoom">放大裁切 <span>{current.pos.zoom.toFixed(2)}×</span><input aria-label="放大裁切" type="range" min="1" max="3" step=".05" value={current.pos.zoom} disabled={busy} onChange={e=>changePos('zoom',+e.target.value)}/></label>
      </div>}
      {photoNotes(g,preset).map(note=><p className="pr-warning" key={note}>{note}</p>)}
     </div>
      <button className="pr-process" type="button" disabled={busy} onClick={()=>void convert()}><Download size={19} aria-hidden="true"/>{busy?'處理中…':'處理 '+photos.length+' 張照片'}<ArrowRight size={18} aria-hidden="true"/></button>
-    </>:<div className="pr-empty">
+    </>:current?<p className="pr-warning">請先修正自訂尺寸，再預覽與下載。</p>:<div className="pr-empty">
       <ImageIcon size={38} strokeWidth={1.4} aria-hidden="true"/><strong>照片預覽區</strong><p>選擇照片後，即可比較原圖與調整後的效果。</p>
       <button type="button" className="pr-link" disabled={busy} onClick={()=>input.current?.click()}>選擇照片開始</button>
     </div>}

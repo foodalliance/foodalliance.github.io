@@ -1,5 +1,5 @@
 import {OPERATOR,url,image} from '../site';
-import {ArrowRight,FileText,Images} from 'lucide-react';
+import {Crop,ArrowRight,FileText,Images} from 'lucide-react';
 import {LineLink,PhoneLink} from '../shared/contact';
 import PhotoResizer from './photo-resizer';
 
@@ -20,11 +20,16 @@ export function Tools(){
  return <article className="resources photo-tool-page">
   <header className="pr-hero">
    <div className="pr-hero-copy">
-    <p className="pr-eyebrow">商家實用工具</p>
+    <p className="pr-eyebrow"><Crop size={18}/> 商家照片工具</p>
     <h1>餐點照片尺寸調整</h1>
-    <p>快速將照片調整為 Uber Eats 餐點照或封面照的建議規格。</p>
+    <p>選擇餐點照、封面照，或直接輸入寬高。<br/>先看調整效果，滿意再下載。</p>
    </div>
-   <img src={image('dishes/pork-set.webp')} alt="排骨便當與飲品餐點照" width={1050} height={700} loading="eager"/>
+   <div className="pr-art" role="img" aria-label="裁切示意，將滷肉飯置中，裁成 5 比 4 的餐點照">
+    <div className="pr-art-title"><i/><i/><i/><span>裁切預覽</span></div>
+    <div className="pr-art-from"><img src={image('dishes/braised-pork-rice.webp')} alt=""/><div><b/><b/><b/><b/></div></div>
+    <ArrowRight size={19}/>
+    <div className="pr-art-to"><img src={image('dishes/braised-pork-rice.webp')} alt=""/><span>550 × 440 px</span></div>
+   </div>
   </header>
   <PhotoResizer/>
   <div className="pr-related">

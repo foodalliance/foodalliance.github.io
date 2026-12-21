@@ -451,17 +451,37 @@ for(const label of ['餐點照片尺寸調整','550 × 440','2880 × 2304','自�
 const {transform:transformPhoto}=await import('esbuild');
 const {code:photoCode}=await transformPhoto(await readFile('src/pages/photo-resizer-engine.ts','utf8'),{loader:'ts',format:'esm'});
 const {geometry:photoGeometry,photoNotes:photoWarnings,defaultPosition:photoCenter}=await import('data:text/javascript;base64,'+Buffer.from(photoCode).toString('base64'));
-const cropMeal=photoGeometry(1200,700,'meal','crop',1600,photoCenter);
+const cropMeal=photoGeometry(1200,700,'meal','crop',{},photoCenter);
 assert.deepEqual([cropMeal.width,cropMeal.height],[550,440]);
 assert.equal(cropMeal.sw/cropMeal.sh,5/4);
-const keepMeal=photoGeometry(1200,700,'meal','fit',1600,photoCenter);
-assert.deepEqual([keepMeal.sx,keepMeal.sy,keepMeal.sw,keepMeal.sh,keepMeal.width,keepMeal.height],[0,0,1200,700,550,321]);
-const cropCover=photoGeometry(4000,3000,'cover','crop',1600,photoCenter);
+const keepMeal=photoGeometry(1200,700,'meal','fit',{},photoCenter);
+assert.deepEqual([keepMeal.sx,keepMeal.sy,keepMeal.sw,keepMeal.sh,keepMeal.width,keepMeal.height],[0,0,1200,700,550,440]);
+const cropCover=photoGeometry(4000,3000,'cover','crop',{},photoCenter);
 assert.deepEqual([cropCover.width,cropCover.height],[2880,2304]);
-const smallCover=photoGeometry(1000,800,'cover','crop',1600,photoCenter);
-assert.deepEqual([smallCover.width,smallCover.height],[1000,800]);
+const smallCover=photoGeometry(1000,800,'cover','crop',{},photoCenter);
+assert.deepEqual([smallCover.width,smallCover.height],[2880,2304]);
 assert.ok(photoWarnings(smallCover,'cover').length);
-assert.ok(photoWarnings(keepMeal,'meal').some(note=>note.includes('不是建議的 5:4')));
-assert.equal(photoGeometry(1200,700,'meal','crop',1600,{x:0,y:50,zoom:1}).sx,0);
-assert.equal(photoGeometry(1200,700,'meal','crop',1600,{x:100,y:50,zoom:1}).sx,325);
-console.log('Verified photo preset geometry, crop positions, no upscaling and warnings.');
+assert.ok(photoWarnings(keepMeal,'meal').some(note=>note.includes('補白')));
+assert.deepEqual([keepMeal.dw,keepMeal.dh],[550,321]);
+assert.equal(photoGeometry(1200,700,'meal','crop',{},{x:0,y:50,zoom:1}).sx,0);
+for(const [preset,w,h] of [['meal',550,440],['cover',2880,2304]]){
+ for(const [x,y] of [[w,h-1],[w-1,h],[400,800],[4000,3000],[w,h]]){
+  for(const mode of ['crop','fit']){
+   const g=photoGeometry(x,y,preset,mode,{},photoCenter);
+   assert.deepEqual([g.width,g.height],[w,h]);
+   assert.ok(g.dx>=0&&g.dy>=0&&g.dx+g.dw<=w&&g.dy+g.dh<=h);
+   if(mode==='fit')assert.deepEqual([g.sw,g.sh],[x,y]);
+   else assert.deepEqual([g.dw,g.dh],[w,h]);
+  }
+ }
+}
+for(const [by,value,w,h] of [['width',900,900,600],['height',300,450,300],['percent',150,1800,1200],['longest',600,600,400]]){
+ const g=photoGeometry(1200,800,'custom','fit',{locked:true,by,value},photoCenter);
+ assert.deepEqual([g.width,g.height],[w,h]);
+}
+for(const mode of ['crop','fit']){
+ const g=photoGeometry(1200,800,'custom',mode,{locked:false,width:701,height:403},photoCenter);
+ assert.deepEqual([g.width,g.height],[701,403]);
+}
+assert.throws(()=>photoGeometry(100,100,'custom','fit',{locked:false,width:6000,height:6000},photoCenter));
+console.log('Verified exact preset pixels, padded fit, custom width, height, zoom and crop.');
