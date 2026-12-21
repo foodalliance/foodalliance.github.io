@@ -8,10 +8,10 @@
 #nav details{position:relative}
 #nav summary,#nav>a{gap:6px;display:flex;align-items:center;font-size:1.02rem;line-height:1.4;font-weight:650;min-height:46px;white-space:nowrap}
 #nav summary:hover,#nav .current summary,#nav details[open] summary{color:#007337}
-#nav details[open] summary svg{transform:rotate(180deg)}
+#nav details[open]>summary svg{transform:rotate(180deg)}
 .nav-links{z-index:2;position:absolute;left:-20px;top:calc(100% + 6px);width:258px;max-height:calc(100dvh - var(--header) - 14px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid #dae5dd;border-radius:16px;box-shadow:0 16px 45px #0a2b1a21;background:white}
 #nav .nav-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;font-size:.98rem;font-weight:550;line-height:1.45;padding:10px 13px;border-radius:9px;outline-offset:-3px}
-#nav .nav-links a:first-child{color:#006d39;font-weight:700;background:#eef7f1;margin-bottom:4px}
+#nav .nav-links>a:first-child{color:#006d39;font-weight:700;background:#eef7f1;margin-bottom:4px}
 #nav .nav-links a:after{display:none}
 #nav .nav-links a:hover,#nav .nav-links a:focus-visible{color:#005a2c;background:#e7f4ea}
 #nav .nav-links a svg{color:#358358}
@@ -137,3 +137,12 @@
  .site-header .brand-role{display:none}
  .site-header .header-cta{padding-inline:14px}
 }
+
+/* Utility links stay inside the operations dropdown at every width. */
+#nav .utility-menu{border:0}
+#nav .utility-menu summary{font-size:.98rem;min-height:46px;color:#183f30;padding:9px 13px;border-radius:9px;outline-offset:-3px}
+#nav .utility-menu summary:hover,#nav .utility-menu[open]>summary{color:#006636;background:#eff7f1}
+#nav .utility-menu>div{margin:4px 0 5px 14px;border-left:2px solid #cce3d5;padding-left:6px}
+#nav .utility-menu>div a{justify-content:flex-start;white-space:normal;gap:10px;min-height:45px;padding:8px 10px;color:#284537}
+#nav .utility-menu>div a[aria-current=page]{color:#005933;background:#e7f4ea;font-weight:700}
+#nav .nav-links .utility-menu a svg{visibility:visible;color:#137447;flex:none}

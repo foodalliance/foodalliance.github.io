@@ -57,6 +57,15 @@ let anchorCount=0,assetCount=0;
 for(const href of urls){
   assert.ok(href.startsWith(base)&&href.endsWith('/'),href);
   const html=await readFile(href.slice(base.length)+'index.html','utf8');
+  const toolsMenu=html.match(/<details class="utility-menu">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(toolsMenu?.includes('<summary>常用工具'),href);
+  assert.deepEqual([...toolsMenu.matchAll(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g)].map(m=>[m[1],m[2].replace(/<[^>]+>/g,'')]),
+    [['tools','照片大小調整'],['watermark','浮水印工具'],['file-converter','轉檔工具']].map(([path,label])=>[new URL(path+'/',base).pathname,label]),href);
+  if(href===aml||href===base+'watermark/'){
+    assert.ok(html.includes("connect-src 'none'")&&html.includes("form-action 'none'"),href);
+    assert.equal((html.match(/id="wm-text"/g)||[]).length,1,href);
+    assert.deepEqual([...html.matchAll(/<input type="(?:range|color)"[^>]*?value="([^"]+)"/g)].map(m=>m[1]),['5','30','-20','50','50','#ff0000'],href);
+  }
   assert.equal((html.match(/<h1\b/g)||[]).length,1,'Check the H1 on '+href);
   assert.ok(html.includes('property="og:site_name" content="'+brand.name+'"'),href);
   assert.ok(html.includes('aria-label="'+brand.logo+' '+brand.accent+' '+brand.role+'首頁"'),href);

@@ -1,5 +1,5 @@
-import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,ChevronDown,Menu,X} from 'lucide-react';
+import {Fragment,useEffect,useRef,useState} from 'react';
+import {ArrowRight,ChevronDown,Menu,X,Crop,Stamp,Files} from 'lucide-react';
 import {Logo} from './art';
 import {isSupportPage} from './article-actions';
 import {LineLink} from './contact';
@@ -15,7 +15,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
    ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
-   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble'],['tools','餐點照片縮圖'],['converter','常用檔案互轉器']
+   ['editing','菜單與餐點照片'],['guides','操作問題排解','trouble']
  ]},
  {label:'商家專欄',section:'blog',links:[
    ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
@@ -24,9 +24,19 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
 
 export function sectionOf(page:Page){
  if(page in articles)return articles[page as keyof typeof articles].section;
- if(['converter','tools','frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
+ if(['watermark','converter','tools','frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
  if(['join','aml','photos','menu'].includes(page))return 'join';
  return page;
+}
+
+const utilities=[
+ ['tools','照片大小調整',Crop],['watermark','浮水印工具',Stamp],['converter','轉檔工具',Files]
+] as const;
+function UtilityMenu({page}:{page:Page}){
+ return <details className="utility-menu">
+  <summary>常用工具<ChevronDown size={16} aria-hidden="true"/></summary>
+  <div>{utilities.map(([key,label,Icon])=><a key={key} href={url(key)} aria-current={key===page?'page':undefined}><Icon size={18} aria-hidden="true"/>{label}</a>)}</div>
+ </details>
 }
 
 export function SiteHeader({page}:{page:Page}){
@@ -42,7 +52,7 @@ export function SiteHeader({page}:{page:Page}){
    const away=(e:Event)=>{if(!header.current?.contains(e.target as Node))close()};
    const escape=(e:KeyboardEvent)=>{
      if(e.key!=='Escape')return;
-     const current=header.current?.querySelector<HTMLDetailsElement>('details[open]');
+     const current=header.current?.querySelector<HTMLDetailsElement>('details[open] details[open]')??header.current?.querySelector<HTMLDetailsElement>('details[open]');
      if(current){current.open=false;current.querySelector('summary')?.focus()}
      else if(open){close();toggle.current?.focus()}
    };
@@ -66,9 +76,10 @@ export function SiteHeader({page}:{page:Page}){
     {groups.map(g=><details key={g.section} name="site-nav" className={section===g.section?'current':''}>
      <summary>{g.label}<ChevronDown size={16} aria-hidden="true"/></summary>
      <div className="nav-links">
-      {g.links.map(([target,label,id])=><a key={url(target,id)} href={url(target,id)} aria-current={!id&&target===page?'page':undefined}>
-       {label}<ArrowRight aria-hidden="true" size={16}/>
-      </a>)}
+      {g.links.map(([target,label,id])=><Fragment key={url(target,id)}>
+       <a href={url(target,id)} aria-current={!id&&target===page?'page':undefined}>{label}<ArrowRight aria-hidden="true" size={16}/></a>
+       {target==='guides'&&!id&&<UtilityMenu page={page}/>}
+      </Fragment>)}
      </div>
     </details>)}
     <a href={url('merchantHelp')} aria-current={page==='merchantHelp'?'page':undefined}>聯絡客服</a>
@@ -81,7 +92,8 @@ export function SiteHeader({page}:{page:Page}){
 }
 
 const followUp:Partial<Record<Page,Entry[]>>={
- converter:[['tools','調整照片尺寸'],['aml','文件加浮水印','watermark'],['join','新店申請流程']],
+ watermark:[['aml','文件驗證教學','watermark'],['tools','照片大小調整'],['converter','轉檔工具']],
+ converter:[['tools','照片大小調整'],['watermark','浮水印工具'],['join','新店申請流程']],
  referral:[['signupContact','申辦專員 LINE 與電話'],['join','新店申請流程'],['newBranch','分店申請與菜單沿用']],
  newBranch:[['join','完整申辦流程','process'],['menu','菜單與售價'],['applicationTime','送件後查進度']],
  signupContact:[['join','申請流程圖解'],['applicationTime','申請進度說明'],['merchantHelp','已合作商家客服']],
@@ -121,7 +133,7 @@ export function Related({page}:{page:Page}){
 }
 const footerLinks:Entry[]=[
  ['home','申辦總覽'],['join','申辦指南'],['guides','操作教學'],['blog','商家專欄'],
- ['merchantHelp','聯絡客服'],['faq','常見問題'],['aml','文件浮水印','watermark'],['tools','照片縮圖'],['converter','常用檔案互轉器']
+ ['merchantHelp','聯絡客服'],['faq','常見問題'],['tools','照片大小調整'],['watermark','浮水印工具'],['converter','轉檔工具']
 ];
 function FooterLinks(){
  return <div className="foot-links" role="navigation" aria-label="頁尾導覽">

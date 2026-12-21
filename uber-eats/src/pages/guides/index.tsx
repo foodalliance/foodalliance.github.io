@@ -16,10 +16,10 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['設定或取消指定日期的店休','operations','holiday','公休 休假 放假 臨時休息 明天休息 今天不開店 過年休息 放一天假 臨時店休 店休一天 假日營業時間 全日未營業 重新開店'],
   ['用平板設定售完與恢復供應','operations','availability','缺貨 已售完 供應中 補貨 賣完 賣光 平板售完']
  ]},
- {title:'免費商家工具',icon:Files,links:[
-  ['常用檔案互轉器','converter','','JPG JPEG PNG WebP PDF 圖片 照片 轉檔 合併 文件 轉換 批次'],
-  ['餐點照片縮圖','tools','','調整尺寸 縮小 壓縮'],
-  ['申請文件加浮水印','aml','watermark','文件 身分證 存摺']
+ {title:'常用工具',icon:Files,links:[
+  ['照片大小調整','tools','','餐點照 封面照 調整尺寸 放大 縮小 壓縮 裁切'],
+  ['浮水印工具','watermark','','申請文件 照片 身分證 存摺 用途 加註'],
+  ['轉檔工具','converter','','常用檔案互轉器 JPG JPEG PNG WebP PDF 圖片 照片 轉檔 合併 文件 轉換 批次']
  ]},
  {title:'後台登入與帳號管理',icon:Monitor,links:[
   ['第一次登入 Uber Eats Manager','backend','login','後台 歡迎信 帳密 商家登入'],

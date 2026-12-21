@@ -64,7 +64,7 @@ const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,ur
 const site={'@type':'WebSite','@id':home+'#website',name:brand.name,url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
 function metadata(key,href,post,data,topic){
  const cover=ORIGIN+image(data.cover||brand.defaultCover);
- const section=post?.section ?? (key==='aml'?'join':['frontdesk','operations','backend','editing'].includes(key)?'guides':null);
+ const section=post?.section ?? (key==='aml'?'join':['frontdesk','operations','backend','editing','watermark','converter','tools'].includes(key)?'guides':null);
  const path=['home',...(section?[section]:[]),key];
  if(topic)path.push(key);
  const updated=mod.exports.updatedDates[key];
@@ -113,7 +113,7 @@ for(const {page,topic} of routes){
    '<meta charset="utf-8">',
    ...(page==='tools'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
    ...(page==='converter'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:">`]:[]),
-   ...(page==='aml'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
+   ...(page==='aml'||page==='watermark'?[`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">`]:[]),
    // Fit the two-column menu handbook on phones and leave pinch zoom unrestricted.
    page==="editing"&&!topic?'<meta name="viewport" content="width=980,user-scalable=yes">':'<meta name="viewport" content="width=device-width,initial-scale=1">',
    '<meta name="format-detection" content="telephone=no">',
@@ -132,7 +132,8 @@ for(const {page,topic} of routes){
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
    await stylesheet('assets/css/navigation.css'),
-   ...(page==='aml'?[await stylesheet('assets/css/aml-documents.css')]:[]),
+   ...(page==='aml'||page==='watermark'?[await stylesheet('assets/css/aml-documents.css')]:[]),
+   ...(page==='watermark'?[await stylesheet('assets/css/watermark.css')]:[]),
    ...(page==='converter'?[await stylesheet('assets/css/converter.css')]:[]),
    ...(page==='tools'?[await stylesheet('assets/css/photo-resizer.css')]:[]),
    ...(page==='editing'?[await stylesheet('assets/css/menu-editing.css')]:[]),

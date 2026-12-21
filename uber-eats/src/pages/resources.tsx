@@ -36,7 +36,7 @@ export function Tools(){
    <h2>其他實用工具</h2>
    <div className="pr-related-grid">
     <a href={url('converter')}><Images size={24} aria-hidden="true"/><div><strong>常用檔案互轉器</strong><span>圖片、PDF 互轉與合併</span></div><ArrowRight size={18} aria-hidden="true"/></a>
-    <a href={url('aml','watermark')}><FileText size={24} aria-hidden="true"/><div><strong>文件浮水印工具</strong><span>為申辦文件加註使用用途</span></div><ArrowRight size={18} aria-hidden="true"/></a>
+    <a href={url('watermark')}><FileText size={24} aria-hidden="true"/><div><strong>文件浮水印工具</strong><span>為申辦文件加註用途</span></div><ArrowRight size={18} aria-hidden="true"/></a>
    </div>
    <div className="pr-related-links"><a href={url('photos')}>免費餐點拍攝</a><a href={url('editing')}>如何更換菜單照片</a></div>
   </div>

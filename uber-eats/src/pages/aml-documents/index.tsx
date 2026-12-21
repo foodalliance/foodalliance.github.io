@@ -173,6 +173,7 @@ const lessons:Lesson[]=[
  {id:'watermark',short:'照片加浮水印',heading:'在照片空白處加浮水印',body:<>
   <p>想限制文件用途，可在副本的空白處加上簡短註記。先選照片、調整文字位置，再下載副本。<b>浮水印並非必填</b>，請以文件資料能清楚辨識為優先。</p>
   <Watermark/>
+  <p><a className="text-link" href={url('watermark')}>開啟獨立浮水印工具</a>，方便下次直接使用。切換頁面前請先下載副本。</p>
   <div className="tutorial-help">
    <details><summary>下載後要做什麼？<Plus/></summary>
     <p>打開下載檔，放大核對每頁姓名、照片、證號、帳號、日期及印章。若有遮住，請移動文字後重新下載。整理完成再到<a href="#upload">商家後台上傳</a>。若在 LINE 裡無法存檔，可先用手機的 Chrome 或 Safari 重新開啟本頁。</p>

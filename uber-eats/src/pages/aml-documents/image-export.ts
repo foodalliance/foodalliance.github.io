@@ -4,7 +4,7 @@ export const maxBytes=5_000_000;
 export const maxPages=10;
 export const firstText='僅供申請加入UberEats商家';
 export const officialText='僅供 Uber Eats 驗證使用';
-export const defaults={x:50,y:93,size:3.6,alpha:62,angle:0,color:'#174d89'};
+export const defaults={x:50,y:50,size:5,alpha:30,angle:-20,color:'#ff0000'};
 export type Mark=typeof defaults;
 export type Sheet={file:File;mark:Mark};
 

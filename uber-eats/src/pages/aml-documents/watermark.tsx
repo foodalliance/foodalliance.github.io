@@ -12,7 +12,8 @@ const ranges=[
 
 const messageOf=(reason:unknown)=>reason instanceof Error?reason.message:'無法處理這張照片，請換一個檔案。';
 
-export function Watermark(){
+export function Watermark({standalone=false}:{standalone?:boolean}){
+ const Heading=standalone?'h2':'h3';
  const [sheets,setSheets]=useState<Sheet[]>([]);
  const [index,setIndex]=useState(0);
  const [sample,setSample]=useState(defaults);
@@ -122,7 +123,7 @@ export function Watermark(){
  }
  return <div className="wm-panel">
    <div className="wm-heading">
-    <h3><LockKeyhole size={19}/>照片加註工具</h3>
+    <Heading><LockKeyhole size={19}/>{standalone?'選擇照片，加上用途文字':'照片加註工具'}</Heading>
     <span>只在本機處理</span>
    </div>
    <div className="wm-input">
@@ -134,7 +135,7 @@ export function Watermark(){
     </button>
     {file&&<button type="button" className="wm-reset" onClick={()=>remove(true)}><Trash2 size={17}/>全部清除</button>}
    </div>
-   <p className="wm-hint">可選 JPG、PNG、WebP，一次最多 {maxPages} 張。原圖不會傳到網站。要處理原有 PDF、TIFF 或 HEIC，請看下方說明。</p>
+   <p className="wm-hint">可選 JPG、PNG、WebP，一次最多 {maxPages} 張。原圖不會傳到網站。{standalone?'多頁文件可以合併下載為 PDF。':'要處理原有 PDF、TIFF 或 HEIC，請看下方說明。'}</p>
    {file&&<div className="wm-pages">
     <div role="group" aria-label="切換要加註的頁次">{sheets.map((_,i)=><button type="button" key={i} disabled={!!busy} aria-pressed={index===i} onClick={()=>select(i)}>第 {i+1} 頁</button>)}</div>
     <div>
@@ -150,7 +151,7 @@ export function Watermark(){
      <div className="wm-paper">
       <canvas ref={canvas} width={1000} height={640} aria-label={file?'第 '+(index+1)+' 頁浮水印預覽':'未選照片，以下為浮水印位置示範'} onPointerDown={position} onPointerMove={position}/>
      </div>
-     <p className="wm-hint"><b>{file?'第 '+(index+1)+' 頁預覽':'示意預覽'}</b>　點一下空白處或拖曳移動文字。每頁位置可分開調整。</p>
+     <p className="wm-hint"><b>{file?'第 '+(index+1)+' 頁預覽':'示意預覽'}</b>　點一下或拖曳移動文字。每頁可分開調整，請避開照片、文字、印章與條碼。</p>
     </div>
     <div className="wm-controls">
      <label htmlFor="wm-text">用途文字{file&&sheets.length>1?'（套用到每頁）':''}</label>

@@ -204,6 +204,7 @@ export const pages = {
   },
   ...articles,
   about:{slug:'about',label:'網站說明',title:'網站說明與聯絡方式｜'+OPERATOR,description:'了解'+OPERATOR+'的 Uber Eats 商家申辦協助服務，以及新店申辦、進度查詢和既有商家客服聯絡方式。',cover:'merchants/storefront.jpg'},
+  watermark:{slug:'watermark',label:'浮水印工具',title:'免費文件浮水印工具｜照片加註用途、下載 JPG 或合併 PDF',description:'為商家申請文件或證件照片加上用途浮水印。手機可拖曳文字，調整角度、顏色與不透明度，下載單張 JPG 或合併多頁 PDF。照片只在裝置上處理。',cover:'aml/preparation.webp'},
   converter:{slug:'file-converter',label:'常用檔案互轉器',title:'免費常用檔案互轉器｜圖片合併 PDF、PDF 轉 JPG、PNG、WebP',description:'把多張菜單照片依序合成一份 PDF，將 PDF 逐頁轉成圖片，或批次互轉 JPG、PNG 和 WebP。手機、電腦皆可使用，檔案只在瀏覽器內處理。',cover:'merchants/support-email.webp'},
   tools:{slug:'tools',label:'商家實用工具',title:'免費商家工具｜Uber Eats 餐點照、封面照尺寸調整',description:'快速調整 Uber Eats 餐點照 550 × 440、封面照 2880 × 2304 像素，可選自動裁切或等比例補白，也能自訂寬高、放大縮小及批次下載。照片只在裝置上處理。',cover:'dishes/braised-pork-rice.webp'},
   privacy: {
