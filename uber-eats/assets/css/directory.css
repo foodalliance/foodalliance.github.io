@@ -435,14 +435,33 @@
 
 /* Store handover story */
 .handover-photo img{border-radius:18px}
-.handover-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:700;color:#00673a;text-decoration:underline;text-underline-offset:.3em}
 .handover-guide a{overflow-wrap:anywhere}
 .handover-inquiry{margin-top:20px;background:#f3f9f5;border:1px solid #d3e6da;border-radius:18px;padding:clamp(14px,3vw,26px)}
 .handover-inquiry>div,.handover-inquiry button{display:flex;align-items:center;gap:6px;color:#0c4934}
 .handover-inquiry>div{justify-content:space-between;flex-wrap:wrap}
 .handover-inquiry button{min-height:44px;border:1px solid #b6d8c5;border-radius:12px;background:white;padding:6px 12px;font-size:.94rem;font-weight:650;cursor:pointer}
 .handover-inquiry button:hover{background:#e3f5ea}
-.handover-inquiry blockquote{margin:14px 0 20px;color:#213e31;line-height:1.85;user-select:text}
+.handover-inquiry blockquote{white-space:pre-line;margin:14px 0 16px;color:#213e31;line-height:1.85;user-select:text}
 .handover-inquiry small{display:block;margin-bottom:14px}
 .handover-inquiry .btn{min-height:48px;font-size:1rem;padding-inline:18px}
-@media(max-width:600px){.handover-inquiry .btn{width:100%}.handover-link{margin-top:5px}}
+@media(max-width:600px){.handover-inquiry .btn{width:100%}}
+.handover-guide .btn.line{color:white;text-decoration:none}
+.handover-guide h3{text-wrap:balance}
+.handover-cases{padding:16px 20px 16px 38px;margin:16px 0;background:#f5f8f5;border-radius:14px;list-style:disc;line-height:1.7}
+.handover-cases li+li{margin-top:7px}
+.handover-cases li::marker{color:#00723a}
+.handover-checklist{border:1px solid #cedfd4;border-radius:15px;margin:30px 0 0;background:#f8fbf8;padding-inline:clamp(14px,3vw,24px)}
+.handover-checklist summary{color:#104534;font-size:1.13rem;line-height:1.55;gap:12px;padding-block:18px;text-wrap:pretty}
+.handover-checklist summary small{display:block;color:#526a5b;font-weight:400;margin-top:5px;font-size:.92rem}
+.handover-checklist summary svg{flex:none}
+.handover-checklist[open] summary{border-bottom:1px solid #dae8de}
+.handover-checklist[open] summary svg{transform:rotate(180deg)}
+.handover-checklist[open] small{display:none}
+.handover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 25px;margin-top:22px}
+@media(max-width:600px){
+ .handover-actions{justify-content:center;text-align:center}
+ .handover-actions .btn,.short-intro:has(.handover-photo) .btn{width:100%;padding-inline:9px;font-size:1rem;min-height:48px}
+ .handover-inquiry>div{font-size:.92rem}
+ .handover-inquiry button{font-size:.86rem;padding-inline:8px}
+}
+.short-intro:has(.handover-photo) p{text-wrap:balance}

@@ -18,9 +18,9 @@ export const columnTopics = {
 export const articles = {
   takeover:{
     slug:'blog/store-takeover',label:'店面頂讓',section:'blog',topic:'opening',category:columnTopics.opening,
-    headline:'店面頂讓，Uber\u00a0Eats 要重新申請嗎？',title:'店面頂讓，Uber Eats 要重新申請嗎？新店申辦、變更負責人與交接對帳',
-    description:'接手店面、換成自己的品牌，Uber Eats 要重新簽約嗎？用漢堡店改開滷肉飯店的例子，說明如何詢問新店申辦、變更負責人，以及交接時如何核對訂單與款項。',
-    cover:'hero/shop-takeover.webp',width:1536,height:1024,published:'2026-12-19'
+    headline:'店面頂讓，Uber\u00a0Eats 要重新申請嗎？',title:'店面頂讓後，Uber Eats 要重新申請嗎？換老闆、換品牌申辦指南',
+    description:'接手餐廳後，Uber Eats 可以重新申請嗎？原店已歇業、換老闆、換品牌或變更負責人，分別該怎麼處理？一次了解申辦方式與店面交接注意事項。',
+    cover:'hero/burger-handover.webp',width:1536,height:1024,published:'2026-12-19'
   },
   referral:{
     slug:'blog/merchant-referral-bonus',label:'店家推薦獎金',section:'blog',topic:'opening',category:columnTopics.opening,
