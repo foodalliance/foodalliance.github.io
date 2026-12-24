@@ -61,7 +61,7 @@ export const articles = {
   paymentTrace:{
     slug:'blog/missing-payment',label:'款項未入帳',section:'blog',topic:'service',category:columnTopics.service,
     headline:'沒收到 Uber Eats 款項，怎麼查？',title:'Uber Eats 商家款項未入帳｜後台查帳與帳務客服信件範本',
-    description:'查雙週撥款日，分辨沒收到款項、入帳金額少、換銀行後退匯或文件待補。附帳款差額算例與帳務客服查詢範本。',
+    description:'查雙週撥款日，分辨沒收到款項、入帳金額少、付款異常或文件待補。附帳款差額算例與帳務客服查詢範本。',
     cover:'backend/dashboard.png',width:941,height:744,published:'2026-12-15'
   },
   menuBatch:{

@@ -25,7 +25,7 @@ export function MerchantHelp(){
   </div>
  </>} visual={<div id="existing" role="navigation" className="help-options" aria-label="已合作商家客服管道">
    <a href="#chat"><MessageCircle/><span>24 小時線上客服<small>用接單平板或商家後台對談</small></span><ChevronRight/></a>
-   <a href={url('paymentTrace')}><Wallet/><span>沒收到款項<small>查付款狀態、退匯及帳務信箱</small></span><ChevronRight/></a>
+   <a href={url('paymentTrace')}><Wallet/><span>沒收到款項<small>查撥款進度、付款異常及帳務信箱</small></span><ChevronRight/></a>
    <a href="#email"><Mail/><span>寄 Email 給客服<small>一般客服、帳務、菜單修改</small></span><ChevronRight/></a>
    <a href="#device"><Tablet/><span>平板故障<small>設備廠商電話與登入排解</small></span><ChevronRight/></a>
  </div>}>
@@ -258,7 +258,7 @@ export function PaymentTrace(){
    </a>
    <a href="#missing">查不到撥款紀錄 <ChevronRight/></a>
    <a href="#sent">已撥款，銀行沒入帳 <ChevronRight/></a>
-   <a href="#returned">付款異常或退匯 <ChevronRight/></a>
+   <a href="#returned">付款異常 <ChevronRight/></a>
    <a href="#less">入帳金額較少 <ChevronRight/></a>
    <a href="#documents">換銀行或待補件 <ChevronRight/></a>
    <a href="#draft">複製帳務客服信件 <ChevronRight/></a>
@@ -286,10 +286,10 @@ export function PaymentTrace(){
   </figure>
   <p>如果銀行也收到 7,880 元，該查的是哪筆訂單調整了 120 元。進入後台「訂單數量」核對訂單編號與退款原因。對 30 天內已退款的訂單有疑問，可查看該筆訂單是否能「提出異議」。</p>
   <h2 id="documents">剛換銀行，或收到補件通知</h2>
-  <p>先看「付款設定」的銀行和帳號末碼。若是<a href={url('bankMerger')}>京城或新光銀行合併</a>，請核對新帳號。若變更前款項已匯出，請客服確認當時的匯款帳戶。</p>
+  <p>剛換過銀行？先到「付款設定」核對銀行和帳號末碼。若款項在變更前已匯出，請帳務客服確認這筆款項匯到哪個帳戶。<a href={url('bankChange','after')}>查看換帳戶後的核對步驟</a></p>
   <p>接著查看「文件」是否有待處理項目。若需更新存摺，請先確認戶名和帳號與後台相符，再依<a href={url('aml','review')}>文件補件教學</a>處理。</p>
-  <h2 id="returned">付款異常或退匯</h2>
-  <p>核對收款戶名、銀行和帳號。剛換過銀行請先看<a href={url('bankChange','after')}>換帳戶後的核對步驟</a>。收到退匯通知時，回覆原信詢問原因、是否須補件及重新撥款時間。</p>
+  <h2 id="returned">付款異常</h2>
+  <p>如果後台顯示付款異常，先核對收款戶名、銀行和帳號。若資料正確，請附上帳款期間和後台顯示的狀態，<a href="#draft">聯絡帳務客服</a>確認原因及處理方式。</p>
   <PaymentCalendar/>
   <h2 id="draft">寄信查詢未入帳款項</h2>
   <p>用店家登記的信箱寄給帳務客服。每一期分開列出日期與金額，查不到的欄位填「無法查看」。只填帳號末兩碼，截圖請遮住無關交易和完整帳號。</p>

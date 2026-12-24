@@ -15,7 +15,7 @@ const aliases:Partial<Record<Article,string>>={
  luwei:'滷味 滷菜 鹵味 分袋 分裝 分碗 兩碗 自選菜單 火鍋料 第一碗 第二碗 辣度',
  teaOptions:"珍奶 珍珠奶茶 冰塊 冷熱 溫度 多層選項 重複選取 布丁 手搖飲 加料 甜度 冰量",
  generalEmail:'寄信 一般客服信箱 '+support.general+' 案件編號 收不到信 回覆 範本 Email',
- storeInfo:'改電話 換電話 修改聯絡電話 改信箱 換信箱 更新聯絡方式',paymentTrace:'沒收到錢 沒收到款項 沒收到帳款 沒入帳 未入帳 查帳 退匯 對帳 雙周 雙週 撥款日 入帳日 收帳日 匯款日',
+ storeInfo:'改電話 換電話 修改聯絡電話 改信箱 換信箱 更新聯絡方式',paymentTrace:'沒收到錢 沒收到款項 沒收到帳款 沒入帳 未入帳 查帳 付款異常 對帳 雙周 雙週 撥款日 入帳日 收帳日 匯款日',
  merchantHelp:support.phone.replaceAll('-','')+' 客服電話 真人客服 客服信箱 PIN碼 聯絡客服 聯繫客服 電話打不通 個資 平板故障',
  menuBatch:'改菜單 大量調價 批次修改 菜單客服 甜度 加辣 豆干 客服修改菜單',bankChange:'銀行帳號 改銀行 更換帳戶 帳務客服 換銀行'
 };
@@ -90,7 +90,7 @@ export default function Blog(){
   {words.length?<section className="matches">
    <div className="journal-heading"><h2 role="status">找到 {results.length} 篇文章</h2><button className="text-link" onClick={()=>search('')}>顯示全部文章</button></div>
    {results.map(k=>row(k))}
-   {!results.length&&<p>試試「申辦」「退匯」等關鍵字。要找平板或後台的操作步驟，請看<a className="text-link" href={url('guides')}>操作教學</a>，也可以查看<a className="text-link" href={url('faq')}>常見問題</a>。</p>}
+   {!results.length&&<p>試試「申辦」「付款異常」等關鍵字。要找平板或後台的操作步驟，請看<a className="text-link" href={url('guides')}>操作教學</a>，也可以查看<a className="text-link" href={url('faq')}>常見問題</a>。</p>}
   </section>:<>
    <nav className="topics" aria-label="專欄分類"><a href="#catalog">全部 {columns.length} 篇</a>
     {liveTopics.map(t=><a key={t} href={'#'+t}>{columnTopics[t]}</a>)}

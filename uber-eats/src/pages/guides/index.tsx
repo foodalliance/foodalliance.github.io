@@ -31,7 +31,7 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[
    ['商家客服專線、線上客服與信箱','merchantHelp','',support.phone.replaceAll('-','')+' 0080 找客服 聯繫客服 訂單客服 PIN 碼 電話 手機打不通 客服電話 Email 個資'],
-   ['沒收到款項，怎麼查帳？','paymentTrace','','沒收到錢 沒收到帳款 錢沒進來 沒拿到錢 匯款日 雙週匯款 沒入帳 未入帳 收不到款項 撥款 退匯 對帳 查帳'],
+   ['沒收到款項，怎麼查帳？','paymentTrace','','沒收到錢 沒收到帳款 錢沒進來 沒拿到錢 匯款日 雙週匯款 沒入帳 未入帳 收不到款項 撥款 付款異常 對帳 查帳'],
    ['更換收款銀行帳戶','bankChange','','換銀行 帳務 收款帳戶'],
    ['大量調價與修改菜單','menuBatch','','整批 菜單客服 菜單修改 整份換菜單 全部漲價'],
    ...guidePosts.map((k):Task=>[articles[k].headline,k,'',('keywords' in articles[k] ? String(articles[k].keywords) : articles[k].description)]),
