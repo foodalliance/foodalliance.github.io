@@ -136,7 +136,7 @@ ${identity}
 銀行帳號（台幣帳戶）：
 銀行代碼及分行代碼（共 7 碼）：
 國際匯款代碼（SWIFT）：
-身分證字號或統一編號：
+身分證字號或統一編號（客服確認需要時再提供）：
 銀行帳戶類型（個人戶／公司戶）：
 
 ${callback}
@@ -146,19 +146,38 @@ ${callback}
 
 export function BankChange(){
  return <ShortArticle page="bankChange" visual={<Photo id="bankChange" alt="準備新帳戶存摺與資料"/>} lead={<>
-  <p>換銀行要做兩件事。先寄信給帳務客服，等來電核對身分。確認後台已換成新帳戶後，再到「文件」上傳新存摺封面。</p>
-  <div className="call-tips"><a href="#draft">複製換帳戶信件</a><a href="#after">寄出後怎麼做？</a></div></>}>
+  <p>同一家店換收款帳戶，先備妥新存摺，從店裡登記的信箱聯絡帳務客服。收到變更通知後，還要核對後台和文件狀態。</p>
+  <div className="call-tips"><a href="#prepare">資料怎麼填？</a><a href="#draft">複製換帳戶信件</a><a href="#after">寄出後怎麼做？</a></div></>}>
  <div className="column-body help-body">
+  <aside className="bank-note">原本用京城或新光收款？<a href={url('bankMerger')}>先查合併後的新帳號與通知時機 →</a></aside>
+  <h2 id="prepare">先確認要改的是哪一筆資料</h2>
+  <p>如果是第一次設定，請看<a href={url('aml','bank')}>新店收款教學</a>。若只是這期沒收到錢，先用<a href={url('paymentTrace','draft')}>查帳範本</a>，只需提供帳號末兩碼。</p>
+  <p>同時換負責人、統編或收款人？請先告訴帳務客服有哪些資料變動，確認需要的文件，再決定是否只辦理銀行異動。</p>
+  <h2>對照新存摺，找出這些欄位</h2>
+  <figure className="passbook">
+   <figcaption>台幣存摺封面示意 <small>虛構資料</small></figcaption>
+   <div><span>開戶行</span><b>範例銀行　中央分行</b></div>
+   <div><span>戶名</span><b>阿禾食堂有限公司</b></div>
+   <div><span>帳號</span><b>••••　••••　••••　08</b></div>
+   <div><span>行庫代碼</span><b><em>銀行 3 碼</em> ＋ <em>分行 4 碼</em></b></div>
+  </figure>
+  <dl>
+   <div><dt>戶名要填招牌名嗎？</dt><dd>個人戶照存摺填本人姓名，公司戶照存摺填登記全名。先核對簽約資料與收款戶名，切勿自行把店名當戶名。</dd></div>
+   <div><dt>分行代碼跟帳號有什麼不同？</dt><dd>銀行代碼與分行代碼合計 7 碼，開頭的 0 要保留。另填完整台幣帳號。存摺沒列分行代碼時，請向開戶分行查詢，別從帳號猜。</dd></div>
+   <div><dt>英文資料與 SWIFT 去哪裡找？</dt><dd>查看銀行提供的「外幣匯入匯款指示」，或請開戶分行確認國際匯款代碼與英文戶名拼法。英文地址填帳戶持有人的地址，別填成銀行地址。</dd></div>
+  </dl>
   <h2 id="draft">修改銀行帳號信件範本</h2>
-  <p>這份範本適用於同一家店更換收款帳戶。第一次設定請看<a href={url('aml','bank')}>新店收款教學</a>。如果只是找不到款項，請用<a href={url('paymentTrace')}>查帳範本</a>。</p>
+  <p>以下依店家辦理經驗整理。若新帳戶還不能收款，先詢問送件時機。身分證字號等敏感資料請先確認客服要求與安全提供方式，按需提供。</p>
   <p><strong>舊帳號只填末兩碼，新帳號填完整台幣帳號。</strong> 請在自己的郵件程式填寫，附上新存摺封面，寄出前核對收件人為 {support.payment}。</p>
   <CopyLetter to={payment} title="修改銀行帳號" body={bankBody}/>
+  <aside className="bank-note">附檔前確認存摺四角清楚，銀行、戶名和帳號看得清楚。使用網銀截圖時，遮住餘額與無關交易。本站不代收帳戶資料。</aside>
   <h2 id="after">寄出後，照這個順序確認</h2>
+  <ol className="bank-flow"><li>電話核對</li><li>確認帳戶</li><li>核對文件</li><li>查看入帳</li></ol>
   <dl>
    <div><dt>1　留意客服來電</dt><dd>依店家實務經驗，帳務客服會先來電核對身分，再處理變更。請保持電話暢通，勿提供密碼、簡訊驗證碼或操作網銀轉帳。</dd></div>
    <div><dt>2　先確認後台已換帳戶</dt><dd>依<a href={url('backend','sign-in')}>後台登入教學</a>進入正確門市，打開「付款」核對戶名與帳號末碼。若還是舊帳戶，先回覆原信確認進度。</dd></div>
-   <div><dt>3　再到「文件」上傳新存摺</dt><dd>確認變更後，在商家後台的「文件」分頁上傳新存摺封面，供洗錢防制驗證。寄信時附過照片，這一步仍要做。<a href={url('aml','upload')}>看文件上傳圖解</a></dd></div>
-   <div><dt>4　確認文件通過，再查下一期撥款</dt><dd>依店家辦理經驗，文件審核通常約 2～3 天，通過後預計於下一個撥款週期收到款項。若需補件、遇到結算截止或銀行作業延遲，入帳可能順延。請以後台付款狀態與帳務客服回覆為準。</dd></div>
+   <div><dt>3　查看「文件」是否需更新</dt><dd>確認後台已改好，再查看「文件」。存摺資料要與後台一致，若仍是舊資料或顯示待補件，請依指示上傳新存摺封面。<a href={url('aml','upload')}>看文件上傳圖解</a></dd></div>
+   <div><dt>4　確認文件通過，再查下一期撥款</dt><dd>若變更期間剛好遇到結算，先問清楚這一期匯到哪個帳戶。超過預計時間還沒收到，請<a href={url('paymentTrace','sent')}>核對撥款紀錄及銀行明細</a>。</dd></div>
   </dl>
   <p>若門市同時頂讓或更換負責人，請先看<a href={url('takeover','payment')}>交接當期的對帳清單</a>，和對方約好對帳時間。</p>
  </div></ShortArticle>
@@ -203,7 +222,7 @@ function PaymentCalendar(){
  // The source runs Sunday to Saturday. Clip the original cells into Monday-first rows.
  return <section id="calendar" className="pay-example">
   <h2>雙週匯款，哪一天會收到錢？</h2>
-  <p>全台商家每兩週匯款一次。從第一週的週一到第二週的週日，<strong>連續 14 天的訂單合併結算一次</strong>。Uber Eats 通常在結算後的週一撥款，銀行作業約需 3～5 天，常見週四入帳。遇到假日可能順延，實際入帳日以銀行為準。</p>
+  <p>以下用 2026 年雙週結算的帳期示範，跨年請以當期帳款通知為準。從第一週的週一到第二週的週日，<strong>連續 14 天的訂單合併結算一次</strong>。Uber Eats 通常在結算後的週一撥款，銀行作業約需 3～5 天，常見週四入帳。遇到假日可能順延，實際入帳日以銀行為準。</p>
   <figure className="pay-nov">
    <figcaption>2026 年 11 月<span>這兩週的訂單一起結算</span></figcaption>
    <div className="pay-days" aria-hidden="true">{Array.from('一二三四五六日',d=><span key={d}>{d}</span>)}</div>
@@ -240,6 +259,8 @@ export function PaymentTrace(){
    <a href="#missing">查不到撥款紀錄 <ChevronRight/></a>
    <a href="#sent">已撥款，銀行沒入帳 <ChevronRight/></a>
    <a href="#returned">付款異常或退匯 <ChevronRight/></a>
+   <a href="#less">入帳金額較少 <ChevronRight/></a>
+   <a href="#documents">換銀行或待補件 <ChevronRight/></a>
    <a href="#draft">複製帳務客服信件 <ChevronRight/></a>
   </div>
  </>} visual={<figure className="payment-map">
@@ -249,7 +270,7 @@ export function PaymentTrace(){
   <div><b>03</b><span>付款設定 → 帳戶資訊<small>核對收款戶名及帳號末兩碼</small></span></div>
  </figure>}>
  <div className="column-body help-body trace-body">
-  <PaymentCalendar/>
+
   <h2>到了預計入帳日，怎麼查帳？</h2>
   <p>新店首次收款，先確認銀行帳戶已完成設定及驗證。</p>
   <p>依照<a href={url('backend','sign-in')}>商家後台登入教學</a>進入正確門市，點「付款」選取期間，查看付款狀態與每日訂單。再到「付款設定」下方核對收款帳戶。</p>
@@ -258,9 +279,18 @@ export function PaymentTrace(){
   <p>如果已停止合作或無法登入，整理原店名、最後接單日期與缺少的帳期，直接<a href="#draft">寄信給帳務客服</a>，註明無法登入。</p>
   <h2 id="sent">後台已撥款，銀行沒入帳</h2>
   <p>用這期的<strong>實付金額</strong>查銀行明細。撥款日與入帳日可能不同，記得往後查看幾天。若已超過當期預計入帳時間，請客服協助追查匯款結果。</p>
-  <p>如果有入帳但金額較低，先比對同一期帳款摘要中的服務費與訂單調整。若只對某筆有疑問，請列出訂單編號、日期及差額。</p>
+  <h2 id="less">有入帳，金額比預期少</h2>
+  <p>先看當期帳款通知的「實付金額」，再對銀行明細。若兩者相同，回頭查服務費、退款或訂單錯誤調整。若兩者不同，請帳務客服核對匯款。</p>
+  <figure className="bank-math"><figcaption>對帳範例 <small>假設其他項目已核對</small></figcaption>
+   <div><span>調整前款項</span><b>8,000 元</b></div><div><span>訂單調整</span><b>− 120 元</b></div><div><span>本期實付</span><b>7,880 元</b></div>
+  </figure>
+  <p>如果銀行也收到 7,880 元，該查的是哪筆訂單調整了 120 元。進入後台「訂單數量」核對訂單編號與退款原因。對 30 天內已退款的訂單有疑問，可查看該筆訂單是否能「提出異議」。</p>
+  <h2 id="documents">剛換銀行，或收到補件通知</h2>
+  <p>先看「付款設定」的銀行和帳號末碼。若是<a href={url('bankMerger')}>京城或新光銀行合併</a>，請核對新帳號。若變更前款項已匯出，請客服確認當時的匯款帳戶。</p>
+  <p>接著查看「文件」是否有待處理項目。若需更新存摺，請先確認戶名和帳號與後台相符，再依<a href={url('aml','review')}>文件補件教學</a>處理。</p>
   <h2 id="returned">付款異常或退匯</h2>
   <p>核對收款戶名、銀行和帳號。剛換過銀行請先看<a href={url('bankChange','after')}>換帳戶後的核對步驟</a>。收到退匯通知時，回覆原信詢問原因、是否須補件及重新撥款時間。</p>
+  <PaymentCalendar/>
   <h2 id="draft">寄信查詢未入帳款項</h2>
   <p>用店家登記的信箱寄給帳務客服。每一期分開列出日期與金額，查不到的欄位填「無法查看」。只填帳號末兩碼，截圖請遮住無關交易和完整帳號。</p>
   <CopyLetter to={payment} title="【店名／分店】商家帳款未入帳查詢" body={`帳務客服您好，想請您協助確認以下款項的撥款狀態。
@@ -274,7 +304,8 @@ ${identity}
 帳款期間：
 後台顯示的付款狀態：
 撥款日期及金額：
-實際入帳情況：
+實際入帳日期與金額（未收到請填未入帳）：
+如有差額，請列出差額及相關訂單編號：
 
 ${callback}
 

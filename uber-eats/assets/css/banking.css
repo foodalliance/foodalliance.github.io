@@ -1,0 +1,69 @@
+/* Merchant settlement guides */
+[data-page="bankMerger"] .short-intro h1,[data-page="bankChange"] .short-intro h1{text-wrap:balance}
+.short-intro:has(.bank-pick) p{text-wrap:pretty}
+.bank-pick,.bank-grid footer,.bank-safe,.bank-action,.bank-pick a,.bank-grid a,.bank-check>div:first-child,.bank-check label,.bank-guides a,.bank-flow,.passbook div,.bank-math div{display:flex;align-items:center;gap:10px}
+.bank-pick{margin:23px 0 14px;flex-wrap:wrap}
+.bank-pick a,.bank-body a.bank-action{padding:13px 21px;background:#00683d;color:white;border-radius:30px;text-decoration:none;font-weight:700;justify-content:center}
+.bank-pick a:hover,.bank-body a.bank-action:hover{background:#004c2c}
+.bank-more,.bank-grid a{color:#00653a;text-underline-offset:4px;font-weight:600;font-size:16px}
+.bank-more:hover,.bank-grid a:hover{text-decoration:underline}
+.bank-photo img{width:100%;aspect-ratio:1.5}
+.bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bank-grid section{display:flex;flex-direction:column;background:#f3f8f4;border-radius:22px;padding:clamp(20px,2.5vw,36px);scroll-margin-top:110px}
+.bank-grid section+section{background:#faf6ee}
+.bank-grid h2{display:flex;align-items:center;justify-content:space-between;font-size:clamp(20px,1.9vw,29px);margin:0 0 23px;line-height:1.4;color:#30453d;border-bottom:1px solid #193d2826;padding-bottom:19px}
+.bank-grid h2 span:last-child{color:#006338}
+.bank-grid small{display:block;font-size:16px;margin-top:4px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.bank-grid h3{font-size:19px;margin:0 0 5px}
+.bank-grid p{font-size:17px;line-height:1.8;margin:0 0 22px;color:#31423b}
+.bank-grid footer{margin:auto 0 0;flex-wrap:wrap;gap:8px 17px;padding:0;background:none}
+.bank-grid a{gap:2px;padding:6px 0}
+.bank-body{padding-top:clamp(32px,5vw,70px)}
+.bank-body a.bank-action{width:fit-content;margin:21px 0}
+.bank-check,.bank-math,.passbook{margin:25px 0;border:1px solid #d6e6dc;background:white;border-radius:20px;padding:24px clamp(16px,3vw,32px);box-shadow:0 6px 22px #12423408}
+.bank-check>div:first-child,.bank-math div{justify-content:space-between}
+.bank-check>div:first-child{flex-wrap:wrap;margin-bottom:14px}
+.bank-check h2{margin:0;font-size:1.32rem}
+.bank-check span,.bank-check small,.passbook small,.bank-math small{color:#54665b;font-size:15px;font-weight:500}
+.bank-check>div+div{border-top:1px solid #dfebe4;padding:16px 0}
+.bank-check label{font-weight:bold;cursor:pointer;min-height:36px;color:#065534}
+.bank-check input{width:22px;height:22px;margin:0;accent-color:#007542;flex:none}
+.bank-check label:has(:checked){color:#5d7468;text-decoration:line-through}
+.bank-check div p{margin:3px 0 0 32px;font-size:17px}
+.bank-note,.bank-safe{padding:18px 22px;background:#fff7e6;color:#524324;border-radius:15px;margin:24px 0;line-height:1.8;font-size:17px}
+.bank-safe{align-items:start}
+.bank-safe svg{flex:none;margin-top:4px}
+.bank-guides{display:grid;gap:12px}
+.bank-guides a{padding:10px;border:1px solid #dce7de;border-radius:14px;text-decoration:none;gap:15px}
+.bank-guides a:hover{background:#f5faf6}
+.bank-guides img{width:23%;max-width:128px;aspect-ratio:1.65;object-fit:cover;border-radius:8px}
+.bank-guides svg{margin-left:auto;flex:none}
+.passbook figcaption,.bank-math figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-weight:bold;color:#025733;margin-bottom:12px}
+.passbook div,.bank-math div{padding:12px 0;border-top:1px solid #dce8df;line-height:1.6;font-size:17px}
+.passbook div span{width:5em;color:#495d50;flex:none}
+.passbook em{font-style:normal;display:inline-block;background:#e5f6eb;border-radius:6px;padding:2px 7px;color:#005532}
+.passbook em+em{background:#fff2da;color:#774904}
+.bank-math div:last-child{font-size:1.22rem;color:#005a34;font-weight:bold}
+.bank-flow{flex-wrap:wrap;padding:15px;background:#eff8f1;justify-content:center;border-radius:14px;list-style:none;font-size:17px;color:#005b36;font-weight:bold}
+.bank-flow li+li:before{content:'→';margin-right:10px}
+.short-article :is(.bank-body,.help-body,.trace-body) :is(h2[id],section[id]){scroll-margin-top:110px}
+@media(max-width:800px){
+ .bank-grid{grid-template-columns:1fr;gap:16px}
+ .bank-grid h2{font-size:clamp(18px,5.4vw,24px)}
+ .bank-grid small{font-size:14px}
+ .bank-grid p,.bank-check div p,.bank-note,.bank-safe{font-size:16px}
+ .bank-grid footer{gap:6px 11px}
+ .bank-grid a{font-size:14px}
+ .bank-pick a{flex:1;padding:12px 6px;font-size:16px;gap:5px}
+ .bank-photo img{aspect-ratio:1.95;object-position:center 45%}
+ .bank-body .bank-check h2{margin:0;font-size:19px}
+ .bank-check div p{margin-left:0}
+ .bank-flow{display:grid;grid-template-columns:repeat(2,1fr);counter-reset:steps;gap:9px}
+ .bank-flow li{counter-increment:steps}
+ .bank-flow li:before,.bank-flow li+li:before{content:counter(steps);margin-right:6px}
+ .passbook div{flex-wrap:wrap;gap:5px;font-size:15px}
+ .passbook div span{width:4.6em}
+ .bank-guides a{font-size:16px;gap:9px}
+ .trace-links [href="#less"],.trace-body #less{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M7 12h10'/%3E%3C/svg%3E")}
+ .trace-links [href="#documents"],.trace-body #documents{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 2h11l5 5v15H4zM8 10h8M8 15h6'/%3E%3C/svg%3E")}
+}

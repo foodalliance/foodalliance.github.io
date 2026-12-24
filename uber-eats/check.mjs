@@ -36,6 +36,7 @@ if(preview){
 console.log('Search coverage:',urls.length,'pages,',listed.length,'listed,',hidden.size,'noindex');
 const phoneLink=value=>'tel:'+value.replace(/[^0-9+]/g,'');
 const branchForm='https://forms.gle/xYbE3sHyHGh6vvdy9';
+const bankNotices=new Set(['https://bank.sinopac.com/sinopacBT/merge/merge/notice/announcement.html', 'https://bank.sinopac.com/sinopacBT/merge/merge/personal/personal-deposit.html', 'https://bank.sinopac.com/sinopacBT/merge/merge/corporate-customer/corporate-deposit.html', 'https://mkp.taishinbank.com.tw/s/2026/merger/index.html', 'https://mkp.taishinbank.com.tw/s/2026/merger/rights/rights-item2.html']);
 const external=new Set([signup.line,phoneLink(signup.phone)]);
 const support=phoneLink(desk.phone);
 assert.equal(base, new URL(prefix,origin).href);
@@ -123,6 +124,7 @@ for(const [href,{html}] of files){
    if(href===back&&path==='https://restaurant.uber.com')continue;
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
    if(href===blog+'new-branch/'&&path===branchForm){links.add(path);continue}
+   if(href===blog+'bank-merger-2027/'&&bankNotices.has(path))continue;
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
    assert.ok(link.href.startsWith(base),'Unexpected path on '+href+' : '+path);
@@ -408,6 +410,8 @@ for(const tool of ['tools/','watermark/','file-converter/']){
  const main=files.get(base+tool).html.split('<main')[1].split('</main>')[0];
  for(const peer of ['tools/','watermark/','file-converter/'])if(peer!==tool)assert.ok(main.includes('href="'+new URL(base+peer).pathname+'"'),tool+' to '+peer);
 }
+const merger=files.get(blog+'bank-merger-2027/').html;
+for(const notice of bankNotices)assert.ok(merger.includes('href="'+notice+'" target="_blank" rel="noopener noreferrer"'));
 const tracePage=blog+'missing-payment/';
 for(const path of ['new-store','existing','pin','mobile','chat','email','device'])assert.ok(files.get(blog+'merchant-support/').ids.includes(path));
 for(const path of ['missing','sent','returned','draft'])assert.ok(files.get(tracePage).ids.includes(path));

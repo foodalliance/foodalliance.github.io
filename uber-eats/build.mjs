@@ -140,6 +140,7 @@ for(const {page,topic} of routes){
    ...(page==='privacy'?[await stylesheet('assets/css/privacy-policy.css')]:[]),
    ...(post||page==='faq'?[await stylesheet('assets/css/articles.css')]:[]),
    ...(page==='guides'||page==='blog'||post?.section==='blog'?[await stylesheet('assets/css/directory.css')]:[]),
+   ...(['bankMerger','bankChange','paymentTrace'].includes(page)?[await stylesheet('assets/css/banking.css')]:[]),
    ...(page==='paymentTrace'?[await stylesheet('assets/css/payment-mobile.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
    ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),

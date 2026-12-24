@@ -61,7 +61,7 @@ export const articles = {
   paymentTrace:{
     slug:'blog/missing-payment',label:'款項未入帳',section:'blog',topic:'service',category:columnTopics.service,
     headline:'沒收到 Uber Eats 款項，怎麼查？',title:'Uber Eats 商家款項未入帳｜後台查帳與帳務客服信件範本',
-    description:'比對門市、付款週期與銀行紀錄，分清楚查帳及更換收款帳戶。複製帳務客服信件範本，詢問未入帳原因與後續處理。',
+    description:'查雙週撥款日，分辨沒收到款項、入帳金額少、換銀行後退匯或文件待補。附帳款差額算例與帳務客服查詢範本。',
     cover:'backend/dashboard.png',width:941,height:744,published:'2026-12-15'
   },
   menuBatch:{
@@ -70,10 +70,16 @@ export const articles = {
     description:'試選蜂蜜檸檬甜度、豬排套餐加購和炸雞排加辣，對照信件寫法。附菜單客服信箱、整批調價與下架範本，以及改完後的檢查方法。',
     cover:'dishes/pork-set.webp',width:1050,height:700,published:'2026-12-15'
   },
+  bankMerger:{
+    slug:'blog/bank-merger-2027',label:'銀行合併與收款',section:'blog',topic:'service',category:columnTopics.service,
+    headline:'銀行合併後，Uber Eats 要換收款帳號嗎？',title:'2027 京城、新光銀行合併｜Uber Eats 店家收款帳號變更指南',
+    description:'2027 年 1 月 1 日京城併入永豐、新光併入台新。查看新帳號查詢方式、舊帳號轉入條件，逐項核對 Uber Eats 收款資料並取得改帳信件範本。',
+    cover:'hero/bank-share.jpg',width:1200,height:630,published:'2026-12-24'
+  },
   bankChange:{
     slug:'blog/bank-change',label:'更換收款帳戶',section:'blog',topic:'service',category:columnTopics.service,
-    headline:'更換銀行帳戶，寄信後還要做什麼？',title:'Uber Eats 商家更換銀行帳戶｜帳務客服信箱與核對資料',
-    description:'複製修改銀行帳號信件範本，整理新舊帳戶資料。接到核對電話後，確認後台變更、上傳新存摺封面並追蹤審核與撥款。',
+    headline:'如何更換 Uber Eats 收款帳戶？',title:'Uber Eats 商家更換銀行帳戶｜帳務客服信箱與核對資料',
+    description:'對照存摺填寫銀行與分行代碼、戶名及 SWIFT，複製改帳信件範本，了解電話核對、文件更新與撥款確認步驟。',
     cover:'aml/preparation.webp',width:1600,height:900,published:'2026-12-15'
   },
   breakfast:{
@@ -124,7 +130,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-18',teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-18',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

@@ -137,6 +137,7 @@ const followUp:Partial<Record<Page,Entry[]>>={
  storeInfo:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['backend','後台登入教學','sign-in']],
  paymentTrace:[['merchantHelp','商家客服'],['bankChange','更換銀行帳戶'],['aml','檢查補件','review']],
  merchantHelp:[['bankChange','更換收款帳戶'],['menuBatch','整批修改菜單'],['guides','平板操作教學']],
+ bankMerger:[['merchantHelp','聯絡商家客服'],['editing','自己修改菜單'],['newBranch','準備開分店']],
  bankChange:[['merchantHelp','商家客服'],['aml','首次設定帳戶','bank'],['paymentTrace','查核未入帳款項']],
  menuBatch:[['editing','自己調整菜單'],['merchantHelp','商家客服'],['breakfast','早餐店菜單範例']],
  breakfast:[['lunchRush','尖峰接單安排'],['teaOptions','飲料選項設計'],['join','專人協助申辦']],
