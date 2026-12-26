@@ -35,7 +35,7 @@ if(preview){
 }
 console.log('Search coverage:',urls.length,'pages,',listed.length,'listed,',hidden.size,'noindex');
 const phoneLink=value=>'tel:'+value.replace(/[^0-9+]/g,'');
-const branchForm='https://forms.gle/xYbE3sHyHGh6vvdy9';
+const branchForm='https://forms.gle/Rm3iXWisgww64oft7';
 const bankNotices=new Set(['https://bank.sinopac.com/sinopacBT/merge/merge/notice/announcement.html', 'https://bank.sinopac.com/sinopacBT/merge/merge/personal/personal-deposit.html', 'https://bank.sinopac.com/sinopacBT/merge/merge/corporate-customer/corporate-deposit.html', 'https://mkp.taishinbank.com.tw/s/2026/merger/index.html', 'https://mkp.taishinbank.com.tw/s/2026/merger/rights/rights-item2.html']);
 const external=new Set([signup.line,phoneLink(signup.phone)]);
 const support=phoneLink(desk.phone);

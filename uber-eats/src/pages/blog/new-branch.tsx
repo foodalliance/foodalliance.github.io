@@ -23,7 +23,7 @@ export default function NewBranch(){
     <p><b>家人介紹你開店？</b> 兩店負責人不同時，可先<a href={url('referral','eligibility')}>查看推薦獎金條件</a>，申辦前用 LINE 告知推薦店名。</p>
    </details>
    <ol className="reward-steps">
-    <li><a href="https://forms.gle/xYbE3sHyHGh6vvdy9" target="_blank" rel="noopener noreferrer">先填寫分店申請表單</a><p>請填新分店的店名和完整地址，方便專員確認實際取餐地點。</p></li>
+    <li><a href="https://forms.gle/Rm3iXWisgww64oft7" target="_blank" rel="noopener noreferrer">先填寫分店申請表單</a><p>請填新分店的店名和完整地址，方便專員確認實際取餐地點。</p></li>
     <li><LineLink inline intent="signup">填完後，加 LINE 聯絡申辦專員</LineLink><p>說明原店、新分店和開幕日期。想沿用菜單，也可以一起提出。</p>
      <blockquote id="contact" className="merchant-note">您好，我已經填好高雄左營店的申請表，預計下個月 15 日開幕。想沿用台北大安店的菜單，請問還要準備哪些資料？</blockquote>
     </li>
