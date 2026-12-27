@@ -134,3 +134,23 @@
  .next-routes strong{font-size:1.05rem}
  .next-routes span{font-size:.93rem}
 }
+
+/* The sticky header already offers LINE. Keep the first two steps readable. */
+@media(max-width:760px){
+ .sticky-contact,.page-intro .learn-actions .btn,.page-intro a[href="#process"],.page-intro a[href="#application"],#consult .line-text{display:none}
+ .page-intro{padding-bottom:8px}
+ .page-intro .learn-actions{margin-top:12px;grid-template-columns:auto auto;justify-content:space-between}
+ .page-intro .learn-actions .text-link{min-height:44px}
+ .join-flow{padding-top:26px}
+ .join-flow>p{margin-bottom:18px}
+ .process-stage{padding-block:20px;gap:14px}
+ .join-step h4{margin:0 0 10px}
+ #consult .phone-link{font-size:15px;color:#00693a}
+ #application .apply-options{display:block;margin:8px 0 6px}
+ #application .apply-options>div{background:none;border:none;padding:0;flex-direction:row;align-items:center;justify-content:space-between;gap:4px}
+ #application .apply-options strong{font-size:clamp(14px,3.75vw,16px);font-weight:500;color:#374c41}
+ #application .apply-options a.btn{font-size:clamp(14px,3.75vw,16px);padding:0;margin:0;min-height:44px;width:auto;color:#00693a;background:none;box-shadow:none;gap:3px;text-decoration:underline;text-underline-offset:4px}
+ #application .apply-options .line-icon{display:none}
+ #application .apply-options a.btn svg{width:15px}
+ #application .step-info>p{font-size:.9rem;color:#53695f}
+}
