@@ -320,7 +320,7 @@ if(preview){
     if(formPages.has(address)){
       const matches=[...html.matchAll(/<a\b[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].filter(m=>m[1]===websiteForm);
       assert.equal(matches.length,1,'Application anchor on '+address);
-      assert.doesNotMatch(html,/Google 表單需填寫負責人身分證字號|只想先了解費用|先填申請表，再加 LINE/);
+      assert.doesNotMatch(html,/Google 表單需填寫負責人身分證字號|只想先了解費用|先填(?:分店)?申請表，再[加用] LINE/);
       assert.ok(matches[0][2].includes('直接填寫完整資料'),address);
       const options=html.split('class="apply-options"')[1].split('</div></div>')[0];
       assert.deepEqual([...options.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),[websiteForm,signup.line],address);

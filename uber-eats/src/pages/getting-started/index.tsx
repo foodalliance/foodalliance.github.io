@@ -5,7 +5,7 @@ import {Intro} from '../../shared/intro';
 import type {ActionProps} from '../../shared/types';
 import {pages,url} from '../../site';
 
-import {ArrowRight,Clock3,Tablet,Store} from 'lucide-react';
+import {ArrowDown,ArrowRight,Clock3,Tablet,Store} from 'lucide-react';
 import type {ReactNode} from 'react';
 
 function Stage({title,range,children}:{title:string;range:string;children:ReactNode}){
@@ -25,8 +25,8 @@ function Step({id,n,title,children}:{id:string;n:string;title:string;children:Re
 function Process(){
  return <>
   <section className="wrap join-flow" id="process" aria-labelledby="flow-heading">
-   <h2 id="flow-heading">從申請到上線，四階段八步驟</h2>
-   <p>這是一般申辦順序。有些資料可以一起準備，實際進度請和專員確認。</p>
+   <h2 id="flow-heading"><span className="join-desktop">從申請到上線，</span>四階段八步驟</h2>
+   <p><span className="join-desktop">這是一般申辦順序。有些資料可以一起準備，實際進度請和專員確認。</span><span className="join-mobile">先準備店名、營業地址和聯絡方式，菜單及餐點照片可以稍後提供。</span></p>
    <Stage title="開始申辦" range="第一階段">
     <Step id="consult" n="01" title="諮詢申辦專員">
      <p>告訴專員店名、地區和餐點類型，先問清楚外送和自取費率、月費及優惠期限。</p>
@@ -44,7 +44,7 @@ function Process(){
    </Stage>
    <Stage title="準備上架" range="第三階段">
     <Step id="prepare" n="04" title="提供菜單，請專員協助建檔">
-     <p>拍下清楚的菜單，列出品名、價格和供應時段。若有不同尺寸、套餐或加購選項，也請標明價差。</p>
+     <p>拍下清楚的菜單，列出品名、價格、供應時段及加購價差。菜單還沒定案，也可以先和專員討論。</p>
      <details><summary>看一個早餐店的例子</summary><p>原味蛋餅 35 元，加起司多 10 元。升級套餐多 30 元，含中杯紅茶，換大杯再加 5 元。早餐只供應到上午 11 點。</p></details>
      <a className="text-link" href={url('menu')}>查看菜單與售價範例</a>
     </Step>
@@ -84,9 +84,9 @@ function Process(){
 
 export default function Join(actions:ActionProps){
  return <>
-  <Intro actions={actions} title="想加入 Uber Eats？專員陪你辦到上線" lead="先問清楚合作費用，再決定怎麼申請。已有專員在協助？可以直接查看目前的步驟。" cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 找新店申辦專員">
+  <Intro actions={actions} title={<><span className="join-desktop">想加入 Uber Eats？專員陪你辦到上線</span><span className="join-mobile">Uber Eats<br/>商家申請流程</span></>} lead={<><span className="join-desktop">先問清楚合作費用，再決定怎麼申請。已有專員在協助？可以直接查看目前的步驟。</span><span className="join-mobile">確認合作費用、準備資料，依序完成送件。</span></>} cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 找新店申辦專員">
    <a href="#fees" className="text-link">先看合作費用</a>
-   <a href="#application" className="text-link">提供申請資料</a>
+   <a href="#application" className="text-link">提供申請資料<ArrowDown className="join-mobile" size={19} aria-hidden="true"/></a>
    <a href="#process" className="text-link">看完整申辦流程</a>
    <a href={url('applicationTime')} className="text-link">已送件，怎麼問進度？</a>
   </Intro>
@@ -114,7 +114,7 @@ export default function Join(actions:ActionProps){
    <h2 id="before-sign">申請前，先看你的店況</h2>
    <div>
     <article><h3>還沒開幕或沒有統編</h3><p>先說明營業地區、餐點類型和預計開幕日。沒有統編，可請專員確認是否適用個人名義申辦。</p><a className="text-link" href={url('signupContact','first-contact')}>看第一次聯絡範例</a></article>
-    <article><h3>已有門市，想再開分店</h3><p>每家分店都要另辦接單帳號並簽約。建議至少預留一週，先填分店申請表，再用 LINE 聯絡專員。</p><a className="text-link" href={url('newBranch')}>看分店申請與開幕時程</a></article>
+    <article><h3>已有門市，想再開分店</h3><p>每家分店都要另辦接單帳號並簽約。建議至少預留一週，可直接填寫分店資料，或先用 LINE 詢問專員。</p><a className="text-link" href={url('newBranch')}>看分店申請與開幕時程</a></article>
     <article><h3>有菜單，還沒有餐點照</h3><p>可先選出五道招牌餐點，和專員討論免費拍攝餐點照及一張店家封面照，也能自備照片。</p><a className="text-link" href={url('photos')}>看拍攝準備與範例</a></article>
     <article><h3>店裡沒有接單設備</h3><p>申辦時可提出免費借用平板的需求，先確認借用及歸還方式。收到設備後，再連上 Wi-Fi 並登入。</p><a className="text-link" href={url('frontdesk')}>看平板登入與開通教學</a></article>
    </div>

@@ -1,5 +1,5 @@
 import {ApplicationEntry} from '../../shared/application-entry';
-import {Phone,Store, ClipboardList, Camera, Check, ZoomIn,ArrowRight,Tablet} from 'lucide-react';
+import {Phone,Store,ReceiptText,Route,Clock3,MessagesSquare, ClipboardList, Camera, Check, ZoomIn,ArrowRight,Tablet} from 'lucide-react';
 import {FeatureArt} from '../../shared/art';
 import {LineLink,event} from '../../shared/contact';
 import {PricePreview} from '../../shared/menu-guide';
@@ -9,8 +9,8 @@ import type {ActionProps} from '../../shared/types';
 import {dial,signup,dishes,image,url} from '../../site';
 
 const features=[
- ['免上架費','申辦諮詢免費'],
- ['專員建菜單','套餐加購一起設'],
+ ['免上架費','免費諮詢合作方案'],
+ ['專員建菜單','設定套餐與加購'],
  ['免費借用平板','專員教您接單'],
  ['免費拍攝','5 張餐點＋1 張封面']
 ];
@@ -21,7 +21,7 @@ const steps=[
 ];
 const photography=[
  ['挑出店裡的招牌菜','選好 5 道招牌餐點，再交給專員安排免費拍攝，連店家封面照一起拍好。'],
- ['有喜歡的照片，直接提供','已經拍好餐點照或封面照，傳給專員就能協助上傳。'],
+ ['已有餐點照？也可申請 AI 修圖','提供原始照片和對應品名，請專員確認是否適用。預約拍攝和自備照片擇一即可。'],
  ['上線後想換照片也可以','換了擺盤，或想換一張更滿意的照片，隨時能從後台重新上傳，審核通過後就會更新。']
 ];
 
@@ -40,19 +40,19 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
        <div className="wrap hero-inner">
          <div className="hero-content">
            <div className="eyebrow"><Store size={22} strokeWidth={2.2}/>台灣商家申辦・免上架費</div>
-           <h1>加入 <span className="hero-name">Uber <em>Eats</em></span><br/>專員陪您<span className="underline">上線<svg viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true">
+           <h1>加入 <span className="hero-name">Uber <em>Eats</em></span><span className="desktop-promise"><br/>專員陪您<span className="underline">上線<svg viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true">
              <path fill="currentColor" d="M2 16Q75 0 138 3C176 3 208 6 228 10Q232 12 227 14C167 7 87 9 8 21Q1 22 2 16Z"/>
-            </svg></span></h1>
-           <p className="hero-desc">先傳店名和地區，菜單還沒做好也能問。<br/>專員幫您算費用、建菜單、安排拍攝。</p>
+            </svg></span></span></h1>
+           <p className="hero-desc"><span className="desktop-promise">先傳店名和地區，菜單還沒做好也能問。<br/>專員幫您算費用、建菜單、安排拍攝。</span><span className="home-mobile">專員說明費用、建立菜單並安排拍攝。<br/>資料還沒備齊，也可以先詢問。</span></p>
            <div ref={actionBar} className="actions hero-actions">
             <LineLink intent="signup">加 LINE 找專員申辦</LineLink>
             <a href={dial(signup.phone)} onClick={()=>event("click_phone")} className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
            </div>
            <div role="navigation" className="hero-paths" aria-label="申辦常用連結">
-             <a href="#fees">合作費用</a>
-             <a href="#steps">申辦圖解</a>
-             <a href={url('applicationTime','stages')}>申請進度說明</a>
-             <a href="#feedback">店家回饋</a>
+             <a href="#fees"><ReceiptText aria-hidden="true"/>合作費用</a>
+             <a href="#steps"><Route aria-hidden="true"/><span className="desktop-promise">申辦圖解</span><span className="home-mobile">申辦步驟</span></a>
+             <a href={url('applicationTime','stages')}><Clock3 aria-hidden="true"/>申請進度<span className="desktop-promise">說明</span></a>
+             <a href="#feedback"><MessagesSquare aria-hidden="true"/>店家回饋</a>
            </div>
            <button className="trust" type="button" aria-haspopup="dialog" onClick={proof}>
             <span className="bites" aria-hidden="true">{[0,2,1,3].map(i=><img key={i} src={image('dishes/thumbs/'+dishes[i]+'.webp')} alt="" width="42" height="42"/>)}</span>
@@ -64,7 +64,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
      </section>
      <ApplicationEntry/>
      <section className="benefits" id="benefits" aria-label="合作優勢">
-       <div className="wrap benefit-grid">{features.map(([name,description],i)=><div className="benefit" key={name}>
+       <h2 className="wrap home-mobile">申辦能獲得哪些協助？</h2><div className="wrap benefit-grid">{features.map(([name,description],i)=><div className="benefit" key={name}>
          <FeatureArt i={i}/><div><h3>{name}</h3><p>{description}</p></div>
        </div>)}</div>
      </section>
