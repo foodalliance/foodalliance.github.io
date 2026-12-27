@@ -148,6 +148,12 @@ export const pages = {
     description:'台灣餐廳、小吃攤、飲料店想加入 Uber Eats？沒有統編也能先詢問專員。四階段八步驟帶你了解合作費用、填寫申請資料、簽約、菜單與照片準備、銀行和發票設定及文件上傳。已送件可查看進度與平板開通教學。',
     cover:'merchants/kitchen.webp'
   },
+  bankSetup:{
+    slug:'bank-setup',label:'收款銀行設定',
+    title:'Uber Eats 收款銀行設定教學｜戶名、英文地址、分行代碼與存摺範例',
+    description:'新店第一次設定 Uber Eats 收款銀行帳戶，怎麼選個人戶或行號帳戶？對照商家後台畫面，逐欄核對中英文戶名、英文地址、7 碼銀行與分行代碼及存摺證明。',
+    cover:'aml/preparation.webp'
+  },
   aml: {
     slug:'aml-documents',label:'文件驗證',
     title:'Uber Eats 商家洗錢防制法文件教學｜發票、銀行設定、文件上傳與浮水印',

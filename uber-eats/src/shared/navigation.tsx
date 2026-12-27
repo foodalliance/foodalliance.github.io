@@ -24,7 +24,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
 export function sectionOf(page:Page){
  if(page in articles)return articles[page as keyof typeof articles].section;
  if(['watermark','converter','tools','frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
- if(['join','aml','photos','menu'].includes(page))return 'join';
+ if(['join','aml','bankSetup','photos','menu'].includes(page))return 'join';
  return page;
 }
 
@@ -43,7 +43,7 @@ function ApplicationMenus({page}:{page:Page}){
   <details className="join-menu" name="join-sections">
    <summary>上線前設定<ChevronDown size={16} aria-hidden="true"/></summary>
    <div>
-    <a href={url('aml','bank')}>收款銀行設定</a>
+    <a href={url('bankSetup')} aria-current={page==='bankSetup'?'page':undefined}>收款銀行設定</a>
     <a href={url('aml','invoice')}>發票資訊設定</a>
     <a href={url('aml')} aria-current={page==='aml'?'page':undefined}>洗錢防制文件驗證</a>
    </div>
@@ -165,12 +165,13 @@ const followUp:Partial<Record<Page,Entry[]>>={
  breakfast:[['lunchRush','尖峰接單安排'],['teaOptions','飲料選項設計'],['join','專人協助申辦']],
  applicationTime:[['signupContact','聯絡新店申辦專員'],['aml','查核補件項目','review'],['frontdesk','開通接單平板','activate']],
  join:[['menu','菜單與售價'],['photos','挑選拍攝餐點'],['applicationTime','送件後的下一步','stages']],
+ bankSetup:[['join','回到申辦流程','payment-setup'],['aml','核對發票資訊','invoice'],['paymentTrace','已開店，款項未入帳']],
  aml:[['join','專員協助申辦','prepare'],['backend','上線前檢查','setup'],['applicationTime','補件與進度','stages']],
  photos:[['join','準備店家資料'],['editing','自己換餐點照片','photos'],['menu','調整餐點與售價']],
  menu:[['editing','菜單編輯完整教學'],['menuOrder','解決排序問題'],['photos','安排免費拍攝']],
  frontdesk:[['operations','店休與餐點售完'],['backend','重設平板密碼','users'],['guides','所有操作教學']],
  operations:[['frontdesk','登入與開通'],['editing','菜單供應時段','hours'],['lunchRush','規劃尖峰接單']],
- backend:[['editing','開始編輯菜單'],['aml','設定收款資料','bank'],['guides','所有操作教學']],
+ backend:[['editing','開始編輯菜單'],['bankSetup','設定收款資料'],['guides','所有操作教學']],
  editing:[['menuOrder','解決排序問題'],['teaOptions','設計飲料選項'],['operations','設定餐點售完','availability']],
  menuOrder:[['editing','調整餐點順序','categories'],['editing','找菜單客服','help'],['guides','其他操作問題','trouble']],
  faq:[['join','專員協助申辦'],['guides','商家操作指南'],['frontdesk','平板開通電話','activate']],

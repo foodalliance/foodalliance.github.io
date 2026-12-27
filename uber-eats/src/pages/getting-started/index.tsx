@@ -64,7 +64,7 @@ function Process(){
    <Stage title="完成上線設定" range="第四階段" art={2}>
     <Step id="payment-setup" n="06" title="設定收款銀行">
      <p>對照存摺確認戶名、銀行、分行和帳號。若不確定該用哪個帳戶，送出前先請專員協助核對。</p>
-     <a className="text-link" href={url('aml','bank')}>核對戶名與收款帳戶</a>
+     <a className="text-link" href={url('bankSetup')}>查看收款銀行設定教學</a>
     </Step>
     <Step id="invoice-setup" n="07" title="設定發票資訊">
      <p>依店家的登記情況核對營業人名稱與統編。遇到不確定的欄位，可以請專員一起對照後台畫面。</p>

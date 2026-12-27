@@ -151,7 +151,7 @@ export function BankChange(){
  <div className="column-body help-body">
   <aside className="bank-note">原本用京城或新光收款？<a href={url('bankMerger')}>先查合併後的新帳號與通知時機 →</a></aside>
   <h2 id="prepare">先確認要改的是哪一筆資料</h2>
-  <p>如果是第一次設定，請看<a href={url('aml','bank')}>新店收款教學</a>。若只是這期沒收到錢，先用<a href={url('paymentTrace','draft')}>查帳範本</a>，只需提供帳號末兩碼。</p>
+  <p>如果是第一次設定，請看<a href={url('bankSetup')}>新店收款教學</a>。若只是這期沒收到錢，先用<a href={url('paymentTrace','draft')}>查帳範本</a>，只需提供帳號末兩碼。</p>
   <p>同時換負責人、統編或收款人？請先告訴帳務客服有哪些資料變動，確認需要的文件，再決定是否只辦理銀行異動。</p>
   <h2>對照新存摺，找出這些欄位</h2>
   <figure className="passbook">
@@ -275,7 +275,7 @@ export function PaymentTrace(){
   <p>新店首次收款，先確認銀行帳戶已完成設定及驗證。</p>
   <p>依照<a href={url('backend','sign-in')}>商家後台登入教學</a>進入正確門市，點「付款」選取期間，查看付款狀態與每日訂單。再到「付款設定」下方核對收款帳戶。</p>
   <h2 id="missing">查不到撥款紀錄</h2>
-  <p>先用一筆已完成的訂單日期核對帳期，確認分店及期間選對。若有訂單卻沒有對應付款，查看註冊信箱有沒有銀行驗證或補件通知。新店可先查<a href={url('aml','bank')}>收款帳戶設定</a>。</p>
+  <p>先用一筆已完成的訂單日期核對帳期，確認分店及期間選對。若有訂單卻沒有對應付款，查看註冊信箱有沒有銀行驗證或補件通知。新店可先查<a href={url('bankSetup')}>收款帳戶設定</a>。</p>
   <p>如果已停止合作或無法登入，整理原店名、最後接單日期與缺少的帳期，直接<a href="#draft">寄信給帳務客服</a>，註明無法登入。</p>
   <h2 id="sent">後台已撥款，銀行沒入帳</h2>
   <p>用這期的<strong>實付金額</strong>查銀行明細。撥款日與入帳日可能不同，記得往後查看幾天。若已超過當期預計入帳時間，請客服協助追查匯款結果。</p>

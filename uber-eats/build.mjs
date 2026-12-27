@@ -64,7 +64,7 @@ const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,ur
 const site={'@type':'WebSite','@id':home+'#website',name:brand.name,url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
 function metadata(key,href,post,data,topic){
  const cover=ORIGIN+image(data.cover||brand.defaultCover);
- const section=post?.section ?? (key==='aml'?'join':['frontdesk','operations','backend','editing','watermark','converter','tools'].includes(key)?'guides':null);
+ const section=post?.section ?? (['aml','bankSetup'].includes(key)?'join':['frontdesk','operations','backend','editing','watermark','converter','tools'].includes(key)?'guides':null);
  const path=['home',...(section?[section]:[]),key];
  if(topic)path.push(key);
  const updated=mod.exports.updatedDates[key];
@@ -142,6 +142,7 @@ for(const {page,topic} of routes){
    ...(page==='guides'||page==='blog'||post?.section==='blog'?[await stylesheet('assets/css/directory.css')]:[]),
    ...(['bankMerger','bankChange','paymentTrace'].includes(page)?[await stylesheet('assets/css/banking.css')]:[]),
    ...(page==='paymentTrace'?[await stylesheet('assets/css/payment-mobile.css')]:[]),
+   ...(page==='bankSetup'?[await stylesheet('assets/css/bank-setup.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
    ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',

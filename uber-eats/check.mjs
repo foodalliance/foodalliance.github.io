@@ -57,6 +57,8 @@ assert.ok((await stat('assets/images/'+signup.qr)).size);
 assert.ok((await stat(brand.icon)).size);
 const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
 const editing=base+'menu-editing/';
+const bankSetup=base+'bank-setup/';
+const translationTools=new Set(['https://www.boca.gov.tw/sp-natr-singleform-1.html','https://www.post.gov.tw/post/internet/SearchZone/index.jsp?ID=130112']);
 const aml=base+'aml-documents/';
 const privacy=base+'privacy-policy/';
 const hub=base+'guides/', blog=base+'blog/', faq=base+'faq/';
@@ -78,7 +80,7 @@ for(const href of urls){
   assert.deepEqual([...joinNav.matchAll(/<summary>([^<]+)/g)].map(m=>m[1]),['申辦指南','上架資料準備','上線前設定'],href);
   assert.deepEqual([...joinNav.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),[
     '','faq/#new-shop','getting-started/#process','getting-started/#application','blog/new-branch/',
-    'getting-started/#prepare','getting-started/#photo-options','aml-documents/#bank','aml-documents/#invoice',
+    'getting-started/#prepare','getting-started/#photo-options','bank-setup/','aml-documents/#invoice',
     'aml-documents/','blog/application-time/','blog/merchant-signup-contact/'
   ].map(path=>prefix+path),href);
   assert.ok(joinNav.includes('blog/new-branch/')&&joinNav.includes('faq/#new-shop')&&joinNav.includes('聯絡申辦專員'),href);
@@ -150,6 +152,7 @@ for(const [href,{html}] of files){
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
    if(formPages.has(href)&&path===websiteForm){links.add(path);continue}
    if(href===blog+'bank-merger-2027/'&&bankNotices.has(path))continue;
+   if(href===bankSetup&&translationTools.has(path))continue;
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
    assert.ok(link.href.startsWith(base),'Unexpected path on '+href+' : '+path);
@@ -203,7 +206,16 @@ for(const [href,{html}] of files){
    }
  }
  if(href===base+'getting-started/')assert.ok(html.includes('aml-documents/#checklist')&&html.includes('aml-documents/#upload'));
- if(href===back)for(const id of ['upload','invoice','bank'])assert.ok(html.includes('aml-documents/#'+id),id);
+ if(href===bankSetup){
+   for(const tool of translationTools)assert.ok(html.includes('href="'+tool+'" target="_blank" rel="noopener noreferrer"'),tool);
+   for(const term of ['獨資行號','合夥行號','WANG HSIAO MING','No 15-1','7 碼','bank-fields.png','manager/bank.png','examples/account.png','blog/bank-change/','aml-documents/#upload'])assert.ok(html.includes(term),term);
+   assert.doesNotMatch(html.split('<article class="bs wrap">')[1].split('</article>')[0],/<(?:input|form|textarea)\b/);
+ }
+ if([back,aml,base+'getting-started/',faq,blog+'bank-change/',blog+'missing-payment/'].includes(href)){
+   const main=html.split('<main id="primary">')[1].split('</main>')[0];
+   assert.ok(main.includes('href="'+prefix+'bank-setup/"'),href);
+ }
+ if(href===back)for(const id of ['upload','invoice'])assert.ok(html.includes('aml-documents/#'+id),id);
  if(href===base+'faq/')assert.ok(html.includes('aml-documents/#watermark'));
  if(href===editing){
    const ids=files.get(editing).ids;

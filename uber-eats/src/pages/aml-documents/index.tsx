@@ -103,6 +103,7 @@ const lessons:Lesson[]=[
   <Notice attention title="免用統一發票和沒有統編是兩件事。">這裡填的是平台開立服務費發票所需資訊。請按實際稅籍與核定狀態填寫，別只看營業額自行判斷。拿不準時先問記帳人員或國稅局，再請業務協助對照後台。</Notice>
  </>},
  {id:'bank',short:'銀行與存摺',heading:'收款帳戶該用誰的名字？',body:<>
+  <p>第一次新增帳戶？<a href={url('bankSetup')}>看收款銀行設定圖解與英文填寫範例</a>。已經填過的店家，請直接對照下方的帳戶與存摺資料。</p>
   <dl className="aml-pairs aml-accounts">
    <div><dt>未使用統編</dt><dd>簽約負責人本人的個人帳戶。</dd></div>
    <div><dt>獨資</dt><dd>商號帳戶，或登記負責人本人的個人帳戶。</dd></div>
