@@ -13,7 +13,9 @@
 | 個別頁面的標題、摘要、網址及分享圖 | [src/site.ts](./src/site.ts)，菜單單篇沿用 menuTopics |
 | 隱私權政策正文 | [src/pages/privacy-policy/index.tsx](./src/pages/privacy-policy/index.tsx) |
 
-安裝鎖定版本的依賴後執行 `npm run check`。建置時會根據 signup.line 自動產生加好友 QR Code。變更帳號時另核對好友截圖和數字。請一併發布產生的 HTML、JS、QR Code 及有更新的網站地圖，驗證網頁與掃碼結果。選單、頁尾與文章結尾共用設定，不需逐篇修改。獨立文章如需改寫結尾，可在 overrides 指定 mode、heading、lead 或 button。測試站沒有收件後台，未接入 Google 表單。
+安裝鎖定版本的依賴後執行 `npm run check`。建置時會根據 signup.line 自動產生加好友 QR Code。變更帳號時另核對好友截圖和數字。請一併發布產生的 HTML、JS、QR Code 及有更新的網站地圖，驗證網頁與掃碼結果。選單、頁尾與文章結尾共用設定，不需逐篇修改。獨立文章如需改寫結尾，可在 overrides 指定 mode、heading、lead 或 button。測試站沒有收件後台。完整資料入口會另開網站專用 Google 表單。
+
+首頁改版時請保留 LINE、電話、完整資料三個獨立入口。手機直向時三項都要在首屏、四個捷徑上方可直接點按，頁首與頁尾連結不能替代。執行 `npm run check` 後，在有 Python Playwright 與 Chromium 的環境執行 `python3 check_home_mobile.py`，以離線模式檢查點按範圍與連結。可用 CHROMIUM_PATH 指定瀏覽器。
 
 ## 分頁和內容
 

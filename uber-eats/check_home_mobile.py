@@ -1,0 +1,79 @@
+"""Offline browser check for the three mobile homepage actions after npm run check."""
+import json
+import os
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent
+CONFIG = json.loads((ROOT / 'src/settings.json').read_text(encoding='utf-8'))
+SIGNUP = CONFIG['signup']
+PREFIX = CONFIG['base']
+HOST = 'preview.invalid'
+SIZES = [(320, 568), (360, 640), (375, 667), (390, 844), (412, 915),
+         (430, 932), (600, 800), (760, 1024)]
+
+
+def local_only(route):
+    url = urlsplit(route.request.url)
+    if url.hostname != HOST or not url.path.startswith(PREFIX):
+        return route.abort()
+    path = (ROOT / (url.path[len(PREFIX):] or 'index.html')).resolve()
+    if ROOT not in path.parents or not path.is_file():
+        return route.abort()
+    return route.fulfill(path=str(path))
+
+
+def check(browser, width, height):
+    context = browser.new_context(viewport=dict(width=width, height=height),
+                                  has_touch=True, is_mobile=True, service_workers='block')
+    context.route('**/*', local_only)
+    page = context.new_page()
+    page.set_default_timeout(4000)
+    # Preserve the page's own click handlers, suppress navigation, calls and popups.
+    page.add_init_script("""window.taps = [];
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a');
+            if (a) { e.preventDefault(); window.taps.push(a.getAttribute('href')); }
+        }, true);""")
+    page.goto('https://' + HOST + PREFIX)
+    page.evaluate('document.fonts.ready.then(() => true)')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+    nav = page.locator('.hero-paths')
+    assert nav.locator('a:visible').count() == 4 and page.locator('.trust').is_visible()
+    limit = min(height, nav.bounding_box()['y'])
+    phone = 'tel:' + re.sub(r'[^0-9+]', '', SIGNUP['phone'])
+    actions = [
+        ('a[data-line="signup"]', SIGNUP['line']),
+        ('a[href^="tel:"]', phone),
+        ('a[href*="forms.gle/"]', 'https://forms.gle/Rm3iXWisgww64oft7'),
+    ]
+    for selector, expected in actions:
+        link = page.locator(f':is(.hero-actions,.application-entry) {selector}:visible')
+        assert link.count() == 1, (width, selector)
+        box = link.bounding_box()
+        x, y, w, h = (box[k] for k in ('x', 'y', 'width', 'height'))
+        assert 0 <= x and x+w <= width and y >= 0 and y+h <= limit, (width, selector, box)
+        assert w >= 88 and h >= 48, (width, selector, box)
+        if expected == actions[-1][1]:
+            assert w >= width * .8, (width, box)
+        for pos in (.15, .5, .85):
+            page.touchscreen.tap(x + w*pos, y + h/2)
+            assert page.evaluate('window.taps.pop()') == expected, (width, selector, pos)
+    prompt = page.locator('#application-title').bounding_box()
+    if prompt and prompt['width'] > 10:
+        page.touchscreen.tap(prompt['x']+prompt['width']/2, prompt['y']+prompt['height']/2)
+        assert page.evaluate('window.taps.pop()') == actions[-1][1], width
+    assert len(context.pages) == 1 and page.evaluate('scrollY') == 0
+    context.close()
+    print(f'{width}x{height} LINE, phone and application passed')
+
+
+if __name__ == '__main__':
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+        for size in SIZES:
+            check(browser, *size)
+        browser.close()

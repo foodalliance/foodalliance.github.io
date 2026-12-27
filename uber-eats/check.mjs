@@ -313,6 +313,14 @@ if(preview){
   for(const key of ['steps','fees','apply','line']){
     assert.equal(files.get(base).ids.filter(id=>id===key).length,1,'Landing anchor #'+key);
   }
+  // Header and footer links must not mask a missing signup route in the homepage hero.
+  const intro=files.get(base).html.split('<section class="hero"')[1].split('<section class="benefits"')[0];
+  const contactRow=intro.split('class="actions hero-actions"')[1].split('</div>')[0];
+  for(const dest of [signup.line,phoneLink(signup.phone)]){
+    assert.ok(contactRow.includes('href="'+dest+'"'),'Missing homepage consultation link: '+dest);
+  }
+  assert.ok(intro.includes('href="'+websiteForm+'"'),'Missing homepage full application');
+  assert.ok(intro.includes('class="hero-paths"') && intro.includes('class="trust"'),'Missing homepage shortcuts or proof');
   const counts=new Map([signup.line,phoneLink(signup.phone),support,phoneLink(desk.device)].map(u=>[u,0]));
   for(const [address,{html}] of files){
     assert.ok(!tracking.test(html),'Production tracking on '+address);

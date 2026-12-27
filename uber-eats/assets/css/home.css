@@ -118,7 +118,7 @@
 @media(max-width:760px){
  .sticky-contact,.hero .hero-actions .line,.steps .learn-actions .line,.desktop-promise{display:none}
  .home-mobile{display:block}
- #primary{display:grid;grid-template-columns:max-content minmax(0,1fr);--edge:5.3vw;--accent:#007742}
+ #primary{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);--edge:5.3vw;--accent:#007742}
  #primary>*{grid-column:1/-1;min-width:0}
  #primary>.hero,.hero-inner,.hero-content{display:contents}
  .hero .hero-photo{grid-area:1/1/4/-1;order:0;position:relative;inset:auto;aspect-ratio:auto;width:100%;height:auto;min-height:65vw;max-height:none;z-index:0;background:var(--hero)}
@@ -133,29 +133,26 @@
  .hero h1{grid-row:2;font-size:7.16vw;line-height:1.27;letter-spacing:-.042em;margin-block:2.3vw 4.5vw;align-self:center}
  .hero .hero-name em{color:#009649}
  .hero .hero-desc{grid-row:3;color:#334239;font-weight:400;line-height:1.65;font-size:clamp(14px,3.91vw,20px);text-wrap:balance;padding-right:46%;margin-bottom:6vw;align-self:start}
- .application-entry{grid-row:4;background:var(--hero);padding:clamp(16px,4.5vw,24px) var(--edge) 6px}
- .application-entry .wrap{width:100%}
- .application-entry .apply-options{display:block}
- .application-entry .apply-options>div{background:none;border:0;border-radius:0;padding:0}
- .application-entry .apply-options>div:first-child strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .application-entry .apply-options a.dark{border-radius:999px;min-height:52px;font-size:17px;background:#101311;color:white;gap:9px}
- .application-entry .apply-options>div:last-child{flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;margin-top:3px}
- .application-entry .apply-options>div:last-child strong{font-size:14px;font-weight:400;color:#49554e}
- .application-entry .apply-options a.line{min-height:44px;width:auto;padding:0;color:var(--accent);background:none;box-shadow:none;font-size:14px}
- .application-entry .apply-options a.line .line-icon{display:none}
- .hero .hero-paths{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;justify-content:stretch;padding:14px 3%;margin:0;background:#eaf7f0}
+ /* Contact and signup stay together, above navigation, even on small phones. */
+ .application-entry,.application-entry .wrap,.application-entry .apply-options,.application-entry .apply-options>div:last-child{display:contents}
+ .application-entry .apply-options>div:last-child strong{grid-area:4/1/5/-1;text-align:center;color:#34433a;font-weight:600;font-size:15px;padding:16px var(--edge) 10px}
+ .hero .hero-actions{grid-area:5/2/6/3;display:flex;width:auto;align-items:stretch;margin:0 var(--edge) 0 5px}
+ .hero .hero-actions .btn.dark,.application-entry .apply-options a.line{min-height:50px;min-width:0;width:auto;gap:6px;font-size:clamp(14px,4.1vw,17px);padding:10px 6px;white-space:normal;line-height:1.35;text-align:center}
+ .hero .hero-actions .btn.dark{flex:1;color:white;background:#101311}
+ .hero .hero-actions .btn.dark svg{flex:none;width:1.15em;display:block}
+ .application-entry .apply-options a.line{grid-area:5/1/6/2;margin:0 5px 0 var(--edge);background:#007940;--line-ink:#007940}
+ .application-entry .apply-options>div:first-child{grid-area:6/1/7/-1;--inset:clamp(10px,4vw,28px);--prompt:clamp(12px,3.5vw,15px);display:grid;align-items:center;gap:0;margin:11px var(--edge) 18px;padding:0;border:0;background:none}
+ .application-entry .apply-options>div:first-child strong{grid-area:1/1;z-index:1;margin-left:var(--inset);width:8.25em;color:#35453d;font-size:var(--prompt);font-weight:500;pointer-events:none}
+ .application-entry .apply-options a.dark{grid-area:1/1;align-self:stretch;min-height:52px;justify-content:flex-end;padding:6px var(--inset) 6px calc(var(--inset) + 8.5 * var(--prompt));gap:4px;margin:0;color:#101311;font-size:clamp(14px,3.95vw,17px);background:white;border:1.5px solid #16271e;box-shadow:none;transform:none}
+ .application-entry .apply-options a.dark:focus-visible{outline:3px solid #007940;outline-offset:2px}
+ .hero .hero-paths{grid-column:1/-1;grid-row:7;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;justify-content:stretch;padding:14px 3%;margin:0;background:#eaf7f0}
  .hero .hero-paths a{color:#0d402a;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(13px,3.6vw,16px);gap:6px;line-height:1.4;min-height:60px}
  .hero .hero-paths a+a:before{display:none}
  .hero-paths svg{display:block;color:#087345;stroke-width:1.85;width:23px;height:23px}
- .hero .hero-actions,.hero .trust{grid-row:6;display:flex;align-items:center;width:auto;margin:0;padding:0;min-height:58px;border:0;border-bottom:1px solid #e5e9e6;border-radius:0}
- .hero .hero-actions{grid-column:1;margin-left:var(--edge)}
- .hero .hero-actions .btn.dark{font-size:14px;color:#17231d;background:none;min-height:44px;padding:0;gap:6px;box-shadow:none}
- .hero .hero-actions .btn.dark svg{width:16px;display:block}
- .hero .trust{grid-column:2;justify-content:flex-end;gap:1px 6px;margin-right:var(--edge);min-width:0;flex-wrap:wrap}
- .hero .trust .bites img{height:clamp(25px,7vw,33px);width:auto;border:2px solid #fff}
+ .hero .trust{grid-area:8/1/9/-1;justify-content:center;gap:4px 9px;min-height:62px;width:auto;margin:0 var(--edge);min-width:0;flex-wrap:wrap;border:0;border-bottom:1px solid #e5e9e6;border-radius:0}
+ .hero .trust .bites img{height:clamp(26px,8vw,36px);width:auto;border:2px solid white}
  .hero .trust .bites img+img{margin-left:-9px}
- .hero .trust .bites img:nth-child(n+4){display:none}
- .hero .trust .friends,.hero .trust .look{font-size:13px;line-height:1.6}
+ .hero .trust .friends,.hero .trust .look{font-size:clamp(13px,3.55vw,15px);line-height:1.6}
  .hero .trust .look svg{width:15px}
  .benefits{padding:26px var(--edge) 30px;border-bottom:1px solid #e2e8e4}
  .benefits .wrap{width:100%}
@@ -181,8 +178,8 @@
  .steps .learn-actions .text-link{min-height:44px}
  .home-fees .wrap{padding-block:34px}
 }
-@media(max-width:445px){
- .hero .trust .bites{display:none}
+@media(max-width:385px){
+ .hero .trust .bites img:nth-child(4){display:none}
 }
 @media(max-width:359px){
  .hero .hero-desc{padding-right:45%}
