@@ -82,7 +82,7 @@ for(const href of urls){
   assert.deepEqual([...joinNav.matchAll(/<summary>([^<]+)/g)].map(m=>m[1]),['申辦指南','上架資料準備','上線前設定'],href);
   assert.deepEqual([...joinNav.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),[
     '','faq/#new-shop','getting-started/#process','getting-started/#application','blog/new-branch/',
-    'getting-started/#prepare','getting-started/#photo-options','bank-setup/','invoice-setup/',
+    'getting-started/#prepare','food-photos/','bank-setup/','invoice-setup/',
     'aml-documents/','blog/application-time/','blog/merchant-signup-contact/'
   ].map(path=>prefix+path),href);
   assert.ok(joinNav.includes('blog/new-branch/')&&joinNav.includes('faq/#new-shop')&&joinNav.includes('聯絡申辦專員'),href);
@@ -266,7 +266,14 @@ for(const [href,{html}] of files){
    }
  }
  if(href===base+'menu/')assert.ok(html.includes('menu-editing/#prices')&&html.includes('menu-editing/#rules'));
- if(href===base+'food-photos/')assert.ok(html.includes('menu-editing/#photos'));
+ if(href===base+'food-photos/'){
+   assert.ok(html.includes('menu-editing/#photos'));
+   for(const id of ['booking','ai-photo','replace-photo','requirements','examples']){
+     assert.ok(html.includes('id="'+id+'"')&&html.includes('href="#'+id+'"'),id);
+   }
+   for(const text of ['24 小時','自備照片申請 AI 修圖','至少 5 樣','額外審核','5 張餐點照＋1 張封面合照','data-line="photos"'])assert.ok(html.includes(text),text);
+   assert.ok(links.has(base+'tools/')&&html.includes('getting-started/#photo-options'));
+ }
  if(href===operations)assert.ok(html.includes('menu-editing/#hours'));
  if(href===back){
    assert.ok(html.includes('menu-editing/#items')&&html.includes('menu-editing/#modifiers'));

@@ -167,9 +167,9 @@ export const pages = {
     cover:'aml/preparation.webp'
   },
   photos: {
-    slug:'food-photos',label:'免費拍攝',
-    title:'免費餐點與封面拍攝｜Uber Eats 商家照片準備指南',
-    description:'了解如何安排 5 張餐點照和 1 張封面照，拍攝前挑選菜色、自備餐點照片及上線後換圖的方式。',
+    slug:'food-photos',label:'餐點拍攝與 AI 修圖',
+    title:'Uber Eats 餐點照片指南｜免費拍攝、AI 修圖與封面照規範',
+    description:'新店上架可請專員預約拍攝 5 張餐點照與 1 張封面合照，或自備照片申請 AI 修圖。看拍攝準備、取消費用、照片尺寸、單點與套餐範例及後台換圖步驟。',
     cover:'dishes/braised-pork-rice.webp'
   },
   menu: {

@@ -63,6 +63,8 @@ function directResults(term:string):[string,string][] | undefined {
   return [['在現有類別快速加一道菜',topicPath('quick-add')],['設定單點或只供加購',topicPath('items')],['先建立新的類別',topicPath('categories')]];
  if(/^(菜單排序|排序|類別排序|調整順序)$/.test(q))
   return [['調整類別順序',topicPath('categories')],['顧客看到的餐點順序不同',url('menuOrder')]];
+ if(/^(拍照|攝影師|拍攝|免費拍攝|餐點拍攝|預約拍攝|修圖|ai修圖|餐點照片|封面照)$/i.test(q))
+  return [['免費拍攝與 AI 修圖',url('photos')],['餐點照與封面照規範',url('photos','requirements')]];
  if(/^(照片|改照片|換照片|照片尺寸|換圖)$/.test(q))
   return [['上傳或更換餐點照片',topicPath('photos')],['調整餐點照或封面照尺寸',url('tools')]];
  if(/^(查|查詢|看|追蹤)?(申辦|申請|審核|送件|開店)?進度(查詢)?$/.test(q))

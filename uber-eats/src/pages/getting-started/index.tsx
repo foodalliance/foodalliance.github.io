@@ -55,10 +55,10 @@ function Process(){
      <p>把店內價目表拍清楚，傳給申辦專員。再和專員討論哪些餐點適合外送、售價和套餐怎麼調整，由專員協助建好外送菜單。</p>
     </Step>
     <Step id="photo-options" n="05" title="準備餐點照片">
-     <p>兩種方式擇一，先跟專員確認適合你家店的方案。</p>
-     <ul><li><b>預約拍攝</b>　挑選招牌餐點，和專員約好拍攝時間。</li>
-     <li><b>自備照片申請 AI 修圖</b>　提供原始照片和對應品名，請專員確認照片是否適用。</li></ul>
-     <a href={url('photos')} className="text-link">看拍攝準備和自備照片範例</a>
+     <p>依交給專員的上架菜單準備，以下兩種方式擇一。</p>
+     <ul><li><b>免費拍攝</b>　請專員預約攝影師到店，拍 5 張餐點照和 1 張封面合照。</li>
+     <li><b>自備照片申請 AI 修圖</b>　傳手機實拍或現有原圖和品名給專員，食材與份量要跟出餐一致。</li></ul>
+     <a href={url('photos')} className="text-link">看拍攝準備與 修圖注意事項</a>
     </Step>
    </Stage>
    <Stage title="完成上線設定" range="第四階段" art={2}>
@@ -121,7 +121,7 @@ export default function Join(actions:ActionProps){
    <div>
     <article><h3>還沒開幕或沒有統編</h3><p>先說明營業地區、餐點類型和預計開幕日。沒有統編，可請專員確認是否適用個人名義申辦。</p><a className="text-link" href={url('signupContact','first-contact')}>看第一次聯絡範例</a></article>
     <article><h3>已有門市，想再開分店</h3><p>每家分店都要另辦接單帳號並簽約。建議至少預留一週，可直接填寫分店資料，或先用 LINE 詢問專員。</p><a className="text-link" href={url('newBranch')}>看分店申請與開幕時程</a></article>
-    <article><h3>有菜單，還沒有餐點照</h3><p>可先選出五道招牌餐點，和專員討論免費拍攝餐點照及一張店家封面照，也能自備照片。</p><a className="text-link" href={url('photos')}>看拍攝準備與範例</a></article>
+    <article><h3>有菜單，還沒有餐點照</h3><p>請專員安排免費到店拍攝，或在出餐時用手機拍照，向專員申請 AI 修圖。</p><a className="text-link" href={url('photos')}>看拍攝準備與範例</a></article>
     <article><h3>店裡沒有接單設備</h3><p>申辦時可提出免費借用平板的需求，先確認借用及歸還方式。收到設備後，再連上 Wi-Fi 並登入。</p><a className="text-link" href={url('frontdesk')}>看平板登入與開通教學</a></article>
    </div>
   </section>

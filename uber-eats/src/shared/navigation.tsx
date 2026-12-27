@@ -37,7 +37,7 @@ function ApplicationMenus({page}:{page:Page}){
    <summary>上架資料準備<ChevronDown size={16} aria-hidden="true"/></summary>
    <div>
     <a href={url('join','prepare')}>菜單準備與建檔</a>
-    <a href={url('join','photo-options')}>餐點拍攝與 AI 修圖</a>
+    <a href={url('photos')} aria-current={page==='photos'?'page':undefined}>餐點拍攝與 AI 修圖</a>
    </div>
   </details>
   <details className="join-menu" name="join-sections">

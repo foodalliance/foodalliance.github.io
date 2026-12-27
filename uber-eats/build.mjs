@@ -144,6 +144,7 @@ for(const {page,topic} of routes){
    ...(page==='paymentTrace'?[await stylesheet('assets/css/payment-mobile.css')]:[]),
    ...(['bankSetup','invoiceSetup'].includes(page)?[await stylesheet('assets/css/bank-setup.css')]:[]),
    ...(page==='invoiceSetup'?[await stylesheet('assets/css/invoice-setup.css')]:[]),
+   ...(page==='photos'?[await stylesheet('assets/css/food-photos.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
    ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
