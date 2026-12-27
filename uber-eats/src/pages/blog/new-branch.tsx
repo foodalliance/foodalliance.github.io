@@ -1,8 +1,7 @@
 import {MapPin,Store,CalendarDays,Utensils} from 'lucide-react';
-import {applicationForm} from '../../shared/application-entry';
+import {ApplicationOptions} from '../../shared/application-entry';
 import {url} from '../../site';
 import {ShortArticle} from '../../shared/short-article';
-import {LineLink} from '../../shared/contact';
 
 
 export default function NewBranch(){
@@ -11,7 +10,7 @@ export default function NewBranch(){
   <p>假設你的早餐店原本在台北大安，現在要到高雄左營開分店。若只用大安店的帳號，左營的顧客會因距離太遠而無法下單，外送員也只會到台北取餐。</p>
  </>} visual={<div role="navigation" className="branch-sheet" aria-label="分店申辦重點">
   <h2><Store aria-hidden="true" size={22}/> 開第二家店，先看這三件事</h2>
-  <a href="#owner"><MapPin aria-hidden="true"/><span>分店要怎麼申請？<small>先填申請表，再加 LINE 聯絡專員</small></span></a>
+  <a href="#owner"><MapPin aria-hidden="true"/><span>分店要怎麼申請？<small>直接填寫分店資料，或用 LINE 詢問申請流程</small></span></a>
   <a href="#menu-differences"><Utensils aria-hidden="true"/><span>菜單和照片要重做嗎？<small>請專員複製原店菜單，缺照片再補拍</small></span></a>
   <a href="#timing"><CalendarDays aria-hidden="true"/><span>開幕前多久要辦？<small>建議至少預留一週，另計補件與拍攝時間</small></span></a>
  </div>}>
@@ -24,13 +23,11 @@ export default function NewBranch(){
     <p><b>原店要搬家？</b> 搬遷前，請先<a href={url('signupContact','relocation')}>確認新店點能否另行簽約</a>。</p>
     <p><b>家人介紹你開店？</b> 兩店負責人不同時，可先<a href={url('referral','eligibility')}>查看推薦獎金條件</a>，申辦前用 LINE 告知推薦店名。</p>
    </details>
-   <ol className="reward-steps">
-    <li><a href={applicationForm} target="_blank" rel="noopener noreferrer">先填寫分店申請表單</a><p>請填新分店的店名和完整地址。Google 表單需填寫負責人身分證字號，請先確認由誰填寫。</p></li>
-    <li><LineLink inline intent="signup">填完後，加 LINE 聯絡申辦專員</LineLink><p>說明原店、新分店和開幕日期，不用在 LINE 再傳身分證字號。<a href={url('applicationTime','form-status')}>填完表單後，怎麼確認是否已送審？</a></p>
-     <blockquote id="contact" className="merchant-note">您好，我已經填好高雄左營店的申請表，預計下個月 15 日開幕。想沿用台北大安店的菜單，請問還要準備哪些資料？</blockquote>
-    </li>
-    <li><b>簽署合約，備齊文件送審</b><p>確認合作條件後簽約。申請文件可請專員協助上傳，也可以依照<a href={url('aml','upload')}>圖文教學自行上傳</a>。</p></li>
-   </ol>
+   <ApplicationOptions/>
+   <p>填表時請填寫新分店的店名和完整地址。若想先詢問專員，可以參考這段訊息。</p>
+   <blockquote id="contact" className="merchant-note">您好，我在台北大安已有一家店，高雄左營的新分店預計下個月 15 日開幕。想沿用大安店的菜單，請問要怎麼申請、準備哪些資料？</blockquote>
+   <p>確認合作條件後簽約。申請文件可請專員協助上傳，也可以依照<a href={url('aml','upload')}>圖文教學自行上傳</a>。</p>
+   <p><a href={url('applicationTime','form-status')}>填完表單後，怎麼確認是否已送審？</a></p>
    <h2 id="menu-differences">菜單和餐點照可以沿用嗎？</h2>
    <p>可以請專員<b>複製原店菜單</b>。直接告訴專員哪一家店的菜單最接近，再列出分店的供餐時間、價格和品項差異，就能省下重新建檔和上架後逐項修改的時間。</p>
    <blockquote className="merchant-note">左營店早上七點開始供餐，蛋餅改成 40 元。這家店不賣炸物，套餐裡的炸物加購也請一起拿掉。</blockquote>

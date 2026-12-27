@@ -352,13 +352,23 @@ details summary svg{transition:transform .22s}
 }
 html{scrollbar-gutter:stable}
 
-/* Standalone application entry, separate from the consultation actions. */
-.application-entry{background:#edf8f1;color:#113728}
-.application-entry>.wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;padding-block:24px}
-.application-entry strong{display:block;font-size:1.25rem;line-height:1.4}
-.application-entry p{margin:5px 0 0;color:#354e41;font-size:1rem;line-height:1.6}
-.application-entry .btn{flex:none;min-height:48px;gap:8px}
-@media(max-width:760px){
- .application-entry>.wrap{align-items:stretch;flex-direction:column;gap:14px;padding-block:20px}
- .application-entry .btn{width:100%;padding-inline:12px;font-size:1rem}
+/* Shared form and LINE choices on home, signup and branch pages. */
+.application-entry{background:#edf8f1;color:#113728;padding-block:22px}
+.apply-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-block:16px}
+.application-entry .apply-options{margin-block:0}
+.apply-options>div{display:flex;align-items:stretch;flex-direction:column;gap:12px;border:1px solid #d7e3dc;border-radius:16px;background:#fff;padding:clamp(16px,1.7vw,22px)}
+.apply-options>div:last-child{background:#f3faf5}
+.apply-options strong{color:#102e1e;font-size:1.125rem;line-height:1.5}
+.apply-options a.btn{margin-top:auto;min-height:48px;padding:10px 12px;width:100%;font-size:1rem;gap:6px;white-space:normal;text-align:center;color:white;text-decoration:none}
+.apply-options .btn.line{background:#00763d;--line-ink:#00763d}
+.apply-options .btn svg{flex:none}
+@media(min-width:1000px){
+ .application-entry .apply-options>div{flex-direction:row;align-items:center;justify-content:space-between}
+ .application-entry .apply-options a.btn{width:auto;margin:0;padding-inline:20px}
+}
+@media(max-width:640px){
+ .apply-options{grid-template-columns:1fr;gap:10px}
+ .apply-options>div{gap:8px}
+ .apply-options strong{font-size:1.05rem}
+ .application-entry{padding-block:16px}
 }

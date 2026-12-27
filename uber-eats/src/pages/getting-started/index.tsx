@@ -1,11 +1,11 @@
-import {applicationForm} from '../../shared/application-entry';
+import {ApplicationOptions} from '../../shared/application-entry';
 import {LineLink,PhoneLink} from '../../shared/contact';
 import {Preparation} from '../../shared/restaurant-guide';
 import {Intro} from '../../shared/intro';
 import type {ActionProps} from '../../shared/types';
 import {pages,url} from '../../site';
 
-import {ArrowUpRight,ArrowRight,Clock3,Tablet,Store} from 'lucide-react';
+import {ArrowRight,Clock3,Tablet,Store} from 'lucide-react';
 import type {ReactNode} from 'react';
 
 function Stage({title,range,children}:{title:string;range:string;children:ReactNode}){
@@ -33,19 +33,8 @@ function Process(){
      <div className="step-links"><LineLink inline>用 LINE 詢問</LineLink><PhoneLink signup/></div>
     </Step>
     <Step id="application" n="02" title="提供申請資料">
-     <p>選一種方式即可。已經提供過資料，請先向原專員確認，不用重填。</p>
-     <div className="apply-options">
-      <div>
-       <strong id="application-title">資料已備齊</strong>
-       <p id="application-note">Google 表單需填寫負責人身分證字號。</p>
-       <a className="btn dark" href={applicationForm} target="_blank" rel="noopener noreferrer" aria-describedby="application-note">填寫完整申辦資料<ArrowUpRight aria-hidden="true" size={18}/></a>
-      </div>
-      <div>
-       <strong>想請專員協助</strong>
-       <p>先用 LINE 提供店名和地區，向專員確認文件的交付方式。</p>
-       <LineLink intent="signup">加 LINE 聯絡專員</LineLink>
-      </div>
-     </div>
+     <ApplicationOptions/>
+     <p>已經提供過資料？請先向原專員確認，不用重填。</p>
     </Step>
    </Stage>
    <Stage title="確認合作" range="第二階段">

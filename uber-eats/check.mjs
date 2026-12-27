@@ -320,9 +320,11 @@ if(preview){
     if(formPages.has(address)){
       const matches=[...html.matchAll(/<a\b[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].filter(m=>m[1]===websiteForm);
       assert.equal(matches.length,1,'Application anchor on '+address);
-      if(address!==blog+'new-branch/'){
-        assert.ok(matches[0][2].includes('填寫完整申辦資料') && html.includes('Google 表單需填寫負責人身分證字號'),address);
-      }
+      assert.doesNotMatch(html,/Google 表單需填寫負責人身分證字號|只想先了解費用|先填申請表，再加 LINE/);
+      assert.ok(matches[0][2].includes('直接填寫完整資料'),address);
+      const options=html.split('class="apply-options"')[1].split('</div></div>')[0];
+      assert.deepEqual([...options.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),[websiteForm,signup.line],address);
+      for(const term of ['想加快申請進度？','想先了解申請流程？','用 LINE 聯繫專員'])assert.ok(options.includes(term),address);
     }
     for(const [tag,dest] of html.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["'][^>]*>/gi)){
       if(dest===websiteForm){
@@ -403,7 +405,7 @@ assert.ok(files.get(base+'getting-started/').html.includes('id="process"'));
   assert.deepEqual([...joinPage.matchAll(/<section id="([^"]+)" class="join-step"[^>]*><h4[^>]*><span>([0-9]+)<\/span>/g)].map(m=>m.slice(1)),
     ['consult','application','contract','prepare','photo-options','payment-setup','invoice-setup','documents'].map((id,i)=>[id,'0'+(i+1)]));
   const choice=joinPage.split('id="application"')[1].split('</section>')[0];
-  assert.ok(choice.includes(websiteForm)&&choice.includes(signup.line)&&choice.indexOf('身分證字號')>=0&&choice.indexOf('身分證字號')<choice.indexOf(websiteForm));
+  assert.ok(choice.includes(websiteForm)&&choice.includes(signup.line)&&choice.includes('不用重填'));
   const next=joinPage.split('class="next-routes"')[1].split('</section>')[0];
   assert.deepEqual([...next.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),['blog/application-time/#stages','frontdesk/','order-management/'].map(path=>prefix+path));
 }
@@ -530,7 +532,7 @@ for(const term of ['1,000 元','推薦店名','負責人','雲端廚房','次月
 assert.doesNotMatch(referHtml.replace(/<[^>]+>/g,''),/github\.io|https?:\/\//);
 
 const branchSteps=branchHtml.split('id="owner"')[1].split('id="menu-differences"')[0];
-assert.deepEqual([...branchSteps.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),[websiteForm,signup.line]);
+assert.deepEqual([...branchSteps.split('class="apply-options"')[1].split('</div></div>')[0].matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),[websiteForm,signup.line]);
 const infoPage=blog+'store-info/';
 for(const from of [branchPage,infoPage])assert.ok(files.get(from).html.includes('merchant-signup-contact/#relocation'));
 assert.ok(files.get(contactPage).ids.includes('relocation'));
