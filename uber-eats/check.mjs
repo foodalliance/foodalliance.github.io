@@ -47,7 +47,8 @@ if(preview){
 }
 console.log('Search coverage:',urls.length,'pages,',listed.length,'listed,',hidden.size,'noindex');
 const phoneLink=value=>'tel:'+value.replace(/[^0-9+]/g,'');
-const branchForm='https://forms.gle/Rm3iXWisgww64oft7';
+const websiteForm='https://forms.gle/Rm3iXWisgww64oft7';
+const formPages=new Set([base,base+'getting-started/',base+'blog/new-branch/']);
 const bankNotices=new Set(['https://bank.sinopac.com/sinopacBT/merge/merge/notice/announcement.html', 'https://bank.sinopac.com/sinopacBT/merge/merge/personal/personal-deposit.html', 'https://bank.sinopac.com/sinopacBT/merge/merge/corporate-customer/corporate-deposit.html', 'https://mkp.taishinbank.com.tw/s/2026/merger/index.html', 'https://mkp.taishinbank.com.tw/s/2026/merger/rights/rights-item2.html']);
 const external=new Set([signup.line,phoneLink(signup.phone)]);
 const support=phoneLink(desk.phone);
@@ -127,7 +128,7 @@ for(const href of urls){
     assert.ok(!html.includes('id="line"'),'Keep the policy free of the promotional banner');
   }
   const checked=href===privacy?html.replace('LINE ID（或顯示名稱）',''):html;
-  const copy=href===blog+'new-branch/' ? checked.replace('href="'+branchForm+'"','') : checked;
+  const copy=formPages.has(href) ? checked.replace('href="'+websiteForm+'"','') : checked;
   assert.doesNotMatch(html,/mailto:|merchants\.ubereats\.com|開啟草稿/);
   assert.doesNotMatch(copy,/\/api\/|@uber581|LINE ID|tw-delivery\.com|forms\.gle|docs\.google\.com|www\.uber\.com|\.chatgpt\.site|\/inbox|試算|試改/);
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
@@ -140,7 +141,7 @@ for(const [href,{html}] of files){
    if(href===blog+'merchant-support/'&&path===phoneLink(desk.device))continue;
    if(href===back&&path==='https://restaurant.uber.com')continue;
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
-   if(href===blog+'new-branch/'&&path===branchForm){links.add(path);continue}
+   if(formPages.has(href)&&path===websiteForm){links.add(path);continue}
    if(href===blog+'bank-merger-2027/'&&bankNotices.has(path))continue;
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
@@ -301,16 +302,23 @@ if(preview){
   const tracking=/googletagmanager\.com|google-analytics\.com|googleadservices\.com|pixel\.openai\.com|\bGTM-[A-Z0-9]{6,}\b|\bAW-\d{6,}\b|\bG-[A-Z0-9]{10}\b|forminator_home_form_submit|home_form_submit/;
   const formUrls=text=>text.match(/https?:\/\/(?:forms\.gle\/|docs\.google\.com\/forms\/)[^"'\s<>]+/gi)??[];
   assert.ok(!tracking.test(script),'Production tracking in preview JS');
-  assert.deepEqual(formUrls(script),[branchForm],'Unexpected form in preview JS');
+  assert.deepEqual(formUrls(script),[websiteForm],'Unexpected form in preview JS');
   for(const key of ['steps','fees','apply','line']){
     assert.equal(files.get(base).ids.filter(id=>id===key).length,1,'Landing anchor #'+key);
   }
   const counts=new Map([signup.line,phoneLink(signup.phone),support,phoneLink(desk.device)].map(u=>[u,0]));
   for(const [address,{html}] of files){
     assert.ok(!tracking.test(html),'Production tracking on '+address);
-    assert.deepEqual(formUrls(html),address===blog+'new-branch/'?[branchForm]:[],'Form routing on '+address);
+    assert.deepEqual(formUrls(html),formPages.has(address)?[websiteForm]:[],'Form routing on '+address);
+    if(formPages.has(address)){
+      const matches=[...html.matchAll(/<a\b[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].filter(m=>m[1]===websiteForm);
+      assert.equal(matches.length,1,'Application anchor on '+address);
+      if(address!==blog+'new-branch/'){
+        assert.ok(matches[0][2].includes('填寫完整申辦資料') && html.includes('Google 表單需填寫負責人身分證字號'),address);
+      }
+    }
     for(const [tag,dest] of html.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["'][^>]*>/gi)){
-      if(dest===branchForm){
+      if(dest===websiteForm){
         assert.ok(tag.includes('target="_blank"')&&tag.includes('rel="noopener noreferrer"'),'Unsafe form link');
       }
       if(!/^(tel:|https?:\/\/(?:lin\.ee|line\.me)\/)/i.test(dest))continue;
@@ -505,7 +513,7 @@ for(const term of ['1,000 元','推薦店名','負責人','雲端廚房','次月
 assert.doesNotMatch(referHtml.replace(/<[^>]+>/g,''),/github\.io|https?:\/\//);
 
 const branchSteps=branchHtml.split('id="owner"')[1].split('id="menu-differences"')[0];
-assert.deepEqual([...branchSteps.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),[branchForm,signup.line]);
+assert.deepEqual([...branchSteps.matchAll(/<li><a href="([^"]+)"/g)].map(m=>m[1]),[websiteForm,signup.line]);
 const infoPage=blog+'store-info/';
 for(const from of [branchPage,infoPage])assert.ok(files.get(from).html.includes('merchant-signup-contact/#relocation'));
 assert.ok(files.get(contactPage).ids.includes('relocation'));

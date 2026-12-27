@@ -1,3 +1,4 @@
+import {ApplicationEntry} from '../../shared/application-entry';
 import {Phone,Store, ClipboardList, Camera, Check, ZoomIn,ArrowRight,Tablet} from 'lucide-react';
 import {FeatureArt} from '../../shared/art';
 import {LineLink,event} from '../../shared/contact';
@@ -61,6 +62,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
          </div>
        </div>
      </section>
+     <ApplicationEntry/>
      <section className="benefits" id="benefits" aria-label="合作優勢">
        <div className="wrap benefit-grid">{features.map(([name,description],i)=><div className="benefit" key={name}>
          <FeatureArt i={i}/><div><h3>{name}</h3><p>{description}</p></div>

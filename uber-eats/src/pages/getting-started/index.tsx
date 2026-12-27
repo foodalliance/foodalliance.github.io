@@ -1,3 +1,4 @@
+import {ApplicationEntry} from '../../shared/application-entry';
 import {LineLink} from '../../shared/contact';
 import {Preparation} from '../../shared/restaurant-guide';
 import {Intro} from '../../shared/intro';
@@ -19,6 +20,7 @@ export default function Join(actions:ActionProps){
    <a href="#process" className="text-link">看申請流程</a>
    <a href={url('applicationTime')} className="text-link">已送件，怎麼問進度？</a>
   </Intro>
+  <ApplicationEntry/>
   <section id="process" className="wrap handoff">
    <h2>從第一則訊息到開始接單</h2>
    <ol>{flow.map(({icon:Icon,title,body},i)=><li key={title}>

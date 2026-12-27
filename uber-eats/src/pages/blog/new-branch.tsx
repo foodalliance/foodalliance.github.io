@@ -1,4 +1,5 @@
 import {MapPin,Store,CalendarDays,Utensils} from 'lucide-react';
+import {applicationForm} from '../../shared/application-entry';
 import {url} from '../../site';
 import {ShortArticle} from '../../shared/short-article';
 import {LineLink} from '../../shared/contact';
@@ -16,15 +17,16 @@ export default function NewBranch(){
  </div>}>
   <div className="column-body help-body branch-guide">
    <h2 id="owner">原店已經簽約，分店還要再簽嗎？</h2>
-   <p><b>要。</b>每個新店點都要提供資料並簽約。直營店或加盟店請先向總部確認由誰辦理。總部若已送件，請直接向原窗口<a href={url('applicationTime','stages')}>詢問進度</a>，不用重複填表。</p>
+   <p><b>要。</b>每個新店點都要提供資料並簽約。直營店或加盟店請先向總部確認由誰辦理。</p>
+   <p><b>總部已經代辦了嗎？</b>先向總部確認這家分店是否已送件。已送件就直接向原窗口<a href={url('applicationTime','stages')}>詢問進度</a>，不用重填。</p>
    <details className="branch-policy">
     <summary>原店搬家或家人介紹，填表前要確認什麼？</summary>
     <p><b>原店要搬家？</b> 搬遷前，請先<a href={url('signupContact','relocation')}>確認新店點能否另行簽約</a>。</p>
     <p><b>家人介紹你開店？</b> 兩店負責人不同時，可先<a href={url('referral','eligibility')}>查看推薦獎金條件</a>，申辦前用 LINE 告知推薦店名。</p>
    </details>
    <ol className="reward-steps">
-    <li><a href="https://forms.gle/Rm3iXWisgww64oft7" target="_blank" rel="noopener noreferrer">先填寫分店申請表單</a><p>請填新分店的店名和完整地址，方便專員確認實際取餐地點。</p></li>
-    <li><LineLink inline intent="signup">填完後，加 LINE 聯絡申辦專員</LineLink><p>說明原店、新分店和開幕日期。想沿用菜單，也可以一起提出。</p>
+    <li><a href={applicationForm} target="_blank" rel="noopener noreferrer">先填寫分店申請表單</a><p>請填新分店的店名和完整地址。Google 表單需填寫負責人身分證字號，請先確認由誰填寫。</p></li>
+    <li><LineLink inline intent="signup">填完後，加 LINE 聯絡申辦專員</LineLink><p>說明原店、新分店和開幕日期，不用在 LINE 再傳身分證字號。<a href={url('applicationTime','form-status')}>填完表單後，怎麼確認是否已送審？</a></p>
      <blockquote id="contact" className="merchant-note">您好，我已經填好高雄左營店的申請表，預計下個月 15 日開幕。想沿用台北大安店的菜單，請問還要準備哪些資料？</blockquote>
     </li>
     <li><b>簽署合約，備齊文件送審</b><p>確認合作條件後簽約。申請文件可請專員協助上傳，也可以依照<a href={url('aml','upload')}>圖文教學自行上傳</a>。</p></li>

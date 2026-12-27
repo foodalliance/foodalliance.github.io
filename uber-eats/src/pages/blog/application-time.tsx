@@ -5,7 +5,7 @@ import {ShortArticle} from '../../shared/short-article';
 import {LineLink} from '../../shared/contact';
 
 const stages=[
- {title:'只留了電話，還沒收到回覆',hint:<>留下回電資料後，先向專員確認是否已建立申請。若還沒送件，可先拍一張品名、價格清楚的菜單。</>,ask:'我在【日期】留過回電資料，想確認是否已經送件？如果還沒送件，我可以先準備什麼？'},
+ {title:'已留電話或填完申請表，還沒收到回覆',hint:<>預約回電是請專員聯絡你。若已送出 Google 申請表，請向專員確認是否收到資料、是否已送審。先不用重填，也不用在 LINE 傳身分證字號。</>,ask:'我在【日期】【預約回電／填完申請表】，想確認您有收到嗎？目前是否已送審，還需要我準備什麼？'},
  {title:'已送件，正在等審核',hint:<>請查看申請時的信箱和垃圾郵件匣，確認最後一封是收件通知或補件要求。有多家分店時，請核對分店名稱。</>,ask:'我約在【日期】送件，最後收到【通知主旨】。請問目前進度如何，還需要我補資料嗎？'},
  {title:'收到補件通知，或已經補交',hint:<>還沒補交，可請原申辦專員協助，或自行對照<a href={url('aml','review')}>文件審核與補件教學</a>，依通知指定的管道上傳。已補交，請記下日期，向專員確認是否收到。</>,ask:'我在【日期】收到【文件名稱】的補件通知，目前【尚未補交／已於某日補交】。請問下一步需要做什麼？'},
  {title:'已收到平板，還不能接單',hint:<>先連上 Wi-Fi，登入接單前台並核對店名。若仍無法接單，請看<a href={url('frontdesk','activate')}>平板開通教學</a>。需要客服開通時，請依教學聯絡商家客服。</>,ask:'我已收到平板，目前畫面顯示【提示文字】。請問門市是否已開通，還需要聯絡商家客服嗎？'}
@@ -38,6 +38,8 @@ export default function ApplicationTime(){
   <p><a className="text-link" href="#stages">查看 4 種情況與詢問範本 ↓</a></p>
  </>}>
   <div className="column-body">
+   <h2 id="form-status">填完 Google 表單，就算送審了嗎？</h2>
+   <p>看到表單送出成功，代表你已經提交資料。專員還要和你確認合作條件、簽約及文件。若不確定進度，先找原申辦窗口核對，避免重複申請。</p>
    <h2 id="stages">你目前到哪一步？</h2>
    <p>本站無法即時查件。選擇目前的情況，查看下一步，或使用範本詢問原申辦窗口。</p>
    <div className="application-stages">{stages.map(stage=><Stage key={stage.title} stage={stage}/>)}</div>

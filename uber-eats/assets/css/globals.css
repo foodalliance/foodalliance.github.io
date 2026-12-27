@@ -351,3 +351,14 @@ details summary svg{transition:transform .22s}
  .benefit h3{font-size:.95rem}
 }
 html{scrollbar-gutter:stable}
+
+/* Standalone application entry, separate from the consultation actions. */
+.application-entry{background:#edf8f1;color:#113728}
+.application-entry>.wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;padding-block:24px}
+.application-entry strong{display:block;font-size:1.25rem;line-height:1.4}
+.application-entry p{margin:5px 0 0;color:#354e41;font-size:1rem;line-height:1.6}
+.application-entry .btn{flex:none;min-height:48px;gap:8px}
+@media(max-width:760px){
+ .application-entry>.wrap{align-items:stretch;flex-direction:column;gap:14px;padding-block:20px}
+ .application-entry .btn{width:100%;padding-inline:12px;font-size:1rem}
+}
