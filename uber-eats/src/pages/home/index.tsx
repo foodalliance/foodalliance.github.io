@@ -15,9 +15,9 @@ const features=[
  ['免費拍攝','5 張餐點＋1 張封面']
 ];
 const steps=[
- {headline:'聯絡專員，確認費用',owner:'告訴專員店名、地區和賣什麼。',agent:'確認申請方式，說明每筆費用和每月支出。'},
- {headline:'準備資料，親簽合約',owner:'核對方案、親簽電子合約，依通知完成本人驗證。',agent:'協助設定、上傳文件及送件。您也可自行操作。'},
- {headline:'審核通過，開店接單',owner:'確認餐點、售價和接單時段。',agent:'協助建立菜單、安排拍攝，教您使用平板接單。'}
+ {headline:'聯絡專員，開始申辦',owner:'用 LINE 或電話詢問，也能直接填寫申請表。',agent:'依店況說明合作費用，確認申請資料。'},
+ {headline:'簽署合約，準備上架',owner:'確認條件後親簽電子合約，提供菜單。',agent:'協助建菜單、安排餐點照片及核對上線資料。'},
+ {headline:'完成審核，開始接單',owner:'確認菜單、售價和接單時段，準備開店。',agent:'協助確認審核進度，說明平板登入與開通方式。'}
 ];
 const photography=[
  ['挑出店裡的招牌菜','選好 5 道招牌餐點，再交給專員安排免費拍攝，連店家封面照一起拍好。'],
@@ -76,7 +76,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
          <ol>{steps.map(({headline,owner,agent},i)=><li key={headline}>
            <span aria-hidden="true">{i+1}</span><div><h3>{headline}</h3><p><b>店家</b>{owner}</p><p><b>專員</b>{agent}</p></div>
          </li>)}</ol>
-         <div className="learn-actions" id="prepare"><LineLink intent="signup">加 LINE 找申辦專員</LineLink><a className="text-link" href={url("join","process")}>看完整申辦流程</a></div>
+         <div className="learn-actions" id="prepare"><LineLink intent="signup">聯絡申辦專員</LineLink><a className="text-link" href={url("join","process")}>查看完整申辦流程</a></div>
        </div>
      </section>
      <section id="fees" className="home-fees" aria-labelledby="fees-title">

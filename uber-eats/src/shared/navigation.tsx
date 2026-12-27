@@ -9,9 +9,8 @@ import {brand,pages,articles,columnTopics,liveTopics,url,type Page} from '../sit
 type Entry=[page:Page,label:string,anchor?:string];
 const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'申辦指南',section:'join',links:[
-   ['home','申辦總覽（首頁）'],['join','申辦流程圖解'],['faq','申請資格與費用','new-shop'],
-   ['newBranch','新增分店申請'],['photos','免費餐點拍攝'],['aml','洗錢防制文件驗證'],
-   ['applicationTime','查詢申請進度'],['signupContact','聯絡申辦專員']
+   ['home','申辦總覽（首頁）'],['faq','申請資格與費用','new-shop'],['join','完整申辦流程','process'],
+   ['join','提供申請資料','application'],['newBranch','新增分店申請']
  ]},
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
@@ -32,6 +31,28 @@ export function sectionOf(page:Page){
 const utilities=[
  ['tools','照片大小調整',Crop],['watermark','浮水印工具',Stamp],['converter','轉檔工具',Files]
 ] as const;
+function ApplicationMenus({page}:{page:Page}){
+ return <>
+  <details className="join-menu" name="join-sections">
+   <summary>上架資料準備<ChevronDown size={16} aria-hidden="true"/></summary>
+   <div>
+    <a href={url('join','prepare')}>菜單準備與建檔</a>
+    <a href={url('join','photo-options')}>餐點拍攝與 AI 修圖</a>
+   </div>
+  </details>
+  <details className="join-menu" name="join-sections">
+   <summary>上線前設定<ChevronDown size={16} aria-hidden="true"/></summary>
+   <div>
+    <a href={url('aml','bank')}>收款銀行設定</a>
+    <a href={url('aml','invoice')}>發票資訊設定</a>
+    <a href={url('aml')} aria-current={page==='aml'?'page':undefined}>洗錢防制文件驗證</a>
+   </div>
+  </details>
+  <a href={url('applicationTime')} aria-current={page==='applicationTime'?'page':undefined}>查詢申請進度<ArrowRight aria-hidden="true" size={16}/></a>
+  <a href={url('signupContact')} aria-current={page==='signupContact'?'page':undefined}>聯絡申辦專員<ArrowRight aria-hidden="true" size={16}/></a>
+ </>
+}
+
 function MenuLessons({page,topic}:{page:Page;topic?:string}){
  return <details className="lesson-menu" name="guide-sections">
   <summary>菜單設定<ChevronDown size={16} aria-hidden="true"/></summary>
@@ -71,7 +92,7 @@ export function SiteHeader({page,topic}:{page:Page;topic?:string}){
      item.parentElement?.querySelectorAll(':scope > details[open]').forEach(sibling=>{
        if(sibling!==item)sibling.removeAttribute('open');
      });
-     if(item.getAttribute('name')==='guide-sections'){
+     if(item.matches('[name=guide-sections],[name=join-sections]')){
        const panel=window.matchMedia('(max-width:860px)').matches?item.closest('#nav'):item.parentElement;
        if(!panel)return;
        const frame=panel.getBoundingClientRect(), box=item.getBoundingClientRect();
@@ -111,6 +132,7 @@ export function SiteHeader({page,topic}:{page:Page;topic?:string}){
       {g.links.map(([target,label,id])=>
        <a key={url(target,id)} href={url(target,id)} aria-current={!id&&target===page?'page':undefined}>{label}<ArrowRight aria-hidden="true" size={16}/></a>
       )}
+      {g.section==='join'&&<ApplicationMenus page={page}/> }
       {g.section==='guides'&&<>
        <MenuLessons page={page} topic={topic}/>
        <a href={url('guides','trouble')}>操作問題排解<ArrowRight aria-hidden="true" size={16}/></a>

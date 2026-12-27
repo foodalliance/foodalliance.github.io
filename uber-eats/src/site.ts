@@ -145,7 +145,7 @@ export const pages = {
   join: {
     slug:'getting-started',label:'申辦流程',
     title:'加入 Uber Eats 商家｜專員協助申辦流程圖解與合作費用',
-    description:'台灣餐廳、小吃攤、飲料店想加入 Uber Eats？沒有統編也能先詢問專員。看四步驟圖解，了解專員如何協助送件及親簽電子合約的時機。簽約前確認外送與自取服務費、月費及優惠期限，再由專員協助建檔和安排拍攝。',
+    description:'台灣餐廳、小吃攤、飲料店想加入 Uber Eats？沒有統編也能先詢問專員。四階段八步驟帶你了解合作費用、填寫申請資料、簽約、菜單與照片準備、銀行和發票設定及文件上傳。已送件可查看進度與平板開通教學。',
     cover:'merchants/kitchen.webp'
   },
   aml: {

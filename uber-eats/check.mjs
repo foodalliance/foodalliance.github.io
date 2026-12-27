@@ -74,6 +74,13 @@ for(const href of urls){
   if(preview)assert.ok(!html.includes(prefix+'watermark/'),'Legacy tool link on '+href);
   const nav=html.split('id="nav"')[1].split('</nav>')[0];
   const joinNav=nav.split('<summary>操作教學')[0];
+  assert.doesNotMatch(nav,/forms[.]gle|docs[.]google[.]com\/forms/);
+  assert.deepEqual([...joinNav.matchAll(/<summary>([^<]+)/g)].map(m=>m[1]),['申辦指南','上架資料準備','上線前設定'],href);
+  assert.deepEqual([...joinNav.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),[
+    '','faq/#new-shop','getting-started/#process','getting-started/#application','blog/new-branch/',
+    'getting-started/#prepare','getting-started/#photo-options','aml-documents/#bank','aml-documents/#invoice',
+    'aml-documents/','blog/application-time/','blog/merchant-signup-contact/'
+  ].map(path=>prefix+path),href);
   assert.ok(joinNav.includes('blog/new-branch/')&&joinNav.includes('faq/#new-shop')&&joinNav.includes('聯絡申辦專員'),href);
   assert.doesNotMatch(nav,/店家回饋|#feedback|store-takeover|頂讓|申辦條件與設備/);
   const guideNav=nav.split('<summary>操作教學')[1].split('<summary>商家專欄')[0];
@@ -390,6 +397,16 @@ assert.equal((feedback.match(/<blockquote>/g)||[]).length,voiceImages.length);
 assert.doesNotMatch(recruitment,/store-review\.jpg/);
 assert.ok(feedback.includes("merchant-signup-contact/#refer"));
 assert.ok(files.get(base+'getting-started/').html.includes('id="process"'));
+{
+  const joinPage=files.get(base+'getting-started/').html;
+  assert.equal(joinPage.split('class="process-stage"').length-1,4);
+  assert.deepEqual([...joinPage.matchAll(/<section id="([^"]+)" class="join-step"[^>]*><h4[^>]*><span>([0-9]+)<\/span>/g)].map(m=>m.slice(1)),
+    ['consult','application','contract','prepare','photo-options','payment-setup','invoice-setup','documents'].map((id,i)=>[id,'0'+(i+1)]));
+  const choice=joinPage.split('id="application"')[1].split('</section>')[0];
+  assert.ok(choice.includes(websiteForm)&&choice.includes(signup.line)&&choice.indexOf('身分證字號')>=0&&choice.indexOf('身分證字號')<choice.indexOf(websiteForm));
+  const next=joinPage.split('class="next-routes"')[1].split('</section>')[0];
+  assert.deepEqual([...next.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),['blog/application-time/#stages','frontdesk/','order-management/'].map(path=>prefix+path));
+}
 assert.equal((recruitment.match(/<b>店家<\/b>/g)||[]).length,3);
 assert.equal((recruitment.match(/<b>專員<\/b>/g)||[]).length,3);
 assert.equal((recruitment.match(/id="question-\d+"[^>]*>[\s\S]*?<a class="text-link" href=/g)||[]).length,7);
