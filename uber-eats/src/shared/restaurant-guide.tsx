@@ -8,7 +8,7 @@ import {PhotoViewer} from './guide-viewer';
 const stages=[
  {name:'已在營業',image:'storefront',alt:'街邊一家小型咖啡店的門口',
   heading:'有現成菜單，就能先聊',
-  notes:['先告訴專員店名、所在縣市和行政區。','拍下看得清楚品名、售價的菜單，標出想外送的餐點。','列出營業時間和固定公休日，想分時段接單也可以一起討論。'],
+  notes:['先告訴專員店名、所在縣市和行政區。','拍下店內價目表傳給專員，一起討論外送品項與售價。','列出營業時間和固定公休日，想分時段接單也可以一起討論。'],
   draft:'您好，我是【縣市、行政區】的【店名】，想請專員協助上架 Uber Eats。可以先傳菜單給您看嗎？'},
  {name:'籌備開店',image:'interior',alt:'準備開店的餐廳內用座位',
   heading:'菜單還在改，也能先問',
@@ -139,7 +139,7 @@ export function ShopFeedback(){
      <a className="text-link" href={url('signupContact','refer')}>推薦朋友能領 1,000 元嗎？</a>
     </div>
    </div><div>
-    <LineLink intent="signup">加 LINE 找申辦專員</LineLink>
+    <LineLink intent="signup">聯繫申辦專員</LineLink>
    </div></div>
    {selected!==null&&<PhotoViewer photos={voices} initial={selected} startFit close={()=>select(null)}/>}
   </div>

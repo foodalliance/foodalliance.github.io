@@ -329,10 +329,11 @@ if(preview){
       const matches=[...html.matchAll(/<a\b[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].filter(m=>m[1]===websiteForm);
       assert.equal(matches.length,1,'Application anchor on '+address);
       assert.doesNotMatch(html,/Google 表單需填寫負責人身分證字號|只想先了解費用|先填(?:分店)?申請表，再[加用] LINE/);
-      assert.ok(matches[0][2].includes('直接填寫完整資料'),address);
+      assert.ok(matches[0][2].includes('填寫申請表單'),address);
+      if(address===base)assert.ok(matches[0][2].includes('直接填寫完整資料'));
       const options=html.split('class="apply-options"')[1].split('</div></div>')[0];
       assert.deepEqual([...options.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),[websiteForm,signup.line],address);
-      for(const term of ['想加快申請進度？','想先了解申請流程？','用 LINE 聯繫專員'])assert.ok(options.includes(term),address);
+      for(const term of ['想加快申請進度？','想先了解申請流程？','加 LINE 諮詢'])assert.ok(options.includes(term),address);
     }
     for(const [tag,dest] of html.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["'][^>]*>/gi)){
       if(dest===websiteForm){
@@ -412,6 +413,9 @@ assert.ok(files.get(base+'getting-started/').html.includes('id="process"'));
   assert.equal(joinPage.split('class="process-stage"').length-1,4);
   assert.deepEqual([...joinPage.matchAll(/<section id="([^"]+)" class="join-step"[^>]*><h4[^>]*><span>([0-9]+)<\/span>/g)].map(m=>m.slice(1)),
     ['consult','application','contract','prepare','photo-options','payment-setup','invoice-setup','documents'].map((id,i)=>[id,'0'+(i+1)]));
+  const preparation=joinPage.split('id="prepare"')[1].split('</section>')[0];
+  assert.ok(preparation.includes('店內價目表')&&preparation.includes('專員')&&!preparation.includes('href='));
+  assert.equal((joinPage.match(/class="stage-name"><svg/g)||[]).length,4);
   const choice=joinPage.split('id="application"')[1].split('</section>')[0];
   assert.ok(choice.includes(websiteForm)&&choice.includes(signup.line)&&choice.includes('不用重填'));
   const next=joinPage.split('class="next-routes"')[1].split('</section>')[0];

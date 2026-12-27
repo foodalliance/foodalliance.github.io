@@ -17,7 +17,7 @@ export default function MenuPage(actions:ActionProps){
    <figure><img src={image(pages.menu.cover)} width="1050" height="700" fetchPriority="high" alt="酥炸豬排飯搭配冰檸檬茶"/>
     <figcaption>豬排套餐 <small>調價範例</small><s>$150</s><ArrowRight size={18} aria-label="調整為"/><strong>$160</strong></figcaption>
    </figure>
-   <div ref={actions.actionBar} className="menu-contact"><LineLink intent="signup">加 LINE 找新店申辦專員</LineLink>
+   <div ref={actions.actionBar} className="menu-contact"><LineLink intent="signup">聯繫申辦專員</LineLink>
    <small>平台售價依合作條件設定。總部或 POS 統一管理的門市，請先確認修改權限。</small></div>
   </section>
   <section className="menu-scenes" id="examples"><div className="wrap">
@@ -30,7 +30,7 @@ export default function MenuPage(actions:ActionProps){
    <div className="scene-clock"><span>午餐<b>11:00–14:00</b></span><span>晚餐<b>16:00–20:00</b></span></div></div>
   </div></section>
   <section className="wrap menu-start" id="assist"><div><h2>菜單還沒定案，也能先問</h2><p>先傳店名和營業地區。專員會和你確認要上架的餐點、售價和接單時段。</p></div>
-    <LineLink intent="signup">加 LINE 諮詢申辦</LineLink>
+    <LineLink intent="signup">聯繫申辦專員</LineLink>
   </section>
   <section className="wrap menu-return" id="menu"><h2>已經上線，想改菜單？</h2>
    <a className="text-link" href={url('editing')}>菜單設定全攻略 →</a>

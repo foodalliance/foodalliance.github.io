@@ -45,7 +45,7 @@ export function MenuGuide(){
       </figure>
      </div>
      <div className="guide-ctas"><div>
-      <LineLink intent="signup">加 LINE 請專員協助上架</LineLink>
+      <LineLink intent="signup">請專員協助上架</LineLink>
       <a className="text-link" href={url('backend','login')}>第一次登入後台？</a>
       <a className="text-link" href={url('editing','prices')}>看售價與加購範例</a>
      </div><p className="small">畫面依版本及權限而異。若已串接 POS 或由總部管理，請先確認菜單更新方式。</p>

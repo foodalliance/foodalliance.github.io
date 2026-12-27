@@ -465,3 +465,12 @@
  .handover-inquiry button{font-size:.86rem;padding-inline:8px}
 }
 .short-intro:has(.handover-photo) p{text-wrap:balance}
+
+.branch-guide .apply-options>div{align-items:flex-start}
+.branch-guide .apply-options a.btn{width:fit-content;padding-inline:18px}
+@media(max-width:760px){
+ .branch-guide .apply-options{grid-template-columns:1fr;max-width:420px}
+ .branch-guide .apply-options>div{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:4px 0;gap:5px;border:0;background:none}
+ .branch-guide .apply-options strong{font-size:clamp(13px,3.6vw,15px);font-weight:500}
+ .branch-guide .apply-options a.btn{font-size:clamp(14px,3.75vw,16px);min-width:clamp(125px,37vw,155px);padding-inline:7px;gap:4px}
+}

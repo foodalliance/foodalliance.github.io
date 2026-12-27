@@ -16,7 +16,7 @@ const features=[
 ];
 const steps=[
  {headline:'聯絡專員，開始申辦',owner:'用 LINE 或電話詢問，也能直接填寫申請表。',agent:'依店況說明合作費用，確認申請資料。'},
- {headline:'簽署合約，準備上架',owner:'確認條件後親簽電子合約，提供菜單。',agent:'協助建菜單、安排餐點照片及核對上線資料。'},
+ {headline:'簽署合約，準備上架',owner:'確認條件後親簽電子合約，拍下店內價目表傳給專員。',agent:'和您討論外送品項與售價，協助建菜單、安排拍攝及核對上線資料。'},
  {headline:'完成審核，開始接單',owner:'確認菜單、售價和接單時段，準備開店。',agent:'協助確認審核進度，說明平板登入與開通方式。'}
 ];
 const photography=[
@@ -84,7 +84,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
        <div>
         <h2 id="fees-title">免上架費，接單後怎麼算？</h2>
         <p>諮詢、菜單建檔和上架都免費。簽約前，可以拿店裡一道招牌餐點，請專員依合作方案算給您看。</p>
-        <LineLink intent="signup">用 LINE 問合作費用</LineLink>
+        <LineLink intent="signup">詢問合作費用</LineLink>
        </div>
        <div className="fee-example">
         <h3>假設一份便當賣 120 元</h3>
@@ -114,7 +114,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
         <ul>{photography.map(([heading,caption])=><li key={heading}>
           <span><Check size={17} strokeWidth={3}/></span><div><h3>{heading}</h3><p>{caption}</p></div>
         </li>)}</ul>
-        <div className="learn-actions"><LineLink intent="photos">用 LINE 詢問拍攝</LineLink><a href={url("photos")} className="text-link">看拍攝範例</a></div>
+        <div className="learn-actions"><LineLink intent="photos">詢問餐點拍攝</LineLink><a href={url("photos")} className="text-link">看拍攝範例</a></div>
        </div>
       </div>
      </section>

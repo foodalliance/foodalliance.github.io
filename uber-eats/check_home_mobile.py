@@ -62,6 +62,13 @@ def check_guide(page, width, height, phone, form):
         assert page.locator(f'{scope} a[href="{dest}"]').is_visible(), (width, dest)
     assert page.locator('.page-intro a[href*="application-time"]').is_visible()
     assert page.locator('.join-step').count() == 8
+    assert page.locator('.stage-name svg:visible').count() == 4
+    assert not page.locator('#prepare a').count() and '價目表' in page.locator('#prepare').inner_text()
+    for section, href in [('.page-intro', '#application'), ('#consult', phone)]:
+        first = page.locator(section + ' a[data-line]').bounding_box()
+        second = page.locator(f'{section} a[href="{href}"]').bounding_box()
+        assert abs(first['y'] - second['y']) < 1 and first['x'] + first['width'] < second['x']
+        assert 88 <= second['width'] <= 200 and second['height'] >= 48, (width, section, second)
 
 
 def check(browser, width, height):
@@ -96,7 +103,8 @@ def check(browser, width, height):
         assert 0 <= x and x+w <= width and y >= 0 and y+h <= limit, (width, selector, box)
         assert w >= 88 and h >= 48, (width, selector, box)
         if expected == actions[-1][1]:
-            assert w >= width * .8, (width, box)
+            assert 120 <= w <= min(200, width * .55), (width, box)
+            assert link.inner_text().strip() == '填寫申請表單'
         for pos in (.15, .5, .85):
             page.touchscreen.tap(x + w*pos, y + h/2)
             assert page.evaluate('window.taps.pop()') == expected, (width, selector, pos)

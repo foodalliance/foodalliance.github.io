@@ -48,7 +48,7 @@ export default function ApplicationTime(){
    <h2>還沒送件，開幕前能先做什麼？</h2>
    <p>假設週五試營運只賣午餐，先圈出午餐能穩定供應的品項、價格和接單時間。晚餐還沒決定，可以先跟專員討論午餐菜單，並確認<a href={url('photos')}>餐點拍攝安排</a>。</p>
    <p>第一次申請可先看<a href={url('join','process')}>申辦流程圖解</a>。實際上線日期仍要依審核結果與門市開通狀態確認。</p>
-   <LineLink intent="signup">新店申辦，請專員協助</LineLink>
+   <LineLink intent="signup">聯繫申辦專員</LineLink>
   </div>
  </ShortArticle>
 }

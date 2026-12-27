@@ -138,7 +138,7 @@
 .join-mobile{display:none}
 @media(max-width:760px){
  .join-mobile{display:block}
- .join-desktop,.sticky-contact,.page-intro a[href="#process"],.help-first{display:none}
+ .join-desktop,.sticky-contact,.help-first{display:none}
  .crumb{margin-top:16px;font-size:13px}
  .page-intro{padding:21px 0 6px;grid-template-columns:53fr 47fr;column-gap:4%;border:0}
  .page-intro h1{font-size:clamp(21px,6.95vw,38px);line-height:1.26;letter-spacing:-.03em}
@@ -146,15 +146,6 @@
  .page-intro .hero-name em{color:#009649}
  .page-intro img{grid-area:1/2/3/3;object-position:29% 12%;border-radius:17px;min-height:40vw}
  .page-intro p{margin-top:8px;line-height:1.65;font-size:clamp(14px,3.82vw,17px);color:#3c4741;text-wrap:balance}
- .page-intro .learn-actions{grid-column:1/-1;grid-row:3;gap:4px 6px;grid-template-columns:43fr 57fr;margin-top:22px}
- .page-intro .learn-actions .text-link{min-height:44px;text-decoration:none;color:#00673c;font-size:14px}
- /* The menu and home guide also land directly on #process and #application. */
- .page-intro .learn-actions a.line,#consult .line-text,#application:target .apply-options a.line{
-   display:inline-flex;align-items:center;justify-content:center;background:#007940;--line-ink:#007940;
-   color:white;font-weight:700;text-decoration:none;border-radius:999px;white-space:normal;text-align:center
- }
- .page-intro .learn-actions a.line{grid-column:1/-1;grid-row:1;gap:8px;font-size:17px;min-height:52px;margin-bottom:6px}
- .page-intro .learn-actions a[href="#application"]{grid-column:1/-1;grid-row:2;display:flex;gap:10px;background:#101311;color:white;font-size:17px;font-weight:700;min-height:52px;border-radius:999px}
  .join-flow{padding-block:28px 34px;border-top:1px solid #e1e8e2}
  .join-flow h2{font-size:clamp(23px,6vw,30px);line-height:1.35;letter-spacing:-.025em}
  .join-flow>p{font-size:15px;margin:8px 0 24px}
@@ -169,20 +160,69 @@
  .join-step:not(:last-child)::before{content:"";position:absolute;left:15px;top:38px;bottom:-12px;border-left:2px solid #d6e8dc}
  .join-step .step-info{margin:0 0 0 44px}
  .step-info p,.step-info li{color:#404b45;font-size:15.5px;line-height:1.75}
- #consult .step-links{margin-top:10px;gap:4px 8px}
- #consult .line-text,#consult .phone-link{flex:1 0 auto;min-height:48px;justify-content:center;font-size:clamp(14px,3.55vw,16px)}
- #consult .line-text{padding:8px 10px}
- #consult .phone-link{color:#00693a;gap:4px}
- #application .apply-options{display:block;margin:10px 0 4px}
- #application .apply-options>div{background:none;border:none;padding:0;gap:8px}
- #application .apply-options strong{font-weight:500;font-size:14px;color:#42534a}
- #application .apply-options a.dark{background:#101311;min-height:50px;border-radius:999px;font-size:16px}
- #application .apply-options>div:last-child{flex-direction:row;align-items:center;flex-wrap:wrap;gap:0 4px;margin-top:5px}
- #application .apply-options a.line{font-size:14px;padding:0;margin:0;min-height:44px;width:auto;color:#00693a;background:none;box-shadow:none}
- #application .apply-options .line-icon{display:none}
- #application:target .apply-options>div:last-child{margin-top:14px;gap:8px}
- #application:target .apply-options a.line{width:100%;font-size:16px;min-height:50px;margin-bottom:6px}
- #application:target .apply-options .line-icon{display:block}
  #application .step-info>p{font-size:.9rem;color:#53695f}
  .step-info details{margin-bottom:6px}
+}
+
+/* Keep the two actions together and give shortcuts their own line. */
+.page-intro .learn-actions{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 8px;
+ width:100%;max-width:366px;margin-top:20px;align-items:stretch
+}
+.page-intro .learn-actions a.text-link{
+ display:flex;align-items:center;justify-content:center;position:relative;min-height:44px;
+ grid-row:2;grid-column:span 2;text-decoration:none;color:#00683d;font-size:15px;white-space:nowrap
+}
+.page-intro .learn-actions a[href="#process"]:before,.page-intro .learn-actions a:last-child:before{
+ content:"";width:1px;height:14px;background:#b9cfc2;position:absolute;left:-4px
+}
+.page-intro .learn-actions a.line,.page-intro .learn-actions a[href="#application"],
+#consult .step-links a{
+ display:flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;
+ min-height:48px;font-size:16px;line-height:1.35;white-space:nowrap;
+ padding:8px 14px;font-weight:700;color:#fff;background:#007940;--line-ink:#007940
+}
+.page-intro .learn-actions a.line{grid-area:1/1/2/4}
+.page-intro .learn-actions a[href="#application"]{grid-area:1/4/2/7;background:#101311}
+#consult .step-links{gap:10px;margin-top:14px}
+#consult .step-links .phone-link{background:#101311}
+#consult .phone-link svg{width:1.16em}
+#application .apply-options{display:grid;grid-template-columns:1fr;max-width:460px;gap:10px;margin:14px 0}
+#application .apply-options>div{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;padding:0;border:0;background:none}
+#application .apply-options strong{font-size:16px;font-weight:500;color:#374c41;line-height:1.5}
+#application .apply-options a.btn{margin:0;flex:none;width:166px;min-height:48px;gap:6px;padding:8px 10px;font-size:16px}
+#application .apply-options a.dark{background:#101311}
+#application .apply-options a.line{background:#007940;--line-ink:#007940}
+.stage-name .benefit-art{width:33px;height:auto;flex:none;color:#17251b}
+@media(min-width:951px){
+ .stage-name{display:grid;align-self:start;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;justify-items:start}
+ .stage-name .benefit-art{width:clamp(40px,4vw,54px);grid-row:1/3}
+ .stage-name h3{font-size:clamp(20px,1.78vw,26px);margin:6px 0 0}
+ .page-intro{padding-bottom:clamp(28px,3vw,50px)}
+ .page-intro p{margin-bottom:0}
+ .join-flow{padding-top:clamp(26px,2.5vw,40px)}
+}
+@media(max-width:850px){
+ .page-intro .learn-actions{grid-column:1/-1;grid-row:3;justify-self:center;max-width:348px}
+ .page-intro img{grid-row:1/3}
+}
+@media(max-width:760px){
+ .page-intro .learn-actions{margin-top:18px}
+ .page-intro .learn-actions a.text-link{font-size:14px}
+ .page-intro .learn-actions a.line,.page-intro .learn-actions a[href="#application"]{font-size:clamp(14px,4.1vw,16px);padding:8px 5px;gap:5px}
+ .stage-name{padding:10px 13px;gap:9px}
+ .stage-name .benefit-art{width:29px}
+ #consult .step-links{gap:8px;margin-top:10px}
+ #consult .step-links a{font-size:clamp(14px,3.75vw,16px);gap:4px;padding:8px clamp(9px,3vw,16px)}
+ #application .apply-options{max-width:345px;margin:12px 0 10px}
+ #application .apply-options strong{font-size:clamp(13px,3.6vw,15px);text-wrap:balance}
+ #application .apply-options a.btn{font-size:clamp(14px,3.75vw,16px);width:clamp(123px,37vw,160px);gap:3px;padding:8px 4px}
+ #application .apply-options a.btn svg{width:1.19em}
+}
+@media(max-width:359px){
+ .stage-name{gap:7px;padding-inline:10px}
+ .stage-name h3{font-size:16px}
+ .stage-name span{padding-right:7px;font-size:13px}
+ #application .apply-options>div{margin-left:-18px}
+ #consult .step-links a{padding-inline:7px}
 }

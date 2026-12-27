@@ -6,7 +6,7 @@ import {ShortArticle} from '../../shared/short-article';
 
 export function SignupLinks(){
  return <div className="signup-links">
-  <LineLink intent="signup">加 LINE 找申辦專員</LineLink>
+  <LineLink intent="signup">聯繫申辦專員</LineLink>
   <a className="signup-call" href={dial(signup.phone)} onClick={()=>event('click_phone')}>
    <Phone size={17} aria-hidden="true"/>新店申辦專線 {signup.phone}
   </a>

@@ -97,7 +97,7 @@ export function App({page,topic}:{page:Page;topic?:string}){
          <h2 id="line-title">想加入 Uber Eats？交給專員協助</h2>
          <p>不用自己研究每個步驟。先傳店名和地區，專員會協助整理菜單、安排拍攝，陪你準備上線。</p>
          <div ref={footerActions} className="actions">
-          <LineLink intent="signup">加 LINE 找專員</LineLink>
+          <LineLink intent="signup">聯繫申辦專員</LineLink>
           <a href={dial(signup.phone)} className="btn white" onClick={()=>event('click_phone')}><Phone size={21}/>電話諮詢</a>
          </div>
          <a href="#apply" className="text-link" style={{color:"white"}} onClick={showForm}>用 LINE 留言請專員回電</a>

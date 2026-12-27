@@ -360,7 +360,7 @@ function makeLessons():Lesson[]{
    </a>)}
   </nav>
   <p>還在挑選外送品項？<a href={url('breakfast')}>看早餐店上架建議</a>。客人看到的順序和後台不同？<a href={url('menuOrder')}>檢查餐點排序</a>。</p>
-  <p className="lesson-hint"><b>準備開新店或分店？</b> 菜單可以交給專員協助建檔。<LineLink inline intent="signup">加 LINE 找新店申辦專員</LineLink>，或先<a href={url('join')}>了解申辦流程</a>。</p>
+  <p className="lesson-hint"><b>準備開新店或分店？</b> 菜單可以交給專員協助建檔。<LineLink inline intent="signup">聯繫申辦專員</LineLink>，或先<a href={url('join')}>了解申辦流程</a>。</p>
  </>}
 ];
 
@@ -536,7 +536,7 @@ export default function MenuEditing({topic}:{topic?:string}){
      </div>
      <a className="case-jump" href="#examples">看套餐、飲料、滷味、火鍋案例<ChevronDown size={17} aria-hidden="true"/></a>
      <nav className="guide-links" aria-label="菜單教學與協助"><a href="#start">五層圖解</a><a href="#option-price">加購價格</a><a href="#drinks">冰量甜度</a><a href={url('menuBatch')}>請客服改菜單</a></nav>
-     <div className="new-shop">新申辦的店家可把菜單交給專員建檔。<LineLink inline intent="signup">加 LINE 找申辦專員</LineLink></div>
+     <div className="new-shop">新申辦的店家可把菜單交給專員建檔。<LineLink inline intent="signup">聯繫申辦專員</LineLink></div>
     </div>
     <LocationMap name="overview" caption="① 價目表　② 概覽　③ 點餐點名稱，右邊就會出現編輯區。" focus={[0.17,0.33]}/>
    </div>

@@ -1,3 +1,4 @@
+import {FeatureArt} from '../../shared/art';
 import {ApplicationOptions} from '../../shared/application-entry';
 import {LineLink,PhoneLink} from '../../shared/contact';
 import {Preparation} from '../../shared/restaurant-guide';
@@ -8,9 +9,16 @@ import {pages,url} from '../../site';
 import {ArrowDown,ArrowRight,Clock3,Tablet,Store} from 'lucide-react';
 import type {ReactNode} from 'react';
 
-function Stage({title,range,children}:{title:string;range:string;children:ReactNode}){
+function Stage({title,range,art,children}:{title:string;range:string;art:0|1|2|'contract';children:ReactNode}){
  return <section className="process-stage">
-  <div className="stage-name"><span>{range}</span><h3>{title}</h3></div>
+  <div className="stage-name">
+   {art==='contract'?<svg className="benefit-art" viewBox="0 0 68 68" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true">
+    <path d="M10 6h29l11 11v43H10Z" fill="white"/><path d="M39 6v11h11" fill="#71e79c"/>
+    <path d="M18 24h19m-19 8h12m-12 18h8"/>
+    <path d="m31 51 2-10 21-21q2-2 4 0l4 4q2 2 0 4L41 49Z" fill="#71e79c"/><path d="m50 24 8 8M33 41l8 8"/>
+   </svg>:<FeatureArt i={art}/>}
+   <span>{range}</span><h3>{title}</h3>
+  </div>
   <div className="stage-steps">{children}</div>
  </section>
 }
@@ -27,26 +35,24 @@ function Process(){
   <section className="wrap join-flow" id="process" aria-labelledby="flow-heading">
    <h2 id="flow-heading"><span className="join-desktop">從申請到上線，</span>四階段八步驟</h2>
    <p><span className="join-desktop">這是一般申辦順序。有些資料可以一起準備，實際進度請和專員確認。</span><span className="join-mobile">先準備店名、營業地址和聯絡方式，菜單及餐點照片可以稍後提供。</span></p>
-   <Stage title="開始申辦" range="第一階段">
+   <Stage title="開始申辦" range="第一階段" art={0}>
     <Step id="consult" n="01" title="諮詢申辦專員">
      <p>告訴專員店名、地區和餐點類型，先問清楚外送和自取費率、月費及優惠期限。</p>
-     <div className="step-links"><LineLink inline>用 LINE 詢問</LineLink><PhoneLink signup/></div>
+     <div className="step-links"><LineLink>加 LINE 諮詢</LineLink><PhoneLink signup compact/></div>
     </Step>
     <Step id="application" n="02" title="提供申請資料">
      <ApplicationOptions/>
      <p>已經提供過資料？請先向原專員確認，不用重填。</p>
     </Step>
    </Stage>
-   <Stage title="確認合作" range="第二階段">
+   <Stage title="確認合作" range="第二階段" art="contract">
     <Step id="contract" n="03" title="親簽電子合約">
      <p>專員會把電子合約寄到你指定的信箱。核對店家資料、費率與合作條件後，請親自簽署。沒收到信或有疑問，請先聯絡專員。</p>
     </Step>
    </Stage>
-   <Stage title="準備上架" range="第三階段">
-    <Step id="prepare" n="04" title="提供菜單，請專員協助建檔">
-     <p>拍下清楚的菜單，列出品名、價格、供應時段及加購價差。菜單還沒定案，也可以先和專員討論。</p>
-     <details><summary>看一個早餐店的例子</summary><p>原味蛋餅 35 元，加起司多 10 元。升級套餐多 30 元，含中杯紅茶，換大杯再加 5 元。早餐只供應到上午 11 點。</p></details>
-     <a className="text-link" href={url('menu')}>查看菜單與售價範例</a>
+   <Stage title="準備上架" range="第三階段" art={1}>
+    <Step id="prepare" n="04" title="拍下店內價目表">
+     <p>把店內價目表拍清楚，傳給申辦專員。再和專員討論哪些餐點適合外送、售價和套餐怎麼調整，由專員協助建好外送菜單。</p>
     </Step>
     <Step id="photo-options" n="05" title="準備餐點照片">
      <p>兩種方式擇一，先跟專員確認適合你家店的方案。</p>
@@ -55,7 +61,7 @@ function Process(){
      <a href={url('photos')} className="text-link">看拍攝準備和自備照片範例</a>
     </Step>
    </Stage>
-   <Stage title="完成上線設定" range="第四階段">
+   <Stage title="完成上線設定" range="第四階段" art={2}>
     <Step id="payment-setup" n="06" title="設定收款銀行">
      <p>對照存摺確認戶名、銀行、分行和帳號。若不確定該用哪個帳戶，送出前先請專員協助核對。</p>
      <a className="text-link" href={url('aml','bank')}>核對戶名與收款帳戶</a>
@@ -84,22 +90,22 @@ function Process(){
 
 export default function Join(actions:ActionProps){
  return <>
-  <Intro actions={actions} title={<><span className="join-desktop">想加入 Uber Eats？專員陪你辦到上線</span><span className="join-mobile"><span className="hero-name">Uber <em>Eats</em></span><br/>商家申請流程</span></>} lead={<><span className="join-desktop">先問清楚合作費用，再決定怎麼申請。已有專員在協助？可以直接查看目前的步驟。</span><span className="join-mobile">先確認合作費用，<br/>再準備申請資料。</span></>} cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 找新店申辦專員">
-   <a href="#fees" className="text-link">先看合作費用</a>
-   <a href="#application" className="text-link">提供申請資料<ArrowDown className="join-mobile" size={19} aria-hidden="true"/></a>
-   <a href="#process" className="text-link">看完整申辦流程</a>
-   <a href={url('applicationTime')} className="text-link">已送件，怎麼問進度？</a>
+  <Intro actions={actions} title={<><span className="join-desktop">想加入 Uber Eats？專員陪你辦到上線</span><span className="join-mobile"><span className="hero-name">Uber <em>Eats</em></span><br/>商家申請流程</span></>} lead={<><span className="join-desktop">先問清楚合作費用，再決定怎麼申請。已有專員在協助？可以直接查看目前的步驟。</span><span className="join-mobile">先確認合作費用，<br/>再準備申請資料。</span></>} cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 諮詢">
+   <a href="#fees" className="text-link">合作費用</a>
+   <a href="#application" className="text-link">填表申請<ArrowDown size={17} aria-hidden="true"/></a>
+   <a href="#process" className="text-link">申辦步驟</a>
+   <a href={url('applicationTime')} className="text-link">申請進度</a>
   </Intro>
   <Process/>
   <section className="help-first">
-   <div className="wrap"><div><h2>還沒整理好菜單？</h2><p>菜單還能再調整，不用等資料備齊。傳一句「我在桃園開早餐店，想加入 Uber Eats」，專員會告訴你接下來要準備什麼。</p></div>
-   <LineLink intent="signup">加 LINE 交給專員協助</LineLink></div>
+   <div className="wrap"><div><h2>還沒整理好菜單？</h2><p>有店內價目表就能先拍照傳給專員。還在籌備的店家，也可以先提供店名和地區，詢問申辦流程。</p></div>
+   <LineLink intent="signup">聯繫申辦專員</LineLink></div>
   </section>
   <section className="wrap fee-guide" id="fees" aria-labelledby="fee-title">
    <div className="fee-lead">
     <h2 id="fee-title">免上架費，還要付哪些費用？</h2>
     <p>諮詢、菜單建檔和上架都免費。簽約前，請專員算給你看。</p>
-    <LineLink intent="signup">用 LINE 詢問合作方案</LineLink>
+    <LineLink intent="signup">詢問合作方案</LineLink>
    </div>
    <div>
     <dl>
@@ -107,7 +113,7 @@ export default function Join(actions:ActionProps){
      <div><dt>每月固定支出｜系統維護費</dt><dd>有月費嗎？免月費到哪一天，之後每月收多少？</dd></div>
      <div><dt>優惠到期後｜費率與條件</dt><dd>優惠結束後費率多少？合作多久、如何終止？實際收費與條件以合約為準。</dd></div>
     </dl>
-    <details><summary>外送菜單可以另外定價嗎？</summary><p>可以依合作條件調整平台售價。先把食材、包材與平台服務費算進去，再決定每道菜的價格。總部統一管理或串接 POS 的門市，請先確認誰能修改。</p><a className="text-link" href={url('menu')}>看調價和套餐範例</a></details>
+    <details><summary>外送菜單可以另外定價嗎？</summary><p>可以和專員討論如何依合作條件調整外送售價。若菜單由總部管理或已串接 POS，請先告訴專員。</p></details>
    </div>
   </section>
   <section className="wrap join-decisions" aria-labelledby="before-sign">

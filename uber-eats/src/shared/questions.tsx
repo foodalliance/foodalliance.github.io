@@ -97,7 +97,7 @@ function Answers({numbers}:{numbers:number[]}){
     <p>{answer}</p>
     <div className="answer-links">
      <a href={related[n][0]} className="text-link">{related[n][1]}</a>
-     {[1,5,6,14,15,17].includes(n)&&<LineLink inline intent="signup">加 LINE 問申辦專員</LineLink>}
+     {[1,5,6,14,15,17].includes(n)&&<LineLink inline intent="signup">聯繫申辦專員</LineLink>}
     </div>
    </details>
  })}</div>
@@ -133,7 +133,7 @@ export function Questions({showForm,onHome=false}:{showForm:ActionProps['showFor
     <summary>{q}<Plus size={22} aria-hidden="true"/></summary><p>{a} <a className="text-link" href={href}>{label}</a></p>
   </details>)}</div>
   <div className="quick-more"><a className="text-link" href={url('faq')}>查看全部問題<ChevronRight size={17}/></a>
-   <LineLink intent="signup">加 LINE 問申辦專員</LineLink></div>
+   <LineLink intent="signup">聯繫申辦專員</LineLink></div>
  </section>;
  const words=normalize(query.trim()).split(/\s+/).filter(Boolean);
  const results=groups.filter(g=>!category||category===g.id).map(g=>({...g,numbers:g.numbers.filter(n=>{

@@ -52,7 +52,7 @@ const lessons:Lesson[]=[
    <div><h3>不確定要交哪些資料？讓專員幫你看</h3>
     <p>沒有統編也可以先問。傳店名和營業地區，專員會確認適用的申辦方式，再告訴你需要哪幾項。後續設定及上傳文件也可請專員協助。</p>
    </div>
-   <LineLink intent="documents">加 LINE 找新店申辦專員</LineLink>
+   <LineLink intent="documents">聯繫申辦專員</LineLink>
   </div>
   <p>請按<b>這次簽約的登記型態</b>選擇。同樣叫「小林商行」，可能是獨資，也可能是合夥。選對型態，才能確定存摺要用誰的名字。</p>
   <StoreChecklist/>
@@ -235,7 +235,7 @@ const lessons:Lesson[]=[
    <h3>新申辦商家可以這樣問業務</h3>
    <blockquote>您好，我是【地區／店名】，這次用【獨資、合夥或公司】申請。後台顯示要補【文件欄位名稱】，想請您先幫我確認需要哪份文件、應該傳到哪一欄。</blockquote>
    <p>提供欄位名稱和問題即可。若需畫面協助，請先遮住個資再截圖。完整文件由你在指定的驗證管道提交。</p>
-   <LineLink intent="documents">LINE 詢問申辦專員</LineLink>
+   <LineLink intent="documents">聯繫申辦專員</LineLink>
   </div>
   <p>已上線店家收到補件通知，可從管理後台聯繫商家客服。台灣商家客服信箱為 <b className="aml-mail">{support.general}</b>，收款帳戶更正可洽 <b className="aml-mail">{support.payment}</b>。先確認處理管道，需要哪些附件依個案指示辦理。</p>
   <p className="lesson-hint">本頁參考 Uber Eats 台灣商家洗錢防制驗證、實質受益人、發票和銀行帳戶教學，以及《洗錢防制法》第 8 條與第三方支付相關規定。後台畫面與證件樣本取自台灣官方教學，登記文件為本站已遮蔽範例。實際要求依商家後台及審核通知為準。</p>
@@ -251,7 +251,7 @@ export default function AMLDocuments(){
      <span className="eyebrow"><ShieldCheck size={22} aria-hidden="true"/>Uber Eats 商家身分驗證</span>
      <h1>洗錢防制文件<br/><span>設定與上傳教學</span></h1>
      <p>新店可以請申辦專員協助設定及上傳文件。想自己操作，可直接看「後台上傳步驟」。</p>
-     <LineLink intent="documents">加 LINE 請專員協助</LineLink>
+     <LineLink intent="documents">聯繫申辦專員</LineLink>
      <div className="operation-jumps" role="navigation" aria-label="文件教學快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={20} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}
      </div>

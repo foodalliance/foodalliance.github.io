@@ -25,9 +25,9 @@ export function LineLink({children,variant='line',intent='consult',inline=false}
  </a>
 }
 
-export function PhoneLink({signup=false}:{signup?:boolean}){
- return <a className="phone-link" href={dial(CONTACT_PHONE)} onClick={()=>event('click_phone')}>
-   <Phone aria-hidden="true" size={20}/>{signup?'申辦諮詢':'電話諮詢'} <strong>{CONTACT_PHONE}</strong>
+export function PhoneLink({signup=false,compact=false}:{signup?:boolean;compact?:boolean}){
+ return <a className="phone-link" title={compact?CONTACT_PHONE:undefined} href={dial(CONTACT_PHONE)} onClick={()=>event('click_phone')}>
+   <Phone aria-hidden="true" size={20}/>{signup&&!compact?'申辦諮詢':'電話諮詢'} <strong className={compact?'sr-only':undefined}>{CONTACT_PHONE}</strong>
  </a>
 }
 

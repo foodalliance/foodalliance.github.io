@@ -26,7 +26,7 @@ function Inquiry(){
   <blockquote>{message}</blockquote>
   <small>尚未確定的資料可以先留空。</small>
   {state==='manual'&&<small role="status">請選取上方文字，手動複製。</small>}
-  <LineLink intent="signup">加 LINE 詢問專員</LineLink>
+  <LineLink intent="signup">聯繫申辦專員</LineLink>
  </div>
 }
 
@@ -54,7 +54,7 @@ export default function Takeover(){
  return <ShortArticle page="takeover" lead={<>
   <p>假設你接手「麥當當」的店面，改開自創品牌「阿禾食堂」。<span style={{whiteSpace:"nowrap"}}>門牌還是 28 號</span>，客人要找的卻是另一家店了。</p>
   <p><b>同一個地址，還能用新店的名義申請嗎？</b> 建議開幕前先告訴專員原店名、新品牌和預計開店日，確認適合的申辦方式。</p>
-  <LineLink intent="signup">加 LINE 詢問申辦專員</LineLink>
+  <LineLink intent="signup">聯繫申辦專員</LineLink>
  </>} visual={<figure className="handover-photo">
   <img src={image(cover)} width={width} height={height} alt="店面交接前後對照，左邊是紅色招牌的麥當當，右邊是綠色招牌的阿禾食堂"/>
   <figcaption>同一個門牌，從「麥當當」到「阿禾食堂」。</figcaption>
@@ -89,7 +89,7 @@ export default function Takeover(){
    <h2>準備接手店面，開始自己的餐飲事業？</h2>
    <p>無論是第一次創業、接手現有餐廳，或準備成立自己的品牌，都可以先與申辦專員聊聊。</p>
    <p>提供店家所在地、原店名及預計經營的品牌，讓專員協助了解申辦方式，提前規劃外送上線事宜。</p>
-   <div className="handover-actions"><LineLink intent="signup">加 LINE 免費諮詢</LineLink><a href={url('faq','new-shop')}>了解加入 Uber Eats 的申請條件 →</a></div>
+   <div className="handover-actions"><LineLink intent="signup">聯繫申辦專員</LineLink><a href={url('faq','new-shop')}>了解加入 Uber Eats 的申請條件 →</a></div>
   </div>
  </ShortArticle>
 }
