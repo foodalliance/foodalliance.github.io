@@ -154,5 +154,25 @@ for(const {page,topic} of routes){
  if(!excludeFromSearch(page))siteMap.push('  <url><loc>'+href+'</loc>'+(last?'<lastmod>'+last+'</lastmod>':'')+'</url>');
  console.log("Built "+href);
 }
+// GitHub Pages only. The same path on WordPress serves a separate logo tool.
+if(ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/'){
+ const target=url('watermark');
+ if(target!==BASE+'watermark-tool/')throw Error('Check the legacy watermark destination');
+ await mkdir('watermark',{recursive:true});
+ await writeFile('watermark/index.html',`<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="${ORIGIN+target}">
+<meta http-equiv="refresh" content="0;url=${target}">
+<title>文件浮水印工具已搬移</title>
+</head>
+<body><p>頁面已搬移，請前往<a href="${target}">文件浮水印工具</a>。</p></body>
+</html>
+`);
+}
 const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...siteMap,'</urlset>',''];
 await writeFile('sitemap.xml',xml.join('\n'));

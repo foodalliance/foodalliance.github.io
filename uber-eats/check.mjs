@@ -25,7 +25,19 @@ async function htmlInventory(dir=''){
  }
  return found;
 }
-const urls=await htmlInventory();
+const inventory=await htmlInventory();
+const legacy=base+'watermark/';
+const urls=inventory.filter(url=>!preview||url!==legacy);
+if(preview){
+ const target=prefix+'watermark-tool/';
+ assert.ok(inventory.includes(legacy) && listed.includes(origin+target));
+ const redirect=await readFile('watermark/index.html','utf8');
+ assert.ok(redirect.includes('<meta name="robots" content="noindex,follow">'));
+ assert.ok(redirect.includes('<link rel="canonical" href="'+origin+target+'">'));
+ assert.ok(redirect.includes('<meta http-equiv="refresh" content="0;url='+target+'">'));
+ assert.ok(redirect.includes('<a href="'+target+'">'));
+ assert.doesNotMatch(redirect,/<(?:script|form|base)\b/i);
+}
 assert.deepEqual(new Set(listed),new Set(urls.filter(url=>!hidden.has(url))),'Sitemap must match indexable pages');
 for(const url of hidden)assert.ok(urls.includes(url),url);
 if(preview){
@@ -58,6 +70,7 @@ let anchorCount=0,assetCount=0;
 for(const href of urls){
   assert.ok(href.startsWith(base)&&href.endsWith('/'),href);
   const html=await readFile(href.slice(base.length)+'index.html','utf8');
+  if(preview)assert.ok(!html.includes(prefix+'watermark/'),'Legacy tool link on '+href);
   const nav=html.split('id="nav"')[1].split('</nav>')[0];
   const joinNav=nav.split('<summary>操作教學')[0];
   assert.ok(joinNav.includes('blog/new-branch/')&&joinNav.includes('faq/#new-shop')&&joinNav.includes('聯絡申辦專員'),href);
@@ -70,8 +83,8 @@ for(const href of urls){
   const toolsMenu=html.match(/<details class="utility-menu" name="guide-sections">([\s\S]*?)<\/details>/)?.[1];
   assert.ok(toolsMenu?.includes('<summary>常用工具'),href);
   assert.deepEqual([...toolsMenu.matchAll(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g)].map(m=>[m[1],m[2].replace(/<[^>]+>/g,'')]),
-    [['tools','照片大小調整'],['watermark','浮水印工具'],['file-converter','轉檔工具']].map(([path,label])=>[new URL(path+'/',base).pathname,label]),href);
-  if(href===aml||href===base+'watermark/'){
+    [['tools','照片大小調整'],['watermark-tool','浮水印工具'],['file-converter','轉檔工具']].map(([path,label])=>[new URL(path+'/',base).pathname,label]),href);
+  if(href===aml||href===base+'watermark-tool/'){
     assert.ok(html.includes("connect-src 'none'")&&html.includes("form-action 'none'"),href);
     assert.equal((html.match(/id="wm-text"/g)||[]).length,1,href);
     assert.deepEqual([...html.matchAll(/<input type="(?:range|color)"[^>]*?value="([^"]+)"/g)].map(m=>m[1]),['5','30','-20','50','50','#ff0000'],href);
@@ -83,6 +96,10 @@ for(const href of urls){
   const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title&&!titles.has(title),'Title: '+href);titles.add(title);
   assert.ok(html.includes('<link rel="canonical" href="'+href+'"'),href);
+  const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(description && html.includes('property="og:description" content="'+description+'"'),href);
+  assert.ok(html.includes('property="og:title" content="'+title+'"'),href);
+  assert.ok(html.includes('property="og:url" content="'+href+'"'),href);
   const footer=html.match(/<footer id="footer">([\s\S]*?)<\/footer>/)?.[1];
   assert.ok(footer,'Missing footer on '+href);
   const legalText=footer.replace(/<[^>]+>/g,'').replace(/\s+/g,'');
@@ -433,9 +450,9 @@ assert.doesNotMatch(transfer,/阿禾滷肉飯|滷肉飯店/);
 assert.doesNotMatch(takeoverBody,/平板|設備|沿用|麥當勞|當月|一定能重簽/);
 for(const anchor of ['reapply','confirm','owner','payment'])assert.ok(transfer.includes('id="'+anchor+'"'));
 assert.doesNotMatch(transfer,/30,000|12,000 元|18,000 元|雙週拆帳/);
-for(const tool of ['tools/','watermark/','file-converter/']){
+for(const tool of ['tools/','watermark-tool/','file-converter/']){
  const main=files.get(base+tool).html.split('<main')[1].split('</main>')[0];
- for(const peer of ['tools/','watermark/','file-converter/'])if(peer!==tool)assert.ok(main.includes('href="'+new URL(base+peer).pathname+'"'),tool+' to '+peer);
+ for(const peer of ['tools/','watermark-tool/','file-converter/'])if(peer!==tool)assert.ok(main.includes('href="'+new URL(base+peer).pathname+'"'),tool+' to '+peer);
 }
 const merger=files.get(blog+'bank-merger-2027/').html;
 for(const notice of bankNotices)assert.ok(merger.includes('href="'+notice+'" target="_blank" rel="noopener noreferrer"'));

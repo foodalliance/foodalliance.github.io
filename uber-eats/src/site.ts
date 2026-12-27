@@ -18,8 +18,8 @@ export const columnTopics = {
 export const articles = {
   takeover:{
     slug:'blog/store-takeover',label:'店面頂讓',section:'blog',topic:'opening',category:columnTopics.opening,
-    headline:'店面頂讓，Uber\u00a0Eats 要重新申請嗎？',title:'店面頂讓後，Uber Eats 要重新申請嗎？換老闆、換品牌申辦指南',
-    description:'接手餐廳後，Uber Eats 可以重新申請嗎？原店已歇業、換老闆、換品牌或變更負責人，分別該怎麼處理？一次了解申辦方式與店面交接注意事項。',
+    headline:'店面頂讓，Uber\u00a0Eats 要重新申請嗎？',title:'店面頂讓後，Uber Eats 要重新申請嗎？換品牌前先確認',
+    description:'接手店面後換了品牌或經營者，原址還能以新店名申請嗎？整理原店名、新品牌及預計開店日，開幕前先請申辦專員確認適合的方式。',
     cover:'hero/burger-handover.webp',width:1536,height:1024,published:'2026-12-19'
   },
   referral:{
@@ -210,9 +210,9 @@ export const pages = {
   },
   ...articles,
   about:{slug:'about',label:'網站說明',title:'網站說明與聯絡方式｜'+OPERATOR,description:'了解'+OPERATOR+'的 Uber Eats 商家申辦協助服務，以及新店申辦、進度查詢和既有商家客服聯絡方式。',cover:'merchants/storefront.jpg'},
-  watermark:{slug:'watermark',label:'浮水印工具',title:'免費文件浮水印工具｜照片加註用途、下載 JPG 或合併 PDF',description:'為商家申請文件或證件照片加上用途浮水印。手機可拖曳文字，調整角度、顏色與不透明度，下載單張 JPG 或合併多頁 PDF。照片只在裝置上處理。',cover:'aml/preparation.webp'},
-  converter:{slug:'file-converter',label:'常用檔案互轉器',title:'免費常用檔案互轉器｜圖片合併 PDF、PDF 轉 JPG、PNG、WebP',description:'把多張菜單照片依序合成一份 PDF，將 PDF 逐頁轉成圖片，或批次互轉 JPG、PNG 和 WebP。手機、電腦皆可使用，檔案只在瀏覽器內處理。',cover:'merchants/support-email.webp'},
-  tools:{slug:'tools',label:'商家實用工具',title:'免費商家工具｜Uber Eats 餐點照、封面照尺寸調整',description:'快速調整 Uber Eats 餐點照 550 × 440、封面照 2880 × 2304 像素，可選自動裁切或等比例補白，也能自訂寬高、放大縮小及批次下載。照片只在裝置上處理。',cover:'dishes/braised-pork-rice.webp'},
+  watermark:{slug:'watermark-tool',label:'浮水印工具',title:'免費文件浮水印工具｜照片加註用途、下載 JPG 或合併 PDF',description:'為商家申請文件或證件照片加上用途浮水印。手機可拖曳文字，調整角度、顏色與不透明度，下載單張 JPG 或合併多頁 PDF。照片只在裝置上處理。',cover:'aml/preparation.webp'},
+  converter:{slug:'file-converter',label:'常用檔案互轉器',title:'免費圖片與 PDF 轉檔工具｜合併 PDF、PDF 轉 JPG、PNG、WebP',description:'將多張照片合併成 PDF、把 PDF 逐頁轉成圖片，或批次轉換 JPG、PNG、WebP。檔案在瀏覽器本機處理，不用上傳。',cover:'merchants/support-email.webp'},
+  tools:{slug:'tools',label:'商家實用工具',title:'Uber Eats 餐點照、封面照尺寸調整｜免費照片裁切與縮放',description:'調整餐點照 550 × 440 或封面照 2880 × 2304 像素，可自訂寬高、放大縮小、裁切或保留全圖，在瀏覽器預覽後下載。',cover:'dishes/braised-pork-rice.webp'},
   privacy: {
     slug:'privacy-policy',label:'隱私權政策',
     title:'隱私權政策（Privacy Policy）｜'+OPERATOR+'・Uber Eats 商家申辦協助',

@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | 首頁 | [/uber-eats/](https://foodalliance.github.io/uber-eats/) | [src/pages/home](./src/pages/home/index.tsx) |
 | 申辦流程 | [/getting-started/](https://foodalliance.github.io/uber-eats/getting-started/) | [src/pages/getting-started](./src/pages/getting-started/index.tsx) |
-| 浮水印工具 | [/watermark/](https://foodalliance.github.io/uber-eats/watermark/) | [src/pages/watermark.tsx](./src/pages/watermark.tsx) |
+| 浮水印工具 | [/watermark-tool/](https://foodalliance.github.io/uber-eats/watermark-tool/) | [src/pages/watermark.tsx](./src/pages/watermark.tsx) |
 | 洗錢防制文件與浮水印 | [/aml-documents/](https://foodalliance.github.io/uber-eats/aml-documents/) | [src/pages/aml-documents](./src/pages/aml-documents/index.tsx) |
 | 免費拍攝 | [/food-photos/](https://foodalliance.github.io/uber-eats/food-photos/) | [src/pages/food-photos](./src/pages/food-photos/index.tsx) |
 | 菜單管理 | [/menu/](https://foodalliance.github.io/uber-eats/menu/) | [src/pages/menu](./src/pages/menu/index.tsx) |
@@ -100,7 +100,7 @@
 
 [原站商家文件說明](https://tw-delivery.com/uber-eats-merchant-aml-documents/) 提供封面、查詢畫面、四份已遮蔽的登記範例及實務情境。只查得到稅籍、分公司應備兩套等個案請向窗口確認。[財政部稅籍查詢](https://www.etax.nat.gov.tw/etwmain/online-service/publicity-inquiry/taxation-registration)、[經濟部商工登記查詢](https://findbiz.nat.gov.tw/)、[洗錢防制法第 8 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131) 和 [第三方支付防制洗錢辦法第 7 條](https://law.moda.gov.tw/LawContent.aspx?id=FL098120) 供維護時核對。25% 和檔案限制採台灣商家公開教學，網站不判定商家納稅義務或最終審核結果。
 
-獨立浮水印頁與文件教學頁共用同一元件。預設居中，紅色、字體大小 5%、不透明度 30%、角度 −20°，逐頁可微調。浮水印工具參考 [原站工具](https://tw-delivery.com/watermark/)。使用者照片僅供當前分頁的記憶體處理。無遠端轉檔、上傳、資料庫、追蹤像素或持久儲存。此頁透過 `build.mjs` 限制網路連線與送出表單。檔案由本機瀏覽器解碼，以 Canvas 重新編碼並將文字合成到輸出影像中。最多 10 張 JPG、PNG 或 WebP，輸出當頁 JPG 或將照片依序打包成一份 PDF。為符合大小限制，會按需縮小影像並調整品質，超過 5,000,000 bytes 不提供下載。既有 PDF、TIFF 和 HEIC 不支援匯入。處理後應自行放大核對，下載副本由使用者保管。
+獨立浮水印頁與文件教學頁共用同一元件。預設居中，紅色、字體大小 5%、不透明度 30%、角度 −20°，逐頁可微調。[正式站文件工具](https://tw-delivery.com/watermark-tool/) 與 [舊版 LOGO 工具](https://tw-delivery.com/watermark/) 各自保留。使用者照片僅供當前分頁的記憶體處理。無遠端轉檔、上傳、資料庫、追蹤像素或持久儲存。此頁透過 `build.mjs` 限制網路連線與送出表單。檔案由本機瀏覽器解碼，以 Canvas 重新編碼並將文字合成到輸出影像中。最多 10 張 JPG、PNG 或 WebP，輸出當頁 JPG 或將照片依序打包成一份 PDF。為符合大小限制，會按需縮小影像並調整品質，超過 5,000,000 bytes 不提供下載。既有 PDF、TIFF 和 HEIC 不支援匯入。處理後應自行放大核對，下載副本由使用者保管。
 
 回歸測試時請用無個資的測試圖。載入頁面後離線選圖，檢查拖曳、角度、頁次切換與重排、清除及超量提示。查看產出的 JPG 與 PDF，逐頁核對文字、長寬和檔案大小。瀏覽器內部的 blob 資源不應產生對外網路流量。
 
@@ -137,4 +137,10 @@ python3 -m http.server 8000 --directory .. --bind 127.0.0.1
 餐點、店面及主圖用於情境展示。服務條件、照片張數、截圖與聯繫方式若有異動，請一併核對首頁、分頁和常見問題。
 
 
-GitHub 版以 LINE 和電話為諮詢入口，不依賴 WordPress。搬遷時僅於 WordPress 範本嵌入 Forminator 1174，確認成功送出後才記錄 home_form_submit。/tools/ 的轉檔與 /aml-documents/#watermark 均在本機執行。
+GitHub 版以 LINE 和電話為諮詢入口，不依賴 WordPress。搬遷時僅於 WordPress 範本嵌入 Forminator 1174，確認成功送出後才記錄 home_form_submit。/file-converter/ 的轉檔與 /aml-documents/#watermark 均在本機執行。
+
+## 更新與驗收
+
+- GitHub Pages 的舊書籤 `/uber-eats/watermark/` 只在本站轉往 `/uber-eats/watermark-tool/`。不列入網站地圖，勿將轉址頁移植到其他網域。
+- 以最近驗收版本為準，分開核對內文、標題與摘要、導覽、資源及環境專屬設定。兩邊都改過的區塊先核對再合併，避免整站覆蓋。
+- 執行 `npm run check` 後檢視差異。共用 JS 版本會改變所有 HTML，實際發布範圍仍以有變動的區塊及相依資源為準。手機與桌機分別確認舊連結、選單與操作結果，再記錄提交版本。
