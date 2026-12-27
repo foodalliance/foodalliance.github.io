@@ -89,7 +89,7 @@ const lessons:Lesson[]=[
    <ol className="how-to">
     <li><strong>登入管理後台並選對分店</strong><p>用簽約或受邀管理的電子信箱，從歡迎信<a href={url('backend','login')}>登入 Uber Eats Manager</a>。不要用平板接單帳號。多店管理者請先核對店名和地址。</p></li>
     <li><strong>點「付款」→「發票設定」</strong><p>首次登入也可能看到「更新收據資訊」待辦。已由業務協助設定的店家，先檢查現有內容，不用重填。</p></li>
-    <li><strong>照登記資料填寫</strong><p>核對公司或商業名稱、地址、郵遞區號和可收信的聯絡信箱。若畫面要求郵遞區號格式，依提示填 3+2 或 3+3 碼。</p></li>
+    <li><strong>照登記資料填寫</strong><p>核對公司或商業名稱、地址、郵遞區號和可收信的聯絡信箱。郵遞區號請填 <b>3+2 碼，共 5 碼</b>。</p></li>
    </ol>
    <TutorialImage file={manager+'invoice.png'} focus={[.18,.70]} caption="付款選單中的發票設定" alt="Uber Eats Manager 左側點付款，選發票設定，右側填商家名稱、地址及電子郵件。"/>
   </div>
