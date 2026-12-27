@@ -140,23 +140,24 @@
  .join-mobile{display:block}
  .join-desktop,.sticky-contact,.page-intro .learn-actions .btn,.page-intro a[href="#process"],#consult .line-text,.help-first{display:none}
  .crumb{margin-top:16px;font-size:13px}
- .page-intro{padding:21px 0 6px;grid-template-columns:56fr 44fr;column-gap:5%;border:0}
- .page-intro h1{font-size:clamp(22px,6.55vw,36px);line-height:1.28;letter-spacing:-.03em}
- .page-intro h1 .join-mobile{display:block}
- .page-intro img{grid-area:1/2/3/3;object-position:32% 12%;border-radius:14px}
- .page-intro p{margin-top:11px;line-height:1.6;font-size:clamp(14px,3.75vw,17px);color:#46534c}
+ .page-intro{padding:21px 0 6px;grid-template-columns:53fr 47fr;column-gap:4%;border:0}
+ .page-intro h1{font-size:clamp(21px,6.95vw,38px);line-height:1.26;letter-spacing:-.03em}
+ .page-intro h1 .join-mobile{display:block;padding-bottom:5px}
+ .page-intro .hero-name em{color:#009649}
+ .page-intro img{grid-area:1/2/3/3;object-position:29% 12%;border-radius:17px;min-height:40vw}
+ .page-intro p{margin-top:8px;line-height:1.65;font-size:clamp(14px,3.82vw,17px);color:#3c4741;text-wrap:balance}
  .page-intro .learn-actions{grid-column:1/-1;grid-row:3;gap:4px 6px;grid-template-columns:43fr 57fr;margin-top:22px}
  .page-intro .learn-actions .text-link{min-height:44px;text-decoration:none;color:#00673c;font-size:14px}
- .page-intro .learn-actions a[href="#application"]{grid-column:1/-1;grid-row:1;display:flex;gap:10px;background:#101311;color:white;font-size:17px;font-weight:700;min-height:52px;border-radius:10px}
+ .page-intro .learn-actions a[href="#application"]{grid-column:1/-1;grid-row:1;display:flex;gap:10px;background:#101311;color:white;font-size:17px;font-weight:700;min-height:52px;border-radius:999px}
  .join-flow{padding-block:28px 34px;border-top:1px solid #e1e8e2}
  .join-flow h2{font-size:clamp(23px,6vw,30px);line-height:1.35;letter-spacing:-.025em}
  .join-flow>p{font-size:15px;margin:8px 0 24px}
  .process-stage{padding-block:0 28px;border:0;gap:18px}
- .stage-name{gap:11px;background:#f3f8f5;border-radius:9px;padding:12px 14px}
- .stage-name h3{font-size:18px;letter-spacing:.01em;color:#17221b}
+ .stage-name{gap:11px;background:#eaf7f0;border-radius:10px;padding:13px 14px}
+ .stage-name h3{font-size:18px;letter-spacing:.01em;color:#113c27}
  .stage-name span{border-radius:0;color:#007242;background:none;padding:0 11px 0 0;border-right:1px solid #b2cdbf;line-height:1.25;font-size:14px}
  .join-step{position:relative}
- .join-step h4{margin:0 0 6px;gap:12px;font-size:17px}
+ .join-step h4{margin:0 0 6px;gap:12px;font-size:18px}
  .join-step h4 span{width:32px;height:32px;background:#007542}
  .join-step+.join-step{margin-top:18px;padding-top:0;border:0}
  .join-step:not(:last-child)::before{content:"";position:absolute;left:15px;top:38px;bottom:-12px;border-left:2px solid #d6e8dc}
@@ -166,7 +167,7 @@
  #application .apply-options{display:block;margin:10px 0 4px}
  #application .apply-options>div{background:none;border:none;padding:0;gap:8px}
  #application .apply-options strong{font-weight:500;font-size:14px;color:#42534a}
- #application .apply-options a.dark{background:#101311;min-height:50px;border-radius:10px;font-size:16px}
+ #application .apply-options a.dark{background:#101311;min-height:50px;border-radius:999px;font-size:16px}
  #application .apply-options>div:last-child{flex-direction:row;align-items:center;flex-wrap:wrap;gap:0 4px;margin-top:5px}
  #application .apply-options a.line{font-size:14px;padding:0;margin:0;min-height:44px;width:auto;color:#00693a;background:none;box-shadow:none}
  #application .apply-options .line-icon{display:none}

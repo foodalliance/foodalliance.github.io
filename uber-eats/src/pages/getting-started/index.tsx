@@ -84,7 +84,7 @@ function Process(){
 
 export default function Join(actions:ActionProps){
  return <>
-  <Intro actions={actions} title={<><span className="join-desktop">想加入 Uber Eats？專員陪你辦到上線</span><span className="join-mobile">Uber Eats<br/>商家申請流程</span></>} lead={<><span className="join-desktop">先問清楚合作費用，再決定怎麼申請。已有專員在協助？可以直接查看目前的步驟。</span><span className="join-mobile">確認合作費用、準備資料，依序完成送件。</span></>} cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 找新店申辦專員">
+  <Intro actions={actions} title={<><span className="join-desktop">想加入 Uber Eats？專員陪你辦到上線</span><span className="join-mobile"><span className="hero-name">Uber <em>Eats</em></span><br/>商家申請流程</span></>} lead={<><span className="join-desktop">先問清楚合作費用，再決定怎麼申請。已有專員在協助？可以直接查看目前的步驟。</span><span className="join-mobile">先確認合作費用，<br/>再準備申請資料。</span></>} cover={pages.join.cover} alt="餐飲店老闆核對接單平板" intent="signup" cta="加 LINE 找新店申辦專員">
    <a href="#fees" className="text-link">先看合作費用</a>
    <a href="#application" className="text-link">提供申請資料<ArrowDown className="join-mobile" size={19} aria-hidden="true"/></a>
    <a href="#process" className="text-link">看完整申辦流程</a>

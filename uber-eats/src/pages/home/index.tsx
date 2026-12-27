@@ -43,7 +43,7 @@ export default function Home({actionBar,showForm,proof}:ActionProps){
            <h1>加入 <span className="hero-name">Uber <em>Eats</em></span><span className="desktop-promise"><br/>專員陪您<span className="underline">上線<svg viewBox="0 0 230 22" preserveAspectRatio="none" aria-hidden="true">
              <path fill="currentColor" d="M2 16Q75 0 138 3C176 3 208 6 228 10Q232 12 227 14C167 7 87 9 8 21Q1 22 2 16Z"/>
             </svg></span></span></h1>
-           <p className="hero-desc"><span className="desktop-promise">先傳店名和地區，菜單還沒做好也能問。<br/>專員幫您算費用、建菜單、安排拍攝。</span><span className="home-mobile">專員說明費用、建立菜單並安排拍攝。<br/>資料還沒備齊，也可以先詢問。</span></p>
+           <p className="hero-desc"><span className="desktop-promise">先傳店名和地區，菜單還沒做好也能問。<br/>專員幫您算費用、建菜單、安排拍攝。</span><span className="home-mobile">專員為您說明費用、<br/>建菜單、安排拍攝。<br/>資料未齊也能先問。</span></p>
            <div ref={actionBar} className="actions hero-actions">
             <LineLink intent="signup">加 LINE 找專員申辦</LineLink>
             <a href={dial(signup.phone)} onClick={()=>event("click_phone")} className="btn dark"><Phone size={21} strokeWidth={2.15}/>電話諮詢</a>
