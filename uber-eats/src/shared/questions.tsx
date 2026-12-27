@@ -80,7 +80,7 @@ const related:Record<number,[string,string]>={
  22:[url('aml','review'),'看補件教學'],23:[url('aml','watermark'),'開啟浮水印工具'],
  24:[url('frontdesk','first-order'),'看接單圖解'],25:[topicPath('stock'),'看售完及補貨設定'],
  26:[url('operations','holiday'),'看店休設定'],27:[url('backend','users'),'看重設密碼步驟'],
- 29:[url('bankSetup'),'依店家類型核對帳戶'],30:[url('aml','invoice'),'看發票設定'],
+ 29:[url('bankSetup'),'依店家類型核對帳戶'],30:[url('invoiceSetup'),'看發票設定'],
  31:[topicPath('photos'),'看換圖教學'],32:[url('teaOptions'),'看加料設定'],33:[url('operations','history'),'看訂單紀錄']
 };
 const aliases:Record<number,string>={

@@ -25,8 +25,8 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
   ['第一次登入 Uber Eats Manager','backend','login','後台 歡迎信 帳密 商家登入'],
   ['忘記接單平板密碼','backend','users','前台 重設密碼 登入 帳號 忘記密碼 平板登不進去'],
   ['後台登入失敗、分店與權限','backend','help','後台登不進去 登入失敗 登入不了 無法登入 忘記後台密碼 登不進去 找不到分店 登入 驗證碼 信箱'],
-  ['設定收款帳戶','aml','bank','帳款 入帳 存摺 銀行 帳號'],
-  ['核對發票資訊','aml','invoice','統編 發票 稅籍'],
+  ['設定收款帳戶','bankSetup','','帳款 入帳 存摺 銀行 帳號'],
+  ['核對發票資訊','invoiceSetup','','統編 發票 稅籍 免用統一發票 統一編號 更新收據資訊'],
   ['上傳洗錢防制文件','aml','upload','文件 上傳 驗證 補件 洗錢防制']
  ]},
  {title:'操作問題排解',icon:ClipboardList,links:[

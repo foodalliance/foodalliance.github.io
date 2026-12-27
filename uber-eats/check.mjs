@@ -57,6 +57,8 @@ assert.ok((await stat('assets/images/'+signup.qr)).size);
 assert.ok((await stat(brand.icon)).size);
 const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
 const editing=base+'menu-editing/';
+const invoiceSetup=base+'invoice-setup/';
+const taxLookup='https://www.etax.nat.gov.tw/etwmain/online-service/publicity-inquiry/taxation-registration';
 const bankSetup=base+'bank-setup/';
 const bankLookupTools=new Set(['https://www.cbc.gov.tw/tw/sp-bank-qform-1.html','https://www.boca.gov.tw/sp-natr-singleform-1.html','https://www.post.gov.tw/post/internet/SearchZone/index.jsp?ID=130112']);
 const aml=base+'aml-documents/';
@@ -80,7 +82,7 @@ for(const href of urls){
   assert.deepEqual([...joinNav.matchAll(/<summary>([^<]+)/g)].map(m=>m[1]),['申辦指南','上架資料準備','上線前設定'],href);
   assert.deepEqual([...joinNav.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),[
     '','faq/#new-shop','getting-started/#process','getting-started/#application','blog/new-branch/',
-    'getting-started/#prepare','getting-started/#photo-options','bank-setup/','aml-documents/#invoice',
+    'getting-started/#prepare','getting-started/#photo-options','bank-setup/','invoice-setup/',
     'aml-documents/','blog/application-time/','blog/merchant-signup-contact/'
   ].map(path=>prefix+path),href);
   assert.ok(joinNav.includes('blog/new-branch/')&&joinNav.includes('faq/#new-shop')&&joinNav.includes('聯絡申辦專員'),href);
@@ -153,6 +155,7 @@ for(const [href,{html}] of files){
    if(formPages.has(href)&&path===websiteForm){links.add(path);continue}
    if(href===blog+'bank-merger-2027/'&&bankNotices.has(path))continue;
    if(href===bankSetup&&bankLookupTools.has(path))continue;
+   if(href===invoiceSetup&&path===taxLookup)continue;
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
    assert.ok(link.href.startsWith(base),'Unexpected path on '+href+' : '+path);
@@ -217,7 +220,18 @@ for(const [href,{html}] of files){
    const main=html.split('<main id="primary">')[1].split('</main>')[0];
    assert.ok(main.includes('href="'+prefix+'bank-setup/"'),href);
  }
- if(href===back)for(const id of ['upload','invoice'])assert.ok(html.includes('aml-documents/#'+id),id);
+ if(href===back)assert.ok(html.includes('aml-documents/#upload'));
+ if(href===invoiceSetup){
+   const lesson=html.split('<article class="bs wrap invoice-guide">')[1].split('</article>')[0];
+   assert.ok(lesson.includes('href="'+taxLookup+'" target="_blank" rel="noopener noreferrer"'));
+   assert.equal((lesson.split('<tbody>')[1].split('</tbody>')[0].match(/<tr>/g)||[]).length,3);
+   for(const term of ['平台服務費發票','無統編','免用發票','使用發票','8 碼統編','更新收據資訊','免責聲明','個人戶','身分證字號','聯繫申辦專員','manager/invoice.png','manager/invoice-fields.png','aml-documents/#upload'])assert.ok(lesson.includes(term),term);
+   assert.doesNotMatch(lesson,/<(?:input|form|textarea)\b|[0-9]\s*萬元/);
+ }
+ if([back,aml,base+'getting-started/',faq,bankSetup,hub].includes(href)){
+   const main=html.split('<main id="primary">')[1].split('</main>')[0];
+   assert.ok(main.includes('href="'+prefix+'invoice-setup/"'),href);
+ }
  if(href===base+'faq/')assert.ok(html.includes('aml-documents/#watermark'));
  if(href===editing){
    const ids=files.get(editing).ids;

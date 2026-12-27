@@ -84,6 +84,7 @@ const lessons:Lesson[]=[
   <Notice title="查詢截圖用來核對資料。">正式送件請按指定欄位準備<a href="#registration">登記證明、抄本或登記表</a>。若查詢結果與簽約資料不同，先確認正確的簽約主體再送件。</Notice>
  </>},
  {id:'invoice',short:'發票資訊設定',heading:'先核對商家與發票資訊',body:<>
+  <p>第一次設定或不確定該勾哪一格？<a href={url('invoiceSetup')}>查看三種發票設定與獨資行號填寫範例</a>。</p>
   <div className="lesson-split">
    <ol className="how-to">
     <li><strong>登入管理後台並選對分店</strong><p>用簽約或受邀管理的電子信箱，從歡迎信<a href={url('backend','login')}>登入 Uber Eats Manager</a>。不要用平板接單帳號。多店管理者請先核對店名和地址。</p></li>

@@ -120,7 +120,7 @@ export default function BankSetup(){
      <p className="bs-small">紙本存摺封面要拍到四角。網銀畫面須看得到銀行名稱及戶名，請勿用交易明細代替。</p>
     </div>
    </div>
-   <p className="bs-tip"><b>確認無誤後，按「新增」。</b>接著核對<a href={url('aml','invoice')}>發票設定</a>，再依後台提示<a href={url('aml','upload')}>上傳驗證文件</a>。只上傳存摺照片不會修改已登記的帳戶。</p>
+   <p className="bs-tip"><b>確認無誤後，按「新增」。</b>接著核對<a href={url('invoiceSetup')}>發票設定</a>，再依後台提示<a href={url('aml','upload')}>上傳驗證文件</a>。只上傳存摺照片不會修改已登記的帳戶。</p>
    <aside className="bs-contact" id="help">
     <div>
      <h3>有欄位不確定？先別送出</h3>

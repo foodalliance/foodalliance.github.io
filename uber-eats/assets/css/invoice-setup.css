@@ -1,0 +1,26 @@
+.invoice-guide .invoice-options{width:100%;margin:19px 0;border-collapse:separate;border-spacing:0;border:1px solid #d6e6dc;border-radius:13px;overflow:hidden;line-height:1.6}
+.invoice-options th,.invoice-options td{text-align:left;padding:13px 19px}
+.invoice-options thead th{background:#e8f7ee;color:#104830}
+.invoice-options tbody th{background:#f5faf6;color:#193b2c;width:22%}
+.invoice-options tbody td:nth-child(2){font-weight:700;color:#11613d;width:18%;white-space:nowrap}
+.invoice-options tbody tr+tr>*{border-top:1px solid #dce7df}
+.invoice-options tr>*+*{border-left:1px solid #dce7df}
+.invoice-guide .invoice-lookup{margin-top:16px}
+.invoice-lookup a{display:inline-flex;gap:5px;align-items:center;min-height:44px}
+.invoice-guide .invoice-fields{margin-top:38px}
+.invoice-guide .bs-contact{scroll-margin-top:16px}
+.invoice-guide .bs-contact p{max-width:37em}
+@media(max-width:800px){
+ .invoice-options th,.invoice-options td{padding:11px 12px}
+ .invoice-guide .invoice-fields{margin-top:24px}
+ .invoice-guide .bs-warning h3{align-items:start}
+ .invoice-guide .bs-warning h3 svg{margin-top:2px}
+}
+@media(max-width:540px){
+ .invoice-guide .invoice-options{font-size:clamp(14px,3.85vw,16px);margin:14px 0}
+ .invoice-options th,.invoice-options td{padding:11px clamp(6px,2vw,10px)}
+ .invoice-options tbody th,.invoice-options thead th{width:auto;white-space:nowrap}
+ .invoice-options tbody td:nth-child(2){width:auto}
+ .invoice-options td:last-child{text-wrap:pretty}
+ .invoice-guide .bs-contact h3{font-size:clamp(17px,4.7vw,19px)}
+}

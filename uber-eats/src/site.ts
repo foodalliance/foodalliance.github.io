@@ -154,6 +154,12 @@ export const pages = {
     description:'新店第一次設定 Uber Eats 收款銀行帳戶，怎麼選個人戶或行號帳戶？對照商家後台畫面，逐欄核對中英文戶名、英文地址、7 碼銀行與分行代碼及存摺證明。',
     cover:'aml/preparation.webp'
   },
+  invoiceSetup:{
+    slug:'invoice-setup',label:'發票資訊設定',
+    title:'Uber Eats 商家發票設定教學｜統一編號、免用統一發票與收件信箱',
+    description:'Uber Eats 商家後台更新收據資訊，該勾哪一格？對照無統編、有統編免用及使用統一發票三種情況，核對發票抬頭、地址、統一編號與平台服務費發票收件信箱。',
+    cover:'aml/preparation.webp'
+  },
   aml: {
     slug:'aml-documents',label:'文件驗證',
     title:'Uber Eats 商家洗錢防制法文件教學｜發票、銀行設定、文件上傳與浮水印',

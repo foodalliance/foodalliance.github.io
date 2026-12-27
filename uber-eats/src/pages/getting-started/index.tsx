@@ -68,7 +68,7 @@ function Process(){
     </Step>
     <Step id="invoice-setup" n="07" title="設定發票資訊">
      <p>依店家的登記情況核對營業人名稱與統編。遇到不確定的欄位，可以請專員一起對照後台畫面。</p>
-     <a className="text-link" href={url('aml','invoice')}>查看發票設定與常見錯誤</a>
+     <a className="text-link" href={url('invoiceSetup')}>查看發票設定與常見錯誤</a>
     </Step>
     <Step id="documents" n="08" title="上傳洗錢防制文件">
      <p>依店家類型準備文件，確認相片清楚、資料一致。可請專員協助上傳，若收到本人驗證通知，請親自完成。</p>
