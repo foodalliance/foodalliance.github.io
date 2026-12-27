@@ -278,6 +278,33 @@ for(const path of urls)assert.ok(reached.has(path),'Page not reachable from home
 for(const name of ['overview','dish','price','hours','custom'])assert.ok((await stat('assets/images/menu/'+name+'.png')).size);
 const script=await readFile('assets/js/site.js','utf8');
 assert.doesNotMatch(script,/\/api\/inquiries|\/api\/count|@uber581|tw-delivery\.com|\.chatgpt\.site/);
+// The public preview must never report production traffic. Check HTML and the
+// hydrated bundle separately because either may contain stale destinations.
+if(preview){
+  const tracking=/googletagmanager\.com|google-analytics\.com|googleadservices\.com|pixel\.openai\.com|\bGTM-[A-Z0-9]{6,}\b|\bAW-\d{6,}\b|\bG-[A-Z0-9]{10}\b|forminator_home_form_submit|home_form_submit/;
+  const formUrls=text=>text.match(/https?:\/\/(?:forms\.gle\/|docs\.google\.com\/forms\/)[^"'\s<>]+/gi)??[];
+  assert.ok(!tracking.test(script),'Production tracking in preview JS');
+  assert.deepEqual(formUrls(script),[branchForm],'Unexpected form in preview JS');
+  for(const key of ['steps','fees','apply','line']){
+    assert.equal(files.get(base).ids.filter(id=>id===key).length,1,'Landing anchor #'+key);
+  }
+  const counts=new Map([signup.line,phoneLink(signup.phone),support,phoneLink(desk.device)].map(u=>[u,0]));
+  for(const [address,{html}] of files){
+    assert.ok(!tracking.test(html),'Production tracking on '+address);
+    assert.deepEqual(formUrls(html),address===blog+'new-branch/'?[branchForm]:[],'Form routing on '+address);
+    for(const [tag,dest] of html.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["'][^>]*>/gi)){
+      if(dest===branchForm){
+        assert.ok(tag.includes('target="_blank"')&&tag.includes('rel="noopener noreferrer"'),'Unsafe form link');
+      }
+      if(!/^(tel:|https?:\/\/(?:lin\.ee|line\.me)\/)/i.test(dest))continue;
+      assert.ok(counts.has(dest),'Unreviewed contact link on '+address);
+      counts.set(dest,counts.get(dest)+1);
+    }
+  }
+  for(const count of counts.values())assert.ok(count>0,'One contact channel has disappeared');
+  for(const key of ['click_line','click_phone','support_phone'])assert.ok(script.includes('"'+key+'"'),'Missing event '+key);
+  console.log('Preview routing verified: LINE, signup, support, equipment = '+[...counts.values()].join(', '));
+}
 console.log('Verified '+files.size+' pages, '+anchorCount+' internal links and '+assetCount+' asset references.');
 
 const descriptions=new Set();
