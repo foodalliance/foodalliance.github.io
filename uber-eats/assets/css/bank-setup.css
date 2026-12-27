@@ -30,7 +30,7 @@
 .bs-tip b{display:block;margin-bottom:3px}
 .bs-pair,.bs-examples{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:start;gap:5%;margin-top:23px}
 .bs-pair p+p,.bs-fields div+div{margin-top:15px}
-.bs .bs-safe{margin:26px 0 32px;display:flex;align-items:start;gap:10px;background:#fff7e9;color:#604212}
+.bs .bs-safe{margin:26px 0 32px;display:flex;align-items:start;gap:10px;background:#f4f6f5;color:#44564c}
 .bs-safe svg,.bs li svg{flex:none;margin-top:4px}
 .bs .bs-small{font-size:15px;line-height:1.7;color:#59655d;margin:14px 0 0}
 .bs-examples{grid-template-columns:1fr 1fr;align-items:stretch;gap:22px}
@@ -80,4 +80,35 @@
  .bs-sample{padding:12px}
  .bs-sample strong{font-size:clamp(16px,4.45vw,19px)}
  .bs-examples>div{padding:16px}
+}
+.bs-warning,.bs-contact{border-radius:14px;padding:24px 28px;scroll-margin-top:16px}
+.bs-warning{background:#fff8ec;border:1px solid #efdab4}
+.bs-warning h3{color:#884406;display:flex;gap:8px;align-items:center}
+.bs-warning h3 svg{flex:none}
+.bs-warning p+p{margin-top:10px}
+.bs-warning table{width:100%;margin:16px 0;border-collapse:separate;border-spacing:0;background:white;border:1px solid #eadbc3;border-radius:10px;overflow:hidden}
+.bs-warning th,.bs-warning td{padding:11px 16px;text-align:left;line-height:1.55}
+.bs-warning th{color:#3b352b}
+.bs-warning thead{background:#f8ecd8}
+.bs-warning tbody tr+tr>*{border-top:1px solid #eee6d9}
+.bs-fields a{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.bs #bank-code{scroll-margin-top:16px;margin-top:30px}
+.bs-contact{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e9f7ee;margin-top:24px}
+.bs-contact h3{margin-bottom:5px}
+.bs-contact .bs-small{margin-top:6px}
+.bs-contact .btn{flex:none;margin:0}
+@media(max-width:800px){
+ .bs-warning,.bs-contact{padding:16px}
+ .bs-contact{flex-direction:column;align-items:start;gap:14px}
+ .bs-warning th,.bs-warning td{padding:10px;font-size:15px}
+}
+@media(max-width:540px){
+ .bs-warning h3{font-size:clamp(16px,4.6vw,19px);gap:6px}
+ .bs-warning h3 svg{width:19px}
+ .bs-warning th,.bs-warning td{padding:10px 6px;font-size:clamp(14px,3.85vw,16px);text-wrap:balance}
+ .bs-warning table{table-layout:fixed}
+ .bs-warning th:first-child{width:23%;white-space:nowrap}
+ .bs-warning td span{display:inline-block}
+ .bs-warning th:nth-child(2){width:37%}
+ .bs-contact .btn{align-self:center}
 }

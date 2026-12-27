@@ -58,7 +58,7 @@ assert.ok((await stat(brand.icon)).size);
 const front=base+'frontdesk/',back=base+'backend/',operations=base+'order-management/';
 const editing=base+'menu-editing/';
 const bankSetup=base+'bank-setup/';
-const translationTools=new Set(['https://www.boca.gov.tw/sp-natr-singleform-1.html','https://www.post.gov.tw/post/internet/SearchZone/index.jsp?ID=130112']);
+const bankLookupTools=new Set(['https://www.cbc.gov.tw/tw/sp-bank-qform-1.html','https://www.boca.gov.tw/sp-natr-singleform-1.html','https://www.post.gov.tw/post/internet/SearchZone/index.jsp?ID=130112']);
 const aml=base+'aml-documents/';
 const privacy=base+'privacy-policy/';
 const hub=base+'guides/', blog=base+'blog/', faq=base+'faq/';
@@ -152,7 +152,7 @@ for(const [href,{html}] of files){
    if(path===support){assert.ok(href===front||href===blog+'merchant-support/');links.add(path);continue}
    if(formPages.has(href)&&path===websiteForm){links.add(path);continue}
    if(href===blog+'bank-merger-2027/'&&bankNotices.has(path))continue;
-   if(href===bankSetup&&translationTools.has(path))continue;
+   if(href===bankSetup&&bankLookupTools.has(path))continue;
    if(external.has(path)){links.add(path);continue}
    const link=new URL(path,href);
    assert.ok(link.href.startsWith(base),'Unexpected path on '+href+' : '+path);
@@ -207,8 +207,10 @@ for(const [href,{html}] of files){
  }
  if(href===base+'getting-started/')assert.ok(html.includes('aml-documents/#checklist')&&html.includes('aml-documents/#upload'));
  if(href===bankSetup){
-   for(const tool of translationTools)assert.ok(html.includes('href="'+tool+'" target="_blank" rel="noopener noreferrer"'),tool);
-   for(const term of ['獨資行號','合夥行號','WANG HSIAO MING','No 15-1','7 碼','bank-fields.png','manager/bank.png','examples/account.png','blog/bank-change/','aml-documents/#upload'])assert.ok(html.includes(term),term);
+   for(const tool of bankLookupTools)assert.ok(html.includes('href="'+tool+'" target="_blank" rel="noopener noreferrer"'),tool);
+   const guideText=html.split('<article class="bs wrap">')[1].split('</article>')[0].replace(/<[^>]+>/g,'');
+   for(const term of ['可以用誰的帳戶？','無統編','獨資行號','合夥行號','公司或組織','自動帶入店名','本人身分證字號','公司統一編號','不能用公司戶','護照或信用卡','請直接聯繫申辦專員','WANG HSIAO MING','No 15-1','7 碼'])assert.ok(guideText.includes(term),term);
+   for(const term of ['bank-fields.png','manager/bank.png','examples/account.png','blog/bank-change/','aml-documents/#upload'])assert.ok(html.includes(term),term);
    assert.doesNotMatch(html.split('<article class="bs wrap">')[1].split('</article>')[0],/<(?:input|form|textarea)\b/);
  }
  if([back,aml,base+'getting-started/',faq,blog+'bank-change/',blog+'missing-payment/'].includes(href)){

@@ -1,8 +1,9 @@
-import {ArrowRight,ArrowUpRight,Check,ChevronDown,Landmark,Languages,MapPin,ShieldCheck} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Check,CircleAlert,ChevronDown,Landmark,Languages,MapPin,ShieldCheck} from 'lucide-react';
 import {url} from '../../site';
 import {TutorialImage} from '../../shared/tutorial';
 import {LineLink} from '../../shared/contact';
 
+const bankTool='https://www.cbc.gov.tw/tw/sp-bank-qform-1.html';
 const nameTool='https://www.boca.gov.tw/sp-natr-singleform-1.html';
 const addressTool='https://www.post.gov.tw/post/internet/SearchZone/index.jsp?ID=130112';
 const sections=[['account','適用帳戶'],['fields','後台填寫'],['english','英文範例'],['review','最後檢查']];
@@ -35,7 +36,7 @@ export default function BankSetup(){
    <div>
     <a href={url('join','payment-setup')} className="bs-kicker"><Landmark size={19} aria-hidden="true"/>上線前設定・申辦第 06 步</a>
     <h1>收款銀行怎麼設定？</h1>
-    <p>第一次設定 Uber Eats 收款帳戶，先確認能用誰的帳戶，再拿存摺對照後台填寫。</p>
+    <p>第一次設定 Uber Eats 收款帳戶，先確認能用誰的帳戶，再對照存摺填寫。</p>
    </div>
    <BankArt/>
   </header>
@@ -59,35 +60,49 @@ export default function BankSetup(){
     <TutorialImage file="aml/manager/bank.png" caption="查看「付款」和「銀行」的位置" alt="後台左側展開付款，選銀行，再點銀行帳戶詳細資訊下方的新增。" focus={[.18,.69]}/>
    </div>
    <p className="bs-safe"><ShieldCheck size={22} aria-hidden="true"/>如需再次驗證，請本人在商家後台操作。不要把密碼、簡訊驗證碼或網銀登入資料交給他人。</p>
-   <div className="bs-pair">
+   <aside className="bs-warning" id="account-check" aria-labelledby="check-title">
+    <h3 id="check-title"><CircleAlert size={23} aria-hidden="true"/>填寫前，先核對戶名和證號</h3>
+    <p><b>中文戶名可能會自動帶入店名。</b>若「帳戶所有人姓名」預填了店名「禾日小館」，請對照存摺。若不相符，務必改成銀行留存的完整戶名。</p>
+    <table aria-label="中文戶名與證號填寫範例">
+     <thead><tr><th scope="col">帳戶</th><th scope="col">戶名範例</th><th scope="col">應填證號</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">個人戶</th><td>王小明</td><td><span>本人</span><span>身分證字號</span></td></tr>
+      <tr><th scope="row">公司戶</th><td>禾日餐飲有限公司</td><td><span>公司</span><span>統一編號</span></td></tr>
+     </tbody>
+    </table>
+    <p><b>簽約有統編，也不一定填統編。</b>例如，獨資行號簽約時有統編，但選用負責人的個人戶收款，仍要填負責人的身分證字號。</p>
+    <p><b>簽約時沒有使用統編，就不能用公司戶。</b>請使用簽約負責人本人的個人戶。若不確定可用哪種帳戶，先看<a href="#account">帳戶類型對照表</a>。</p>
+   </aside>
+   <div className="bs-pair" id="bank-code">
     <div>
-     <h3>對照存摺，逐欄填寫</h3>
+     <h3>核對銀行、分行與帳號</h3>
      <dl className="bs-fields">
-      <div><dt>帳戶類型與證號</dt><dd>依實際收款帳戶選擇。個人戶填本人身分證字號，公司戶填公司統編。若用行號帳戶但選項不清楚，先請專員核對。</dd></div>
-      <div><dt>帳戶所有人姓名</dt><dd>照銀行留存的完整戶名填寫。存摺若同時列出商號和負責人，兩者都要核對，別只填外送平台上的店名。</dd></div>
-      <div><dt>銀行名稱與代碼</dt><dd>填銀行和開戶分行全名。若畫面只有一格銀行代碼，填完整 7 碼，包含銀行 3 碼和分行 4 碼。分成兩格時依欄位分開填。</dd></div>
+      <div><dt>銀行名稱與代碼</dt><dd>填寫銀行和開戶分行全名。若後台只有一格銀行代碼，請填完整 7 碼，包含銀行 3 碼和分行 4 碼。分成兩格時依欄位分開填。</dd></div>
+      <div><dt>不確定分行代碼怎麼查？</dt><dd>可在中央銀行的查詢系統選「金融機構名稱」，輸入銀行與分行名稱。<b>請核對開戶分行，別選成店家附近的分行。</b>查不到或名稱不一致時，請直接詢問開戶銀行。<br/>
+       <a href={bankTool} target="_blank" rel="noopener noreferrer">查詢銀行與分行代碼 <ArrowUpRight size={17} aria-hidden="true"/></a>
+      </dd></div>
       <div><dt>銀行帳號</dt><dd>使用台幣收款帳號，開頭的 0 要保留。別填成金融卡卡號，也別把銀行代碼加到帳號前面。</dd></div>
      </dl>
     </div>
     <div><TutorialImage file="aml/manager/bank-fields.png" caption="查看銀行帳戶欄位" alt="後台銀行帳戶詳細資訊範例，包含中英文戶名、地址、銀行分行、帳號、代碼、證號和帳戶類型。" focus={[.42,.45]}/>
-     <p className="bs-small">圖中資料僅供辨認欄位。代碼請向開戶銀行確認，收款頻率以實際後台為準。</p>
+     <p className="bs-small">圖中資料僅供辨認欄位。存摺若並列商號與負責人，請核對完整戶名。行號的帳戶類型若不確定，請先問申辦專員。</p>
     </div>
    </div>
   </section>
   <section id="english">
    <h2><span>03</span>英文戶名和地址怎麼填？</h2>
-   <p><b>英文戶名以銀行留存的拼法為準。</b>下方示範如何整理翻譯結果。若與銀行資料不同，先向銀行確認，別直接改寫。</p>
+   <p><b>英文戶名以銀行留存的拼法為準。</b>若證件、卡片或翻譯結果與銀行資料不同，請先向銀行確認。</p>
    <div className="bs-examples">
     <div id="name">
      <h3><Languages aria-hidden="true"/>個人英文姓名</h3>
-     <p>需要查拼音時，可用外交部領事事務局的工具，分開輸入姓和名，參考「威妥瑪（WG）」欄。</p>
+     <p>可先參考<b>護照或信用卡上的英文姓名</b>，再核對銀行留存的拼法。需要翻譯時，可用外交部領事事務局的工具，輸入姓和名，參考常用的「威妥瑪（WG）」拼音。</p>
      <div className="bs-sample"><span>王小明</span><samp>WANG, HSIAO-MING</samp><strong>WANG HSIAO MING</strong></div>
      <p>將標點改為空格，姓、名各音節間留一格。行號或公司戶請查銀行登記的英文全名，勿用負責人姓名代替。</p>
      <a href={nameTool} target="_blank" rel="noopener noreferrer">查詢姓名拼音 <ArrowUpRight size={17} aria-hidden="true"/></a>
     </div>
     <div id="address">
      <h3><MapPin aria-hidden="true"/>帳戶持有人英文地址</h3>
-     <p>用中華郵政的中文地址英譯，依序選縣市、鄉鎮市區和路名，再填門牌、樓層等資料。</p>
+     <p>可用<b>中華郵政的中文地址英譯系統</b>查詢。依序選縣市、鄉鎮市區和路名，再填門牌、樓層等資料。</p>
      <div className="bs-sample"><span>門牌為 15 之 1 號</span><samp>No. 15-1, Zhongshan Rd.</samp><strong>No 15-1 Zhongshan Rd</strong></div>
      <p>將逗號、句點等標點改為空格。門牌的短橫要保留，<b>15 之 1 號寫成 No 15-1</b>。請接著填完其餘地址。</p>
      <a href={addressTool} target="_blank" rel="noopener noreferrer">查詢英文地址 <ArrowUpRight size={17} aria-hidden="true"/></a>
@@ -95,18 +110,25 @@ export default function BankSetup(){
    </div>
   </section>
   <section id="review">
-   <h2><span>04</span>按下「新增」前，再核對一次</h2>
+   <h2><span>04</span>按「新增」前，再核對一次</h2>
    <div className="bs-pair">
     <div>
-     <ul>{['門市選對，帳戶符合簽約身分。','中英文戶名、證號和帳戶類型相符。','銀行、分行及代碼正確，帳號沒有少一位。','存摺或網銀帳戶證明與後台資料一致。'].map(t=><li key={t}><Check aria-hidden="true" size={20}/>{t}</li>)}</ul>
-     <p><b>首次新增後，要修改就得另外申請。</b>有疑問時，可以先告訴原申辦專員你的登記類型和不確定的欄位，不用傳完整帳號或證件照片。</p>
-     <LineLink intent="documents">聯繫申辦專員</LineLink>
+     <ul>{['門市選對，帳戶符合簽約身分。','中英文戶名與銀行資料一致。','證號已依收款帳戶類型填寫。','開戶分行、代碼和帳號正確。','帳戶證明與後台資料一致。'].map(t=><li key={t}><Check aria-hidden="true" size={20}/>{t}</li>)}</ul>
+     <p><b>首次新增後，要修改就得另外申請。</b></p>
     </div>
     <div><TutorialImage file="aml/examples/account.png" caption="查看存摺與網銀證明" alt="紙本存摺封面和網路銀行帳戶資料示意，請確認銀行名稱及完整戶名清楚可辨。" focus={[.72,.51]}/>
      <p className="bs-small">紙本存摺封面要拍到四角。網銀畫面須看得到銀行名稱及戶名，請勿用交易明細代替。</p>
     </div>
    </div>
    <p className="bs-tip"><b>確認無誤後，按「新增」。</b>接著核對<a href={url('aml','invoice')}>發票設定</a>，再依後台提示<a href={url('aml','upload')}>上傳驗證文件</a>。只上傳存摺照片不會修改已登記的帳戶。</p>
+   <aside className="bs-contact" id="help">
+    <div>
+     <h3>有欄位不確定？先別送出</h3>
+     <p>請直接聯繫申辦專員，一起核對後再送出，避免設定錯誤影響收款。</p>
+     <p className="bs-small">先說明帳戶類型和有疑問的欄位即可，不用傳完整帳號或證件照片。</p>
+    </div>
+    <LineLink intent="documents">聯繫申辦專員</LineLink>
+   </aside>
    <p className="bs-small">參考 Uber Eats 台灣「提交上線資料」、「商家夥伴銀行收款帳戶常見問題」及「商家洗錢防制驗證說明」。畫面取自官方教學。英文標點整理為填寫建議，請依銀行資料及後台提示操作。</p>
   </section>
  </article>
