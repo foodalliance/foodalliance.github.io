@@ -10,7 +10,7 @@ const routes=[
  {id:'help',icon:LifeBuoy,label:'換機、收不到簡訊',action:'排除登入問題'}
 ];
 const pictures={
- account:['右下角的帳戶圖示','點購物車右邊的人像圖示。部分版本會顯示「帳戶」。'],
+ account:['右下角的帳戶圖示','點底部選單最右邊的人像圖示。部分版本會顯示「帳戶」。'],
  edit:['管理 Uber 帳戶','往下滑到接近底部，找「管理 Uber 帳戶」。'],
  security:['安全性入口','點中間有盾牌圖示的「安全性」。'],
  choose:['通行金鑰入口','在「登入 Uber」下方找「通行金鑰」。已有金鑰時會顯示數量。'],
@@ -20,16 +20,26 @@ const pictures={
  verify:['雙步驟驗證入口','在「驗證器 App」下方點「雙步驟驗證」。'],
  start:['開啟雙步驟驗證','在彈出視窗下方按「立即開始」。'],
  sms:['選擇簡訊驗證','選擇「傳送簡訊 (SMS)」。若想用驗證器，請選下一列。'],
- request:['確認已寄出設定信','後台彈出視窗顯示「已成功傳送電子郵件」。'],
+ request:['寄出設定信','在後台右上方按「傳送電子郵件」，寄出後彈出視窗顯示「已成功傳送電子郵件」。'],
  mail:['設定信中的按鈕','在自己剛申請的設定信中找到「加強帳戶安全性」。'],
  option:['選擇驗證方式','上方是通行金鑰，下方是驗證器 App，依畫面選擇一項。'],
  done:['後台完成提示','商家後台上方出現綠色的安全設定完成提示。'],
  manage:['查看金鑰清單','範例中的金鑰存在 Google 密碼管理工具。先核對名稱及日期，再決定是否移除。']
 };
+// Intrinsic screen size and the centre of the action in the full view.
+const screens:Record<keyof typeof pictures,[number,number,number,number]>={
+ account:[1080,2239,.92,.94],edit:[1080,2239,.27,.56],security:[1080,2239,.5,.45],
+ choose:[1080,2239,.24,.31],add:[1080,2239,.27,.32],create:[1080,2239,.5,.84],
+ saved:[651,1280,.28,.33],verify:[651,1280,.28,.65],start:[1080,2239,.5,.67],
+ sms:[1080,2239,.28,.32],manage:[651,1280,.36,.26],
+ request:[1000,490,.94,.16],mail:[1000,646,.36,.76],option:[1000,655,.25,.47],done:[1000,493,.38,.19]
+};
 function Shot({name}:{name:keyof typeof pictures}){
  const [open,setOpen]=useState(false);
  const [caption,alt]=pictures[name];
  const base='two-step/'+name;
+ const screen=image(base+'-screen.webp');
+ const [width,height,x,y]=screens[name];
  const diagram=image(base+'.svg');
  const shot=image(base+(['saved','manage'].includes(name)?'.webp':'-hd.webp'));
  // Start a zoom on the label or control, including on small screens.
@@ -37,13 +47,14 @@ function Shot({name}:{name:keyof typeof pictures}){
  const focusX=name==='account' ? 0.88 : leftAligned.includes(name) ? 0.29 : 0.5;
  const official=['request','mail','option','done'].includes(name);
  return <>
-  <button type="button" className="tutorial-image" aria-label={'放大'+caption+'，可切換實際截圖'} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
-   <span className="tutorial-screen"><img src={diagram} width={1280} height={name==='done'||name==='saved'?352:632} alt={alt+'（操作示意）'} loading="lazy"/></span>
+  <button type="button" className={'tutorial-image '+(official?'ts-desktop':'ts-mobile')} aria-label={'放大'+caption+'，可切換局部圖解與截圖'} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
+   <span className="tutorial-screen"><img src={screen} width={width} height={height} alt={alt+'（完整畫面，綠框標示位置）'} loading="lazy"/></span>
    <span className="tutorial-enlarge"><ZoomIn size={18}/>{caption}</span>
   </button>
   {open&&<PhotoViewer startFit close={()=>setOpen(false)} photos={[
-   {title:'操作圖解',src:diagram,credit:caption,description:alt,alt:alt+'（操作示意）',focus:[focusX,0.5]},
-   {title:'實際截圖',src:shot,credit:caption,description:alt+(official?'（截圖來源為 Uber 台灣商家教學）':''),alt,focus:name==='mail' ? [0.28,0.72] : [focusX,0.5]}
+   {title:'完整畫面',src:screen,credit:caption,description:alt+(official?'（截圖來源為 Uber 台灣商家教學）':''),alt:alt+'（完整畫面）',focus:[x,y]},
+   {title:'局部圖解',src:diagram,credit:caption,description:alt,alt:alt+'（操作示意）',focus:[focusX,0.5]},
+   {title:'局部截圖',src:shot,credit:caption,description:alt+(official?'（截圖來源為 Uber 台灣商家教學）':''),alt,focus:name==='mail' ? [0.28,0.72] : [focusX,0.5]}
   ]}/>}
  </>;
 }
@@ -77,9 +88,9 @@ export default function TwoStep(){
    <section id="app">
     <h2><Smartphone/>先用手機找到「安全性」</h2>
     <p>以下用 iPhone 的 <strong>Uber Eats 點餐 App</strong> 示範。請先確認登入信箱和商家後台相同，避免改到私人叫餐帳戶。</p>
-    <p className="ts-note">綠框標出要點的位置。點圖可放大，切換「實際截圖」就能對照手機畫面。</p>
+    <p className="ts-note">先看綠框找到按鈕。點圖可放大，也能切換「局部圖解」或「局部截圖」看細節。</p>
     <ol className="ts-sequence">
-     <li><h3>點右下角「帳戶」</h3><p>打開平常叫外送用的 Uber Eats。看畫面最下方，點購物車右邊的人像圖示。</p><Shot name="account"/></li>
+     <li><h3>點右下角「帳戶」</h3><p>打開平常叫外送用的 Uber Eats。點底部選單最右邊、購物車旁的人像圖示。</p><Shot name="account"/></li>
      <li><h3>管理 Uber 帳戶</h3><p>往下滑到接近底部，點「管理 Uber 帳戶」。若沒有這一列，試著點右上角頭像，再選「編輯帳戶」。</p><Shot name="edit"/></li>
      <li><h3>點「安全性」</h3><p>確認帳戶信箱後，點中間的盾牌圖示。也可以從上方分頁切到「安全性」。</p><Shot name="security"/></li>
     </ol>

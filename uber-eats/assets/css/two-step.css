@@ -29,14 +29,14 @@
 .ts-sequence p{margin:3px 0 18px;font-size:1.02rem}
 .ts .tutorial-image{margin:auto auto 0;max-width:375px;box-shadow:none;border-color:#d8e1da}
 .ts .tutorial-screen{display:grid;place-items:center;padding:10px;background:#fff}
-.ts .tutorial-screen img{max-height:200px;width:auto;max-width:100%;margin:auto}
+.ts .tutorial-screen img{max-width:100%;max-height:none;margin:auto}
 .ts-sequence .tutorial-screen{min-height:clamp(167px,16vw,207px)}
 .ts .tutorial-enlarge{font-size:.91rem;line-height:1.45;padding:9px;color:var(--ts-green);background:#f8fbf9}
 .ts-pair,.ts-success{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,33%);align-items:center;gap:5%;margin:24px 0 28px}
 .ts-success{background:var(--ts-tint);padding:21px 26px;border-radius:14px;margin-bottom:0}
 .ts-success h3,.ts-success svg,.ts aside svg{color:var(--ts-green)}
 .ts-success+details{margin-top:26px}
-.ts-success .tutorial-screen img{max-height:93px}
+
 .ts .ts-success .tutorial-image,.ts .ts-pair .tutorial-image{margin:auto}
 .ts-lines li{display:flex;align-items:flex-start;gap:13px}
 .ts-lines li+li,.ts-pair p+p{margin-top:14px}
@@ -102,10 +102,42 @@
 .ts .ts-lines[start="4"]{counter-reset:steps 3;margin-top:15px}
 .ts .tutorial-screen{grid-template-columns:minmax(0,1fr)}
 .ts .tutorial-screen img{width:100%;height:auto;object-fit:contain}
-.ts .image-dialog{width:min(94vw,720px)}
-.ts .image-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ts .image-dialog{width:min(95vw,900px)}
+.ts .image-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .ts .image-picks button{min-height:44px}
 .ts .image-enlarge.tutorial-full.zoomed{width:165%}
 .ts .image-enlarge:not(.zoomed) img[src$=".webp"]{width:auto;max-width:100%;margin:auto}
 .ts .image-enlarge img{display:block}
 @media(max-width:620px){.ts-choice{padding:15px}.ts .tutorial-enlarge{min-height:42px}}
+
+.ts .ts-mobile{max-width:300px;border-radius:20px}
+.ts .ts-mobile .tutorial-screen{padding:0}
+.ts .ts-mobile img{aspect-ratio:1080/2239}
+.ts .ts-mobile img[width="651"]{aspect-ratio:651/1280}
+.ts :is(.ts-pair,.ts-success) .ts-mobile{max-width:234px}
+.ts .ts-desktop .tutorial-screen{padding:4px}
+.ts .image-dialog .image-picks button{font-size:clamp(.83rem,3.8vw,1rem);white-space:nowrap}
+.ts .image-dialog .image-viewport{max-height:74dvh}
+@media(min-width:621px) and (max-width:800px){
+ .ts-sequence:has(.ts-mobile) li{grid-template-columns:minmax(0,1fr) minmax(210px,39%);align-content:center;grid-template-rows:auto auto}
+ .ts-sequence:has(.ts-mobile) h3{align-self:end}
+ .ts-sequence:has(.ts-mobile) li+li{border-top:1px solid var(--ts-border);padding-top:24px}
+}
+@media(max-width:620px){
+ .ts .ts-mobile{max-width:min(100%,320px,35svh)}
+ .ts .ts-sequence li+li{margin-top:34px}
+}
+@media(max-height:530px){
+ .ts .ts-mobile{max-width:255px}
+}
+.ts .learning-inner:has([data-topic="完整畫面"]){height:94dvh}
+.ts .image-viewport:has([data-topic="完整畫面"]){flex:1;max-height:none}
+.ts .image-dialog [data-topic="完整畫面"]:not(.zoomed),
+.ts .image-dialog [data-topic="完整畫面"]:not(.zoomed) img{width:100%;height:100%;max-height:100%}
+.ts .image-dialog [data-topic="完整畫面"].zoomed{width:min(165%,1200px)}
+.ts .image-dialog:has([data-topic="完整畫面"]) .image-tools p{font-size:.95rem}
+@media(max-width:620px){
+ .ts .image-dialog:has([data-topic="完整畫面"]) .image-tools{padding:5px 14px}
+ .ts .image-dialog:has([data-topic="完整畫面"]) .image-tools p{display:none}
+ .ts .image-dialog:has([data-topic="完整畫面"]) .image-tools>div{margin-top:0}
+}

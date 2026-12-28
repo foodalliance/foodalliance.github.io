@@ -19,7 +19,7 @@ def test_guide(browser, width, height):
     page.add_style_tag(content='html{scroll-behavior:auto!important}')
     assert page.locator('.ts img').count() == 15
     page.evaluate("document.querySelectorAll('.ts img').forEach(i=>i.loading='eager')")
-    page.wait_for_function("()=>[...document.querySelectorAll('.ts img')].every(i=>i.naturalWidth>0)")
+    page.wait_for_function("()=>[...document.querySelectorAll('.ts img')].every(i=>i.naturalWidth>=651&&i.src.endsWith('-screen.webp')&&i.naturalHeight===Number(i.getAttribute('height')))")
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
     assert page.locator('.ts-routes a').count() == 4
     for link in page.locator('.ts-routes a').all():
@@ -35,13 +35,21 @@ def test_guide(browser, width, height):
         for button in page.locator('.ts .tutorial-image').all():
             button.click()
             page.locator('dialog[open] img').first.wait_for()
-            page.locator("dialog[open] .image-picks button").last.click()
+            tabs = page.locator('dialog[open] .image-picks button')
+            assert tabs.all_text_contents()==['完整畫面','局部圖解','局部截圖']
+            page.wait_for_function('()=>document.querySelector("dialog[open] img").naturalWidth>=651')
+            assert page.locator('dialog[open] img').evaluate('(i)=>i.height<=i.closest(".image-viewport").clientHeight+2'),(width,button.get_attribute('aria-label'))
+            page.locator("dialog[open] .image-enlarge").click()
+            if '右下角的帳戶圖示' in button.get_attribute('aria-label'):
+                page.wait_for_function('()=>{const v=document.querySelector("dialog[open] .image-viewport");return v.scrollLeft>0 && v.scrollTop>0}')
+            page.locator("dialog[open] .image-enlarge").click()
+            tabs.last.click()
             page.wait_for_function("""()=>{const i=document.querySelector("dialog[open] img");return i.src.endsWith(".webp")&&i.complete&&i.naturalWidth>=320}""")
             page.locator("dialog[open] .image-enlarge").click()
             assert page.locator("dialog[open] .zoomed").count()==1
             if '管理 Uber 帳戶' in button.get_attribute('aria-label'):
                 assert page.locator('dialog[open] .image-viewport').evaluate('(v)=>v.scrollLeft < 4')
-            page.locator("dialog[open] .image-picks button").first.click()
+            tabs.nth(1).click()
             page.wait_for_function("""()=>document.querySelector("dialog[open] img").naturalWidth>=1280""")
             page.locator('dialog[open] [aria-label="關閉圖片"]').click()
             assert not page.locator('dialog[open]').count()
