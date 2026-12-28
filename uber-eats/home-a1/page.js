@@ -5,7 +5,7 @@ const toggle = one('#toggle');
 const header = one('header');
 const dialog = one('dialog');
 const content = one('#dc');
-const carousel = one('.reviews');
+const carousel = one('#voice-list');
 const mobile = matchMedia('(max-width:1020px)');
 const hasLine = [...document.querySelectorAll('main .line')];
 
@@ -46,24 +46,110 @@ addEventListener('scroll', syncBar, { passive:true });
 addEventListener('resize', syncBar);
 syncBar();
 
+const plates = one('#dishes');
+const play = one('#play-voices');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let playing = !motion.matches;
+let inView = false;
+let touching = false;
+let timer;
+function position(track) {
+  const stride = track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+  const last = Math.round((track.scrollWidth - track.clientWidth) / stride);
+  return { stride, last, at: Math.max(0, Math.min(last,Math.round(track.scrollLeft / stride))) };
+}
+function moveSlide(track, step) {
+  const {stride, last, at} = position(track);
+  track.scrollTo({ left: ((at + step + last + 1) % (last + 1)) * stride, behavior: motion.matches ? 'instant' : 'smooth' });
+}
+function moveReview(step) { moveSlide(carousel, step); }
+function schedule() {
+  clearTimeout(timer);
+  if (!playing || !inView || touching || dialog.open || document.hidden) return;
+  timer = setTimeout(() => {moveReview(1); schedule();},5000);
+}
 function reviewPosition() {
-  one('[data-move="-1"]').disabled = carousel.scrollLeft <= 1;
-  one('[data-move="1"]').disabled = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 1;
+  const {at, last} = position(carousel);
+  document.querySelectorAll('.voice-progress i').forEach((dot,i) => {
+    dot.classList.toggle('active', i >= at && i < at + carousel.children.length - last);
+  });
+  schedule();
 }
-function moveReview(direction) {
-  const cards = carousel.querySelectorAll('button');
-  const width = cards[1].offsetLeft - cards[0].offsetLeft;
-  carousel.scrollBy({ left: direction * width, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+function foodPosition() {
+  one('#count').textContent = (position(plates).at + 1) + ' / ' + plates.children.length;
 }
+function setPlaying(enabled) {
+  playing = enabled;
+  play.classList.toggle('stopped', !playing);
+  play.setAttribute('aria-label', playing ? '暫停輪播' : '播放輪播');
+  schedule();
+}
+play.onclick = () => setPlaying(!playing);
+motion.addEventListener('change', () => setPlaying(!motion.matches));
 carousel.addEventListener('scroll', reviewPosition, { passive:true });
-carousel.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    e.preventDefault();
-    moveReview(e.key === 'ArrowRight' ? 1 : -1);
-  }
-});
-addEventListener('resize', reviewPosition);
+plates.addEventListener('scroll', foodPosition, { passive:true });
+for (const track of [carousel,plates]) {
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      moveSlide(track,e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+}
+carousel.addEventListener('pointerdown',()=>{touching=true;schedule();});
+for (const type of ['pointerup','pointercancel']) addEventListener(type,()=>{if(touching){touching=false;schedule();}});
+carousel.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))setPlaying(false);});
+new IntersectionObserver(([entry])=>{inView=entry.intersectionRatio>=.25;schedule();},{threshold:[0,.25]}).observe(carousel);
+new ResizeObserver(()=>{reviewPosition();foodPosition();}).observe(carousel);
+addEventListener('resize',foodPosition);
+document.addEventListener('visibilitychange',schedule);
+dialog.addEventListener('close',schedule);
+setPlaying(playing);
 reviewPosition();
+foodPosition();
+
+function preparePoster() {
+  const button = one('.zoomable');
+  const pan = one('#dc .pan');
+  const text = one('#transcript');
+  const zoom = one('#zoom');
+  function change(big) {
+    button.classList.toggle('big',big);
+    zoom.textContent = big ? '顯示全圖' : '放大細節';
+    button.setAttribute('aria-label',zoom.textContent);
+    pan.scrollLeft = big ? (pan.scrollWidth - pan.clientWidth) * .95 : 0;
+    dialog.scrollTop = 0;
+  }
+  zoom.onclick = button.onclick = () => change(!button.classList.contains('big'));
+  text.onclick = () => {
+    const read = content.classList.toggle('read');
+    text.textContent = read ? '查看回饋原圖' : '閱讀文字版';
+    change(false);
+  };
+}
+function addViewerControls(key, dish) {
+  const size = dish ? plates.children.length : carousel.children.length;
+  const prefix = dish ? 'dish' : 'review';
+  const at = Number(key.slice(prefix.length));
+  const controls = document.createElement('div');
+  controls.className = 'pic-buttons viewer-tools';
+  controls.innerHTML = '<button>‹ 上一張</button><span aria-live="polite"></span><button>下一張 ›</button>';
+  controls.children[1].textContent = (at+1) + ' / ' + size;
+  function advance(step) {
+    const index = (at + size + step) % size;
+    show(prefix + index);
+    content.querySelector('.viewer-tools').children[step>0?2:0].focus({preventScroll:true});
+  }
+  controls.firstChild.onclick = () => advance(-1);
+  controls.lastChild.onclick = () => advance(1);
+  dialog.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      advance(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  };
+  content.prepend(controls);
+}
 
 function callback() {
   const form = content.querySelector('form');
@@ -102,7 +188,14 @@ function show(key) {
   const template = document.getElementById(key);
   if (!(template instanceof HTMLTemplateElement)) return;
   const titles = { application:'填寫申請資料', callback:'請專員回電', proof:'LINE 好友人數', stock:'調整餐點供應狀態', hours:'營業時間設定' };
-  one('#dt').textContent = titles[key] || '店家回饋';
+  clearTimeout(timer);
+  content.classList.remove('read');
+  dialog.onkeydown = null;
+  const dish = key.startsWith('dish');
+  const review = key.startsWith('review');
+  dialog.classList.toggle('wide', key === 'poster' || dish);
+  dialog.classList.toggle('chat', review);
+  one('#dt').textContent = key === 'poster' ? '三則店家回饋' : dish ? '餐點示意圖' : titles[key] || '店家回饋';
   content.replaceChildren(template.content.cloneNode(true));
   if (key === 'callback') {
     callback();
@@ -113,7 +206,9 @@ function show(key) {
     if (matchMedia('(min-width:761px)').matches) signal('view_line_qr');
   }
   const image = content.querySelector('img');
-  if (image) {
+  if (key === 'poster') preparePoster();
+  if (review || dish) addViewerControls(key, dish);
+  if (image && key !== 'poster') {
     const link = document.createElement('a');
     link.href = image.src;
     link.target = '_blank';
@@ -122,7 +217,7 @@ function show(key) {
     link.textContent = '另開原圖放大 ↗';
     image.after(link);
   }
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
 one('#close').onclick = () => dialog.close();
@@ -140,6 +235,7 @@ document.addEventListener('click', e => {
   if (a?.protocol === 'tel:') signal('click_phone');
   if (b?.dataset.open) show(b.dataset.open);
   if (b?.dataset.move) moveReview(Number(b.dataset.move));
+  if (b?.dataset.step) moveSlide(plates,Number(b.dataset.step));
 });
 function anchor() {
   if (location.hash === '#apply' && !dialog.open) show('callback');
