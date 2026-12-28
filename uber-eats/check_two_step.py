@@ -17,7 +17,7 @@ def test_guide(browser, width, height):
     page.goto(BASE + PATH)
     page.evaluate('document.fonts.ready.then(() => true)')
     page.add_style_tag(content='html{scroll-behavior:auto!important}')
-    assert page.locator('.ts img').count() == 10
+    assert page.locator('.ts img').count() == 15
     page.evaluate("document.querySelectorAll('.ts img').forEach(i=>i.loading='eager')")
     page.wait_for_function("()=>[...document.querySelectorAll('.ts img')].every(i=>i.naturalWidth>0)")
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
@@ -35,6 +35,12 @@ def test_guide(browser, width, height):
         for button in page.locator('.ts .tutorial-image').all():
             button.click()
             page.locator('dialog[open] img').first.wait_for()
+            page.locator("dialog[open] .image-picks button").last.click()
+            page.wait_for_function("""()=>{const i=document.querySelector("dialog[open] img");return i.src.endsWith(".webp")&&i.complete&&i.naturalWidth>=320}""")
+            page.locator("dialog[open] .image-enlarge").click()
+            assert page.locator("dialog[open] .zoomed").count()==1
+            page.locator("dialog[open] .image-picks button").first.click()
+            page.wait_for_function("""()=>document.querySelector("dialog[open] img").naturalWidth>=1280""")
             page.locator('dialog[open] [aria-label="關閉圖片"]').click()
             assert not page.locator('dialog[open]').count()
         for summary in page.locator('.ts summary').all():

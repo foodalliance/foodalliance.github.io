@@ -96,3 +96,16 @@
  .ts-lines li{gap:10px}
  .ts-crumb{font-size:.84rem;gap:6px}
 }
+.ts .ts-note{font-size:.94rem;color:#435a4b;margin-top:7px}
+.ts-choice{background:var(--ts-tint);padding:19px 22px;border-radius:12px}
+.ts-choice h3{font-size:1.12rem;margin-bottom:4px}
+.ts .ts-lines[start="4"]{counter-reset:steps 3;margin-top:15px}
+.ts .tutorial-screen{grid-template-columns:minmax(0,1fr)}
+.ts .tutorial-screen img{width:100%;height:auto;object-fit:contain}
+.ts .image-dialog{width:min(94vw,720px)}
+.ts .image-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ts .image-picks button{min-height:44px}
+.ts .image-enlarge.tutorial-full.zoomed{width:165%}
+.ts .image-enlarge:not(.zoomed) img[src$=".webp"]{width:auto;max-width:100%;margin:auto}
+.ts .image-enlarge img{display:block}
+@media(max-width:620px){.ts-choice{padding:15px}.ts .tutorial-enlarge{min-height:42px}}

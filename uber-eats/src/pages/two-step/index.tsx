@@ -1,28 +1,48 @@
-import {ChevronDown,ChevronRight,KeyRound,MailCheck,MessageSquareText,MonitorSmartphone,ShieldCheck,Smartphone,LifeBuoy} from 'lucide-react';
-import {url} from '../../site';
-import {TutorialImage} from '../../shared/tutorial';
+import {useState} from 'react';
+import {ChevronDown,ChevronRight,KeyRound,MailCheck,MessageSquareText,MonitorSmartphone,ShieldCheck,Smartphone,LifeBuoy,ZoomIn} from 'lucide-react';
+import {image,url} from '../../site';
+import {PhotoViewer} from '../../shared/guide-viewer';
 
 const routes=[
+ {id:'passkey',icon:KeyRound,label:'手機 App 設定',action:'建立通行金鑰'},
+ {id:'verification',icon:MessageSquareText,label:'手機 App 設定',action:'開啟雙步驟驗證'},
  {id:'manager',icon:MailCheck,label:'收到後台安全提醒',action:'從設定信開始'},
- {id:'passkey',icon:KeyRound,label:'用指紋或臉部登入',action:'建立通行金鑰'},
- {id:'verification',icon:MessageSquareText,label:'想用簡訊驗證',action:'開啟雙步驟驗證'},
  {id:'help',icon:LifeBuoy,label:'換機、收不到簡訊',action:'排除登入問題'}
 ];
 const pictures={
+ account:['右下角的帳戶圖示','點購物車右邊的人像圖示。部分版本會顯示「帳戶」。'],
+ edit:['管理 Uber 帳戶','往下滑到接近底部，找「管理 Uber 帳戶」。'],
+ security:['安全性入口','點中間有盾牌圖示的「安全性」。'],
+ choose:['通行金鑰入口','在「登入 Uber」下方找「通行金鑰」。已有金鑰時會顯示數量。'],
+ add:['新增通行金鑰','點加號旁的「建立通行金鑰」。範例帳戶已有金鑰，第一次設定可能只看到新增選項。'],
+ create:['確認建立通行金鑰','按黑色的「建立通行金鑰」，再依手機提示驗證。'],
+ saved:['確認金鑰數量','「通行金鑰」下方會顯示已建立的數量。'],
+ verify:['雙步驟驗證入口','在「驗證器 App」下方點「雙步驟驗證」。'],
+ start:['開啟雙步驟驗證','在彈出視窗下方按「立即開始」。'],
+ sms:['選擇簡訊驗證','選擇「傳送簡訊 (SMS)」。若想用驗證器，請選下一列。'],
  request:['確認已寄出設定信','後台彈出視窗顯示「已成功傳送電子郵件」。'],
  mail:['設定信中的按鈕','在自己剛申請的設定信中找到「加強帳戶安全性」。'],
  option:['選擇驗證方式','上方是通行金鑰，下方是驗證器 App，依畫面選擇一項。'],
  done:['後台完成提示','商家後台上方出現綠色的安全設定完成提示。'],
- security:['帳戶的安全性入口','Uber 帳戶頁面中間的盾牌圖示是「安全性」。'],
- choose:['找到通行金鑰','「登入 Uber」區塊的第一個選項是「通行金鑰」。'],
- create:['確認建立通行金鑰','點畫面下方黑色的「建立通行金鑰」按鈕，再依裝置提示驗證。'],
- saved:['查看已建立的金鑰數量','安全性頁面在「通行金鑰」下方顯示「已建立 1 個通行金鑰」。'],
- sms:['開始設定與選擇簡訊','左圖是立即開始按鈕，右圖可選傳送簡訊或驗證器 App。'],
- manage:['查看金鑰清單','Google 密碼管理工具範例。既有金鑰右側有垃圾桶，下方加號可新增金鑰。']
+ manage:['查看金鑰清單','範例中的金鑰存在 Google 密碼管理工具。先核對名稱及日期，再決定是否移除。']
 };
 function Shot({name}:{name:keyof typeof pictures}){
+ const [open,setOpen]=useState(false);
  const [caption,alt]=pictures[name];
- return <TutorialImage file={'two-step/'+name+'.webp'} caption={caption} alt={alt}/>;
+ const base='two-step/'+name;
+ const diagram=image(base+'.svg');
+ const shot=image(base+(['saved','manage'].includes(name)?'.webp':'-hd.webp'));
+ const official=['request','mail','option','done'].includes(name);
+ return <>
+  <button type="button" className="tutorial-image" aria-label={'放大'+caption+'，可切換實際截圖'} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
+   <span className="tutorial-screen"><img src={diagram} width={1280} height={name==='done'||name==='saved'?352:632} alt={alt+'（操作示意）'} loading="lazy"/></span>
+   <span className="tutorial-enlarge"><ZoomIn size={18}/>{caption}</span>
+  </button>
+  {open&&<PhotoViewer startFit close={()=>setOpen(false)} photos={[
+   {title:'操作圖解',src:diagram,credit:caption,description:alt,alt:alt+'（操作示意）',focus:[name==='account' ? 0.88:.5,.5]},
+   {title:'實際截圖',src:shot,credit:caption,description:alt+(official?'（截圖來源為 Uber 台灣商家教學）':''),alt,focus:[name==='account' ? 0.88:name==='mail' ? 0.28:.5,name==='mail' ? 0.72:.5]}
+  ]}/>}
+ </>;
 }
 function KeyArt(){
  return <svg viewBox="0 0 250 172" className="ts-art" fill="none" stroke="#103729" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
@@ -46,11 +66,53 @@ export default function TwoStep(){
     <div><p className="ts-tag"><ShieldCheck size={20}/>商家後台帳戶安全</p>
     <h1>雙步驟驗證與通行金鑰</h1></div>
     <KeyArt/>
-    <p>請用管理門市的信箱登入，先確認沒有選到私人叫餐帳戶。通行金鑰請存在自己的手機或電腦上。</p>
+    <p>建議用自己的手機開啟 Uber Eats App，從「帳戶」進入「安全性」。已收到設定信的管理員，可直接選「從設定信開始」。</p>
    </div>
    <div role="navigation" aria-label="依照目前畫面選擇教學" className="ts-routes">
     {routes.map(({id,icon:Icon,label,action})=><a href={'#'+id} key={id}><Icon size={24} aria-hidden="true"/><span>{label}<b>{action}</b></span><ChevronRight size={17} aria-hidden="true"/></a>)}
    </div>
+   <section id="app">
+    <h2><Smartphone/>先用手機找到「安全性」</h2>
+    <p>以下用 iPhone 的 <strong>Uber Eats 點餐 App</strong> 示範。請先確認登入信箱和商家後台相同，避免改到私人叫餐帳戶。</p>
+    <p className="ts-note">綠框標出要點的位置。點圖可放大，切換「實際截圖」就能對照手機畫面。</p>
+    <ol className="ts-sequence">
+     <li><h3>點右下角「帳戶」</h3><p>打開平常叫外送用的 Uber Eats。看畫面最下方，點購物車右邊的人像圖示。</p><Shot name="account"/></li>
+     <li><h3>管理 Uber 帳戶</h3><p>往下滑到接近底部，點「管理 Uber 帳戶」。若沒有這一列，試著點右上角頭像，再選「編輯帳戶」。</p><Shot name="edit"/></li>
+     <li><h3>點「安全性」</h3><p>確認帳戶信箱後，點中間的盾牌圖示。也可以從上方分頁切到「安全性」。</p><Shot name="security"/></li>
+    </ol>
+    <div className="ts-choice"><h3>接下來要選哪一項？</h3>
+     <p>想用臉部、指紋或手機解鎖碼登入，選<a href="#passkey">通行金鑰</a>。想用簡訊或驗證器取得驗證碼，選<a href="#verification">雙步驟驗證</a>。兩項可以分開設定。</p>
+    </div>
+   </section>
+   <section id="passkey">
+    <h2><KeyRound/>用手機建立通行金鑰</h2>
+    <p>從 <a href="#app">Uber Eats App 的「安全性」</a>開始。請使用自己的手機，避免把金鑰存到店內共用平板。</p>
+    <ol className="ts-sequence">
+     <li><h3>選「通行金鑰」</h3><p>在「登入 Uber」下方點「通行金鑰」。如果已顯示金鑰數量，先點進去看看存在哪裡。</p><Shot name="choose"/></li>
+     <li><h3>點加號建立金鑰</h3><p>點「＋ 建立通行金鑰」。已有金鑰時，新增按鈕會在清單下方。原本的金鑰可以先保留。</p><Shot name="add"/></li>
+     <li><h3>用手機確認身分</h3><p>再按黑色的「建立通行金鑰」。依手機提示使用 Face ID、指紋或螢幕解鎖碼確認。</p><Shot name="create"/></li>
+    </ol>
+    <div className="ts-success"><div><h3><ShieldCheck/>回到「安全性」確認</h3><p>第一次成功建立後，會看到「已建立 1 個通行金鑰」。如果原本就有金鑰，點進清單核對新增的那一筆。下次登入時，看到「使用通行金鑰繼續」就依手機提示解鎖。</p></div><Shot name="saved"/></div>
+    <details><summary>在電腦上怎麼設定或登入？<ChevronDown/></summary><p>用管理門市的信箱登入 Uber 帳戶，在「安全性」選「通行金鑰」並建立。下次登入後台，若看到「使用通行金鑰繼續」，依電腦提示驗證。若金鑰存在手機，可在畫面提供跨裝置選項時，用手機掃描自己電腦登入頁上的 QR Code。</p></details>
+   </section>
+   <section id="verification">
+    <h2><MessageSquareText/>用手機開啟雙步驟驗證</h2>
+    <p>從 <a href="#app">Uber Eats App 的「安全性」</a>開始。如果商家後台要求建立通行金鑰，開啟簡訊後仍要依<a href="#manager">後台的安全提醒</a>確認是否完成。</p>
+    <ol className="ts-sequence">
+     <li><h3>點「雙步驟驗證」</h3><p>在「登入 Uber」區塊往下滑，找到「驗證器 App」下面的「雙步驟驗證」。</p><Shot name="verify"/></li>
+     <li><h3>按「立即開始」</h3><p>如果手機先顯示「使用通行金鑰繼續」，請點選並用 Face ID 或裝置提示的方式確認身分。</p><Shot name="start"/></li>
+     <li><h3>選「傳送簡訊」</h3><p>在「選擇驗證方式」點「傳送簡訊 (SMS)」。想用動態驗證碼，請看下方<a href="#authenticator">驗證器 App 教學</a>。</p><Shot name="sms"/></li>
+    </ol>
+    <h3>確認手機號碼，保存備援代碼</h3>
+    <ol className="ts-lines" start={4}>
+     <li>選擇手機號碼的國碼，台灣門號選「台灣 +886」。輸入自己能持續收簡訊的號碼，按「更新」。</li>
+     <li>查看 Uber 剛傳來的簡訊，回到 App 輸入驗證碼。若沒收到，先核對門號，再等倒數結束後按「重新傳送」。</li>
+     <li>若畫面顯示備援代碼，請先將代碼存到只有自己能取用、手機遺失時也能開啟的安全位置，再按「下一步」。回到「安全性」確認雙步驟驗證已開啟。</li>
+    </ol>
+    <div id="authenticator"><h3>選了「驗證器 App」怎麼做？</h3>
+    <p>開啟 Google Authenticator 或 Duo Mobile，新增帳戶並掃描 Uber 設定頁上的 QR Code。若同一支手機無法掃描，可依畫面提供的選項手動輸入設定金鑰。回到 Uber，輸入驗證器剛產生的動態驗證碼。</p></div>
+    <aside><ShieldCheck/><p><strong>請自行完成驗證，避免使用共用平板。</strong>不要把密碼、簡訊驗證碼、備援代碼、設定金鑰或 QR Code 傳給任何人，包括專員和客服。</p></aside>
+   </section>
    <section id="manager">
     <h2><MailCheck/>後台出現「加強帳戶的安全性」</h2>
     <p>請用管理員帳號<a href={url('backend','sign-in')}>登入商家後台</a>。如果已收到自己剛申請的設定信，直接從第 2 步開始。</p>
@@ -59,33 +121,7 @@ export default function TwoStep(){
      <li><h3>從信件進入設定</h3><p>找出 Uber 剛寄來的設定信，按「加強帳戶安全性」。依提示登入，沒有密碼時再建立。</p><Shot name="mail"/></li>
      <li><h3>選擇驗證方式</h3><p>建議選「通行金鑰」，用臉部、指紋或裝置解鎖碼確認。也可以選<a href="#authenticator">驗證器 App</a>。</p><Shot name="option"/></li>
     </ol>
-    <div className="ts-success"><div><h3><ShieldCheck/>怎麼知道設定好了？</h3><p>回到後台，查看「完成安全設定」提示和確認信。已經完成就不用再照下方的手機步驟重做。</p></div><Shot name="done"/></div>
-   </section>
-   <section id="passkey">
-    <h2><KeyRound/>用手機建立通行金鑰</h2>
-    <p>通行金鑰讓你用平常解鎖手機的方式確認身分。以下以 Uber Eats 點餐 App 為例，請先核對帳戶信箱。</p>
-    <ol className="ts-sequence">
-     <li><h3>進入「安全性」</h3><p>點右下角「帳戶」，往下找「管理 Uber 帳戶」。部分版本可點右上角頭像，再選「編輯帳戶」。</p><Shot name="security"/></li>
-     <li><h3>點「通行金鑰」</h3><p>在「登入 Uber」下方選「通行金鑰」。若已有金鑰，可先查看清單，確認手機能否使用。</p><Shot name="choose"/></li>
-     <li><h3>依手機提示確認</h3><p>按「建立通行金鑰」，依手機提示用 Face ID、指紋或螢幕解鎖碼確認。</p><Shot name="create"/></li>
-    </ol>
-    <div className="ts-success"><div><h3><ShieldCheck/>回到「安全性」確認</h3><p>「已建立 1 個通行金鑰」表示帳戶已有金鑰。若你剛新增另一把，請點進清單核對儲存位置。</p></div><Shot name="saved"/></div>
-    <details><summary>在電腦上怎麼設定或登入？<ChevronDown/></summary><p>用管理門市的信箱登入 Uber 帳戶，在「安全性」選「通行金鑰」並建立。下次登入後台，若看到「使用通行金鑰繼續」，依電腦提示驗證。若金鑰存在手機，可在畫面提供跨裝置選項時，用手機掃描自己電腦登入頁上的 QR Code。</p></details>
-   </section>
-   <section id="verification">
-    <h2><Smartphone/>用簡訊開啟雙步驟驗證</h2>
-    <p>這是手機帳戶裡另一個設定選項。若商家後台要求建立通行金鑰，請依<a href="#manager">後台的安全提醒</a>完成設定。</p>
-    <div className="ts-pair">
-     <ol className="ts-lines">
-      <li><span>到<a href="#passkey">帳戶的「安全性」</a>，選「雙步驟驗證」，按「立即開始」。</span></li>
-      <li>依畫面確認身分。若有「傳送簡訊（SMS）」選項，請選取並確認手機號碼與國碼。</li>
-      <li>在 Uber 畫面輸入收到的驗證碼。若出現備援代碼，請存到只有自己能取用、手機遺失時也能開啟的安全位置。</li>
-     </ol>
-     <Shot name="sms"/>
-    </div>
-    <div id="authenticator"><h3>選了「驗證器 App」怎麼做？</h3>
-    <p>開啟 Google Authenticator 或 Duo Mobile，新增帳戶並掃描 Uber 設定頁上的 QR Code。若同一支手機無法掃描，可依畫面提供的選項手動輸入設定金鑰。回到 Uber，輸入驗證器剛產生的動態驗證碼。</p></div>
-    <aside><ShieldCheck/><p><strong>請自行完成驗證，避免使用共用平板。</strong>不要把密碼、簡訊驗證碼、備援代碼、設定金鑰或 QR Code 傳給任何人，包括專員和客服。</p></aside>
+    <div className="ts-success"><div><h3><ShieldCheck/>怎麼知道設定好了？</h3><p>回到後台，查看「完成安全設定」提示和確認信。看到完成提示後，這次後台要求的設定就完成了。</p></div><Shot name="done"/></div>
    </section>
    <section id="help">
     <h2><MonitorSmartphone/>換手機或登入卡住了？</h2>
