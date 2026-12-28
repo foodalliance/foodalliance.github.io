@@ -23,6 +23,7 @@ const groups:{title:string;icon:typeof Tablet;links:Task[]}[]=[
  ]},
  {title:'後台登入與帳號管理',icon:Monitor,links:[
   ['第一次登入 Uber Eats Manager','backend','login','後台 歡迎信 帳密 商家登入'],
+  ['雙步驟驗證與通行金鑰','twoStep','','2FA 兩步驟驗證 二階段驗證 雙重驗證 passkey 後台安全性 Face ID 指紋 PIN 簡訊 SMS 驗證器 App 備援代碼 換手機 換機 收不到驗證碼 金鑰 登入失敗'],
   ['忘記接單平板密碼','backend','users','前台 重設密碼 登入 帳號 忘記密碼 平板登不進去'],
   ['後台登入失敗、分店與權限','backend','help','後台登不進去 登入失敗 登入不了 無法登入 忘記後台密碼 登不進去 找不到分店 登入 驗證碼 信箱'],
   ['設定收款帳戶','bankSetup','','帳款 入帳 存摺 銀行 帳號'],
@@ -57,6 +58,10 @@ function accepts(query:string,source:string){
 // Prioritize specific merchant tasks before falling back to the directory keyword search.
 function directResults(term:string):[string,string][] | undefined {
  const q=simplify(term);
+ if(/^(換手機|換機|收不到驗證碼|沒收到驗證碼|收不到簡訊|舊手機|移除通行金鑰)$/.test(q))
+  return [['換手機或收不到驗證碼，怎麼登入？',url('twoStep','help')],['雙步驟驗證與通行金鑰',url('twoStep')]];
+ if(/^(2fa|通行金鑰|雙步驟驗證|passkey|兩步驟驗證|雙重驗證)$/.test(q))
+  return [['雙步驟驗證與通行金鑰',url('twoStep')],['手機建立通行金鑰',url('twoStep','passkey')],['簡訊與驗證器 App',url('twoStep','verification')]];
  if(/^(改價|調價|調整售價|修改價格|改價格|漲價)$/.test(q))
   return [['修改單點售價',topicPath('prices')],['修改加購選項價格',topicPath('options')],['套餐換飲料，設定換購差額',topicPath('extras')],['大量調價，請菜單客服協助',url('menuBatch')]];
  if(/^(新增餐點|新增品項|新增商品|加一道菜|上新品)$/.test(q))

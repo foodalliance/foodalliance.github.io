@@ -26,7 +26,7 @@ const lessons:Lesson[]=[
     </div>
     <TutorialImage file="backend/login.png" caption="後台登入畫面" alt="在電子信箱欄位輸入簽約或受邀的信箱，再按「繼續」。請勿填入隨箱手冊上的平板接單帳號。"/>
    </div>
-   <aside className="lesson-note"><ShieldCheck size={22}/><p><b>帳號安全</b>只在 Uber 登入頁輸入密碼和驗證碼。這個教學頁不會要求你登入或提供銀行資料。<a href="#help">查看登入問題</a></p></aside>
+   <aside className="lesson-note"><ShieldCheck size={22}/><p><b>帳號安全</b>只在 Uber 登入頁輸入密碼和驗證碼。這個教學頁不會要求你登入或提供銀行資料。<a href={url('twoStep')}>設定雙步驟驗證與通行金鑰</a>　<a href="#help">查看登入問題</a></p></aside>
   </>},
  {id:'setup',short:'上線前檢查',heading:'登入後，先確認這三件事',body:<>
    <ul className="check-steps">
@@ -65,12 +65,16 @@ const lessons:Lesson[]=[
    <a href={url('frontdesk','login')} className="topic-arrow">回前台教學看平板登入步驟<span aria-hidden="true">→</span></a>
   </>},
  {id:'help',short:'登入疑難排解',heading:'登入卡住了怎麼辦？',body:<>
+   <a className="topic-arrow" href={url('twoStep')}>雙步驟驗證與通行金鑰教學<span aria-hidden="true">→</span></a>
    <div className="tutorial-help">
     <details><summary>找不到歡迎信，或原本的信箱不能用了<Plus/></summary>
      <p>確認簽約信箱和垃圾郵件，若為受邀同事，先請管理者核對受邀的信箱。仍無法登入，請向商家客服說明店名、地址與狀況，請客服協助確認帳號權限。免重複申請。</p>
     </details>
-    <details><summary>忘記後台密碼，或沒收到驗證碼<Plus/></summary>
-     <p>在登入頁按「忘記密碼」，按提示到登記信箱查看重設通知。若要求驗證，先確認畫面提示的收件信箱或手機，再依提示重新傳送。若已無法使用該聯絡方式，請洽商家客服。</p>
+    <details><summary>忘記後台密碼<Plus/></summary>
+     <p>在登入頁按「忘記密碼」，依提示到登記信箱查看重設通知。</p>
+    </details>
+    <details><summary>沒收到驗證碼，或換手機後無法登入<Plus/></summary>
+     <p>先核對畫面顯示的信箱或手機末碼。若要求使用通行金鑰，請確認金鑰存在哪部裝置。<a href={url('twoStep','help')}>排除驗證碼與換機問題</a></p>
     </details>
     <details><summary>從 LINE 開啟網頁，一直繞回登入畫面<Plus/></summary>
      <div className="browser-help"><p>點 LINE 內建瀏覽器的選單或分享圖示，選「使用預設瀏覽器開啟」，改在 Chrome 或 Safari 繼續。</p><TutorialImage file="backend/browser.png" caption="切換預設瀏覽器" alt="點瀏覽器右下方的選單，再選「使用預設瀏覽器開啟」。不同手機的選單位置可能不同。"/></div>

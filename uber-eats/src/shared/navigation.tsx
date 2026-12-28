@@ -14,7 +14,8 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  ]},
  {label:'操作教學',section:'guides',links:[
    ['guides','商家操作指南'],['frontdesk','平板登入與開通'],['operations','日常接單操作'],
-   ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理']
+   ['operations','營業時間與店休','hours'],['backend','後台登入與帳號管理'],
+   ['twoStep','雙步驟驗證與通行金鑰']
  ]},
  {label:'商家專欄',section:'blog',links:[
    ['blog','餐飲商家專欄'],...liveTopics.map((key):Entry=>['blog',columnTopics[key],key])
@@ -23,7 +24,7 @@ const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
 
 export function sectionOf(page:Page){
  if(page in articles)return articles[page as keyof typeof articles].section;
- if(['watermark','converter','tools','frontdesk','operations','backend','editing','guides'].includes(page))return 'guides';
+ if(['watermark','converter','tools','frontdesk','operations','backend','twoStep','editing','guides'].includes(page))return 'guides';
  if(['join','aml','bankSetup','invoiceSetup','photos','menu'].includes(page))return 'join';
  return page;
 }
@@ -172,6 +173,7 @@ const followUp:Partial<Record<Page,Entry[]>>={
  menu:[['editing','菜單編輯完整教學'],['menuOrder','解決排序問題'],['photos','安排免費拍攝']],
  frontdesk:[['operations','店休與餐點售完'],['backend','重設平板密碼','users'],['guides','所有操作教學']],
  operations:[['frontdesk','登入與開通'],['editing','菜單供應時段','hours'],['lunchRush','規劃尖峰接單']],
+ twoStep:[['backend','後台登入與管理','sign-in'],['backend','重設平板密碼','users'],['guides','所有操作教學']],
  backend:[['editing','開始編輯菜單'],['bankSetup','設定收款資料'],['guides','所有操作教學']],
  editing:[['menuOrder','解決排序問題'],['teaOptions','設計飲料選項'],['operations','設定餐點售完','availability']],
  menuOrder:[['editing','調整餐點順序','categories'],['editing','找菜單客服','help'],['guides','其他操作問題','trouble']],

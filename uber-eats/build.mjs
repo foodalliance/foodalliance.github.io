@@ -64,7 +64,7 @@ const publisher={'@type':'Organization','@id':home+'#publisher',name:OPERATOR,ur
 const site={'@type':'WebSite','@id':home+'#website',name:brand.name,url:home,inLanguage:'zh-Hant-TW',publisher:{'@id':publisher['@id']}};
 function metadata(key,href,post,data,topic){
  const cover=ORIGIN+image(data.cover||brand.defaultCover);
- const section=post?.section ?? (['aml','bankSetup','invoiceSetup'].includes(key)?'join':['frontdesk','operations','backend','editing','watermark','converter','tools'].includes(key)?'guides':null);
+ const section=post?.section ?? (['aml','bankSetup','invoiceSetup'].includes(key)?'join':['frontdesk','operations','backend','twoStep','editing','watermark','converter','tools'].includes(key)?'guides':null);
  const path=['home',...(section?[section]:[]),key];
  if(topic)path.push(key);
  const updated=mod.exports.updatedDates[key];
@@ -144,6 +144,7 @@ for(const {page,topic} of routes){
    ...(page==='paymentTrace'?[await stylesheet('assets/css/payment-mobile.css')]:[]),
    ...(['bankSetup','invoiceSetup'].includes(page)?[await stylesheet('assets/css/bank-setup.css')]:[]),
    ...(page==='invoiceSetup'?[await stylesheet('assets/css/invoice-setup.css')]:[]),
+   ...(page==='twoStep'?[await stylesheet('assets/css/two-step.css')]:[]),
    ...(page==='photos'?[await stylesheet('assets/css/food-photos.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
    ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),

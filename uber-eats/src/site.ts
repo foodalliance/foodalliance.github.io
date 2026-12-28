@@ -190,6 +190,12 @@ export const pages = {
     description:'台灣商家接單平板教學。從菜單時段調整固定營業時間，用假日營業時間設定全日未營業，切換餐點供應中與已售完，查看當日訂單及銷售額，學會忙碌模式和暫停接單。',
     cover:'frontdesk/operations/availability.jpg'
   },
+  twoStep: {
+    slug:'two-step-verification',label:'雙步驟驗證',
+    title:'Uber Eats 商家後台雙步驟驗證教學｜建立通行金鑰、換手機與登入排解',
+    description:'從商家後台設定信或 Uber Eats App 開始，圖解如何建立通行金鑰、使用簡訊或驗證器 App，並排除換手機、收不到驗證碼等登入問題。',
+    cover:'backend/dashboard.png'
+  },
   backend: {
     slug:'backend',label:'後台教學',
     title:'Uber Eats 商家後台教學｜首次登入、菜單管理與帳號設定',

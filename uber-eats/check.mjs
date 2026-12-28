@@ -169,6 +169,14 @@ for(const [href,{html}] of files){
      assetCount++;
    }
  }
+ if(href===base+'two-step-verification/'){
+   const guide=html.split('<article class="ts wrap">')[1].split('</article>')[0];
+   for(const id of ['manager','passkey','verification','help','authenticator'])
+     assert.ok(guide.includes('id="'+id+'"') && guide.includes('href="#'+id+'"'),id);
+   assert.equal((guide.match(/<img /g)||[]).length,10);
+   assert.doesNotMatch(guide,/<(?:form|input|iframe|video)\b|otpauth:|\b\d{4}-\d{4}\b|[.](?:pdf|mp4)/i);
+   for(const path of ['backend/#sign-in','blog/merchant-support/','backend/#users'])assert.ok(guide.includes(path),path);
+ }
  if(href===front){
    assert.ok(html.includes('order-management/#availability'));
    assert.ok(links.has(support)&&html.includes(desk.phone));
