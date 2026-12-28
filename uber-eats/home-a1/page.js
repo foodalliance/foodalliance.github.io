@@ -2,12 +2,10 @@
 const one = selector => document.querySelector(selector);
 const nav = one('#nav');
 const toggle = one('#toggle');
-const header = one('header');
 const dialog = one('dialog');
 const content = one('#dc');
 const carousel = one('#voice-list');
 const mobile = matchMedia('(max-width:1020px)');
-const hasLine = [...document.querySelectorAll('main .line')];
 
 function signal(event, intent) {
   const data = intent ? { event, line_intent: intent } : { event };
@@ -34,18 +32,6 @@ document.addEventListener('keydown', e => {
 document.addEventListener('focusin', e => {
   if (!nav.contains(e.target) && !toggle.contains(e.target)) menu(false);
 });
-function syncBar() {
-  const top = header.offsetHeight;
-  const visible = hasLine.some(link => {
-    const r = link.getBoundingClientRect();
-    return r.top < innerHeight - 10 && r.bottom > top + 5;
-  });
-  header.classList.toggle('past', !visible && one('.choices').getBoundingClientRect().bottom <= top + 5);
-}
-addEventListener('scroll', syncBar, { passive:true });
-addEventListener('resize', syncBar);
-syncBar();
-
 const plates = one('#dishes');
 const play = one('#play-voices');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
