@@ -58,7 +58,7 @@ function Process(){
      <p>依交給專員的上架菜單準備，以下兩種方式擇一。</p>
      <ul><li><b>免費拍攝</b>　請專員預約攝影師到店，拍 5 張餐點照和 1 張封面合照。</li>
      <li><b>自備照片申請 AI 修圖</b>　傳手機實拍或現有原圖和品名給專員，食材與份量要跟出餐一致。</li></ul>
-     <a href={url('photos')} className="text-link">看拍攝準備與 修圖注意事項</a>
+     <a href={url('photos')} className="text-link">看拍攝準備與修圖注意事項</a>
     </Step>
    </Stage>
    <Stage title="完成上線設定" range="第四階段" art={2}>

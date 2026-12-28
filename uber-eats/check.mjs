@@ -271,7 +271,11 @@ for(const [href,{html}] of files){
    for(const id of ['booking','ai-photo','replace-photo','requirements','examples']){
      assert.ok(html.includes('id="'+id+'"')&&html.includes('href="#'+id+'"'),id);
    }
-   for(const text of ['24 小時','自備照片申請 AI 修圖','至少 5 樣','額外審核','5 張餐點照＋1 張封面合照','data-line="photos"'])assert.ok(html.includes(text),text);
+   const guide=html.split('class="food-guide wrap"')[1].split('</article>')[0];
+   assert.doesNotMatch(guide,/24\s*小時|碗緣變形|兩款招牌飲品|bubble-tea.webp/);
+   const specs=guide.split('id="requirements"')[1].split('<details>')[0];
+   for(const text of ['550 × 440','2880 × 2304','320 × 320','JPG 或 PNG','2 MB'])assert.ok(specs.includes(text),text);
+   for(const text of ['務必提前幾天告知申辦專員','原圖不用先裁切','至少 3 款','drinks-cover.webp','原圖或修過的照片都可以','自備照片申請 AI 修圖' ,'至少 5 樣','額外審核','5 張餐點照＋1 張封面合照','data-line="photos"'])assert.ok(html.includes(text),text);
    assert.ok(links.has(base+'tools/')&&html.includes('getting-started/#photo-options'));
  }
  if(href===operations)assert.ok(html.includes('menu-editing/#hours'));

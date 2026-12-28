@@ -41,9 +41,22 @@
 .fg-compare .fg-no,.fg-compare .fg-no b{color:#a4311d}
 .fg-rules,.fg-update{border-top:1px solid var(--edge);padding:42px 0}
 .fg-rules>p,.fg-update>p{margin-top:12px}
-.fg-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:24px 0 26px}
+.fg-specs{background:var(--soft);padding:22px 26px 13px;border-radius:16px;margin-top:18px}
+.fg-specs dl{display:grid;grid-template-columns:1fr 1fr;margin:0 0 13px}
+.fg-specs dl div{padding:0 20px 0 0}
+.fg-specs dl div+div{border-left:1px solid #badac8;padding:0 0 0 26px}
+.fg-specs dt{font-weight:700;color:var(--fg)}
+.fg-specs dd{font-size:clamp(1.22rem,2vw,1.52rem);margin:4px 0 0;line-height:1.4;font-weight:800;color:#103a29}
+.fg-specs p{font-size:1rem}
+.food-guide .fg-specs .text-link{margin-top:3px}
+.fg-cover{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:5%;padding:36px 0;border-bottom:1px solid var(--edge)}
+.fg-cover img{display:block;width:100%;height:auto;border-radius:16px;object-fit:contain}
+.fg-cover small{display:block;margin-top:13px;font-size:.89rem;color:#536358}
+.food-guide .fg-cover h3,.food-guide .fg-items{font-size:clamp(1.25rem,1.9vw,1.52rem);margin:0 0 12px;letter-spacing:-.02em}
+.food-guide .fg-items{margin:30px 0 16px}
+.fg-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:0 0 26px}
 .fg-gallery img{border-radius:14px;width:100%;height:auto}
-.fg-gallery h3{margin:11px 0 5px}
+.fg-gallery h4{margin:11px 0 5px;font-size:1.12rem}
 .fg-gallery p{font-size:1rem;line-height:1.7}
 .food-guide :is(ul,ol){padding-left:1.45em;margin:18px 0}
 .food-guide li{margin-block:9px;padding-left:4px}
@@ -88,8 +101,18 @@
  .fg-contact{display:block;padding:18px 0}
  .fg-contact .btn{margin-top:12px}
  .fg-compare img{margin:0 0 17px;max-height:340px;object-fit:cover}
- .fg-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 15px;margin:20px 0}
- .fg-gallery h3{margin:7px 0 4px}
+ .fg-specs{padding:7px 15px 8px;border-radius:12px}
+ .fg-specs dl{display:block;margin-bottom:9px}
+ .fg-specs dl div,.fg-specs dl div+div{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-left:none;border-bottom:1px solid #cbe2d4}
+ .fg-specs dd{margin:0;font-size:1.07rem}
+ .fg-specs p{font-size:.95rem}
+ .fg-cover{display:block;padding:25px 0}
+ .fg-cover img{max-width:490px;margin:0 auto 15px}
+ .food-guide .fg-cover h3,.food-guide .fg-items{font-size:clamp(1.04rem,4.95vw,1.27rem);margin-bottom:8px}
+ .food-guide .fg-items{margin:24px 0 14px}
+ .fg-gallery{grid-template-columns:1fr;gap:16px;margin:0 0 22px}
+ .fg-gallery>div{display:grid;grid-template-columns:min(30%,128px) 1fr;gap:14px;align-items:center}
+ .fg-gallery h4{margin:0 0 3px;font-size:1.06rem}
  .fg-gallery p{font-size:.94rem;line-height:1.65}
  .fg-rules summary{font-size:1rem}
 }
