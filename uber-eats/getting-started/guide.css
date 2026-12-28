@@ -1,0 +1,148 @@
+/* Guide only. Header, contact actions and footer share the merchant home styles. */
+html{scroll-padding-top:94px}
+.intro-guide{background:var(--f);padding:0;overflow:hidden}
+.intro-wrap{display:grid;grid-template-columns:48% 52%;grid-template-rows:auto auto;align-items:end;min-height:440px}
+.guide-lead{padding:44px 0 0}
+.crumb{font-size:15px;color:#546159;margin-bottom:20px}
+.crumb a,.go{color:var(--g);font-weight:bold}
+#guide-title{font-size:clamp(44px,4.3vw,64px);line-height:1.17;letter-spacing:-.04em}
+.lead-body{font-size:clamp(17px,1.38vw,20px);margin:20px 0 0;line-height:1.65}
+.guide-cover{grid-area:1/2/3/3;align-self:center;width:100%;height:100%;object-fit:cover;object-position:center 34%;min-width:0;min-height:0;mask-image:linear-gradient(to right,transparent,#000 19%,#000 90%,transparent);contain:size}
+.start-actions{align-self:start;padding:24px 0 46px;max-width:405px;width:93%}
+.choices .action{min-height:48px}
+.start-actions .form span{font-size:20px;line-height:1}
+.quick a{min-height:76px}
+.guide-section{display:grid;grid-template-columns:34% 59%;gap:7%;align-items:start}
+.guide-side{position:sticky;top:106px}
+.guide-side p:not(.tag){max-width:22em}
+.guide-side .go{margin-top:22px}
+.go{display:inline-flex;gap:5px;align-items:center;min-height:44px;line-height:1.5}
+.go:hover,.crumb a:hover{text-decoration:underline;text-underline-offset:4px}
+.go span{white-space:nowrap}
+.phase{border-bottom:1px solid var(--line)}
+.phase:first-child:not([open]){border-top:1px solid var(--line)}
+.phase>summary,.guide-faq summary{list-style:none;display:flex;gap:16px;align-items:center;padding:20px 0;line-height:1.5}
+.phase>summary::-webkit-details-marker,.guide-faq summary::-webkit-details-marker{display:none}
+.phase>summary::after,.guide-faq summary::after{content:"+";margin-left:auto;color:var(--g);font-size:25px;font-weight:400;line-height:1;flex:none}
+.phase[open]>summary::after,.guide-faq details[open] summary:after{content:"−"}
+.phase>summary svg{width:40px;height:40px}
+.phase>summary strong{font-size:21px;letter-spacing:-.025em}
+.phase-label{font-size:15px;font-weight:700;color:var(--g);padding-right:14px;margin-right:14px;border-right:1px solid #b5c9bd}
+.phase-desc{display:block;font-size:15px;color:#526259;margin-top:2px}
+.phase[open] .phase-desc{display:none}
+.phase[open] summary{background:#ebf6ef;padding:15px 20px;border-radius:12px}
+.phase:not(:first-child)[open]{padding-top:16px}
+.phase>summary:hover,.guide-faq summary:hover{color:var(--g)}
+.step{display:grid;grid-template-columns:36px 1fr;gap:18px;position:relative;padding:26px 0 4px 20px}
+.step:last-child{padding-bottom:28px}
+.step:not(:last-child):after{content:"";position:absolute;left:37px;top:67px;bottom:-20px;border-left:2px solid #d3e9dc}
+.ordinal{background:var(--g);width:36px;height:36px;display:grid;place-items:center;color:white;font-size:15px;line-height:1;border-radius:50%;font-weight:bold}
+.step h3{padding:4px 0 8px}
+.step p+p{margin-top:8px}
+.inline-actions{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:16px 0 0}
+.inline-actions .action{min-width:90px;min-height:48px;font-size:16px;padding:9px 19px}
+.step .phone:not(.full-form){background:white;border:1px solid #bacfc1;color:#1b3427}
+.step .fine{font-size:14px;margin-top:13px}
+.fine a{color:var(--g);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.step .go{font-size:15px}
+.step .inline-actions:has(>.go:first-child),.guide-faq .inline-actions{margin-top:3px}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 12px}
+.photo-pair img{width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;border-radius:12px}
+.photo-pair b{display:block;margin:11px 0 4px}
+.photo-pair p{font-size:15px}
+.after-flow{background:#f7f8f5}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;gap:4%}
+.paths a{padding:15px 0 0;border-top:1px solid #bfd3c7;color:#354c40}
+.paths b{display:block;font-size:18px;color:var(--g);margin-top:6px}
+.paths a:hover b{text-decoration:underline}
+.fee-list h3{font-size:19px;margin-bottom:6px}
+.fee-list p:not(:last-child){padding-bottom:18px;border-bottom:1px solid #cbdfd0;margin-bottom:18px}
+#shop-examples .check{margin:8px 0 0}
+#shop-examples h3{font-size:21px}
+.switches{display:flex;border-bottom:1px solid var(--line);margin:15px 0 26px;gap:27px}
+.switches button{color:#46564e;font-weight:700;min-height:50px;border-bottom:3px solid transparent}
+.switches [aria-pressed=true]{border-color:var(--g);color:var(--g)}
+.case:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.case label{display:block;font-weight:700}
+.case textarea{font:inherit;line-height:1.7;display:block;width:100%;background:#fafbf9;color:var(--ink);padding:13px 16px;border-radius:10px;border:1px solid #aabfb2;resize:vertical;margin-top:8px;font-size:16px}
+.case textarea:focus{outline:2px solid var(--g)}
+.draft-status{font-size:14px;margin-top:10px}
+#before-sign{border-top:1px solid var(--line)}
+.guide-faq summary{font-size:18px;font-weight:700}
+.guide-faq details{border-bottom:1px solid var(--line)}
+.guide-faq details[open]{padding-bottom:10px}
+.guide-faq .inline-actions{font-size:15px}
+@media(max-width:980px){
+ .guide-section{grid-template-columns:31% 64%;gap:5%}
+ .step{padding-left:0}
+ .step:not(:last-child):after{left:17px}
+ .intro-wrap{min-height:0}
+ .inline-actions .action{padding-inline:13px}
+ .paths b{font-size:16px}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:72px}
+ .intro-guide{background:white}
+ .intro-wrap{grid-template-columns:55% 45%;position:relative;isolation:isolate}
+ .guide-lead{padding:22px 0;align-self:center;grid-column:1/3}
+ .intro-wrap:before{content:"";background:var(--f);position:absolute;inset:0 -6%;grid-area:1/1/2/3;z-index:-2}
+ .guide-cover{grid-area:1/2/2/3;position:absolute;right:-13%;width:146%;max-width:none;object-position:40% 24%;mask-image:linear-gradient(95deg,transparent 7%,#000 50%);z-index:-1}
+ .crumb{font-size:13px;margin-bottom:13px}
+ #guide-title{font-size:clamp(24px,7vw,38px);line-height:1.2}
+ .lead-body{font-size:clamp(13px,3.6vw,17px);margin-top:12px}
+ .start-actions{grid-column:1/3;width:100%;padding:16px 0;max-width:none}
+ .quick a{min-height:67px}
+ .guide-section,.case:not([hidden]),.paths{display:block}
+ .guide-side{position:static}
+ .guide-side p:not(.tag){max-width:none}
+ .guide-side .desktop-only{display:none}
+ #process{padding-top:26px}
+ .guide-section h2{margin-bottom:9px}
+ .guide-section p:not(.tag,.fine,.draft-status),.after-flow p,.case li{font-size:15px;line-height:1.75}
+ .phases,.fee-list,.case:not([hidden])>div+div{margin-top:21px}
+ .phase>summary{gap:10px;padding:15px 4px}
+ .phase[open]>summary{padding:12px}
+ .phase>summary strong{font-size:18px}
+ .phase>summary svg{width:30px;height:30px}
+ .phase-label{font-size:14px;margin-right:10px;padding-right:10px}
+ .phase-desc{font-size:14px}
+ .step{grid-template-columns:30px 1fr;gap:11px;padding-top:20px}
+ .step:last-child{padding-bottom:20px}
+ .step:not(:last-child):after{left:14px;top:55px;bottom:-15px}
+ .ordinal{width:30px;height:30px;font-size:14px}
+ .step h3,.fee-list h3{font-size:18px}
+ .step h3{padding-top:3px}
+ .inline-actions{margin-top:12px;gap:5px 10px}
+ .inline-actions .action{font-size:15px;gap:5px}
+ .inline-actions svg{width:18px;height:18px}
+ .step .fine{margin-top:8px}
+ .photo-pair{grid-template-columns:1fr;gap:15px}
+ .photo-pair img{aspect-ratio:1.55}
+ .paths{margin:15px 0}
+ .paths a{display:block;font-size:14px;padding:12px 0}
+ .paths b{margin-top:0}
+ .switches{gap:0;margin:9px 0 18px}
+ .switches button{flex:1;font-size:15px}
+ #shop-examples h3{font-size:18px}
+ .case .inline-actions .action{flex:1}
+ .guide-faq summary{font-size:16px;padding:16px 0}
+}
+@media(max-width:365px){
+ .step .inline-actions .action{padding:8px;font-size:14px}
+ .step .inline-actions{gap:7px}
+ .lead-body{font-size:12.5px}
+ .phase-label{margin-right:7px;padding-right:7px}
+}
+.full-form svg{width:17px;height:17px}
+#application .consult-alt{min-height:48px}
+.closing .callback{display:inline-flex;align-items:center}
+@media(max-width:760px){
+ .guide-cover{object-position:31% 6%;mask-image:linear-gradient(95deg,transparent 8%,#000 47%)}
+ .lead-body{font-size:clamp(13px,3.68vw,17px)}
+}
+@media(min-width:761px){
+ .guide-cover{object-position:36% 0%}
+}
+@media(max-width:359px){
+ .step .consult-alt{font-size:14px}
+}
