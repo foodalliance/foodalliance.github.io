@@ -32,6 +32,9 @@ function Shot({name}:{name:keyof typeof pictures}){
  const base='two-step/'+name;
  const diagram=image(base+'.svg');
  const shot=image(base+(['saved','manage'].includes(name)?'.webp':'-hd.webp'));
+ // Start a zoom on the label or control, including on small screens.
+ const leftAligned=['edit','choose','add','saved','verify','sms','option','manage','done'];
+ const focusX=name==='account' ? 0.88 : leftAligned.includes(name) ? 0.29 : 0.5;
  const official=['request','mail','option','done'].includes(name);
  return <>
   <button type="button" className="tutorial-image" aria-label={'放大'+caption+'，可切換實際截圖'} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
@@ -39,8 +42,8 @@ function Shot({name}:{name:keyof typeof pictures}){
    <span className="tutorial-enlarge"><ZoomIn size={18}/>{caption}</span>
   </button>
   {open&&<PhotoViewer startFit close={()=>setOpen(false)} photos={[
-   {title:'操作圖解',src:diagram,credit:caption,description:alt,alt:alt+'（操作示意）',focus:[name==='account' ? 0.88:.5,.5]},
-   {title:'實際截圖',src:shot,credit:caption,description:alt+(official?'（截圖來源為 Uber 台灣商家教學）':''),alt,focus:[name==='account' ? 0.88:name==='mail' ? 0.28:.5,name==='mail' ? 0.72:.5]}
+   {title:'操作圖解',src:diagram,credit:caption,description:alt,alt:alt+'（操作示意）',focus:[focusX,0.5]},
+   {title:'實際截圖',src:shot,credit:caption,description:alt+(official?'（截圖來源為 Uber 台灣商家教學）':''),alt,focus:name==='mail' ? [0.28,0.72] : [focusX,0.5]}
   ]}/>}
  </>;
 }

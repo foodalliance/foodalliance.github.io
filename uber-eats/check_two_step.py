@@ -39,6 +39,8 @@ def test_guide(browser, width, height):
             page.wait_for_function("""()=>{const i=document.querySelector("dialog[open] img");return i.src.endsWith(".webp")&&i.complete&&i.naturalWidth>=320}""")
             page.locator("dialog[open] .image-enlarge").click()
             assert page.locator("dialog[open] .zoomed").count()==1
+            if '管理 Uber 帳戶' in button.get_attribute('aria-label'):
+                assert page.locator('dialog[open] .image-viewport').evaluate('(v)=>v.scrollLeft < 4')
             page.locator("dialog[open] .image-picks button").first.click()
             page.wait_for_function("""()=>document.querySelector("dialog[open] img").naturalWidth>=1280""")
             page.locator('dialog[open] [aria-label="關閉圖片"]').click()
