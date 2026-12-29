@@ -344,3 +344,13 @@
  .menu-topic .walk-step .walk-map figcaption{margin-inline:8px}
  .menu-topic .walk-result{padding:16px}
 }
+
+/* Shared navigation and application notice in the 15 standalone lessons. */
+.menu-topic .topic-back{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:800px;margin:auto}
+.menu-topic .topic-back a{display:flex;align-items:center;min-height:44px;color:#09623c;font-size:15px;font-weight:650}
+.menu-topic .topic-back a:hover{text-decoration:underline}
+.menu-topic .lesson .story-entry{background:none;padding:0;margin-top:10px}
+.menu-topic .lesson .pending-menu{margin:20px auto 16px;padding:12px 16px;border-left:4px solid #247245;border-radius:0 10px 10px 0;background:#eef7ef;color:#294333;font-size:16px;line-height:1.7}
+.menu-topic .pending-menu strong{color:#11442b;display:block}
+.menu-topic .lesson :is(.pending-menu,.walk-entry,.clip-list){max-width:800px;margin-inline:auto}
+@media(max-width:760px){.menu-editor.menu-topic{padding-top:6px}.menu-topic>.lesson{padding-top:8px}}

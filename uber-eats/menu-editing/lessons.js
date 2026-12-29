@@ -5,13 +5,10 @@
   function mount() {
     const entry = document.querySelector('.menu-topic .walk-entry');
     if (!entry || !extras) return;
-    const tip = extras.querySelector('.pending-menu');
     const video = extras.querySelector('.clip-list');
-    if (!video || !tip) return;
+    if (!video) return;
     const target = document.getElementById(location.hash.slice(1));
     const top = target?.getBoundingClientRect().top;
-    entry.before(tip);
-    entry.prepend(document.createTextNode('店家上線後，請'));
     const anchor = document.querySelector('#quick-add .walk-step') || entry;
     anchor.after(video);
     extras.remove();

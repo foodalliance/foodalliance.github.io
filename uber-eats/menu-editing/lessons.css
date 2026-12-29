@@ -1,27 +1,18 @@
 .lesson .clip-list{margin:18px 0 20px;scroll-margin-top:92px}
 .lesson .video-jump{display:inline-flex;align-items:center;min-height:44px;margin-top:5px;font-size:15px;font-weight:650}
 .lesson .video-jump:hover{text-decoration:underline;text-underline-offset:4px}
-.menu-topic .lesson .story-entry{background:none;padding:0;margin-top:10px}
-.menu-topic .lesson .pending-menu{margin:20px 0 16px;padding:12px 16px;border-left:4px solid #247245;border-radius:0 10px 10px 0;background:#eef7ef;color:#294333;font-size:16px;line-height:1.7}
-.pending-menu strong{color:#11442b;display:block}
 .menu-topic .clip-list .clip-tools a{font-size:13px}
-.menu-topic .lesson :is(.pending-menu,.walk-entry,.clip-list){max-width:800px;margin-inline:auto}
 @media(min-width:611px){
  .lesson .clip-list .clip-choice,.lesson .clip-list>a{grid-template-columns:minmax(155px,34%) 1fr 24px 36px}
 }
 /* Reserve room while the standalone article hydrates. These selectors
-   stop matching as soon as the notice and the videos are in place. */
+   stop matching as soon as the videos are in place. */
 @media (scripting:enabled) {
- .menu-topic .lesson .story-entry+.walk-entry{margin-top:114px}
  .menu-topic :is(#items,#modifiers) .walk-entry:has(+.walk-step){padding-bottom:74px}
  .menu-topic #hours .walk-entry:has(+.walk-step){padding-bottom:128px}
  .menu-topic #quick-add .walk-step:first-of-type:has(+.walk-step){padding-bottom:74px}
 }
 @media (scripting:enabled) and (max-width:700px){
- .menu-topic .lesson .story-entry+.walk-entry{margin-top:142px;min-height:56px}
  .menu-topic #hours .walk-entry:has(+.walk-step){padding-bottom:145px}
  .menu-topic :is(#items,#modifiers) .walk-entry:has(+.walk-step){padding-bottom:82px}
-}
-@media (scripting:enabled) and (max-width:360px){
- .menu-topic .lesson .story-entry+.walk-entry{margin-top:169px}
 }

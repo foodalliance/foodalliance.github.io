@@ -1,0 +1,70 @@
+.guide-index{--forest:#12643e;--rule:#dfe9e2;--shade:#f0f7f2}
+.guide-index .wrap{max-width:1032px}
+.guide-index .index-head{display:grid;grid-template-columns:1fr minmax(365px,46%);align-items:center;gap:32px;padding-block:44px 30px}
+.index-head .index-crumb{font-size:15px;color:#57655f}
+.index-head .index-crumb a,.index-new a{color:var(--forest);font-weight:650}
+.index-head h1{font-size:clamp(32px,4vw,50px);margin-top:12px;letter-spacing:-.045em;font-weight:850}
+.guide-index .guide-search{border:1px solid #adc7b7;box-shadow:none;border-radius:12px;padding:2px 6px 2px 15px;color:var(--forest);gap:10px}
+.guide-index .guide-search input{color:#132719}
+.guide-index .guide-search button{color:var(--forest)}
+.index-tags,.index-count,.index-fast a,.index-results a,.index-new,.index-new div,.index-catalog summary,.index-catalog a{display:flex;align-items:center}
+.index-tags{gap:0 clamp(10px,3.6vw,20px);font-size:14px;flex-wrap:wrap;color:#58665f}
+.index-tags button{min-height:44px;font-weight:600;color:var(--forest)}
+.index-tags button[aria-pressed=true],.index-tags button:hover,.guide-index a:hover{text-decoration:underline;text-underline-offset:4px}
+.guide-index .directory{padding:0 0 44px}
+.index-count{justify-content:space-between;font-weight:650;flex-wrap:wrap}
+.index-count button{min-height:44px;color:var(--forest);font-size:14px}
+.index-count:has(button){margin-bottom:14px}
+.index-fast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px;border-top:1px solid var(--rule)}
+.index-fast a{border-bottom:1px solid var(--rule);gap:12px;min-height:66px;font-size:18px;font-weight:700}
+.index-fast svg,.index-catalog svg,.index-results svg{color:var(--forest);flex:none}
+.index-fast svg:last-child,.index-catalog summary svg:last-child{margin-left:auto}
+.index-new{margin:26px 0 38px;gap:10px;padding:12px 22px;background:var(--shade);border-radius:12px;color:#16432d}
+.index-new div{margin-left:auto;gap:24px}
+.index-new a{display:flex;align-items:center;min-height:44px;font-size:15px;text-underline-offset:4px;text-decoration:underline}
+.index-catalog h2,.index-results h2{font-size:22px;margin-bottom:14px}
+.index-catalog details{border-top:1px solid var(--rule);scroll-margin-top:12px}
+.index-catalog details:last-child{border-bottom:1px solid var(--rule)}
+.index-catalog summary{font-weight:650;gap:12px;min-height:62px;font-size:18px;list-style:none;cursor:pointer}
+.index-catalog summary::-webkit-details-marker{display:none}
+.index-catalog summary small{color:#53685a;font-weight:400;font-size:14px}
+.index-catalog details[open] summary,.index-catalog summary:hover,.index-fast a:hover{color:var(--forest)}
+.index-catalog details[open] summary svg:last-child{transform:rotate(180deg)}
+.index-menu,.index-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;padding:10px 20px 14px;background:#f7faf8;border-radius:10px;margin-bottom:16px}
+.index-list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}
+.index-menu h3{font-size:16px;margin:8px 0;color:#244e37}
+.index-catalog a,.index-results a{justify-content:space-between;gap:6px;font-weight:550;padding:10px 0;min-height:51px;line-height:1.5;border-top:1px solid var(--rule)}
+.index-results p{margin-bottom:18px}
+.index-results>section+section{margin-top:26px}
+.index-list a:nth-child(-n+2){border:0}
+@media(max-width:840px){
+ .guide-index .index-head{grid-template-columns:1fr;padding:18px 0 0;gap:14px}
+ .index-head h1{margin-top:6px}
+ .index-head .index-crumb{font-size:14px}
+ .index-fast{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ .index-fast a{font-size:16px;min-height:56px;gap:8px}
+ .index-new{margin:20px 0 28px}
+ .index-menu,.index-list{grid-template-columns:1fr;padding-inline:16px}
+ .index-list a:nth-child(2){border-top:1px solid var(--rule)}
+}
+@media(max-width:600px){
+ .index-new{display:grid;grid-template-columns:auto 1fr;gap:0 9px;padding:12px 15px 2px}
+ .index-new div{grid-column:2;margin-left:0;gap:18px;flex-wrap:wrap}
+ .index-new a{font-size:14px}
+ .index-catalog h2,.index-results h2{font-size:20px}
+ .index-catalog summary{font-size:16px;min-height:56px}
+ .index-tags{justify-content:space-between;gap:0 6px}
+ .index-fast{column-gap:16px}
+ .index-fast a{font-size:15px;gap:5px}
+ .index-fast a svg:first-child{width:18px}
+ .index-fast a svg:last-child{width:14px}
+}
+@media(max-width:369px){
+ .index-fast{column-gap:10px}
+ .index-fast a{font-size:14px;gap:4px}
+ .index-tags{font-size:13px}
+ .index-new div{gap:12px}
+}
+@media(scripting:none){.index-head [role=search]{display:none}}
+.guide-index .index-head>[role=search]{min-width:0}
+.guide-index #trouble{background:transparent}

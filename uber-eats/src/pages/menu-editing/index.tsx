@@ -458,7 +458,8 @@ function Walkthrough({id}:{id:string}){
  return <>
   <p className="story-lead">{story.intro}</p>
   <StartingPoint id={id}/>
-  <p className="walk-entry">{id==='check'?'開啟顧客端 App，選擇正確門市與取餐方式。':<>先<a href={url('backend','sign-in')}>登入商家後台</a>，確認分店，再開啟「價目表」。</>}點圖可放大。</p>
+  <aside className="pending-menu"><strong>正在申辦新店或分店？</strong>請將菜單交給承辦專員，由專員提交給 Uber Eats，不用自行登入後台建檔。</aside>
+  <p className="walk-entry">{id==='check'?'開啟顧客端 App，選擇正確門市與取餐方式。':<>店家上線後，請先<a href={url('backend','sign-in')}>登入商家後台</a>，確認分店，再開啟「價目表」。</>}點圖可放大。</p>
   {story.steps.map(([title,body,figure,anchor],i)=>
    <section className="walk-step" key={title} id={anchor}>
     <h2><span>{String(i+1).padStart(2,'0')}</span>{title}</h2>
@@ -510,7 +511,10 @@ export default function MenuEditing({topic}:{topic?:string}){
  const current=topic&&lessons.find(l=>l.id===topic);
  if(current)return (
   <article className="order-guide menu-editor menu-topic wrap">
-   <a href={url('editing',current.id)}>← 回菜單設定全攻略</a>
+   <div role="navigation" className="topic-back" aria-label="教學導覽">
+    <a href={url('editing',current.id)}>← 回菜單設定全攻略</a>
+    <a href={url('guides','menu-lessons')}>單篇目錄</a>
+   </div>
    <section className="lesson" id={current.id}>
     <div className="lesson-heading"><h1>{walkthroughs[current.id].title}</h1><div className="topic-share"><TopicShare id={current.id} title={walkthroughs[current.id].title}/></div></div>
     <Walkthrough id={current.id}/>

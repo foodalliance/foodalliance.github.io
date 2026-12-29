@@ -133,6 +133,7 @@ for(const {page,topic} of routes){
    preloads,styles,
    await stylesheet('assets/css/navigation.css'),
    await stylesheet('assets/css/site-about.css'),
+   ...(page==='guides'?[await stylesheet('assets/css/guide-index.css')]:[]),
    ...(page==='aml'||page==='watermark'?[await stylesheet('assets/css/aml-documents.css')]:[]),
    ...(page==='watermark'?[await stylesheet('assets/css/watermark.css')]:[]),
    ...(page==='converter'?[await stylesheet('assets/css/converter.css')]:[]),
