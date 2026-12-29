@@ -1,7 +1,8 @@
+import {SetupSteps} from '../../shared/setup-guide';
 import {type ReactNode} from 'react';
 import {
  ArrowRight, Check, ChevronDown, CircleAlert, FileCheck2,
- Files, FileUp, Landmark, Lightbulb, ListChecks, Plus, ShieldCheck, Stamp, Users
+ FileUp, Lightbulb, ListChecks, Plus, ShieldCheck, Stamp, Users
 } from 'lucide-react';
 import {support,image,pages,url} from '../../site';
 import {LessonGuide, TutorialImage, type Lesson} from '../../shared/tutorial';
@@ -13,11 +14,9 @@ const examples='aml/examples/';
 const manager='aml/manager/';
 const shortcuts=[
  {id:'checklist',label:'文件清單',icon:ListChecks},
- {id:'invoice',label:'核對發票',icon:FileCheck2},
- {id:'bank',label:'收款帳戶',icon:Landmark},
- {id:'registration',label:'文件範例',icon:Files},
  {id:'watermark',label:'加浮水印',icon:Stamp},
- {id:'upload',label:'上傳步驟',icon:FileUp}
+ {id:'upload',label:'上傳步驟',icon:FileUp},
+ {id:'review',label:'補件說明',icon:FileCheck2}
 ];
 
 function Notice({title,children,attention=false}:{title:string;children:ReactNode;attention?:boolean}){
@@ -29,7 +28,7 @@ function Notice({title,children,attention=false}:{title:string;children:ReactNod
 
 const forms=[
  {
-  file:'tax.jpg',name:'營業稅稅籍登記證明',hint:'僅有稅籍時，先向業務確認',
+  file:'tax.jpg',name:'營業稅稅籍登記證明',hint:'僅有稅籍時，先向專員確認',
   detail:'核對營業人名稱、統一編號、負責人和營業地址。若查得到商業或公司登記，請準備對應的登記文件。',pos:[.36,.26] as [number,number]
  },
  {
@@ -48,13 +47,7 @@ const forms=[
 
 const lessons:Lesson[]=[
  {id:'checklist',short:'我的文件清單',heading:'我的店要準備哪些文件？',body:<>
-  <div className="aml-consult">
-   <div><h3>不確定要交哪些資料？讓專員幫你看</h3>
-    <p>沒有統編也可以先問。傳店名和營業地區，專員會確認適用的申辦方式，再告訴你需要哪幾項。後續設定及上傳文件也可請專員協助。</p>
-   </div>
-   <LineLink intent="documents">聯繫申辦專員</LineLink>
-  </div>
-  <p>請按<b>這次簽約的登記型態</b>選擇。同樣叫「小林商行」，可能是獨資，也可能是合夥。選對型態，才能確定存摺要用誰的名字。</p>
+  <p>選擇簽約時的登記型態，查看或複製清單。實際文件依後台與審核通知為準。</p>
   <StoreChecklist/>
   <noscript><p>請依實際型態準備負責人證明與收款證明。獨資、合夥另備商業登記抄本，公司請備完整登記表。合夥和公司請再核對持股文件。下方各節有詳細說明。勾選與浮水印功能需要啟用 JavaScript。</p></noscript>
   <details className="aml-aside">
@@ -79,17 +72,19 @@ const lessons:Lesson[]=[
    <div><dt>查到「商業」</dt><dd>看登記資料中的「組織」是獨資或合夥。兩者能用的銀行帳戶不同。</dd></div>
    <div><dt>查到「公司」</dt><dd>依公司名義核對代表人、收款戶名與股東資料。店長或加盟主未必是簽約代表人。</dd></div>
    <div><dt>查到「分公司」</dt><dd>確認要以哪個統編簽約。有多家門市，請分別確認總公司、分公司或加盟店的資料。</dd></div>
-   <div><dt>只查得到稅籍</dt><dd>先核對統編是否輸入正確，登記是否剛變更。請業務確認是否適用稅籍證明，不要直接選無統編。</dd></div>
+   <div><dt>只查得到稅籍</dt><dd>先核對統編是否輸入正確，登記是否剛變更。請專員確認是否適用稅籍證明，不要直接選無統編。</dd></div>
   </dl>
+  <div className="setup-skip"><a href="#checklist">回到文件清單 ↑</a><a href="#registration">看登記文件範例 ↓</a></div>
   <Notice title="查詢截圖用來核對資料。">正式送件請按指定欄位準備<a href="#registration">登記證明、抄本或登記表</a>。若查詢結果與簽約資料不同，先確認正確的簽約主體再送件。</Notice>
  </>},
  {id:'invoice',short:'發票資訊設定',heading:'先核對商家與發票資訊',body:<>
-  <p>第一次設定或不確定該勾哪一格？<a href={url('invoiceSetup')}>查看三種發票設定與獨資行號填寫範例</a>。</p>
+  <p>確認選對門市、商家登記名稱和統編。<b>有統編但免用統一發票，仍要填 8 碼統編。</b>不確定怎麼勾選，請看<a href={url('invoiceSetup')}>發票資訊對照表與獨資範例</a>。</p>
+  <details className="aml-aside setup-more"><summary>查看後台發票欄位與操作圖解<Plus/></summary>
   <div className="lesson-split">
    <ol className="how-to">
     <li><strong>登入管理後台並選對分店</strong><p>用簽約或受邀管理的電子信箱，從歡迎信<a href={url('backend','login')}>登入 Uber Eats Manager</a>。不要用平板接單帳號。多店管理者請先核對店名和地址。</p></li>
-    <li><strong>點「付款」→「發票設定」</strong><p>首次登入也可能看到「更新收據資訊」待辦。已由業務協助設定的店家，先檢查現有內容，不用重填。</p></li>
-    <li><strong>照登記資料填寫</strong><p>核對公司或商業名稱、地址、郵遞區號和可收信的聯絡信箱。郵遞區號請填 <b>3+2 碼，共 5 碼</b>。</p></li>
+    <li><strong>點「付款」→「發票設定」</strong><p>首次登入也可能看到「更新收據資訊」待辦。已由專員協助設定的店家，先檢查現有內容，不用重填。</p></li>
+    <li><strong>照登記資料填寫</strong><p>核對公司或商業名稱、地址、郵遞區號和可收信的聯絡信箱。郵遞區號請填 <b>3+2 碼，共 5 碼</b>，不用輸入加號。</p></li>
    </ol>
    <TutorialImage file={manager+'invoice.png'} focus={[.18,.70]} caption="付款選單中的發票設定" alt="Uber Eats Manager 左側點付款，選發票設定，右側填商家名稱、地址及電子郵件。"/>
   </div>
@@ -101,10 +96,12 @@ const lessons:Lesson[]=[
    </div>
    <TutorialImage file={manager+'invoice-fields.png'} focus={[.68,.32]} caption="統編、免用發票與送出位置" alt="發票設定表單有統一編號和免用統一發票的選項，請按實際核定狀態填寫。"/>
   </div>
-  <Notice attention title="免用統一發票和沒有統編是兩件事。">這裡填的是平台開立服務費發票所需資訊。請按實際稅籍與核定狀態填寫，別只看營業額自行判斷。拿不準時先問記帳人員或國稅局，再請業務協助對照後台。</Notice>
+  <Notice attention title="免用統一發票和沒有統編是兩件事。">這裡填的是平台開立服務費發票所需資訊。請按實際稅籍與核定狀態填寫，別只看營業額自行判斷。拿不準時先問記帳人員或國稅局，再請承辦專員協助對照後台。</Notice>
+  </details>
  </>},
  {id:'bank',short:'銀行與存摺',heading:'收款帳戶該用誰的名字？',body:<>
-  <p>第一次新增帳戶？<a href={url('bankSetup')}>看收款銀行設定圖解與英文填寫範例</a>。已經填過的店家，請直接對照下方的帳戶與存摺資料。</p>
+  <p>存摺上的<b>完整戶名和帳號</b>要和後台一致。第一次新增帳戶，請看<a href={url('bankSetup')}>收款銀行設定與英文填寫範例</a>。</p>
+  <details className="aml-aside setup-more"><summary>查看適用帳戶與後台操作圖解<Plus/></summary>
   <dl className="aml-pairs aml-accounts">
    <div><dt>未使用統編</dt><dd>簽約負責人本人的個人帳戶。</dd></div>
    <div><dt>獨資</dt><dd>商號帳戶，或登記負責人本人的個人帳戶。</dd></div>
@@ -122,10 +119,11 @@ const lessons:Lesson[]=[
     <TutorialImage file={manager+'bank-fields.png'} focus={[.225,.48]} caption="銀行帳戶欄位範例" alt="依帳戶證明核對中英文戶名、銀行和分行、帳號與帳戶類型，勿照抄示意內容。"/>
    </div>
   </div>
-  <h3>還要另外上傳收款證明</h3>
+  </details>
+  <h3>存摺或網銀證明怎麼拍？</h3>
   <p>準備存摺封面正本照片或清楚掃描檔。使用網銀時，選可同時看到銀行名稱與完整戶名的帳戶證明頁，確認帳號與後台相符。若資訊被隱藏，請向銀行索取合適證明，避免傳入餘額或交易明細。</p>
   <TutorialImage file={examples+'account.png'} caption="紙本存摺和網路銀行範例" focus={[.72,.51]} alt="官方樣本對照紙本存摺與網路銀行畫面，請核對銀行、帳戶名稱及收款資料。"/>
-  <Notice attention title="帳戶資料已送出，才發現填錯？">只換存摺照片不會改掉已登記的收款資料。請先聯繫原業務或商家帳務客服確認更正流程，再核對新資料和文件。</Notice>
+  <Notice attention title="帳戶資料已送出，才發現填錯？">只換存摺照片不會改掉已登記的收款資料。請先看<a href={url('bankChange')}>收款帳戶更正方式</a>，再核對新資料和文件。</Notice>
  </>},
  {id:'identity',short:'身分證件',heading:'身分證、護照要拍哪一面？',body:<>
   <dl className="aml-pairs">
@@ -165,16 +163,17 @@ const lessons:Lesson[]=[
   </figure>
   <h3>查完後沒有任何自然人達 25% 呢？</h3>
   <p>先辨識是否有人透過其他方式實際控制商家。確認沒有這樣的人，才進一步辨識高階管理人員。若只是還沒取得上一層資料，要先補齊持股關係。</p>
-  <p>依官方說明，適用此情況的公司可向業務或客服取得最新版「實質受益人聲明書」，填妥、蓋公司章，再按以下欄位提交。</p>
+  <p>依官方說明，適用此情況的公司可向專員或客服取得最新版「實質受益人聲明書」，填妥、蓋公司章，再按以下欄位提交。</p>
   <dl className="aml-pairs aml-routing">
    <div><dt>股東名冊欄</dt><dd>上傳已蓋章的實質受益人聲明書。若另需股東名冊或持股資料，按補件通知一起備妥。</dd></div>
    <div><dt>出資額 ≥ 25% 自然人股東／合夥人身分證明欄</dt><dd>上傳聲明書列示之實質受益人的身分證明。若現有欄位名稱、數量不同，先向窗口確認。</dd></div>
   </dl>
-  <Notice title="公開發行公司等特殊組織">平台對公開發行公司等另有例外，請先讓業務確認適用文件。股份有限公司也可能尚未公開發行，不能只看公司名稱判斷。</Notice>
+  <Notice title="公開發行公司等特殊組織">平台對公開發行公司等另有例外，請先讓專員確認適用文件。股份有限公司也可能尚未公開發行，不能只看公司名稱判斷。</Notice>
  </>},
  {id:'watermark',short:'照片加浮水印',heading:'在照片空白處加浮水印',body:<>
   <p>想限制文件用途，可在副本的空白處加上簡短註記。先選照片、調整文字位置，再下載副本。<b>浮水印並非必填</b>，請以文件資料能清楚辨識為優先。</p>
   <Watermark/>
+  <div className="setup-skip"><a href="#checklist">回到文件清單 ↑</a><a href="#upload">看後台上傳步驟 ↓</a></div>
   <p><a className="text-link" href={url('watermark')}>開啟獨立浮水印工具</a>，方便下次直接使用。切換頁面前請先下載副本。</p>
   <div className="tutorial-help">
    <details><summary>下載後要做什麼？<Plus/></summary>
@@ -187,7 +186,7 @@ const lessons:Lesson[]=[
     <p>工具只在瀏覽器內讀取和處理照片，不會把檔案傳到本站伺服器、Uber Eats 或 LINE。按「全部清除」可以移除本頁的選取與預覽。你下載的檔案仍會留在裝置，使用共用設備時請一併處理下載紀錄與副本。</p>
    </details>
   </div>
-  <Notice attention title="浮水印只能標明用途。">它無法防止檔案被轉傳，也不保證一定通過審核。沒有合適空白處時，請保留清楚的原件，先向負責業務確認。不要用滿版文字蓋住文件。</Notice>
+  <Notice attention title="浮水印只能標明用途。">它無法防止檔案被轉傳，也不保證一定通過審核。沒有合適空白處時，請保留清楚的原件，先向承辦專員確認。不要用滿版文字蓋住文件。</Notice>
  </>},
  {id:'upload',short:'後台上傳步驟',heading:'到商家後台正式上傳',body:<>
   <p>先把文件存到自己的裝置。依 Uber Eats 台灣公開教學，文件上傳接受以下格式。若你的欄位有更具體要求，依該欄提示操作。</p>
@@ -213,31 +212,33 @@ const lessons:Lesson[]=[
    </div>
    <TutorialImage file={manager+'documents-3.png'} focus={[.58,.59]} caption="選取檔案與上傳視窗" alt="視窗列出 PDF、JPG、TIFF 及 5 MB 限制，選擇檔案後按右下角上傳。"/>
   </div>
-  <Notice title="你的畫面和教學圖不一樣？">截圖用來辨識按鈕位置，舊版範例的必填字樣不一定適用你的店。清單可能隨簽約資料、型態或審核進度調整，有疑問請先聯繫原業務。</Notice>
+  <Notice title="你的畫面和教學圖不一樣？">截圖用來辨識按鈕位置，舊版範例的必填字樣不一定適用你的店。清單可能隨簽約資料、型態或審核進度調整，有疑問請先聯繫原承辦專員。</Notice>
  </>},
  {id:'review',short:'送件與補件檢查',heading:'送出後，怎麼知道還缺什麼？',body:<>
+  <p className="setup-recheck"><b>先核對門市、文件名稱和補件原因。</b>申辦中的新店或分店，請與原承辦專員確認<a href={url('applicationTime','need-docs')}>補件進度</a>。已上線店家若無法重新上傳，請<a href={url('merchantHelp')}>聯絡商家客服</a>。</p>
   <ul className="check-steps">
    <li><Check/><span><b>逐一看必填欄位。</b>確認選對門市、文件都傳到對應欄位，同一份文件的頁數完整。</span></li>
    <li><Check/><span><b>留意審核狀態與信箱。</b>顯示等待審核時，代表仍在處理。也請查看商家登記信箱及垃圾郵件匣，留意補件通知。</span></li>
-   <li><Check/><span><b>收到退件，先看原因。</b>核對通知指的是哪間店、哪份資料。從平常使用的後台進入「文件」，依該欄提示更正後重新送出。若沒有重新上傳入口，先向客服確認。</span></li>
+   <li><Check/><span><b>需要補件時，</b>到商家後台的「文件」，依提示更正後，在<a href="#upload">原欄位重新上傳</a>。</span></li>
    <li><Check/><span><b>核准後還有上線事項。</b>回到<a href={url('backend','setup')}>後台開通前檢查</a>核對收款、發票、菜單和營業時段。確認可上線後，再看<a href={url('frontdesk','activate')}>平板與電話開通</a>。</span></li>
   </ul>
-  <Notice attention title="已上傳不代表審核通過。">不要為了加快審核重複申請，也不要用不相關的照片填滿欄位。店家所有權或簽約主體有變更時，先請原業務或商家客服確認處理方式。</Notice>
+  <SetupSteps page="aml"/>
+  <Notice attention title="已上傳不代表審核通過。">不要為了加快審核重複申請，也不要用不相關的照片填滿欄位。店家所有權或簽約主體有變更時，先請原承辦專員或商家客服確認處理方式。</Notice>
  </>},
  {id:'help',short:'常見問題與協助',heading:'遇到問題，先查這幾項',body:<>
   <div className="tutorial-help">
-   <details><summary>可以請業務幫忙嗎？需要提供密碼嗎？<Plus/></summary><p>新店可先請負責業務協助辨識文件、確認欄位與操作順序。本人或獲授權管理員在管理後台完成驗證。請勿提供登入密碼、簡訊驗證碼、網銀密碼或金融卡密碼。</p></details>
+   <details><summary>可以請專員幫忙嗎？需要提供密碼嗎？<Plus/></summary><p>新店與分店可請承辦專員協助核對及上傳文件。本人或獲授權管理員在管理後台完成驗證。請勿提供登入密碼、簡訊驗證碼、網銀密碼或金融卡密碼。</p></details>
    <details><summary>系統要我交股東名冊，但我是獨資？<Plus/></summary><p>先確認分店，再查簽約統編、<a href="#lookup">登記組織</a>和<a href="#invoice">發票設定</a>。若資料無誤卻仍列為必填，先詢問窗口。請勿自行改選不符實際情況的型態。</p></details>
    <details><summary>同一人既是負責人，又持股 25% 以上？<Plus/></summary><p>這兩欄驗證的角色不同。若系統分別列為必填，就依各欄要求提交該人的證明。若是其他人持股達門檻，請分別核對姓名與<a href="#ownership">股東資料</a>。</p></details>
    <details><summary>網銀畫面只有帳號，沒有戶名怎麼辦？<Plus/></summary><p>找「帳戶資料」、「電子存摺」或「帳戶證明」等功能，確認畫面同時顯示銀行和戶名。若仍找不到，請向銀行詢問，別用轉帳成功畫面代替。</p></details>
    <details><summary>上傳按鈕沒反應，或檔案超過 5 MB？<Plus/></summary><p>先核對檔案是真正的 PDF、JPG 或 TIFF，再看大小。照片可重新匯出 JPG，或將同份文件的各頁另存較小的 PDF。縮檔後要確認細字清楚。若仍失敗，改用外部瀏覽器或電腦重試，記下錯誤訊息。</p></details>
-   <details><summary>業務說已經協助處理，我還需要上傳嗎？<Plus/></summary><p>先看後台目前的待辦和文件狀態，請原業務確認剩下哪些項目需要你本人操作。已送出的資料不要重複送件。</p></details>
+   <details><summary>專員說已經協助處理，我還需要上傳嗎？<Plus/></summary><p>先看後台目前的待辦和文件狀態，請原承辦專員確認剩下哪些項目需要你本人操作。已送出的資料不要重複送件。</p></details>
   </div>
   <div className="aml-contact">
-   <h3>新申辦商家可以這樣問業務</h3>
+   <h3>申辦中，可以這樣問原承辦專員</h3>
    <blockquote>您好，我是【地區／店名】，這次用【獨資、合夥或公司】申請。後台顯示要補【文件欄位名稱】，想請您先幫我確認需要哪份文件、應該傳到哪一欄。</blockquote>
-   <p>提供欄位名稱和問題即可。若需畫面協助，請先遮住個資再截圖。完整文件由你在指定的驗證管道提交。</p>
-   <LineLink intent="documents">聯繫申辦專員</LineLink>
+   <p>提供欄位名稱和問題即可。若需畫面協助，請先遮住個資再截圖。正式文件請依指定管道提交。</p>
+   <LineLink intent="documents">新店與分店申辦諮詢</LineLink>
   </div>
   <p>已上線店家收到補件通知，可從管理後台聯繫商家客服。台灣商家客服信箱為 <b className="aml-mail">{support.general}</b>，收款帳戶更正可洽 <b className="aml-mail">{support.payment}</b>。先確認處理管道，需要哪些附件依個案指示辦理。</p>
   <p className="lesson-hint">本頁參考 Uber Eats 台灣商家洗錢防制驗證、實質受益人、發票和銀行帳戶教學，以及《洗錢防制法》第 8 條與第三方支付相關規定。後台畫面與證件樣本取自台灣官方教學，登記文件為本站已遮蔽範例。實際要求依商家後台及審核通知為準。</p>
@@ -250,16 +251,16 @@ export default function AMLDocuments(){
    <div className="wrap crumb" aria-label="導覽路徑"><a href={url('home')}>申辦總覽（首頁）</a><span aria-hidden="true">／</span><a href={url('join')}>申辦流程</a><span aria-hidden="true">／</span><span>文件驗證</span></div>
    <div className="wrap tutorial-top">
     <div className="tutorial-title">
-     <span className="eyebrow"><ShieldCheck size={22} aria-hidden="true"/>Uber Eats 商家身分驗證</span>
-     <h1>洗錢防制文件<br/><span>設定與上傳教學</span></h1>
-     <p>新店可以請申辦專員協助設定及上傳文件。想自己操作，可直接看「後台上傳步驟」。</p>
-     <LineLink intent="documents">聯繫申辦專員</LineLink>
+     <a href={url('join','documents')} className="eyebrow"><ShieldCheck size={20} aria-hidden="true"/>上線前設定・申辦第 08 步</a>
+     <h1>洗錢防制文件<br/><span>準備與上傳教學</span></h1>
+     <p>新店與分店可請承辦專員協助上傳。已交給專員的文件，先確認進度，避免重複送件。</p>
+     <div className="setup-consult">還沒申辦？<LineLink inline intent="documents">加 LINE 詢問申辦專員</LineLink></div>
      <div className="operation-jumps" role="navigation" aria-label="文件教學快速前往">
       {shortcuts.map(item=><a key={item.id} href={'#'+item.id}><item.icon size={20} aria-hidden="true"/>{item.label}<ChevronDown size={17} aria-hidden="true"/></a>)}
      </div>
     </div>
     <div className="aml-visual">
-     <img src={image(pages.aml.cover)} alt="店家核對存摺、登記文件和持股結構資料" width={1600} height={900} fetchPriority="high"/>
+     <img loading="lazy" src={image(pages.aml.cover)} alt="店家核對存摺、登記文件和持股結構資料" width={1600} height={900}/>
      <a href="#watermark"><span><Stamp size={23}/></span><div>照片加上用途浮水印<small>本機處理，原檔不變</small></div><ArrowRight size={20}/></a>
     </div>
    </div>

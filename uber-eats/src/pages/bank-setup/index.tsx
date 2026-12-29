@@ -1,4 +1,5 @@
-import {ArrowRight,ArrowUpRight,Check,CircleAlert,ChevronDown,Landmark,Languages,MapPin,ShieldCheck} from 'lucide-react';
+import {ReviewList,SetupSteps} from '../../shared/setup-guide';
+import {ArrowRight,ArrowUpRight,CircleAlert,ChevronDown,Landmark,Languages,MapPin,ShieldCheck} from 'lucide-react';
 import {url} from '../../site';
 import {TutorialImage} from '../../shared/tutorial';
 import {LineLink} from '../../shared/contact';
@@ -6,7 +7,7 @@ import {LineLink} from '../../shared/contact';
 const bankTool='https://www.cbc.gov.tw/tw/sp-bank-qform-1.html';
 const nameTool='https://www.boca.gov.tw/sp-natr-singleform-1.html';
 const addressTool='https://www.post.gov.tw/post/internet/SearchZone/index.jsp?ID=130112';
-const sections=[['account','適用帳戶'],['fields','後台填寫'],['english','英文範例'],['review','最後檢查']];
+const sections=[['account','適用帳戶'],['fields','後台填寫'],['english','英文範例'],['review','核對清單']];
 const accountTypes=[
  ['無統編','簽約負責人的個人帳戶'],
  ['獨資行號','行號帳戶，或登記負責人本人的個人帳戶'],
@@ -36,7 +37,7 @@ export default function BankSetup(){
    <div>
     <a href={url('join','payment-setup')} className="bs-kicker"><Landmark size={19} aria-hidden="true"/>上線前設定・申辦第 06 步</a>
     <h1>收款銀行怎麼設定？</h1>
-    <p>第一次設定 Uber Eats 收款帳戶，先確認能用誰的帳戶，再對照存摺填寫。</p>
+    <p>戶名照存摺填寫，<b>證號要看收款帳戶類型。</b></p>
    </div>
    <BankArt/>
   </header>
@@ -50,19 +51,21 @@ export default function BankSetup(){
   </section>
   <section id="fields">
    <h2><span>02</span>到商家後台新增銀行帳戶</h2>
+   <p>新店或分店可請<a href="#help">承辦專員協助設定</a>。已有資料就先核對，無須重複新增。</p>
+   <div className="setup-skip"><a href="#account-check">戶名與證號 ↓</a><a href="#bank-code">查分行代碼 ↓</a></div>
    <div className="bs-pair">
     <div>
      <h3>先選對門市，再找「付款」</h3>
      <p>從歡迎信或<a href={url('backend','login')}>商家後台登入教學</a>進入。管理多家店時，先確認店名和地址。</p>
      <p><b>還在設定新店</b><br/>在待設定的門市按「繼續」，依提示找到「設定付款方式」，再新增銀行帳戶資訊。</p>
-     <p><b>已進入後台首頁</b><br/>選「付款」→「銀行」→「新增」。若已有帳戶，請先核對，無須再建一筆。</p>
+     <p><b>已進入後台首頁</b><br/>選「付款」→「銀行」→「新增」。</p>
     </div>
     <TutorialImage file="aml/manager/bank.png" caption="查看「付款」和「銀行」的位置" alt="後台左側展開付款，選銀行，再點銀行帳戶詳細資訊下方的新增。" focus={[.18,.69]}/>
    </div>
    <p className="bs-safe"><ShieldCheck size={22} aria-hidden="true"/>如需再次驗證，請本人在商家後台操作。不要把密碼、簡訊驗證碼或網銀登入資料交給他人。</p>
    <aside className="bs-warning" id="account-check" aria-labelledby="check-title">
     <h3 id="check-title"><CircleAlert size={23} aria-hidden="true"/>填寫前，先核對戶名和證號</h3>
-    <p><b>中文戶名可能會自動帶入店名。</b>若「帳戶所有人姓名」預填了店名「禾日小館」，請對照存摺。若不相符，務必改成銀行留存的完整戶名。</p>
+    <p><b>「帳戶所有人姓名」可能會自動帶入店名。</b>例如畫面顯示「禾日小館」，存摺卻寫「王小明」，就要改填存摺上的完整戶名。</p>
     <table aria-label="中文戶名與證號填寫範例">
      <thead><tr><th scope="col">帳戶</th><th scope="col">戶名範例</th><th scope="col">應填證號</th></tr></thead>
      <tbody>
@@ -113,18 +116,19 @@ export default function BankSetup(){
    <h2><span>04</span>按「新增」前，再核對一次</h2>
    <div className="bs-pair">
     <div>
-     <ul>{['門市選對，帳戶符合簽約身分。','中英文戶名與銀行資料一致。','證號已依收款帳戶類型填寫。','開戶分行、代碼和帳號正確。','帳戶證明與後台資料一致。'].map(t=><li key={t}><Check aria-hidden="true" size={20}/>{t}</li>)}</ul>
-     <p><b>首次新增後，要修改就得另外申請。</b></p>
+     <ReviewList items={['門市選對，帳戶符合簽約身分。','中英文戶名與銀行資料一致。','證號已依收款帳戶類型填寫。','分行、代碼和帳號正確，開頭的 0 已保留。','帳戶證明與後台資料一致。']}/>
+     <p><b>已新增的帳戶如需更正，請看<a href={url('bankChange')}>帳戶變更教學</a>。</b></p>
     </div>
     <div><TutorialImage file="aml/examples/account.png" caption="查看存摺與網銀證明" alt="紙本存摺封面和網路銀行帳戶資料示意，請確認銀行名稱及完整戶名清楚可辨。" focus={[.72,.51]}/>
      <p className="bs-small">紙本存摺封面要拍到四角。網銀畫面須看得到銀行名稱及戶名，請勿用交易明細代替。</p>
     </div>
    </div>
-   <p className="bs-tip"><b>確認無誤後，按「新增」。</b>接著核對<a href={url('invoiceSetup')}>發票設定</a>，再依後台提示<a href={url('aml','upload')}>上傳驗證文件</a>。只上傳存摺照片不會修改已登記的帳戶。</p>
+   <p className="bs-tip"><b>確認無誤後，按「新增」。</b>接著核對<a href={url('invoiceSetup')}>發票資訊</a>，再按後台提示<a href={url('aml','upload')}>上傳驗證文件</a>。只換存摺照片無法更改收款帳戶。</p>
+   <SetupSteps page="bankSetup"/>
    <aside className="bs-contact" id="help">
     <div>
      <h3>有欄位不確定？先別送出</h3>
-     <p>請直接聯繫申辦專員，一起核對後再送出，避免設定錯誤影響收款。</p>
+     <p>新店或分店申辦中，請先找原承辦專員核對。還沒申辦，可用 LINE 詢問。</p>
      <p className="bs-small">先說明帳戶類型和有疑問的欄位即可，不用傳完整帳號或證件照片。</p>
     </div>
     <LineLink intent="documents">聯繫申辦專員</LineLink>

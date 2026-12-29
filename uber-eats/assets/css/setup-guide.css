@@ -1,0 +1,63 @@
+/* Setup steps 06–08 only. */
+.bs .bs-head p{max-width:35em}
+.bs .bs-head{padding-top:clamp(22px,2.2vw,32px)}
+.bs .setup-skip,.aml-guide .setup-skip{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap;margin:8px 0 0}
+.setup-skip a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px}
+.bs .setup-skip+.bs-pair{margin-top:9px}
+.setup-check{margin-bottom:18px}
+.setup-check-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #c9dfd2;color:#165338}
+.setup-check-head button{font:inherit;color:#006c3b;font-size:15px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.setup-check-head button:disabled{color:#586c61;cursor:default;text-decoration:none}
+.setup-check label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:12px 2px;min-height:48px;line-height:1.6;border-bottom:1px solid #dfe9e2}
+.setup-check label:has(:checked){background:#f3faf5;color:#17482d}
+.setup-check input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#007442}
+.setup-check small,.aml-guide .doc-result .setup-local{display:block;font-size:14px;color:#50645a;line-height:1.65;margin:13px 0}
+.invoice-guide #review>.setup-check+p{background:#f4f8f5;padding:16px 20px;border-left:4px solid #147747}
+.bs .setup-steps,.aml-guide .lesson .setup-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0;gap:12px;padding-block:4px}
+.setup-steps a:not(.btn){position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border-top:3px solid #c3d5c9;text-decoration:none;color:#305744;font-weight:700}
+.setup-steps a[aria-current],.setup-steps a:hover{color:#006438;border-top-color:#087444;background:#f0f8f2}
+.setup-steps a span{font-size:.84em;font-variant-numeric:tabular-nums}
+.setup-steps svg{position:absolute;right:0}
+.aml-guide .tutorial-hero{background:#fff;border-bottom:1px solid #deebe2}
+.aml-guide .tutorial-top{padding-block:20px 34px}
+.aml-guide .tutorial-title .eyebrow{display:inline-flex;text-decoration:none}
+.aml-guide .tutorial-title h1{font-size:clamp(2.3rem,3.7vw,3.5rem)}
+.aml-guide .tutorial-title p{max-width:28em}
+.setup-consult{margin:12px 0;color:#304c3b;font-size:16px}
+.setup-consult a{color:#006c3b;font-weight:700;text-underline-offset:4px;text-decoration:underline}
+.aml-guide .operation-jumps{margin-top:15px}
+.aml-guide .aml-visual:before{display:none}
+.aml-guide .aml-visual>img{border-radius:18px;aspect-ratio:1.56}
+.aml-guide .lesson .setup-more{margin-top:16px;padding:0;border-block:1px solid #d9e5dd}
+.aml-guide .lesson .setup-more summary{padding:15px 0;font-weight:700;min-height:50px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.aml-guide .lesson .setup-more summary svg{flex:none}
+.aml-guide .lesson .setup-more[open]{padding-bottom:22px}
+.aml-guide .lesson .setup-more .lesson-split{margin-block:20px}
+.aml-guide .lesson .setup-recheck{background:#edf7f0;border-left:4px solid #126f43;padding:16px 18px;line-height:1.75}
+.setup-recheck b{display:block;margin-bottom:5px}
+.aml-guide .doc-result p[role=status]:empty{margin:0}
+@media(max-width:760px){
+ .aml-guide .aml-visual{display:none}
+ .aml-guide .tutorial-top{display:block;padding-block:16px 20px}
+ .aml-guide .tutorial-title h1{font-size:clamp(26px,7.8vw,35px);line-height:1.2;margin-top:10px}
+ .aml-guide .tutorial-title .eyebrow{font-size:14px}
+ .aml-guide .operation-jumps{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));background:#eaf6ee;gap:0;padding-block:9px;border-radius:12px}
+ .aml-guide .operation-jumps a{font-size:clamp(13px,3.75vw,16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;box-shadow:none;border-radius:0;background:none;padding:0 2px;min-height:49px;color:#135437}
+ .aml-guide .operation-jumps a+a{border-left:1px solid #c7dbcd}
+ .aml-guide .operation-jumps svg:last-child{display:none}
+ .aml-guide .setup-consult{font-size:15px}
+ .aml-guide .tutorial-title p{max-width:none}
+}
+@media(max-width:600px){
+ .bs .bs-head{padding:16px 0}
+ .bs .setup-steps,.aml-guide .lesson .setup-steps{gap:6px}
+ .setup-steps a:not(.btn){flex-direction:column;gap:1px;line-height:1.42;font-size:clamp(14px,3.9vw,16px);min-height:66px}
+ .setup-steps svg{display:none}
+ .bs .bs-change a{white-space:nowrap}
+ .bs .setup-skip,.aml-guide .setup-skip{gap:0 14px}
+ .setup-skip a{font-size:15px}
+ .setup-check label{gap:10px}
+}
+@media print{.setup-check-head button,.setup-steps,.setup-skip{display:none!important}}
+.bs .bs-head p{text-wrap:balance}
+.aml-guide .lesson#checklist>p,.aml-guide .tutorial-title p{text-wrap:pretty}

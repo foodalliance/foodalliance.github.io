@@ -150,6 +150,7 @@ for(const {page,topic} of routes){
    ...(page==='photos'?[await stylesheet('assets/css/food-photos.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
    ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),
+   ...(['bankSetup','invoiceSetup','aml'].includes(page)?[await stylesheet('assets/css/setup-guide.css')]:[]),
    '<script defer src="'+BASE+'assets/js/site.js?v='+fingerprint(js)+'"></script>',
    '</head>','<body>'].join('\n');
  const dir=data.slug||'.';

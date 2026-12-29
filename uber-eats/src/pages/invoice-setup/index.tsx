@@ -1,15 +1,16 @@
-import {ArrowUpRight,Check,ChevronDown,CircleAlert,ReceiptText} from 'lucide-react';
+import {ReviewList,SetupSteps} from '../../shared/setup-guide';
+import {ArrowUpRight,ChevronDown,CircleAlert,ReceiptText} from 'lucide-react';
 import {url} from '../../site';
 import {TutorialImage} from '../../shared/tutorial';
 import {LineLink} from '../../shared/contact';
 
 const registration='https://www.etax.nat.gov.tw/etwmain/online-service/publicity-inquiry/taxation-registration';
-const sections=[['status','怎麼勾選'],['fields','後台填寫'],['example','填寫範例'],['review','最後檢查']];
+const sections=[['status','怎麼勾選'],['fields','後台填寫'],['example','填寫範例'],['review','核對清單']];
 const checklist=[
- '已選對門市，名稱和地址都已核對。',
+ '門市、登記名稱、地址及郵遞區號正確。',
  '統編及勾選項目符合這家店的稅籍狀態。',
  '收件信箱拼寫正確，能收到電子發票。',
- '已閱讀免責聲明，確認內容無誤並同意後才勾選。'
+ '已讀完並同意後台的免責聲明。'
 ];
 
 function InvoiceArt(){
@@ -31,14 +32,14 @@ export default function InvoiceSetup(){
    <div>
     <a href={url('join','invoice-setup')} className="bs-kicker"><ReceiptText size={19} aria-hidden="true"/>上線前設定・申辦第 07 步</a>
     <h1>發票資訊怎麼填？</h1>
-    <p>這裡設定 Uber Eats 開給店家的<b>平台服務費發票</b>。店家開給顧客的餐費發票，需另外依規定處理。</p>
+    <p>這裡設定的是 Uber Eats 開給店家的<b>平台服務費發票</b>。給顧客的餐費發票另行處理。</p>
    </div>
    <InvoiceArt/>
   </header>
   <div role="navigation" className="bs-nav" aria-label="發票設定教學目錄">{sections.map(([id,label])=><a key={id} href={'#'+id}>{label}<ChevronDown size={16} aria-hidden="true"/></a>)}</div>
   <section id="status">
    <h2><span>01</span>有統編，還要勾「免用」嗎？</h2>
-   <p><b>有統編的店家都要填 8 碼統編。</b>至於要不要勾「無需開立統一發票」，請看這家店是否經核定免用統一發票。</p>
+   <p><b>有統編就填 8 碼。</b>是否勾選「無需開立統一發票」，要看這家店是否經核定免用。</p>
    <table className="invoice-options" aria-label="三種商家稅籍狀況與發票設定">
     <thead><tr><th scope="col">店家情況</th><th scope="col">統編欄</th><th scope="col">後台怎麼勾</th></tr></thead>
     <tbody>
@@ -48,8 +49,8 @@ export default function InvoiceSetup(){
     </tbody>
    </table>
    <aside className="bs-warning">
-    <h3><CircleAlert size={22} aria-hidden="true"/>免用統一發票，仍可能有統編</h3>
-    <p>有統編就不要勾上方的未登記聲明。沒有統編，也不能只憑營業額自行判定符合聲明。若登記辦理中，或不確定是否免用，請先向記帳人員或國稅局確認。</p>
+    <h3><CircleAlert size={22} aria-hidden="true"/>統編申請中，或不確定是否免用？</h3>
+    <p>先向記帳人員或國稅局確認，別只看營業額自行判斷。已有統編的店家，即使免用發票，也不要勾未登記聲明。</p>
    </aside>
    <p className="invoice-lookup">忘了登記全名或統編？可用營業人名稱、統編或稅籍登記地址查詢。<br/>
     <a href={registration} target="_blank" rel="noopener noreferrer">查詢財政部稅籍資料 <ArrowUpRight size={17} aria-hidden="true"/></a>
@@ -57,6 +58,7 @@ export default function InvoiceSetup(){
   </section>
   <section id="fields">
    <h2><span>02</span>到哪裡設定發票？</h2>
+   <p>新店或分店可請<a href="#help">承辦專員協助設定</a>。自行操作時，依登入後看到的畫面選擇入口。</p>
    <div className="bs-pair">
     <div>
      <h3>登入商家後台，先選對門市</h3>
@@ -93,12 +95,13 @@ export default function InvoiceSetup(){
   </section>
   <section id="review">
    <h2><span>04</span>送出前，最後核對四件事</h2>
-   <ul>{checklist.map(t=><li key={t}><Check aria-hidden="true" size={20}/>{t}</li>)}</ul>
-   <p>確認後按「送出」，再回到門市待辦查看下一項。接著可依提示<a href={url('aml','upload')}>上傳洗錢防制驗證文件</a>。</p>
+   <ReviewList items={checklist}/>
+   <p><b>確認後，在後台按「送出」。</b>回到門市待辦，依<a href={url('aml','checklist')}>店家登記型態準備文件</a>，再<a href={url('aml','upload')}>上傳洗錢防制驗證文件</a>。</p>
+   <SetupSteps page="invoiceSetup"/>
    <aside className="bs-contact" id="help">
     <div>
      <h3>不確定該勾哪一格？先別送出</h3>
-     <p>請直接聯繫申辦專員，說明有沒有統編、是否免用統一發票，請專員一起核對後台欄位。</p>
+     <p>申辦中請先找原承辦專員，說明有沒有統編、是否免用統一發票。還沒申辦，可用 LINE 詢問。</p>
      <p className="bs-small">不需要提供登入密碼或驗證碼。稅籍與開票義務請向記帳人員或國稅局確認。</p>
     </div>
     <LineLink intent="documents">聯繫申辦專員</LineLink>
