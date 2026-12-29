@@ -9,7 +9,7 @@ export const dial=(number:string)=>'tel:'+number.replace(/[^0-9+]/g,'');
 export const PHONE_TIMES = ['皆可','上午','下午','晚上'] as const;
 export const normalizePhone = (v:string) => v.trim().normalize('NFKC').replace(/[\s()-]/g,'').replace(/^\+8860?/, '0');
 export const PHONE_RE = /^09\d{8}$/;
-export const image = (name:string) => BASE + 'assets/images/' + name;
+export const image = (name:string) => BASE + (name.startsWith('merchant-home/')?'assets/':'assets/images/') + name;
 export const dishes = ['braised-pork-rice','bubble-tea','egg-sandwich','strawberry-croissant'];
 // Only categories with published articles are shown in the navigation.
 export const columnTopics = {
@@ -170,7 +170,7 @@ export const pages = {
     slug:'food-photos',label:'餐點拍攝與 AI 修圖',
     title:'Uber Eats 餐點照片指南｜免費拍攝、AI 修圖與封面照規範',
     description:'新店上架可請專員預約拍攝 5 張餐點照與 1 張封面合照，或自備照片申請 AI 修圖。看拍攝準備、改期提醒、照片尺寸、單點與套餐範例及後台換圖步驟。',
-    cover:'dishes/braised-pork-rice.webp'
+    cover:'merchant-home/tonkatsu.webp'
   },
   menu: {
     slug:'menu',label:'菜單管理',
@@ -230,7 +230,7 @@ export const pages = {
   about:{slug:'about',label:'網站說明',title:'網站說明與聯絡方式｜'+OPERATOR,description:'了解'+OPERATOR+'的 Uber Eats 商家申辦協助服務，以及新店申辦、進度查詢和既有商家客服聯絡方式。',cover:'merchants/storefront.jpg'},
   watermark:{slug:'watermark-tool',label:'浮水印工具',title:'免費文件浮水印工具｜照片加註用途、下載 JPG 或合併 PDF',description:'為商家申請文件或證件照片加上用途浮水印。手機可拖曳文字，調整角度、顏色與不透明度，下載單張 JPG 或合併多頁 PDF。照片只在裝置上處理。',cover:'aml/preparation.webp'},
   converter:{slug:'file-converter',label:'常用檔案互轉器',title:'免費圖片與 PDF 轉檔工具｜合併 PDF、PDF 轉 JPG、PNG、WebP',description:'將多張照片合併成 PDF、把 PDF 逐頁轉成圖片，或批次轉換 JPG、PNG、WebP。檔案在瀏覽器本機處理，不用上傳。',cover:'merchants/support-email.webp'},
-  tools:{slug:'tools',label:'商家實用工具',title:'Uber Eats 餐點照、封面照尺寸調整｜免費照片裁切與縮放',description:'調整餐點照 550 × 440 或封面照 2880 × 2304 像素，可自訂寬高、放大縮小、裁切或保留全圖，在瀏覽器預覽後下載。',cover:'dishes/braised-pork-rice.webp'},
+  tools:{slug:'tools',label:'商家實用工具',title:'Uber Eats 餐點照、封面照尺寸調整｜免費照片裁切與縮放',description:'調整餐點照 550 × 440 或封面照 2880 × 2304 像素，可自訂寬高、放大縮小、裁切或保留全圖，在瀏覽器預覽後下載。',cover:'merchant-home/set.webp'},
   privacy: {
     slug:'privacy-policy',label:'隱私權政策',
     title:'隱私權政策（Privacy Policy）｜'+OPERATOR+'・Uber Eats 商家申辦協助',

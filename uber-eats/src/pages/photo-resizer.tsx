@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
-import {Lock,LockOpen,Check,Upload,ShieldCheck,Download,Image as ImageIcon,ArrowRight} from 'lucide-react';
-import {image} from '../site';
+import {ChevronLeft,ChevronRight,Lock,LockOpen,Check,Upload,ShieldCheck,Download,Image as ImageIcon,ArrowRight} from 'lucide-react';
+import {image,url} from '../site';
 import {zipSync} from 'fflate';
 import {readPhoto,makePDF} from './aml-documents/image-export';
 import {allowed,dimensions,type CustomSize,defaultPosition,geometry,photoNotes,photoPresets,renderPhoto,type Preset,type CropMode,type PhotoFormat,type PhotoPosition} from './photo-resizer-engine';
@@ -12,6 +12,10 @@ const fileStem=(name:string)=>name.replace(/\.[^.]*$/,'').replace(/[^\p{L}\p{N}_
 
 export default function PhotoResizer(){
  const [preset,setPreset]=useState<Preset>('meal');
+ useEffect(()=>{
+  const initial=new URLSearchParams(window.location.search).get('preset');
+  if(initial==='cover'||initial==='custom')setPreset(initial);
+ },[]);
  const [mode,setMode]=useState<CropMode>('crop');
  const [custom,setCustom]=useState<CustomSize>({width:1600,height:1200,locked:true,by:'percent',value:100});
  const [format,setFormat]=useState<PhotoFormat>('jpeg');
@@ -33,7 +37,7 @@ export default function PhotoResizer(){
  const current=photos[active];
  const source=current||{width:1600,height:1200};
  const size=dimensions(source.width,source.height,custom);
- const valid=!!target||(allowed(size)&&(!custom.locked||custom.value>0)&&photos.every(p=>allowed(dimensions(p.width,p.height,custom))));
+ const valid=!!target||(allowed(size)&&(!custom.locked||(Number.isInteger(custom.value)&&custom.value>0))&&photos.every(p=>allowed(dimensions(p.width,p.height,custom))));
  const g=current&&valid?geometry(current.width,current.height,preset,mode,custom,current.pos):null;
  const autoCrop=(!!target||!custom.locked)&&mode==='crop';
  const scale=custom.by==='percent'?custom.value:Math.round(100*size.width/source.width);
@@ -53,7 +57,15 @@ export default function PhotoResizer(){
   resultUrls.current.forEach(u=>URL.revokeObjectURL(u));resultUrls.current=[];
   setOutputs([]);setZip('');setStatus('');setError('');
  }
- function choosePreset(p:Preset){if(p!==preset){clearResults();setPreset(p)}}
+ function choosePreset(p:Preset){
+  if(p===preset)return;
+  clearResults();setPreset(p);
+  const here=new URL(window.location.href);
+  if(here.searchParams.has('preset')){
+   here.searchParams.set('preset',p);
+   window.history.replaceState(window.history.state,'',here);
+  }
+ }
  function chooseMode(m:CropMode){if(m!==mode){clearResults();setMode(m)}}
  function changePos(key:keyof PhotoPosition,value:number){clearResults();setPhotos(old=>old.map((p,i)=>i===active?{...p,pos:{...p.pos,[key]:value}}:p))}
  async function selectFiles(list:FileList|null){
@@ -65,16 +77,19 @@ export default function PhotoResizer(){
    setUploadError('一次最多 10 張照片，每張 15 MB、合計 60 MB。請分批處理。');return;
   }
   const newPhotos:Photo[]=[];
-  setBusy(true);clearResults();setReading(true);
+  setBusy(true);setReading(true);
   try{
    for(const file of files){
-    const img=await readPhoto(file);
+    const img=await readPhoto(file).catch(()=>{
+     throw Error('無法讀取「'+file.name+'」。請先將照片另存為 JPG、PNG 或 WebP，再重新選擇。');
+    });
     try{
      if(img.naturalWidth*img.naturalHeight>40_000_000)throw Error('單張照片最多支援 4,000 萬像素，請先縮小 '+file.name+'。');
      const url=URL.createObjectURL(file);
      newPhotos.push({file,url,width:img.naturalWidth,height:img.naturalHeight,pos:{...defaultPosition}});
     }finally{img.removeAttribute('src')}
    }
+   clearResults();
    sourceUrls.current.forEach(u=>URL.revokeObjectURL(u));
    sourceUrls.current=newPhotos.map(p=>p.url);
    setPhotos(newPhotos);setActive(0);setStatus('');
@@ -121,21 +136,23 @@ export default function PhotoResizer(){
  return <div className="photo-resizer">
   <div className="pr-upload-panel pr-panel">
    <div className="pr-step-heading"><span className="pr-step-num">1</span><h2>選擇照片</h2>{photos.length>0&&<span className="pr-count">已選 {photos.length} 張</span>}</div>
+   <div className="pr-destination" role="status"><span>{target?target.label+' · '+target.width+' × '+target.height+' px':'自訂尺寸與轉檔'}</span><a href="#size-options">變更用途 ↓</a></div>
    <div className={'pr-drop'+(dragging?' is-dragging':'')+(photos.length?' has-photos':'')} onDragOver={e=>{e.preventDefault();if(!busy)setDragging(true)}} onDragLeave={()=>setDragging(false)} onDrop={e=>{e.preventDefault();setDragging(false);void selectFiles(e.dataTransfer.files)}}>
     <input ref={input} hidden disabled={busy} type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>void selectFiles(e.target.files)}/>
     <div className="pr-upload-icon"><Upload size={25} aria-hidden="true"/></div>
-    <div className="pr-drop-copy"><strong>{photos.length?'照片已加入':'加入你要調整的照片'}</strong><p>{photos.length?'可在下方逐張預覽及調整。':'支援 JPG、PNG、WebP，可多選。'}</p></div>
+    <div className="pr-drop-copy"><strong>{photos.length?'照片已加入':'加入你要調整的照片'}</strong><p>{photos.length?'同批套用相同設定，可逐張微調裁切。':'JPG、PNG、WebP，可多選。'}</p></div>
     <button className="pr-pick" type="button" disabled={busy} onClick={()=>input.current?.click()}>{photos.length?'重新選擇照片':'選擇照片'}</button>
     {photos.length===0&&<span className="pr-drag-hint">或將照片拖曳到此處</span>}
    </div>
    <div className="pr-upload-meta"><span>最多 10 張，每張 15 MB，合計 60 MB</span><span><ShieldCheck size={16} aria-hidden="true"/>本機處理，不會上傳</span></div>
    {reading&&<p role="status" className="pr-status">正在讀取照片…</p>}
-   {uploadError&&<p role="alert" className="pr-warning">{uploadError}</p>}
+   {uploadError&&<p role="alert" className="pr-warning">{uploadError}{photos.length>0&&' 仍保留上一批照片。'}</p>}
    {photos.length>0&&<div className="pr-file-list"><div className="pr-list" aria-label="選擇預覽的照片">{photos.map((p,i)=><button type="button" key={p.url} disabled={busy} aria-pressed={active===i} onClick={()=>setActive(i)} title={p.file.name}><ImageIcon size={16} aria-hidden="true"/><span>{i+1}. {p.file.name}</span>{active===i&&<Check size={15} aria-hidden="true"/>}</button>)}</div><button className="pr-link" type="button" disabled={busy} onClick={resetPhotos}>清空</button></div>}
+   {current&&valid&&<a className="pr-to-preview" href="#preview">預覽{target?.label||'照片'}與下載 ↓</a>}
   </div>
 
   <div className="pr-workspace">
-   <div className="pr-panel pr-settings">
+   <div className="pr-panel pr-settings" id="size-options">
     <div className="pr-step-heading"><span className="pr-step-num">2</span><h2>設定照片尺寸</h2></div>
     <h3>照片用途</h3>
     <div className="pr-options" role="group" aria-label="照片用途">
@@ -172,9 +189,14 @@ export default function PhotoResizer(){
     {target&&<div className="pr-format-note"><span><Check size={15} aria-hidden="true"/>JPG</span><span><Check size={15} aria-hidden="true"/>1.9 MB 以內</span><span><Check size={15} aria-hidden="true"/>固定輸出尺寸</span></div>}
    </div>
 
-   <div className="pr-panel pr-preview-panel">
+   <div className="pr-panel pr-preview-panel" id="preview">
     <div className="pr-step-heading"><span className="pr-step-num">3</span><h2>預覽並下載</h2>{current&&<span className="pr-count">{active+1}／{photos.length}</span>}</div>
     {current&&g?<><div className="pr-view">
+     {photos.length>1&&<div className="pr-switch">
+      <button type="button" aria-label="上一張" disabled={busy||active===0} onClick={()=>setActive(active-1)}><ChevronLeft/></button>
+      <span aria-live="polite" title={current.file.name}>{active+1}. {current.file.name}</span>
+      <button type="button" aria-label="下一張" disabled={busy||active===photos.length-1} onClick={()=>setActive(active+1)}><ChevronRight/></button>
+     </div>}
      <div className="pr-compare">
       <div className="pr-compare-item"><div className="pr-compare-label">原始照片</div><div className="pr-preview-stage"><img className="pr-original" src={current.url} alt={'原始照片：'+current.file.name} style={{aspectRatio:current.width+'/'+current.height,maxWidth:Math.min(360,230*current.width/current.height)+'px'}}/></div><span>{current.width} × {current.height} px</span></div>
       <div className="pr-compare-item pr-compare-output"><div className="pr-compare-label">輸出預覽</div><div className="pr-preview-stage"><div className="pr-frame" style={{aspectRatio:g.width+'/'+g.height,maxWidth:Math.min(360,230*g.width/g.height)+'px'}}>
@@ -189,6 +211,7 @@ export default function PhotoResizer(){
      </div>}
      {photoNotes(g,preset).map(note=><p className="pr-warning" key={note}>{note}</p>)}
     </div>
+     {photos.length>1&&<p className="pr-batch-help">這批照片會一起處理。請逐張確認構圖，切換照片會保留各自的裁切位置。</p>}
      <button className="pr-process" type="button" disabled={busy} onClick={()=>void convert()}><Download size={19} aria-hidden="true"/>{busy?'處理中…':'處理 '+photos.length+' 張照片'}<ArrowRight size={18} aria-hidden="true"/></button>
     </>:current?<p className="pr-warning">請先修正自訂尺寸，再預覽與下載。</p>:<div className="pr-empty">
       <ImageIcon size={38} strokeWidth={1.4} aria-hidden="true"/><strong>照片預覽區</strong><p>選擇照片後，即可比較原圖與調整後的效果。</p>
@@ -203,7 +226,11 @@ export default function PhotoResizer(){
    <div className="pr-step-heading"><span className="pr-step-num pr-finished"><Check size={18} aria-hidden="true"/></span><h2>照片已處理完成</h2><span className="pr-count">{outputs.length} 張</span></div>
    {outputs.length>1&&(zip?<a className="pr-zip" href={zip} download="photos.zip"><Download size={20} aria-hidden="true"/>下載全部（ZIP）</a>:<button type="button" className="pr-zip" disabled={busy} onClick={()=>void pack()}><Download size={20} aria-hidden="true"/>打包全部照片（ZIP）</button>)}
    {outputs.map(o=><div className="pr-output" key={o.url}><div className="pr-output-icon"><ImageIcon size={21} aria-hidden="true"/></div><div className="pr-output-info"><strong>{o.name}</strong><span>{o.width} × {o.height} px · {sizeText(o.blob.size)}</span>{o.notes.map(n=><small key={n}>{n}</small>)}</div><a className="pr-small-download" href={o.url} download={o.name}><Download size={17} aria-hidden="true"/>下載</a></div>)}
-   {target&&<p className="pr-help">餐點照檔名建議與平台餐點名稱一致；封面照可命名為「商家名稱_封面照」。最終照片審核仍以平台判定為準。</p>}
+   {target&&<p className="pr-help">{preset==='cover'?'下載後請將檔名改為「商家名稱_封面照.jpg」。':'已上架的餐點，請使用與菜單相同的完整品名當檔名。新店請看下方的命名範例。'}照片仍需依平台規定審核。</p>}
+   {target&&<div className="pr-after">
+    <a href={url('photos','requirements')}>規格與檔名範例</a>
+    <a href={url('photos',preset==='cover'?'cover-photo':'replace-photo')}>{preset==='cover'?'看封面構圖':'看後台換圖步驟'} →</a>
+   </div>}
   </div>}
  </div>
 }

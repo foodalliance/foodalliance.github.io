@@ -23,15 +23,16 @@ export function Tools(){
    <div className="pr-hero-copy">
     <p className="pr-eyebrow"><Crop size={18}/> 商家照片工具</p>
     <h1>餐點照片尺寸調整</h1>
-    <p>選擇餐點照、封面照，或直接輸入寬高。<br/>先看調整效果，滿意再下載。</p>
+    <p>選好照片，確認裁切範圍後下載。<br/>要請專員修圖？<a href={url('photos','ai-photo')}>直接提供原圖即可</a>。</p>
    </div>
-   <div className="pr-art" role="img" aria-label="裁切示意，將滷肉飯置中，裁成 5 比 4 的餐點照">
-    <div className="pr-art-title"><i/><i/><i/><span>裁切預覽</span></div>
-    <div className="pr-art-from"><img src={image('dishes/braised-pork-rice.webp')} alt=""/><div><b/><b/><b/><b/></div></div>
+   <div className="pr-art" role="img" aria-label="裁切示意，將豬排定食置中，裁成 5 比 4 的照片">
+    <div className="pr-art-title"><i/><i/><i/><span>裁切示意</span></div>
+    <div className="pr-art-from"><img src={image('merchant-home/set.webp')} alt=""/><div><b/><b/><b/><b/></div></div>
     <ArrowRight size={19}/>
-    <div className="pr-art-to"><img src={image('dishes/braised-pork-rice.webp')} alt=""/><span>550 × 440 px</span></div>
+    <div className="pr-art-to"><img src={image('merchant-home/set.webp')} alt=""/><span>5:4</span></div>
    </div>
   </header>
+  <noscript>請開啟 JavaScript 後使用照片工具。也可以先看<a href={url('photos','requirements')}>照片規格</a>。</noscript>
   <PhotoResizer/>
   <div className="pr-related">
    <h2>其他實用工具</h2>

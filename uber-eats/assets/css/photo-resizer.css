@@ -157,3 +157,32 @@
 .photo-resizer .pr-custom button,.photo-resizer .pr-axes label:first-child{grid-column:auto}
 .photo-resizer .pr-custom :is(input[type=number],select){margin-top:0}
 .photo-resizer .pr-axes .pr-ratio{align-self:end;margin-bottom:1px}
+
+/* Keep batch controls in reach when checking a crop. */
+.photo-tool-page .pr-hero-copy a,.photo-tool-page .pr-destination a,.photo-tool-page .pr-to-preview,.photo-tool-page .pr-after a{color:#006938;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.photo-tool-page .pr-destination,.photo-tool-page .pr-after{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;column-gap:10px;font-size:15px}
+.photo-tool-page .pr-destination{margin:-10px 0 8px;color:#224936;font-weight:700;font-variant-numeric:tabular-nums}
+.pr-destination a,.photo-tool-page .pr-after a,.photo-tool-page .pr-to-preview{display:inline-flex;align-items:center;min-height:44px}
+.photo-tool-page .pr-to-preview{display:none}
+.photo-tool-page .pr-after{margin-top:12px}
+.photo-resizer .pr-switch{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;margin-bottom:14px}
+.photo-resizer .pr-switch button{grid-column:auto;display:grid;place-items:center;border:1px solid #c6ddca;border-radius:50%;width:44px;height:44px;color:#00643c;background:#f2f9f4;cursor:pointer}
+.photo-resizer .pr-switch button:disabled{opacity:.45;cursor:default}
+.pr-switch span{text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.photo-resizer .pr-batch-help{font-size:14px;line-height:1.65;margin:12px 0;color:#3a5646}
+.photo-resizer #size-options,.photo-resizer #preview{scroll-margin-top:14px}
+.photo-resizer .pr-list button,.photo-resizer .pr-link{min-height:44px}
+@media(max-width:760px){
+ .photo-tool-page .pr-hero{padding:4px 0 0;background:none;border:0}
+ .photo-tool-page .pr-art{display:none}
+ .photo-tool-page .pr-hero-copy>p:last-child{font-size:15px}
+ .photo-tool-page .pr-to-preview{display:flex;justify-content:center;background:#eef7f0;border-radius:9px;margin:12px 0 0;text-decoration:none}
+ .photo-tool-page .pr-destination,.photo-tool-page .pr-after{font-size:14px}
+ .photo-resizer .pr-adjust input[type=range]{min-height:36px}
+}
+@media(max-width:360px){.photo-tool-page .pr-destination{font-size:13px;column-gap:5px}}
+.photo-tool-page .pr-upload-panel .pr-destination{padding:0;margin:-6px 0 8px;line-height:1.45}
+.photo-resizer .pr-upload-panel .pr-step-heading{margin-bottom:5px}
+.photo-tool-page .pr-upload-panel .pr-drop{margin-top:0}
+.photo-resizer .pr-after a{font-size:14px}
+.photo-resizer .pr-warning{overflow-wrap:anywhere}
