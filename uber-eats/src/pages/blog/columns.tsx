@@ -1,4 +1,5 @@
 import {articles,image,url} from '../../site';
+import {OptionIndex,Handoff,Shot,TeaTrial} from './menu-options';
 import {ShortArticle} from '../../shared/short-article';
 
 function Cover({page,alt}:{page:'teaOptions'|'lunchRush';alt:string}){
@@ -40,19 +41,25 @@ function TeaShot({shot}:{shot:keyof typeof teaShots}){
  const customer=shot==='taste'||shot==='cart'||shot==='add';
  return <figure className="tea-shot">
   <div>{customer?'顧客點餐畫面':'商家後台設定'}</div>
-  <img src={image('menu/'+path+'.webp')} alt={alt} width="780" height={height} loading="lazy"/>
+  <Shot src={image('menu/'+path+'.webp')} label={customer?'顧客點餐畫面':'商家後台設定'} alt={alt}>
+   <img src={image('menu/'+path+'.webp')} alt={alt} width="780" height={height} loading="lazy"/>
+  </Shot>
   <figcaption>{note}</figcaption>
  </figure>
 }
+const teaSections=[['setup','建立選項'],['taste','冰量與甜度'],['nested','先選冷熱'],['toppings','加料與價格'],['shared','共用群組'],['check','核對小計']];
 export function TeaOptions(){
- return <ShortArticle page="teaOptions" visual={<Cover page="teaOptions" alt="珍珠鮮奶茶與水果茶"/>} lead={<>
-  <p>珍珠鮮奶茶一杯 60 元，已經有珍珠。客人選少冰、半糖，價格不變。想吃雙份珍珠？再加 10 元就好。</p>
-  <nav className="tea-jump" aria-label="飲料設定快速查找">{[['setup','建立選項'],['taste','冰量與甜度'],['nested','先選冷熱'],['toppings','加料與價格'],['shared','共用群組'],['check','核對小計']].map(([id,label])=><a key={id} href={'#'+id}>{label}<span aria-hidden="true">↓</span></a>)}</nav>
+ return <ShortArticle page="teaOptions" visual={<Cover page="teaOptions" alt="多款手搖飲與茶飲"/>} lead={<>
+  <p>熱飲不用選冰量，半糖不加價。用一杯 60 元的珍珠鮮奶茶，試試怎麼選冷熱、調甜度和加料。</p>
+  <nav className="option-quick" aria-label="常用飲料設定"><a href="#nested">試選冰飲或熱飲 ↓</a><a href="#toppings">設定加料 ↓</a></nav>
  </>}>
+ <Handoff example="可選的冰量、甜度和加料價格"/>
+ <div className="option-tutorial">
+ <OptionIndex items={teaSections}/>
  <div className="tea-guide">
   <section id="setup">
    <h2>一杯飲料，分成三組選項</h2>
-   <p>先在<a href={url('backend','login')}>商家後台</a>的「價目表」找到「珍珠鮮奶茶（大杯）」。新建時填 60 元，放進「飲料類」。說明寫「含一份珍珠，可做冰飲或熱飲」。</p>
+   <p>店家上線後，在<a href={url('backend','login')}>商家後台</a>的「價目表」找到「珍珠鮮奶茶（大杯）」。新建時填 60 元，放進「飲料類」。說明寫「含一份珍珠，可做冰飲或熱飲」。</p>
    <dl className="tea-plan">
     <div><dt>溫度選項</dt><dd>正常冰、少冰、微冰、去冰、熱飲</dd><dd>必選 1 項</dd></div>
     <div><dt>甜度選項</dt><dd>正常糖、半糖、微糖、無糖</dd><dd>必選 1 項</dd></div>
@@ -66,17 +73,18 @@ export function TeaOptions(){
    </details>
   </section>
   <section id="taste">
-   <h2>選了熱飲，就不用再選冰量</h2>
+   <h2>做法一｜熱飲和冰量放在同一組</h2>
    <p>最簡單的做法是把「熱飲」和各種冰量放在同一組。客人選了熱飲，就不能同時選少冰。甜度另外選，冷熱都能調。</p>
    <p>兩組的「數量下限」和「最大數量」都填 <b>1</b>，關閉「選擇多項」。每個選項的加價和預設數量都填 <b>0</b>，讓客人自己選。</p>
    <div className="tea-pair"><TeaShot shot="rules"/><TeaShot shot="taste"/></div>
    <p className="tea-note"><b>只賣冰飲的檸檬茶</b>　另外建「冰塊選項」，只放正常冰、少冰、微冰、去冰。別把共用群組裡的「熱飲」刪掉。</p>
   </section>
   <section id="nested">
-   <h2>想先選冷熱，再選冰量？</h2>
+   <h2>做法二｜先選冷熱，冰飲再選冰量</h2>
    <p>如果後台能在個別選項下新增群組，可以把上面的溫度設定改成兩層。兩種做法擇一，避免客人選兩次冰量。</p>
-   <div className="tea-branch"><b>冷熱選擇 · 二選一</b><div><div><b>冰飲</b><span>再選冰量</span><small>正常冰／少冰／微冰／去冰</small></div><div><b>熱飲</b><span>跳過冰量</span><small>直接選甜度</small></div></div></div>
+   <TeaTrial/>
    <details><summary>多層選項怎麼設？找不到功能怎麼辦？</summary>
+   <div className="tea-branch"><b>冷熱選擇 · 二選一</b><div><div><b>冰飲</b><span>再選冰量</span><small>正常冰／少冰／微冰／去冰</small></div><div><b>熱飲</b><span>跳過冰量</span><small>直接選甜度</small></div></div></div>
     <p>另建「冷熱選擇」，只放「冰飲」和「熱飲」，必選一項。再建「冰塊選項」，也必選一項。</p>
     <p>在「冷熱選擇」裡打開「冰飲」這個選項的設定。若能加上子群組，將「冰塊選項」只加在冰飲下面。熱飲不用加，甜度仍套用在整杯飲料。</p>
     <p>把這杯原本的「溫度選項」換成「冷熱選擇」。若冰量已經單獨套用到整杯，取消這杯的冰量關聯，保留其他品項的設定。</p>
@@ -84,14 +92,14 @@ export function TeaOptions(){
    </details>
   </section>
   <section id="toppings">
-   <h2>原本就有珍珠，加購要怎麼寫？</h2>
+   <h2>已含珍珠，怎麼標示加購？</h2>
    <p>把選項寫成「珍珠再加一份」，客人才知道多付 10 元會拿到第二份。想讓客人也能加布丁，就在同一組加入「加布丁」，設 15 元。</p>
    <p>在「加料選項」切到「價格」填加購金額。「預設數量」都填 <b>0</b>，再到「自訂規則」設下限 <b>0</b>、最大數量 <b>2</b>，關閉「選擇多項」，讓每種料最多加一份。</p>
    <div className="tea-pair"><TeaShot shot="extras"/><TeaShot shot="add"/></div>
    <details><summary>只能選一種料，或同一種料想加兩份？</summary>
     <div className="tea-pair"><div><p><b>珍珠、布丁最多選一種</b>　把最大數量改為 1。下限維持 0，才能不加料。</p>
      <p><b>同一種料可以加兩份</b>　最大數量設 2，開啟允許重複選取的設定。這會影響整組，若只有珍珠能重複加，請把它獨立成一組。</p>
-     <p>原本已有一份珍珠，再多選兩份就是三份。若每份加 10 元，這杯要收 80 元。</p></div><TeaShot shot="optional"/></div>
+     <p>原本已有一份珍珠，再多選兩份就是三份。若每份加 10 元，這杯要收 80 元。</p><p>下圖是每一種料限加一份的設定，適合珍珠和布丁各加一份。</p></div><TeaShot shot="optional"/></div>
    </details>
   </section>
   <section id="shared">
@@ -99,7 +107,7 @@ export function TeaOptions(){
    <p>編輯共用群組會影響套用它的飲料。先看「新增至商品」勾了哪些品項，只有一杯要改，就另建一組，換掉這杯原本的群組。</p>
    <dl className="tea-plan">
     <div><dt>紅茶、鮮奶茶</dt><dd>兩杯的甜度選項和規則都一樣</dd><dd>共用甜度</dd></div>
-    <div><dt>固定甜度果茶</dt><dd>說明寫「甜度固定」，不用再讓客人選</dd><dd>不掛甜度</dd></div>
+    <div><dt>固定甜度果茶</dt><dd>說明寫「甜度固定」，不用再讓客人選</dd><dd>不設甜度</dd></div>
     <div><dt>含糖茶底</dt><dd>若只能不再加糖，選項寫「不另外加糖」</dd><dd>另建一組</dd></div>
    </dl>
   </section>
@@ -116,6 +124,7 @@ export function TeaOptions(){
    </details>
    <p className="tea-note">要一次改很多杯？<a href={url('menuBatch')}>複製菜單客服範例信</a>。想把飲料放進套餐？<a href={url('combo','upgrade')}>看換飲料只收差額的做法</a>。</p>
   </section>
+ </div>
  </div>
  </ShortArticle>
 }

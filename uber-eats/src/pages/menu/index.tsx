@@ -43,8 +43,8 @@ export default function MenuPage(actions:ActionProps){
   <section className="wrap plan-intro">
    <div className="plan-copy">
     <div className="plan-label"><Store size={20} aria-hidden="true"/>新店・分店申辦</div>
-    <h1>外送菜單怎麼準備？</h1>
-    <p>把店內菜單拍照傳給承辦專員，由專員確認品項、售價和加購選項，再提交給 Uber Eats。<strong>申辦期間不用自己登入後台建菜單。</strong></p>
+    <h1>菜單自己掌握<br/><span>價格靈活調整</span></h1>
+    <p>申辦新店或分店時，把店內菜單交給承辦專員，由專員協助建檔。<strong>上線後，就能在商家後台調整售價、推出新品或設計套餐。</strong></p>
    </div>
    <figure><img src={image(pages.menu.cover)} width="1280" height="1023" fetchPriority="high" alt="炸豬排搭配白飯、味噌湯與小菜"/>
     <figcaption>豬排套餐 <small>調價範例</small><s>$150</s><ArrowRight size={17} aria-label="調整為"/><strong>$160</strong></figcaption>

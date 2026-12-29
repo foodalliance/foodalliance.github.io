@@ -1,0 +1,87 @@
+.plan-copy h1 span{color:#007544}
+.plan-copy p strong{margin-top:5px;font-weight:600}
+:is([data-page=combo],[data-page=teaOptions]) .short-intro{padding:16px 0 26px;gap:5%}
+:is([data-page=combo],[data-page=teaOptions]) .short-intro .column-photo img{aspect-ratio:1.84;object-fit:cover;height:auto}
+:is([data-page=combo],[data-page=teaOptions]) .short-intro h1{margin:12px 0 16px;text-wrap:balance;font-size:clamp(29px,3.15vw,45px)}
+[data-page=teaOptions] .short-intro h1{max-width:9em;text-wrap:wrap}
+.option-quick{margin-inline:0;display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:12px}
+.option-quick a,.menu-handoff a{border:none;padding:0;line-height:1.5;color:#16623c;display:inline-flex;align-items:center;font-weight:700;min-height:44px}
+.option-quick a:hover,.menu-handoff a{text-decoration:underline;text-underline-offset:4px}
+.menu-handoff{background:#eff7f1;border-left:4px solid #267544;border-radius:0 14px 14px 0;padding:18px 24px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;margin:0 0 28px}
+.menu-handoff b{color:#145837;display:flex;align-items:center;gap:8px;font-size:18px}
+.menu-handoff a{grid-column:2;grid-row:1/3;align-self:center}
+.short-article .menu-handoff p{font-size:16px;line-height:1.75}
+.menu-handoff strong{color:#122c20}
+.option-tutorial{max-width:818px;margin-inline:auto}
+.option-tutorial :is(section,.combo-customer[id]){scroll-margin-top:60px}
+.option-tutorial section:target{outline:none}
+.option-tutorial p{line-height:1.8}
+.option-tutorial h2{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.45}
+.option-tutorial .combo-guide .combo-customer{scroll-margin-top:66px}
+.option-tutorial .combo-guide>section:first-child,.option-tutorial .tea-guide>section:first-child{border-top:none}
+.option-index{position:sticky;top:var(--header);z-index:15;background:#fff;border-block:1px solid #d9e6dc}
+.option-index summary{display:flex;gap:9px;min-height:54px;align-items:center;cursor:pointer;font-weight:700;list-style:none}
+.option-index summary::-webkit-details-marker{display:none}
+.option-index summary span{margin-left:auto;color:#185739}
+.option-index[open] summary svg:last-child{transform:rotate(180deg)}
+.option-index nav{gap:4px;margin:0;position:absolute;inset:100% 0 auto;background:white;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));box-shadow:0 14px 24px #092a1617;max-height:55dvh;overflow:auto;border:1px solid #d9e6dc;border-radius:0 0 14px 14px;padding:8px}
+.option-index a{border:none;line-height:1.55;white-space:normal;font-size:16px;display:flex;align-items:center;min-height:48px;padding:6px 13px;border-radius:8px}
+.option-index a[aria-current],.option-index a:hover{color:#125432;background:#ebf6ee;font-weight:700}
+.option-tutorial .combo-shot,.option-tutorial .combo-shot>span{display:block}
+.option-tutorial .combo-shot>span{border:none;border-radius:0;position:relative;overflow:hidden}
+.option-tutorial figure .shot-lens{position:absolute;right:0;top:-40px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#135034;border:1px solid #dbe6de;box-shadow:0 2px 8px #061a101a;background:white}
+.option-tutorial .option-shot:is(:hover,:focus-visible) .shot-lens{background:#155537;color:white}
+.option-tutorial figure figcaption{text-align:left;font-size:15px;margin-top:10px;padding-left:10px;line-height:1.6;border-left:3px solid #41845b;color:#35493e;text-wrap:pretty}
+.option-tutorial .combo-tree figcaption{text-align:center;border:none;padding:0}
+.option-trial{margin-top:20px;padding:22px;border-radius:16px;border:1px solid #cedfd4;background:#f6faf7}
+.option-trial h3{font-size:19px;line-height:1.55;color:#172a1f}
+.option-trial h3+p{margin-top:4px;font-size:16px}
+.option-picks{display:flex;gap:8px;margin-top:12px}
+.option-picks button{flex:1 1 0;min-height:46px;padding:6px 2px;background:white;border:1px solid #c8d8ce;border-radius:10px;font-size:16px;color:#204832;font-weight:650;line-height:1.45}
+.option-picks button[aria-pressed=true]{color:white;background:#195c3d;border-color:#195c3d}
+.option-picks button:hover{border-color:#195c3d}
+.option-result{padding-top:14px;border-top:1px dashed #b7cfc1;margin-top:18px;color:#14291f}
+.option-result div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.option-result b:last-child{white-space:nowrap;font-size:22px;color:#135437;font-variant-numeric:tabular-nums}
+.option-result p{font-size:16px;margin-top:3px}
+@media(max-width:760px){
+ :is([data-page=combo],[data-page=teaOptions]) .short-tools{padding-bottom:5px}
+ :is([data-page=combo],[data-page=teaOptions]) .short-tools [aria-current]{display:none}
+ :is([data-page=combo],[data-page=teaOptions]) .short-intro{padding:8px 0 20px;gap:11px}
+ :is([data-page=combo],[data-page=teaOptions]) .short-intro h1{font-size:clamp(25px,7.2vw,35px);margin:10px 0 12px;line-height:1.32}
+ :is([data-page=combo],[data-page=teaOptions]) .short-intro p{font-size:16px;line-height:1.75}
+ :is([data-page=combo],[data-page=teaOptions]) .short-intro .column-photo img{aspect-ratio:2;object-position:50% 53%}
+ .short-intro .column-photo figcaption{margin-top:5px}
+ .option-quick{margin-top:6px;gap:5px 14px;justify-content:space-between;font-size:15px}
+ .menu-handoff{display:block;margin-bottom:20px;padding:14px 15px 5px}
+ .menu-handoff b{font-size:17px;margin-bottom:4px}
+ .menu-handoff a{font-size:15px}
+ .option-index summary{min-height:48px;font-size:16px}
+ .option-index a{padding-inline:8px;font-size:15px;min-height:44px}
+ .option-tutorial h2{font-size:22px;text-wrap:pretty;margin-bottom:12px}
+ .option-tutorial p{line-height:1.75;font-size:16px}
+ .option-tutorial .combo-guide section:not(.combo-wide){gap:20px}
+ .option-tutorial .combo-verify ul li,.option-tutorial .tea-guide ul li{font-size:16px}
+ .option-trial{padding:15px;margin-top:16px}
+ .option-trial h3{font-size:17px}
+ .option-picks{gap:6px;margin-top:9px}
+ .option-picks button{font-size:15px}
+ .option-result b{font-size:16px}
+ .option-result b:last-child{font-size:19px}
+ .option-trial .option-result p{font-size:15px}
+}
+@media(max-width:365px){
+ .option-picks button{font-size:14px}
+ .option-picks[aria-label="加料"]{flex-direction:column}
+ .option-result b{font-size:15px}
+ .option-quick{font-size:14px}
+ .option-index a{border:none;line-height:1.55;white-space:normal;font-size:14px}
+}
+
+[data-page=teaOptions] .short-intro .column-photo img{object-position:50% 31%}
+.option-tutorial .combo-label,.option-tutorial .tea-shot>div{padding-right:39px;min-height:30px}
+.option-tutorial .combo-label small{margin-left:5px}
+.option-tutorial .option-shot{overflow:visible}
+.option-tutorial .combo-guide .combo-customer .combo-label{margin-top:0}
+.option-tutorial .combo-guide .combo-customer,.option-tutorial .tea-shot,.option-tutorial .combo-setting{overflow:visible}
+.option-tutorial .option-shot:focus-visible{outline:3px solid #16805b;outline-offset:3px}

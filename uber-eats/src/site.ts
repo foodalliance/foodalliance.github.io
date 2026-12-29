@@ -126,11 +126,11 @@ export const articles = {
     title:'Uber Eats 飲料店菜單設定教學｜冰量、甜度、冷熱多層選項與加料價格',
     headline:'冰量、甜度和加料，飲料店怎麼設？',
     description:'用 60 元珍珠鮮奶茶對照 Uber Eats 商家後台和顧客點餐畫面，設定冰量、甜度必選、加料價格與多層選項，避免熱飲還要選冰量。',
-    cover:'dishes/bubble-tea.webp',width:625,height:625,published:'2026-12-14'
+    cover:'merchant-home/drinks.webp',width:1280,height:1023,published:'2026-12-14'
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={breakfast:'2026-12-29',takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={breakfast:'2026-12-29',takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:'2026-12-29',combo:'2026-12-29'};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');
