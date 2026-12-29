@@ -2,7 +2,8 @@ import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,ChevronDown,Menu,X,Crop,Stamp,Files,BookOpen,ListChecks,SearchCheck} from 'lucide-react';
 import {topicPath} from './menu-topics';
 import {Logo} from './art';
-import {isSupportPage} from './article-actions';
+import {SiteAbout} from './site-about';
+import {hasServiceLinks,isSupportPage} from './article-actions';
 import {LineLink} from './contact';
 import {brand,pages,articles,columnTopics,liveTopics,url,type Page} from '../site';
 
@@ -206,7 +207,12 @@ function FooterLinks(){
 
 export function SiteFooter({page}:{page:Page}){
  const policy=page==='privacy';
+ const section=sectionOf(page);
+ const service=(section==='guides'||section==='blog')&&hasServiceLinks(page);
  return <>
+   {!policy&&page!=='about'&&<div className="site-info-wrap" id={service?'line':undefined}>
+    <SiteAbout page={page} service={service}/>
+   </div>}
    {!policy&&<FooterLinks/>}
    <footer id="footer">
     <div className="legal-mini">

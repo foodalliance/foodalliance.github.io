@@ -132,6 +132,7 @@ for(const {page,topic} of routes){
    '<meta name="twitter:card" content="summary_large_image">',
    preloads,styles,
    await stylesheet('assets/css/navigation.css'),
+   await stylesheet('assets/css/site-about.css'),
    ...(page==='aml'||page==='watermark'?[await stylesheet('assets/css/aml-documents.css')]:[]),
    ...(page==='watermark'?[await stylesheet('assets/css/watermark.css')]:[]),
    ...(page==='converter'?[await stylesheet('assets/css/converter.css')]:[]),

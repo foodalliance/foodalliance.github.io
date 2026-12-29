@@ -1,0 +1,33 @@
+/* Shared operator credit for application pages and compact merchant guides. */
+.site-info-wrap{background:#fff;border-top:1px solid #e4ebe6;padding-inline:5%}
+#about.site-info{max-width:920px;margin-inline:auto;color:#25382e;text-align:left}
+#about.site-info .site-product{white-space:nowrap}
+#about.site-info p{margin:0;color:#424e46;font-size:15px;line-height:1.75;text-wrap:pretty}
+#about.site-info strong{font-weight:700}
+#about.site-info-full{padding:22px 0 17px}
+#about.site-info-full p{margin-top:5px}
+#about.site-info-full h2{margin:0;font-size:20px}
+#about.site-info-full p a{color:#23693f;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#about.site-info-brief{padding:18px 0 8px}
+.site-info-wrap #about.site-info-brief{border-bottom:1px solid #e1e8e3}
+#about.site-info-brief .site-info-links{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-top:3px}
+#about.site-info-brief .site-info-links a{display:inline-flex;align-items:center;min-height:42px;font-size:14px;line-height:1.5;font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#90b19a;color:#22653e;white-space:nowrap}
+#about.site-info-brief .site-info-links a+a:not(.back-top)::before{content:"";width:1px;height:14px;margin:0 clamp(9px,2.5vw,16px);background:#c6d5cb}
+#about.site-info-brief .site-info-links .back-top{margin-left:auto;padding:0;font-size:13px;font-weight:400;text-decoration:none;color:#435d50}
+#about.site-info-brief .site-info-links a:hover{text-decoration-color:currentColor}
+.site-info-wrap+.foot-links{padding-top:10px}
+@media(max-width:760px){
+ #about.site-info-full{padding:16px 0 13px}
+ #about.site-info-full h2{font-size:19px}
+ #about.site-info p{font-size:14px;line-height:1.7}
+ #about.site-info-brief{padding:16px 0 6px}
+}
+@media(max-width:359px){
+ #about.site-info-brief .site-info-links a+a:not(.back-top)::before{margin:0 7px}
+}
+@media(min-width:861px){
+ #about.site-info-full p{text-wrap:balance}
+ #about.site-info-brief p{text-align:center}
+ #about.site-info-brief .site-info-links{justify-content:center}
+ #about.site-info-brief .site-info-links .back-top{margin-left:26px}
+}

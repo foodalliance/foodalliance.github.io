@@ -23,6 +23,10 @@ const overrides:Partial<Record<Page,Partial<Action>&{mode?:Mode}>>={
 export function isSupportPage(page:Page){
  return overrides[page]?.mode==='support'||(page in articles && articles[page as keyof typeof articles].topic==='service');
 }
+// Keep the original #line destination and LINE intent within the compact credit.
+export function hasServiceLinks(page:Page){
+ return isSupportPage(page)||overrides[page]?.mode==='guide'||!(page in articles);
+}
 export function ArticleActions({page}:{page:Page}){
  const override=overrides[page];
  const mode=override?.mode??(isSupportPage(page)?'support':page in articles?'signup':'guide');
@@ -34,12 +38,7 @@ export function ArticleActions({page}:{page:Page}){
   </div>
  </section>;
  if(page==='signupContact')return null;
- if(mode==='support'||mode==='guide')return <section className="reader-service" id="line">
-  <div className="wrap">
-   {page!=='merchantHelp'&&<a href={url('merchantHelp')}>訂單、帳款或設備問題？聯絡商家客服 →</a>}
-   {page==='storeInfo'?<p>準備另開分店？ <a href={url('newBranch')}>查看分店申請步驟</a></p>:<p>準備開分店或推薦朋友加入？ <LineLink inline intent="signup">聯繫申辦專員</LineLink></p>}
-  </div>
- </section>;
+ if(hasServiceLinks(page))return null;
  return <section className="reader-end" id="line">
   <div className="wrap">
    <div><h2>{action.heading}</h2>
