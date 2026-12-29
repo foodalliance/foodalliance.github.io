@@ -38,3 +38,45 @@
  .stamp-page .wm-input button:first-of-type{flex:1}
  .stamp-page .wm-heading h2{font-size:17px}
 }
+
+/* 獨立工具。洗錢防制教學保留原有的嵌入版。 */
+.stamp-page .stamp-hero{padding:clamp(20px,2.5vw,32px);grid-template-columns:1fr 32%;margin-bottom:22px}
+.stamp-hero .stamp-art{max-width:282px}
+.stamp-page .wm-panel{background:white;padding:clamp(16px,2.6vw,30px)}
+.stamp-page .wm-step{display:flex;align-items:center;gap:10px;font-size:clamp(18px,1.62vw,21px);margin:0 0 14px}
+.stamp-page .wm-step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#005f42;color:white;font-size:16px}
+.stamp-page .wm-step:not(:first-child){border-top:1px solid #dce8df;padding-top:20px;margin-top:20px}
+.stamp-page .wm-hint a,.stamp-page .wm-order summary{color:#006139;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.stamp-page .wm-hint a{vertical-align:middle}
+.stamp-page .wm-input .wm-pick{border-radius:12px}
+.stamp-page .wm-main{margin-top:12px;gap:clamp(16px,2.6vw,32px)}
+.stamp-page .wm-export{border:0;padding:0;margin:0}
+.stamp-page .wm-export button{min-height:48px}
+.stamp-page .wm-browse,.stamp-page .wm-order>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.stamp-page .wm-browse{max-width:470px;background:#f4faf6;border-radius:10px}
+.stamp-page .wm-browse button,.stamp-page .wm-order button{font-size:15px;padding:6px 10px;color:#005f42}
+.stamp-page .wm-order{max-width:470px}
+.stamp-page .wm-order summary{cursor:pointer;font-size:15px;padding:10px 2px;min-height:44px}
+.stamp-page .wm-order button{border-color:#ccdfd0;flex:1;padding:5px 0;font-size:14px}
+.stamp-page .wm-scope{font-size:15px;color:#435749;margin-bottom:8px}
+.stamp-page .wm-paper{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ .stamp-page .stamp-hero{display:block;background:white;border:none;padding:4px 0 0;margin:0 0 18px}
+ .stamp-page .stamp-art{display:none}
+ .stamp-page .stamp-hero h1{font-size:clamp(28px,8vw,34px)}
+ .stamp-page .stamp-hero p{font-size:16px}
+ .stamp-page .wm-panel{padding:16px 13px}
+ .stamp-page .wm-input .wm-pick{padding-inline:10px}
+ .stamp-page .wm-step{margin-bottom:12px}
+ .stamp-page .wm-step:not(:first-child){padding-top:16px;margin-top:16px}
+ .stamp-page .wm-main{grid-template-columns:minmax(0,1fr)}
+ .stamp-page .wm-step+.wm-main{margin-top:0}
+ .stamp-page .wm-order:not([open])+.wm-main{margin-top:0}
+ .stamp-page .wm-hint a{min-height:35px}
+}
+.stamp-page .wm-browse select{background:white;color:#103d2c;border:1px solid #cfdfd5;border-radius:8px;min-height:44px;font-size:16px;font-weight:650;text-align:center;cursor:pointer;padding:0 5px}
+@media(max-width:365px){.stamp-page .wm-browse button{padding-inline:4px;font-size:14px;gap:3px}}
+.stamp-page .wm-order summary{display:flex;align-items:center;justify-content:space-between;text-decoration:none}
+.stamp-page .wm-order summary::-webkit-details-marker{display:none}
+.stamp-page .wm-order summary::after{content:"＋";font-size:18px;line-height:1}
+.stamp-page .wm-order[open] summary::after{content:"−"}
