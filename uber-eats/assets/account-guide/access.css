@@ -1,0 +1,73 @@
+.tutorial-hero{background:white}
+.tutorial-hero .tutorial-top{padding-block:clamp(28px,3vw,52px) clamp(34px,4vw,58px)}
+.tutorial-hero .device-stage:before{background:#ebf6ed;width:96%;aspect-ratio:1.32;top:50%;left:50%;border-radius:48%}
+.device-stage .tool-device{transform:none}
+.device-stage .device-lines{display:none}
+.tutorial-title .learn-actions .btn{background:#146c40;color:#fff}
+.tutorial-title .learn-actions .btn:hover{background:#094b30}
+.tutorial-title .learn-actions .text-link{color:#155a3a;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.access-links{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;background:#eff7f0;border-radius:14px;max-width:1160px}
+.access-links a{display:flex;gap:10px;align-items:center;justify-content:center;color:#195339;font-size:18px;line-height:1.4;font-weight:700;min-height:44px}
+.access-links a+a{border-left:1px solid #cbded0}
+.access-links a:hover,.tutorial-title .learn-actions .text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.tool-compare .tool-compare-inner{max-width:1160px}
+.account-note{margin:18px 0;padding:15px 18px;background:#f1f8f2;border-radius:12px}
+.lesson .account-note p{margin:4px 0 0}
+.lesson .account-note a,.lesson .standby a,.lesson .recover-link{color:#006138;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.lesson .recover-link{display:inline-flex;align-items:center;min-height:44px}
+.standby{margin-top:30px;padding:23px 0 0;border-top:1px solid #dce7de}
+.lesson .standby h3{font-size:clamp(20px,2vw,25px);margin:0;line-height:1.42}
+.lesson .standby h4{margin:22px 0 0;font-size:18px;line-height:1.5}
+.lesson .standby p{margin:7px 0 0;line-height:1.75;color:#33493e}
+.store-links{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}
+.lesson .store-links a{display:inline-flex;justify-content:center;align-items:center;min-height:45px;padding:8px 17px;color:#115c38;border:1px solid #adc9b7;text-decoration:none;border-radius:24px;font-size:16px}
+.lesson .store-links a:hover{background:#eff7ef}
+.lesson .standby .handoff-note,.ts .code-protect{font-size:15px;padding:12px 16px;background:#f6f8f6;border-left:3px solid #93b8a1;line-height:1.75;color:#354f41}
+.lesson .clip-list{margin-block:17px}
+.lesson .clip-list .clip-tools a{font-size:13px;text-decoration:none}
+.lesson [data-step]{scroll-margin-top:38px}
+.ts #help [data-step]{scroll-margin-top:16px}
+.ts #help #change-device p{padding:0}
+.ts .code-protect{margin:18px 0 0}
+.ts #help summary{min-height:54px}
+.ts #help details[open] summary{color:#006638}
+@media (scripting:enabled){
+ .tutorial-hero:has(+.tool-compare){margin-bottom:68px}
+}
+@media(max-width:860px){
+ .lesson [data-step]{scroll-margin-top:80px}
+ .access-links a{font-size:16px}
+}
+@media(max-width:760px){
+ .tutorial-hero .tutorial-top{gap:24px;padding-block:19px 29px}
+ .tutorial-title p{margin-block:12px 16px;line-height:1.7}
+ .tutorial-hero .device-stage{width:78%;max-width:315px}
+ .device-stage .tutorial-enlarge{width:34px;height:34px}
+ .access-links{padding-block:9px}
+ .access-links a{flex-direction:column;gap:4px;font-size:clamp(14px,4.1vw,16px);min-height:52px}
+ .access-links svg{width:21px;height:21px}
+ .tool-compare .tool-compare-inner{padding-top:24px}
+ .store-links a{flex:1}
+ .lesson .store-links a{white-space:nowrap;padding-inline:8px;font-size:15px}
+ .ts .code-protect{font-size:14px;margin-top:14px;padding:9px 12px}
+ .ts #app{padding-top:28px}
+}
+@media(max-width:385px){
+ .tutorial-title .learn-actions{gap:10px}
+ .tutorial-title .learn-actions .btn,.tutorial-title .learn-actions .text-link{font-size:14px}
+ .tutorial-title .learn-actions .btn{padding-inline:12px}
+}
+@media print{.access-links,.clip-list,.store-links{display:none}}
+.access-links{gap:0;margin-inline:auto}
+.access-links a{padding:0;border-bottom:0}
+.access-links a:after{display:none}
+.lesson .account-note{margin-bottom:4px;padding-block:12px 7px}
+.lesson .account-note p{display:grid}
+.lesson .account-note a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;text-decoration:none;font-size:16px}
+.account-note a span{color:#30473d;font-weight:400}
+.account-note a+a{border-top:1px solid #d3e4d8}
+.account-note a:hover strong{text-decoration:underline}
+@media(max-width:365px){
+ .lesson .account-note{padding-inline:12px}
+ .lesson .account-note a{font-size:14px}
+}
