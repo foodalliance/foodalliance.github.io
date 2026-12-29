@@ -130,7 +130,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={breakfast:'2026-12-29',takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:'2026-12-29',combo:'2026-12-29'};
+export const updatedDates:Partial<Record<Article,string>>={breakfast:'2026-12-29',takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:'2026-12-29',combo:'2026-12-29',luwei:'2026-12-29',hotpot:'2026-12-29'};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

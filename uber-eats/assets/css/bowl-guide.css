@@ -1,0 +1,72 @@
+/* Both case studies use the same menu tutorial controls. */
+:is([data-page=luwei],[data-page=hotpot]) .short-intro{padding:16px 0 25px;gap:5%}
+:is([data-page=luwei],[data-page=hotpot]) .short-intro h1{margin:12px 0 16px;text-wrap:wrap;line-height:1.32;font-size:clamp(29px,3.2vw,46px)}
+[data-page=luwei] .short-intro h1{max-width:none}
+[data-page=hotpot] .short-intro h1{max-width:7em}
+:is([data-page=luwei],[data-page=hotpot]) .short-intro .column-photo img{aspect-ratio:1.82;object-fit:cover;height:auto}
+.bowl-guide .bowl-app figure[id]{scroll-margin-top:70px}
+.bowl-guide .demo-tip{font-size:16px;color:#3c5649;margin-top:14px}
+.menu-demo{margin-top:20px;border:1px solid #cddfd4;overflow:hidden;border-radius:16px;background:white}
+.demo-head,.demo-head button,.bowl-switch,.receipt-line>div,.receipt-title,.receipt-total{display:flex;align-items:center;gap:8px}
+.demo-head{background:#194836;color:white;padding:4px 21px;font-size:18px}
+.demo-head span{font-size:14px;color:#d2ebdd}
+.demo-head button{margin-left:auto;min-height:44px;font-size:15px;gap:5px}
+.demo-head button:focus-visible{outline-color:white;outline-offset:1px}
+.demo-body{display:grid;grid-template-columns:1.17fr 1fr}
+.demo-fields,.demo-receipt{min-width:0;padding:21px}
+.demo-receipt{background:#f2f8f3;border-left:1px dashed #b9d0c2;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.receipt-title{color:#195638;font-weight:bold}
+.receipt-line>div,.receipt-total{justify-content:space-between;line-height:1.4}
+.receipt-line b:last-child{white-space:nowrap}
+.menu-demo .receipt-line p{margin-top:5px;font-size:16px;line-height:1.55;color:#40544a}
+.receipt-total{border-top:1px dashed #b9d0c2;padding-top:12px;color:#144b31;font-weight:700;font-variant-numeric:tabular-nums}
+.receipt-total b{font-size:24px}
+.bowl-switch button{flex:1;min-height:44px;border:1px solid #b9d0c2;color:#174b34;font-weight:700;border-radius:9px}
+.bowl-switch button[aria-pressed=true]{background:#1d613f;color:white;border-color:#1d613f}
+.bowl-picks{border:none;min-width:0}
+.demo-fields>*+*{margin-top:14px}
+.bowl-picks legend{float:left;display:flex;align-items:center;min-height:44px;width:3em;padding:0;color:#213b2c;font-weight:700;font-size:16px}
+.bowl-picks:last-child legend{float:none;width:auto;min-height:25px;margin-bottom:6px}
+.bowl-picks>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bowl-picks>div:has(label:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.bowl-picks label{display:flex;align-items:center;gap:7px;justify-content:center;border:1px solid #ccd9d0;border-radius:9px;min-height:44px;cursor:pointer;line-height:1.45;font-size:16px}
+.bowl-picks label:hover{border-color:#317855}
+.bowl-picks label:has(:checked){border-color:#317855;background:#eef8ef;color:#13472f;font-weight:700}
+.bowl-picks input{margin:0;accent-color:#17613b;width:16px;height:16px;cursor:pointer;flex:none}
+.bowl-picks small{font-size:.9em;font-weight:500}
+.bowl-picks input:focus-visible{outline-offset:2px}
+@media(max-width:850px){
+ .demo-fields,.demo-receipt{padding:16px}
+ .bowl-picks label{font-size:15px;gap:4px}
+}
+@media(max-width:760px){
+ :is([data-page=luwei],[data-page=hotpot]) .short-tools{padding-bottom:5px}
+ :is([data-page=luwei],[data-page=hotpot]) .short-tools [aria-current]{display:none}
+ :is([data-page=luwei],[data-page=hotpot]) .short-intro{padding:8px 0 20px;gap:10px}
+ :is([data-page=luwei],[data-page=hotpot]) .short-intro h1{font-size:clamp(27px,7.5vw,36px);margin:10px 0 12px}
+ :is([data-page=luwei],[data-page=hotpot]) .short-intro p{line-height:1.75;font-size:16px}
+ .bowl-guide .tea-plan dt,.bowl-guide .tea-plan dd:first-of-type{font-size:16px}
+ .menu-demo{margin-top:14px}
+ .demo-body{display:block}
+ .demo-head{padding:1px 14px;font-size:16px}
+ .demo-fields{padding:13px}
+ .demo-fields>*+*{margin-top:9px}
+ .demo-receipt{padding:14px 16px;gap:10px;border:0;border-top:1px dashed #b9d0c2}
+ .receipt-title{font-size:15px}
+ .receipt-line b,.receipt-total{font-size:16px}
+ .menu-demo .receipt-line p{margin-top:2px;font-size:15px}
+ .receipt-total{padding-top:8px}
+ .receipt-total b{font-size:21px}
+ .bowl-picks legend{width:2.65em;font-size:15px}
+ .bowl-picks>div{gap:6px}
+ .bowl-picks input{width:14px;height:14px}
+ .bowl-switch button{font-size:16px}
+}
+@media(max-width:365px){
+ .demo-fields{padding:10px 8px}
+ .bowl-picks label{font-size:14px;gap:3px}
+ .bowl-picks legend{width:2.5em;font-size:14px}
+ .bowl-picks input{width:13px;height:13px}
+ .bowl-picks>div{gap:4px}
+ .bowl-guide .bowl-cost span{font-size:14px}
+}

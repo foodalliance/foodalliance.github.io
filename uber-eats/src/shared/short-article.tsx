@@ -20,8 +20,8 @@ function ColumnLinks({page}:{page:Article}){
  </nav>
 }
 
-export function ShortArticle({page,lead,visual,children}:{
- page:Article;lead:ReactNode;visual:ReactNode;children:ReactNode
+export function ShortArticle({page,lead,visual,children,headline}:{
+ page:Article;headline?:ReactNode;lead:ReactNode;visual:ReactNode;children:ReactNode
 }){
  const post=articles[page];
  const updated=updatedDates[page];
@@ -39,7 +39,7 @@ export function ShortArticle({page,lead,visual,children}:{
   <div className="short-intro">
    <div>
     <div className="short-meta">{post.category}<time dateTime={date}>{updated?'更新':'發布'}於 {date.replaceAll('-','.')}</time></div>
-    <h1>{post.headline}</h1>
+    <h1>{headline??post.headline}</h1>
     {lead}
    </div>
    {visual}
