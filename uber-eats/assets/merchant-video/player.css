@@ -1,0 +1,70 @@
+.watch [hidden]{display:none}
+.watch button{font:inherit;cursor:pointer;border:0;padding:0;background:none;color:inherit}
+.watch button:focus-visible,.watch a:focus-visible{outline:3px solid #008350;outline-offset:3px}
+.watch .device-pick{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#ecf3ee;border-radius:12px}
+.device-pick button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:650;line-height:1.4;min-height:44px;border-radius:9px;color:#3c5648}
+.device-pick button[aria-pressed=true]{background:#12613e;color:white;box-shadow:0 1px 3px #143a251a}
+.device-pick button[aria-pressed=false]:hover{background:#dbece1}
+.clip-stage{width:100%;position:relative;isolation:isolate;overflow:hidden;border-radius:13px;aspect-ratio:16/9;min-height:200px;background:#eef7ef;margin-top:10px;container-type:inline-size}
+.clip-stage iframe,.clip-stage .cover{display:block;position:absolute;inset:0;width:100%;height:100%;border:0}
+.clip-stage .cover{background:radial-gradient(circle at 89% 63%,#cae8d3 0 37%,#dfefe3 37.2% 48%,transparent 48.2%),linear-gradient(120deg,#f5faf5,#e3f4e7);text-align:left;box-shadow:inset 0 0 0 1px #16372114;border-radius:inherit}
+.clip-stage .cover:focus-visible{outline-offset:-4px}
+.cover .clip-label{position:absolute;left:6.5%;top:50%;transform:translateY(-50%);line-height:1.32;font-size:6.75cqw;color:#103929;font-weight:850;letter-spacing:-.04em}
+.clip-label small{display:block;font-size:3.7cqw;color:#186d44;letter-spacing:.05em;margin-bottom:2.6cqw;font-weight:700}
+.clip-screen{display:block;position:absolute;right:-5%;width:50%;height:70%;top:15%;border-radius:2.5cqw;background:white;box-shadow:0 2cqw 4cqw #11352226,0 0 0 .22cqw #686f6a;border:1.35cqw solid #202721;overflow:hidden}
+.cover .clip-screen img{position:absolute;max-width:none;max-height:none;height:auto}
+#hours .clip-screen img{width:253%;top:-25%;right:0}
+#holiday .clip-screen img{width:145%;left:-1%;top:-1%}
+.cover[data-device="1"] .clip-screen{border-radius:1.6cqw;border-width:.9cqw;top:14%;height:65%}
+.cover[data-device="1"]:after{position:absolute;content:"";width:56%;right:-6%;top:79%;height:2.2cqw;background:linear-gradient(#fafafa,#b8bdb9);border-radius:0 0 3cqw 3cqw;box-shadow:0 .7cqw 1.3cqw #193c2929}
+#hours .cover[data-device="1"] img{width:94%;top:-76%;right:0}
+.clip-calendar{display:none}
+#holiday .cover[data-device="1"] .clip-calendar{display:block;padding:3.7cqw 5cqw 0;color:#1f2722;font-size:3.2cqw;line-height:1.3}
+.clip-calendar b{display:block;font-size:3.9cqw}
+.clip-calendar span{display:block;border-radius:1.3cqw;background:#eff1ef;padding:1.5cqw 2cqw;margin:2.6cqw 0;color:#59635b}
+.clip-calendar i{display:inline-block;background:#15271e;border-radius:.6cqw;width:4.2cqw;text-align:center;color:white;font-style:normal}
+.clip-loading{position:absolute;inset:0;display:grid;place-items:center;color:white;background:#15241c;font-size:15px}
+.clip-stage iframe{z-index:1}
+#hours .lesson-info{align-self:start}
+@media(min-width:1160px){#hours .lesson-info{padding-top:18px}#hours .operation-path{margin-top:20px}}
+.clip-play{display:grid;place-items:center;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:16cqw;aspect-ratio:1;border-radius:50%;background:#097344;color:white;box-shadow:0 1.2cqw 3cqw #00341f35;border:.9cqw solid white}
+.cover:hover .clip-play{background:#005733}
+.clip-play svg{width:42%;height:42%;margin-left:6%}
+.clip-time{position:absolute;bottom:5.5%;right:3.2%;z-index:1;background:#111e18ed;color:white;border-radius:5px;font:600 clamp(12px,3.65cqw,16px)/1.55 Arial,sans-serif;padding:1px 7px}
+.clip-tools{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#496352;font-size:13px;min-height:44px}
+.clip-tools a,.clip-tools button{display:inline-flex;min-height:44px;align-items:center;color:#006a3d;font-weight:650}
+.clip-tools a:hover,.clip-tools button:hover{text-decoration:underline}
+@media(max-width:362px){.device-pick button{font-size:14px;gap:4px}.device-pick svg{width:16px}.clip-tools{font-size:12px}}
+/* Brief in-place demonstrations in the order guide */
+#single-delay{scroll-margin-top:76px}
+.watch.clip-list{border:1px solid #cfe1d6;border-radius:13px;background:#f5faf6;padding:0 14px;min-width:0}
+.clip-list>a,.clip-list .clip-choice{display:grid;grid-template-columns:1.05fr 1.2fr 24px 36px;gap:8px;align-items:center;padding:12px 0;min-height:54px;width:100%;text-align:left;font-size:16px;line-height:1.45;color:#344c3e}
+.clip-list .clip-choice+.clip-choice,.clip-list>a+a{border-top:1px solid #dae8df}
+.clip-list b,.clip-choice svg{color:#08673d}
+.clip-list .clip-choice:hover b,.clip-list .clip-choice[aria-expanded=true] b{text-decoration:underline;text-underline-offset:4px}
+.clip-list small{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;color:#41594b}
+.clip-list>a small{grid-column:4}
+.clip-list .clip-stage{margin:4px auto 0;max-width:580px}
+.clip-list .clip-tools{max-width:580px;margin:auto}
+.clip-choice svg{width:23px;height:23px}
+.clip-choice[aria-expanded=true] svg{color:#00482d}
+@media(max-width:610px){
+ .watch.clip-list{padding-inline:12px}
+ .clip-list .clip-choice,.clip-list>a{grid-template-columns:1fr 24px 34px;gap:2px 6px;padding:9px 0}
+ .clip-choice span,.clip-list>a span{grid-area:1/1;font-size:13px;color:#486253}
+ .clip-choice b,.clip-list>a b{grid-area:2/1}
+ .clip-choice svg{grid-area:1/2/3/3}
+ .clip-list small,.clip-list>a small{grid-area:1/3/3/4}
+}
+/* Same device selector as hours. Keep the relevant chat steps immediately above the video. */
+.help-body .chat-watch{max-width:570px;margin:20px auto 18px}
+.help-body .chat-steps{margin:13px 0 14px;line-height:1.75;color:#2b4336;font-size:16px}
+.help-body .chat-steps b{color:#133d29}
+.help-body .chat-steps a{font-weight:650}
+.help-body .chat-watch .clip-tools a{font-size:13px;line-height:1.5;text-decoration:none}
+.chat-watch .clip-screen{padding:5cqw 5cqw 0}
+.chat-watch .dialog-art{display:block;color:#1f382c;font-size:3.6cqw;line-height:1.3;font-weight:750}
+.dialog-art svg{width:10cqw;height:10cqw;padding:2cqw;border-radius:50%;color:#fff;background:#115d3d;margin-bottom:2cqw}
+.dialog-art:after{content:"";display:block;border-radius:5px;background:#e8eee9;width:83%;height:1.6cqw;margin-top:2.2cqw;box-shadow:0 3.5cqw #f1f5f2}
+.help-body .chat-watch .clip-tools{font-size:13px}
+@media print{.clip-list,.chat-watch{display:none}.help-body #chat+dl[hidden]{display:block!important}}
