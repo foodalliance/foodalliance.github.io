@@ -91,3 +91,20 @@ article .wrap{max-width:1060px}
  .pick-list svg{width:17px;height:17px}
  .sample{padding:14px 12px}
 }
+
+/* Keep each recipient and their copy action together. */
+.tablet-routes{margin-top:14px;border-top:1px solid var(--line)}
+.tablet-routes>details,.tablet-routes>a{border-bottom:1px solid var(--line)}
+.tablet-routes summary,.tablet-routes>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 2px;line-height:1.55;font-size:17px;font-weight:700;text-wrap:pretty}
+.tablet-routes summary:after,.tablet-routes>a:after{content:"+";color:var(--g);font-size:22px;font-weight:400;flex:none}
+.tablet-routes details[open] summary:after{content:"−"}
+.tablet-routes>a:after{content:"→";font-size:18px}
+.tablet-routes>a,.tablet-routes details[open] summary,.tablet-routes summary:hover{color:var(--g)}
+.tablet-routes>a:hover{text-decoration:underline;text-underline-offset:4px}
+.tablet-routes details>p{font-size:17px;line-height:1.8;text-wrap:pretty;margin-top:6px}
+.tablet-routes .sample{margin:14px 0 20px}
+@media(max-width:760px){
+ .tablet-routes{margin-top:10px}
+ .tablet-routes summary,.tablet-routes>a{font-size:16px;min-height:52px;padding:10px 0;gap:6px}
+ .tablet-routes details>p{font-size:16px;line-height:1.72}
+}

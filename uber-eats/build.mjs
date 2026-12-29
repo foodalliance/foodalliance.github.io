@@ -103,23 +103,33 @@ function metadata(key,href,post,data,topic){
 }
 if(new Set(pageKeys.map(k=>pages[k].slug)).size!==pageKeys.length)throw Error('Duplicate route');
 const routes=pageKeys.map(page=>({page})).concat(mod.exports.menuTopics.map(topic=>({page:'editing',topic})));
+const standalonePages=new Map([
+ ['faq',['faq','faq-search']],
+ ['applicationTime',['progress','stages']],
+ ['newBranch',['branch','menu-differences']]
+]);
 for(const {page,topic} of routes){
  const data=topic?{...pages.editing,...topic}:pages[page], href=ORIGIN+url(page)+(topic?topic.id+'/':''), post=articles[page];
- // The GitHub preview uses a standalone FAQ. Keep its native details,
- // navigation and contact flow instead of writing the legacy React page over it.
- if(page==='faq' && ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/'){
+ // These GitHub preview pages use standalone HTML instead of React.
+ // Keep their markup and refresh only their local asset fingerprints.
+ const standalonePage=standalonePages.get(page);
+ if(standalonePage && ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/'){
    const file=join(data.slug,'index.html');
    let standalone=await readFile(file,'utf8');
-   for(const asset of ['faq.css','faq.js']){
+   const [assetStem,marker]=standalonePage;
+   if(!standalone.includes('id="'+marker+'"'))throw Error('Check standalone markup: '+file);
+   for(const asset of [assetStem+'.css',assetStem+'.js']){
      const prefix='./'+asset+'?v=';
      const start=standalone.indexOf(prefix);
      const end=standalone.indexOf('"',start);
-     if(start<0||end<0||!standalone.includes('id="faq-search"'))throw Error('Check standalone FAQ: '+asset);
+     if(start<0||end<0)throw Error('Check standalone asset: '+asset);
      const version=fingerprint(await readFile(join(data.slug,asset)));
      standalone=standalone.slice(0,start)+prefix+version+standalone.slice(end);
    }
+   const modified=standalone.match(/<meta property="article:modified_time" content="([0-9]{4}-[0-9]{2}-[0-9]{2})">/)?.[1];
+   if(post && !modified)throw Error('Missing modification date: '+file);
    await writeFile(file,standalone);
-   siteMap.push('  <url><loc>'+href+'</loc></url>');
+   siteMap.push('  <url><loc>'+href+'</loc>'+(modified?'<lastmod>'+modified+'</lastmod>':'')+'</url>');
    continue;
  }
  const markup=render(page,topic?.id);

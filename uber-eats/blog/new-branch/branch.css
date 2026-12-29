@@ -141,3 +141,6 @@ article .wrap{max-width:1090px}
 @media(max-width:359px){
  .jump-branch a{padding:13px 9px;gap:7px}
 }
+
+#timing .delay-help{display:flex;align-items:center;width:fit-content;min-height:46px;font-size:16px;line-height:1.55;margin:-8px 0 10px}
+#timing .delay-help:hover{text-decoration:underline;text-underline-offset:4px}

@@ -100,20 +100,49 @@ const stages=one('#stages');
 const stacked=matchMedia('(max-width:760px)');
 function selectCase(id){
   one('.date-help').hidden=id==='tablet';
+  if(id!=='tablet'||location.hash==='#tablet')tabletCases.forEach(item=>item.open=false);
   for(const link of picks){
     if(link.dataset.pick===id)link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
   }
   for(const pane of panes){
     pane.hidden=pane.id!==id;
-    pane.querySelector('.copied').textContent='';
+    pane.querySelectorAll('.copied').forEach(note=>note.textContent='');
   }
 }
 function alignCases(){
   const area=stacked.matches&&innerHeight<670?one('.case-body'):stages;
   area.scrollIntoView({block:'start'});
 }
+const tabletCases=[...document.querySelectorAll('.tablet-routes details')];
+function showAnswer(item){
+  if(!item.open || item.closest('.case-pane').hidden)return;
+  const box=item.getBoundingClientRect();
+  if(box.bottom>innerHeight || box.top<one('header').getBoundingClientRect().bottom){
+    item.scrollIntoView({block:'start'});
+  }
+}
+for(const item of tabletCases){
+  item.addEventListener('toggle',()=>{
+    // A queued close from switching stages must not rewrite a Back navigation.
+    if(one('#tablet').hidden)return;
+    if(!item.open){
+      if(location.hash==='#'+item.id)history.replaceState(null,'','#tablet');
+      return;
+    }
+    for(const sibling of tabletCases)if(sibling!==item)sibling.open=false;
+    history.replaceState(null,'','#'+item.id);
+    requestAnimationFrame(()=>showAnswer(item));
+  });
+}
 function reveal(hash){
+  const answer=tabletCases.find(item=>hash==='#'+item.id);
+  if(answer){
+    selectCase('tablet');
+    answer.open=true;
+    requestAnimationFrame(()=>answer.scrollIntoView({block:'start'}));
+    return;
+  }
   if(hash==='#apply'){show('callback');return;}
   const item=panes.find(p=>hash==='#'+p.id);
   if(item){
@@ -136,10 +165,11 @@ for(const link of picks){
     alignCases();
   });
 }
-for(const pane of panes){
-  const button=pane.querySelector('.copy-ask');
-  const message=pane.querySelector('blockquote');
-  const info=pane.querySelector('.copied');
+for(const sample of document.querySelectorAll('.case-pane .sample')){
+  const button=sample.querySelector('.copy-ask');
+  const message=sample.querySelector('blockquote');
+  const info=sample.querySelector('.copied');
+  sample.closest('details')?.addEventListener('toggle',()=>{info.textContent='';});
   button.addEventListener('click',async()=>{
     try{
       await navigator.clipboard.writeText(message.textContent);
