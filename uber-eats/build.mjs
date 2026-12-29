@@ -106,7 +106,8 @@ const routes=pageKeys.map(page=>({page})).concat(mod.exports.menuTopics.map(topi
 const standalonePages=new Map([
  ['faq',['faq','faq-search']],
  ['applicationTime',['progress','stages']],
- ['newBranch',['branch','menu-differences']]
+ ['newBranch',['branch','menu-differences']],
+ ['signupContact',['contact','examples']]
 ]);
 for(const {page,topic} of routes){
  const data=topic?{...pages.editing,...topic}:pages[page], href=ORIGIN+url(page)+(topic?topic.id+'/':''), post=articles[page];

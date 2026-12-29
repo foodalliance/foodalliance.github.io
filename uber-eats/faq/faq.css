@@ -85,7 +85,7 @@ html{scroll-padding-top:72px}
 #question-40 .answer-actions,#question-41 .answer-actions,#question-16 .answer-actions{column-gap:16px}
 @media(max-width:760px){
  .topic summary{text-wrap:balance}
- #answers :is(#question-40,#question-41,#question-16,#question-29) .answer-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+ #answers :is(#question-40,#question-41,#question-16,#question-29,#question-39,#question-42) .answer-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
  .answer-actions input{grid-column:1/-1;min-height:44px;font-size:16px}
- #answers :is(#question-40,#question-41,#question-16,#question-29) .answer-actions a:not(.line-text){grid-column:1/-1;justify-content:space-between;border-bottom:1px solid var(--line)}
+ #answers :is(#question-40,#question-41,#question-16,#question-29,#question-39,#question-42) .answer-actions a:not(.line-text){grid-column:1/-1;justify-content:space-between;border-bottom:1px solid var(--line)}
 }

@@ -106,3 +106,8 @@ p.notice:not(:empty){margin-top:9px;color:var(--g);font-size:15px}
  .msg-actions{gap:10px}
 }
 .msg-actions a svg{width:16px;height:16px;margin-left:5px}.scan{overflow:hidden}
+.case-route{display:flex;align-items:center;width:fit-content;min-height:44px;color:var(--g);font-size:16px;font-weight:700;text-wrap:balance}
+.case-route:hover,.case-route:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.case-route+.copy-area{margin-top:4px}
+.case-route+.copy-area blockquote span{white-space:nowrap}
+@media(max-width:760px){.case-route{font-size:15px}}
