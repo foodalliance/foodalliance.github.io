@@ -1,0 +1,130 @@
+.jump-branch{border:1px solid #c8ddd0;border-radius:16px;overflow:hidden;background:#f7fbf8}
+.jump-branch h2{display:flex;align-items:center;gap:10px;font-size:clamp(16px,1.6vw,20px);letter-spacing:0;line-height:1.45;margin:0;padding:18px;background:#104534;color:#fff}
+.jump-branch a{display:flex;align-items:center;padding:18px;gap:14px;font-size:1.1rem;font-weight:700;line-height:1.55}
+.jump-branch a+a{border-top:1px solid #d7e4db}
+.jump-branch a:is(:hover,:focus-visible){background:#e4f5eb}
+.jump-branch a:focus-visible{outline-offset:-3px}
+.jump-branch a svg{color:#007247;width:21px;height:24px}
+.jump-branch a:after{content:'↓';font:normal 20px/1 Arial,sans-serif;color:#007247;margin-left:auto}
+.jump-branch small{display:block;text-wrap:balance;margin-top:5px;color:#45564c;line-height:1.55;font-weight:400;font-size:.94rem}
+@media(max-width:960px){
+ .jump-branch a{padding:14px 10px;gap:8px;font-size:1rem}
+ .jump-branch small{font-size:14px}
+}
+@media(max-width:760px){
+ .jump-branch{margin-top:14px}
+}
+@media(max-width:359px){
+ .jump-branch a{padding:13px 9px;gap:7px}
+}
+html{scroll-padding-top:86px}
+[hidden],html:not(.ref-ready) :is(.local-only,.copy-ref,.select-role){display:none!important}
+article .wrap{max-width:1090px}
+#ref-top{background:#f8faf6}
+.reward-head,.share-grid,.rules,.money{display:grid;grid-template-columns:46% 48%;justify-content:space-between;align-items:start}
+.reward-head{padding:44px 0;align-items:center}
+.reward-label,.role-links,.role-links a,.ref-actions,.ref-actions button,.select-role,.select-role a,.more-ref,.more-ref>div,.choose-month{display:flex;align-items:center}
+.reward-label{font-size:16px;font-weight:700;gap:9px;color:var(--g)}
+.lead-copy h1{font-size:clamp(34px,3.5vw,51px);line-height:1.25;margin:14px 0 17px;font-weight:850}
+.lead-copy h1 em{color:var(--g);margin-right:.08em}
+.lead-copy p{font-size:18px;line-height:1.8;text-wrap:pretty;max-width:24em}
+.lead-copy strong{color:var(--ink)}
+.role-links{gap:12px;margin-top:23px;max-width:450px}
+.role-links a{min-height:53px;border-radius:12px;justify-content:center;flex:1;font-size:17px;font-weight:bold;color:white;background:var(--g);padding:8px}
+.role-links a+a{background:white;color:#142c20;border:1px solid #bccfc4}
+.role-links a:hover,.copy-ref:hover{filter:brightness(.92)}
+.share-grid,.rules,.money{padding:52px 0}
+article :is(.share-grid,.rules,.money) h2{font-size:clamp(26px,2.35vw,35px);margin-bottom:16px}
+article h3{font-size:21px}
+article :is(.share-grid,.rules,.money) p,.ref-sample blockquote,.how-paid li{font-size:17px;line-height:1.76;text-wrap:pretty}
+.select-role{margin:18px 0 15px;gap:6px;border-bottom:1px solid #dbe6de}
+.select-role a{font-size:17px;color:#45524a;min-height:46px;padding:0 16px;justify-content:center;font-weight:700;border-bottom:3px solid transparent}
+.select-role [aria-current]{color:var(--g);border-bottom-color:var(--g)}
+.role-picker label,.choose-month label{display:block;font-weight:700;font-size:16px}
+.role-picker label{margin:18px 0 6px}
+.role-picker label span{font-size:14px;font-weight:400;color:#526258;margin-left:4px}
+.role-picker input,.choose-month select{font:inherit;color:#182f22;font-size:16px;background:white;border:1px solid #adbdaf;border-radius:9px;min-height:48px;padding:8px 12px}
+.role-picker input{width:100%}
+article :is(input,select):focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.role-picker small{margin-top:6px}
+.ref-sample{background:#eff8f1;border-radius:16px;padding:24px 26px}
+.ref-sample+.ref-sample:not([hidden]){margin-top:0}
+.ref-sample h3{color:#124431}
+.ref-sample blockquote{margin:14px 0 18px;padding:0;border:0;color:#1c3024;white-space:pre-line;user-select:all;-webkit-user-select:all}
+.ref-actions{gap:10px;flex-wrap:wrap}
+.copy-ref,.ref-actions .action{min-height:47px;padding:10px 16px;color:white;background:var(--g);font-size:16px;font-weight:700;border-radius:10px;gap:8px;justify-content:center}
+.copy-ref svg{width:18px;height:18px}
+.ref-actions .action{background:white;color:#134f33;border:1px solid #99bca6;--line-ink:white}
+.share-grid p.ref-note:not(:empty){margin-top:10px;color:var(--g);font-size:15px}
+.sample-column details{margin-top:9px}
+article details{border-bottom:1px solid #d5e2db}
+article summary{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:bold;line-height:1.55;gap:16px;padding:16px 0}
+article summary:after{content:'+';color:var(--g);font-size:23px;line-height:1;font-weight:400}
+article details[open] summary:after{content:'−'}
+article details p{padding-bottom:18px}
+article details a,.ask-link,.more-ref a{font-weight:700;color:var(--g)}
+article details a,.ask-link:hover,.more-ref a:hover{text-decoration:underline;text-underline-offset:4px}
+.ref-band{background:var(--f)}
+.rules img{width:100%;height:auto;aspect-ratio:1.85;object-fit:cover;object-position:50% 24%;margin-top:20px;border-radius:16px}
+.rules-list details:first-child summary{padding-top:5px}
+.ask-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px}
+.choose-month{margin-top:20px;gap:18px;flex-wrap:wrap}
+.choose-month select{min-width:105px}
+.result{display:flex;align-items:center;gap:10px;background:#edf7ef;border-radius:12px;padding:16px 20px;margin:16px 0 9px;font-weight:700;color:#173f2b;font-size:17px;flex-wrap:wrap}
+.result b{font-size:26px;color:var(--g)}
+.how-paid ol{list-style:none;margin:18px 0 0;padding:0}
+.how-paid li{position:relative;padding:0 0 18px 29px}
+.how-paid li:before{position:absolute;content:'';width:10px;height:10px;border-radius:50%;top:8px;left:3px;background:var(--g);box-shadow:0 0 0 4px #e4f5eb}
+.how-paid li:not(:last-child):after{content:'';position:absolute;left:7px;top:22px;bottom:-4px;border-left:2px solid #c5e0ce}
+.how-paid li:last-child{border-bottom:1px solid var(--line)}
+.more-ref{border-top:1px solid var(--line);justify-content:space-between;padding:15px 0 20px}
+.more-ref,.more-ref>div{gap:0 18px;flex-wrap:wrap}
+.more-ref a{display:inline-flex;align-items:center;font-size:15px;min-height:44px}
+.closing .callback{display:inline-flex;align-items:center}
+@media(max-width:960px){
+ .reward-head{grid-template-columns:49% 47%}
+ .role-links a{font-size:15px}
+ .lead-copy p{font-size:16px}
+ .ref-actions .action,.copy-ref{font-size:15px;padding:10px 12px}
+ .ref-sample{padding:18px}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:66px}
+ .reward-head,.share-grid,.rules,.money{display:block}
+ .reward-head{padding:22px 0}
+ .reward-label{font-size:14px;gap:7px}
+ .reward-label svg{width:19px;height:19px}
+ .lead-copy h1{font-size:clamp(28px,7.9vw,39px);margin:9px 0 11px}
+ .lead-copy p{max-width:none;line-height:1.7}
+ .role-links{margin:16px 0 20px;gap:8px;max-width:none}
+ .role-links a{min-height:47px;padding:7px 4px;font-size:15px;border-radius:10px}
+ .share-grid,.rules,.money{padding:28px 0 30px}
+ article :is(.share-grid,.money,.rules) h2{font-size:24px;margin-bottom:11px}
+ article h3{font-size:19px}
+ article :is(.share-grid,.rules,.money) p,.ref-sample blockquote,.how-paid li{font-size:16px;line-height:1.7}
+ .select-role{margin:0 0 12px}
+ .select-role a{flex:1;font-size:16px;padding:0 6px}
+ .role-picker label{margin-top:13px}
+ .sample-column,.how-paid{margin-top:20px}
+ .ref-sample{border-radius:13px;padding:17px 16px}
+ .ref-sample blockquote{margin:9px 0 14px}
+ .ref-actions .action,.copy-ref{flex:1;font-size:15px;min-height:46px;padding:8px 3px;gap:5px;white-space:nowrap}
+ .ref-actions .action svg{width:18px}
+ .rules img{display:none}
+ .rules-list{margin-top:14px}
+ article summary{font-size:17px;padding:14px 0}
+ .choose-month{gap:8px;justify-content:space-between;margin-top:16px}
+ .choose-month select{min-width:90px}
+ .result{padding:12px 14px;gap:7px;font-size:16px}
+ .result b{font-size:23px}
+ .more-ref>div{gap:0 11px}
+ .more-ref a,.more-ref small{font-size:14px}
+}
+@media(max-width:365px){
+ .role-links a{font-size:14px}
+ .choose-month label{font-size:14px}
+ .ref-actions{display:grid;grid-template-columns:1fr}
+ .result{font-size:15px}
+ .result b{font-size:20px}
+ .more-ref a,.more-ref small{font-size:13px}
+}
