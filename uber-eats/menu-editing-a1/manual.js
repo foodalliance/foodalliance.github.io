@@ -215,7 +215,7 @@ function locate(i){
  one('#focus-note').textContent=i<0?'點選下方功能，放大對應位置':(i===0?'左側選單':'上方第 '+i+' 個分頁')+'・'+legend[i].querySelector('b').textContent;
  frameSpot();
  const box=mapWindow.getBoundingClientRect();
- const edge=one('header').offsetHeight+10;
+ const edge=one('header').offsetHeight+opener.offsetHeight+10;
  if(box.top<edge||box.bottom>innerHeight)mapWindow.scrollIntoView({block:'start'});
 }
 legend.forEach((b,i)=>b.onclick=()=>locate(activeSpot===i?-1:i));
