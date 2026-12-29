@@ -1,12 +1,12 @@
 import {useState} from 'react';
-import {GlassWater,Utensils,Flame,Paperclip} from 'lucide-react';
+import {GlassWater,Utensils,Flame,Paperclip,ReceiptText} from 'lucide-react';
 import {MenuMail,CopyLetter} from '../../shared/menu-mail';
 import {Phone,MessageCircle,Mail,ChevronRight,Tablet} from 'lucide-react';
 import {ShortArticle} from '../../shared/short-article';
 import {dial,support,articles,image,url,SUPPORT_PHONE} from '../../site';
 import {SignupLinks} from './signup-contact';
 import {Store,Headphones,Wallet,ArrowDown,ChevronDown,CalendarDays} from 'lucide-react';
-import {LineLink,event} from '../../shared/contact';
+import {event} from '../../shared/contact';
 
 function Photo({id,alt}:{id:'storeInfo'|'paymentTrace'|'breakfast'|'menuBatch'|'bankChange';alt:string}){
  const a=articles[id];
@@ -313,14 +313,64 @@ ${callback}
   <p>已經有案件編號？請回覆原信補充資料，並保留往來紀錄。若是正在進行中的訂單，請改用<a href={url('merchantHelp','chat')}>線上真人客服</a>。</p>
  </div></ShortArticle>
 }
+const drinks=[
+ {label:'維持紅茶',cups:'紅茶 × 2',extra:0,count:2,note:'兩份套餐各附一杯紅茶。'},
+ {label:'換成奶茶',cups:'紅茶 × 1、奶茶 × 1',extra:10,count:2,note:'只收換飲料的價差。吐司套餐的紅茶換成奶茶，總杯數不變。'},
+ {label:'加購奶茶',cups:'紅茶 × 2、奶茶 × 1',extra:30,count:3,note:'原本的兩杯紅茶都保留，另外加一杯奶茶，收整杯的價格。'}
+];
+function BreakfastTicket(){
+ const [choice,change]=useState(0);
+ const drink=drinks[choice];
+ return <div className="morning-ticket">
+  <div className="ticket-title"><ReceiptText size={20} aria-hidden="true"/>兩人份早餐單<small>示範價格</small></div>
+  <div className="ticket-content">
+   <div className="ticket-line"><span>原味蛋餅套餐</span><b>$55</b></div>
+   <div className="ticket-line"><span>火腿蛋吐司套餐</span><b>$65</b></div>
+   <p>每份附紅茶一杯。吐司套餐的飲料怎麼選？</p>
+   <div className="plan-options" role="group" aria-label="吐司套餐飲料選擇">{drinks.map((d,i)=>
+    <button type="button" key={d.label} aria-pressed={choice===i} onClick={()=>change(i)}>{d.label}<small>{d.extra?'＋$'+d.extra:'不加價'}</small></button>
+   )}</div>
+   <div className="ticket-result" aria-live="polite" aria-atomic="true">
+    <div className="ticket-line"><span>{drink.cups}</span><strong>共 {drink.count} 杯</strong></div>
+    <div className="ticket-line"><b>餐點合計</b><strong>${120+drink.extra}</strong></div>
+    <p>{drink.note}</p>
+   </div>
+  </div>
+ </div>
+}
 export function Breakfast(){
- return <ShortArticle page="breakfast" visual={<Photo id="breakfast" alt="早餐三明治"/>} lead={<p>假設早上只有兩個人，一位顧煎台，一位包餐、做飲料又要收錢。先試做一張外送單，看看哪一步最容易讓現場客人等。</p>}>
- <div className="column-body help-body"><h2>先試一張兩人份早餐單</h2>
- <p>客人點一份蛋餅、一份火腿蛋吐司和兩杯紅茶。煎台要煎餅皮、蛋和火腿，另一位同時烤吐司、裝兩杯飲料，再分裝核單。若你發現兩份主餐都在等同一個煎台，就先把需要額外煎製的配料留到離峰。</p>
- <dl><div><dt>主餐｜先留做得快的兩款</dt><dd>蛋餅和吐司各挑一款招牌口味。醬料另放、切不切等需求，保留店裡能穩定做到的選項。</dd></div>
- <div><dt>套餐｜讓客人一次選完</dt><dd>主餐配一杯紅茶。若可換奶茶，把價差寫在同一組飲料選項，避免客人多點一杯。</dd></div>
- <div><dt>缺料｜確認所有用到的品項</dt><dd>吐司賣完時，一併檢查單點和套餐。蛋餅還能出餐，就只調整<a href={url('operations','availability')}>缺料餐點的供應狀態</a>。</dd></div></dl>
- <figure className="story-shot"><img src={image('merchants/kitchen.webp')} loading="lazy" width="1220" height="915" alt="出餐時在備餐區查看接單平板"/><figcaption>備餐和核單分開，先看哪一步占用最多時間。</figcaption></figure>
- <h2>明早用一個尖峰時段驗證</h2><p>記下每張單從接單到裝袋的時間，圈出等待最久的步驟。若內用、外帶同時塞車，可先<a href={url('operations','busy')}>暫停新單</a>。若每天都卡在相同時間，再考慮<a href={url('editing','hours')}>分開設定供應時段</a>。</p>
- <h2>還沒整理好外送菜單？</h2><p>先傳店名、地區和店內菜單照片，告訴專員哪幾樣最常賣完，一起整理第一版上架品項。</p><LineLink intent="signup">用 LINE 問新店申辦</LineLink></div></ShortArticle>
+ return <ShortArticle page="breakfast" visual={<Photo id="breakfast" alt="早餐店的起司蛋三明治"/>} lead={<>
+  <p>先挑尖峰時段也能穩定出餐的兩款主餐，例如原味蛋餅、火腿蛋吐司。兩款都能單點，也都能配紅茶做成套餐。</p>
+  <div className="morning-jump"><a href="#ticket">試換套餐飲料 ↓</a><a href="#first-menu">申辦時怎麼交菜單？</a></div>
+ </>}>
+ <div className="morning-case">
+  <section id="ticket">
+   <div><h2>換飲料，還是多加一杯？</h2>
+    <p>兩份套餐都附紅茶。客人想把其中一杯換成奶茶，店員要準備幾杯？試著切換飲料，看杯數和金額怎麼變。</p></div>
+   <BreakfastTicket/>
+   <div>
+    <dl><div><dt>換飲料</dt><dd>紅茶和奶茶放在同一組，限選一杯。選奶茶只補差價。</dd></div>
+    <div><dt>多買一杯</dt><dd>另外建立加購選項，保留套餐飲料，再多做一杯。</dd></div></dl>
+    <a className="text-link" href={url('combo','upgrade')}>看套餐與加購的設定範例 →</a>
+   </div>
+  </section>
+  <section id="prep">
+   <h2>早上只有兩個人，這張單怎麼做？</h2>
+   <div className="morning-prep">
+    <figure><img src={image('merchants/kitchen.webp')} loading="lazy" width="1220" height="915" alt="餐廳備餐區與接單平板"/>
+    <figcaption>從接單到裝袋，記下最常讓下一份餐點等候的步驟。</figcaption></figure>
+    <div><h3>一人顧煎台</h3><p>先煎蛋餅，再做吐司的火腿和蛋。若兩份主餐都在等煎台，就把需要另外煎的加料留到離峰。</p>
+    <h3>一人烤吐司、做飲料和裝袋</h3><p>等煎台的同時烤吐司、裝飲料。封袋前核對兩份主餐和飲料杯數，再看有沒有切半、醬料另放等需求。</p></div>
+   </div>
+   <h3>明早試做一次，再決定上哪些品項</h3>
+   <ul><li><b>吐司賣完</b>　同步檢查單點和套餐，蛋餅繼續賣。<a href={url('operations','availability')}>設定餐點售完</a></li>
+    <li><b>今天突然忙</b>　先處理手上的訂單，必要時<a href={url('operations','busy')}>暫停新單</a>。</li>
+    <li><b>每天都在同一時段忙</b>　把費工的品項移到離峰，<a href={url('editing','hours')}>分開設定供應時段</a>。</li></ul>
+  </section>
+  <section id="first-menu">
+   <h2>申辦時，菜單交給誰？</h2>
+   <p>新店或分店申辦中，請把店內菜單交給承辦專員，說明哪些套餐能換飲料、加多少錢，再由專員提交給 Uber Eats。<strong>不用自己登入後台建菜單。</strong></p>
+   <div><a href={url('menu','assist')}>看新店與分店詢問範例 →</a><a href={url('editing')}>已上線，自己改菜單 →</a></div>
+  </section>
+ </div></ShortArticle>
 }

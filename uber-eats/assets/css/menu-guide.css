@@ -1,0 +1,165 @@
+/* 申辦菜單與早餐店案例 */
+.menu-plan,.morning-case{--leaf:#18623f;--hair:#dbe6de}
+.menu-plan p,.morning-case p,.morning-case li,.morning-case dd{color:#384b41;line-height:1.75;text-wrap:pretty}
+.menu-plan strong,.morning-case strong{color:#144b31}
+.menu-plan h2,.morning-case h2{font-size:clamp(23px,2.25vw,32px);line-height:1.4;letter-spacing:-.025em}
+.menu-plan h3,.morning-case h3{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.menu-plan :is(a,button),.morning-case :is(a,button){scroll-margin-bottom:90px}
+.plan-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.11fr);gap:22px 5%;align-items:center;padding:32px 0 48px}
+.plan-copy{align-self:end}
+.plan-label,.plan-actions>div,.plan-actions>div a,.plan-hours h3,.plan-scenes span,.plan-send,.plan-send button,.ticket-title,.ticket-line,.morning-jump{display:flex;align-items:center;gap:8px}
+.plan-label{font-weight:700;color:var(--leaf);letter-spacing:.03em}
+.plan-copy h1{font-size:clamp(32px,3.8vw,53px);line-height:1.28;letter-spacing:-.045em;margin:12px 0 18px;color:#0d1510}
+.plan-copy p{max-width:28em;font-size:clamp(17px,1.4vw,19px)}
+.plan-intro figure{margin:0;grid-area:1/2/3/3;overflow:hidden;border-radius:18px;background:#f3f8f4}
+.plan-intro img{display:block;aspect-ratio:1.72;width:100%;height:auto;object-fit:cover;object-position:50% 56%}
+.plan-intro figcaption{display:flex;gap:10px;align-items:center;padding:13px 20px;font-size:18px;font-weight:700}
+.plan-intro figcaption small,.plan-intro s{font-size:15px;font-weight:450;color:#53665b}
+.plan-intro s{margin-left:auto}
+.plan-intro figcaption strong{font-size:22px;color:var(--leaf)}
+.plan-actions{align-self:start}
+.plan-actions .btn.line{background:#21723f;min-height:53px;font-size:17px;padding-inline:22px}
+.plan-actions>div{gap:17px;flex-wrap:wrap;margin-top:5px;font-size:15px}
+.plan-actions>div a{min-height:44px;font-weight:650;color:var(--leaf);gap:4px}
+.plan-actions>div a+a::before{content:'';height:15px;width:1px;background:#ccdcd2;margin-right:13px}
+.plan-actions a:not(.btn):hover,.plan-scenes a:hover span,.plan-steps a:hover,.morning-jump a:hover{text-decoration:underline;text-underline-offset:4px}
+.plan-examples{background:#f3f8f4;padding:clamp(26px,4vw,52px) 0}
+.plan-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0 24px}
+.plan-scenes a{display:flex;flex-direction:column;overflow:hidden;background:white;border-radius:16px;border:1px solid #e2ede5}
+.plan-scenes img{width:100%;height:auto;aspect-ratio:1.85;object-fit:cover}
+.plan-scenes a>div{display:flex;flex-direction:column;flex:1;padding:clamp(16px,1.65vw,24px)}
+.plan-scenes p,.plan-hours p,.plan-live p,.plan-message p{font-size:16px;margin:6px 0 10px}
+.plan-scenes span{color:var(--leaf);font-weight:700;margin-top:auto;min-height:32px;font-size:16px}
+.plan-hours,.plan-times{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.plan-hours{border-top:1px solid #d3e2d7;padding-top:22px}
+.plan-hours p{margin-bottom:0}
+.plan-times{flex:none;gap:12px}
+.plan-times span{padding:10px 18px;text-align:center;color:var(--leaf);font-size:15px;background:white;border-radius:10px}
+.plan-times b{display:block;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan-message,.plan-live{display:grid;grid-template-columns:.93fr 1.07fr;gap:6%;align-items:center;padding-block:clamp(30px,4.3vw,60px)}
+.plan-live{border-top:1px solid var(--hair)}
+.plan-message .text-link,.plan-live .text-link{display:inline-flex;align-items:center;min-height:44px}
+.plan-sample,.morning-ticket{border-radius:17px;border:1px solid #cfdfd5;overflow:hidden;background:white}
+.plan-sample{padding:20px 24px}
+.plan-options{display:flex;gap:8px;margin:14px 0}
+.plan-options button{flex:1;border-radius:10px;border:1px solid #c8d8cd;font-weight:700;color:#264d39;min-height:46px;background:#fff;line-height:1.45;padding:8px 4px}
+.plan-options button[aria-pressed=true]{background:#18573b;color:#fff;border-color:#18573b}
+.plan-options small{display:block;font-size:14px;font-weight:500}
+.plan-sample p{padding:12px 14px;border-radius:10px;background:#f3f8f4;user-select:all}
+.plan-send{justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.plan-send button,.plan-send a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--leaf);font-weight:700}
+.plan-sample [role=status]:not(:empty){display:block;color:var(--leaf);font-size:15px;margin-top:5px}
+.plan-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.plan-steps a{display:flex;justify-content:space-between;align-items:center;gap:5px;border-bottom:1px solid var(--hair);min-height:58px;font-size:17px;font-weight:700}
+.plan-steps svg{color:var(--leaf)}
+.plan-copy strong{display:block;margin-top:4px}
+/* 早餐店文章 */
+[data-page=breakfast] .short-intro{padding-bottom:34px}
+[data-page=breakfast] .short-intro h1{max-width:10em;text-wrap:wrap;font-size:clamp(30px,3.4vw,48px)}
+[data-page=breakfast] .column-photo img{width:100%;height:auto;aspect-ratio:1.65}
+.morning-jump{font-size:16px;gap:18px;flex-wrap:wrap;margin-top:13px}
+.morning-jump a{display:flex;align-items:center;min-height:44px;font-weight:700;color:#18623f}
+.morning-case section{border-top:1px solid var(--hair);padding-block:clamp(32px,3.7vw,50px)}
+.morning-case #ticket,.morning-prep{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+@media(min-width:761px){
+ .morning-case #ticket{row-gap:0}
+ .morning-case #ticket>div:first-child{align-self:end}
+ .morning-case #ticket>div:last-child{align-self:start}
+ .morning-ticket{grid-area:1/2/3/3}
+}
+.morning-case h2{margin-bottom:14px}
+.morning-case dl{margin:18px 0 12px}
+.morning-case dl>div{display:grid;grid-template-columns:5.8em 1fr;gap:10px;border-top:1px solid var(--hair);padding:12px 0}
+.morning-case dt{font-weight:750;color:var(--leaf)}
+.morning-case dd{margin:0}
+.ticket-title{padding:14px 22px;background:#194733;font-size:18px;font-weight:700;color:white}
+.ticket-title small{margin-left:auto;font-size:14px;font-weight:450}
+.ticket-content{padding:17px 22px}
+.ticket-line{justify-content:space-between;font-size:17px;min-height:34px;font-variant-numeric:tabular-nums}
+.ticket-content p{font-size:16px;border-top:1px dashed #ccdcd1;margin-top:12px;padding-top:12px}
+.ticket-result{background:#f2f8f3;padding:12px 16px;border-radius:10px}
+.ticket-result .ticket-line:nth-child(2) strong{font-size:24px}
+.ticket-result p{margin-top:8px;padding-top:9px;font-size:15px;min-height:4.2em}
+.morning-prep{margin-block:22px 28px}
+.morning-prep h3{margin:19px 0 7px}
+.morning-prep h3:first-child{margin-top:0}
+.morning-prep figure{margin:0}
+.morning-prep img{display:block;aspect-ratio:1.78;object-fit:cover;width:100%;height:auto;border-radius:16px}
+.morning-prep figcaption{font-size:15px;line-height:1.6;color:#506659;margin-top:9px}
+.morning-case ul{margin:8px 0 0;list-style:none}
+.morning-case li{padding:13px 0;border-bottom:1px solid var(--hair)}
+.morning-case li:last-child{border-bottom:0}
+.morning-case a{color:var(--leaf);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.morning-case #first-menu{background:#eff7f0;border:0;padding:clamp(20px,3vw,34px);border-radius:16px}
+.morning-case #first-menu p{max-width:50em}
+.morning-case #first-menu>div{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:10px}
+.morning-case #first-menu a,.morning-case .text-link{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:960px){
+ .plan-intro,.plan-live,.plan-message,.morning-case #ticket,.morning-prep{column-gap:4%}
+ .plan-scenes{gap:12px}
+ .plan-scenes p{font-size:15px}
+ .plan-times span{padding:9px 13px}
+ .plan-steps{column-gap:15px}
+ .plan-steps a{font-size:16px}
+ .plan-sample,.ticket-content{padding:16px}
+ .ticket-line{font-size:16px}
+ .plan-options button{font-size:15px}
+ .morning-jump{font-size:15px;gap:0 10px}
+}
+@media(max-width:760px){
+ .plan-intro,.plan-live,.plan-message,.morning-case #ticket,.morning-prep{grid-template-columns:minmax(0,1fr);gap:16px}
+ .plan-intro{padding:16px 0 15px}
+ .plan-label{font-size:15px}
+ .plan-copy h1{font-size:clamp(28px,8.35vw,38px);margin:9px 0 12px}
+ .plan-copy p,.morning-case p,.morning-case li,.morning-case dd{font-size:16px}
+ .plan-intro figure{grid-area:auto;border-radius:14px}
+ .plan-intro img{aspect-ratio:1.87}
+ .plan-intro figcaption{padding:9px 13px;font-size:16px;gap:7px}
+ .plan-intro figcaption small,.plan-intro s{font-size:14px}
+ .plan-intro figcaption strong{font-size:19px}
+ .plan-actions .btn.line{width:100%;font-size:16px;padding-inline:9px}
+ .plan-actions>div{justify-content:center;gap:10px;font-size:clamp(13px,3.8vw,16px)}
+ .plan-actions>div a+a::before{margin-right:6px}
+ .plan-scenes{gap:14px;grid-template-columns:minmax(0,1fr);margin:16px 0 22px}
+ .plan-scenes a{display:grid;grid-template-columns:31% 1fr;align-items:center}
+ .plan-scenes img{height:100%;width:100%;min-height:135px;aspect-ratio:auto}
+ .plan-scenes a>div{padding:13px}
+ .plan-scenes p{margin:4px 0 6px}
+ .plan-scenes span{font-size:15px;margin-top:0}
+ .plan-hours{display:block;padding-top:18px}
+ .plan-times{margin-top:14px}
+ .plan-times span{flex:1}
+ .plan-message,.plan-live{gap:12px;padding-block:26px}
+ .plan-steps a{min-height:52px}
+ .plan-send{gap:0 8px}
+ .plan-send a,.plan-send button{font-size:14px}
+ [data-page=breakfast] .short-tools{padding-bottom:5px}
+ [data-page=breakfast] .short-tools .crumb [aria-current]{display:none}
+ [data-page=breakfast] .short-intro{gap:10px;padding:8px 0 24px}
+ [data-page=breakfast] .short-intro h1{font-size:clamp(26px,7.45vw,36px);margin:10px 0 12px}
+ [data-page=breakfast] .short-intro p{font-size:16px;line-height:1.75}
+ [data-page=breakfast] .column-photo img{aspect-ratio:1.95;border-radius:14px}
+ .morning-jump{margin-top:5px;justify-content:space-between;gap:0 8px}
+ .morning-case section{padding-block:24px}
+ .morning-case h2{margin-bottom:12px}
+ .morning-case dl{margin:5px 0 2px}
+ .morning-case dl>div{grid-template-columns:5em 1fr;padding:10px 0}
+ .morning-case #ticket{gap:12px}
+ .ticket-title{font-size:17px;padding:13px 15px}
+ .ticket-content{padding:14px}
+ .morning-case .ticket-result p{font-size:15px}
+ .morning-prep{margin-block:16px 22px}
+ .morning-case #first-menu{padding:18px}
+}
+@media(max-width:365px){
+ .plan-scenes a>div{padding:12px 10px}
+ .plan-scenes h3{font-size:16px}
+ .plan-scenes span,.morning-jump a{font-size:14px}
+ .plan-times b,.plan-steps a{font-size:15px}
+ .ticket-content .plan-options{gap:5px}
+ .ticket-content .plan-options button{font-size:14px}
+ .ticket-content{padding:12px}
+ .ticket-result{padding:10px}
+ .ticket-line{font-size:15px}
+ .plan-send button,.plan-send a{font-size:13px}
+}

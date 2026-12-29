@@ -130,7 +130,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:"2026-12-16"};
+export const updatedDates:Partial<Record<Article,string>>={breakfast:'2026-12-29',takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:"2026-12-16"};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');
@@ -175,8 +175,8 @@ export const pages = {
   menu: {
     slug:'menu',label:'菜單管理',
     title:'Uber Eats 商家菜單與售價｜專員協助上架、套餐加購與接單時間',
-    description:'新店加入 Uber Eats，提供店內菜單就能請專員協助建檔。用套餐、飲料與單品售完範例，了解如何調整菜單、售價與接單時段。',
-    cover:'dishes/pork-set.webp'
+    description:'新店或分店申辦 Uber Eats，由承辦專員協助提交店內菜單。看早餐套餐、飲料加料與便當售完範例，已上線店家可查調價、換照片和供應時段教學。',
+    cover:'merchant-home/tonkatsu.webp'
   },
   frontdesk: {
     slug:'frontdesk',label:'前台教學',

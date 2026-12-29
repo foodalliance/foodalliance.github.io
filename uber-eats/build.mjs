@@ -148,6 +148,7 @@ for(const {page,topic} of routes){
    ...(page==='invoiceSetup'?[await stylesheet('assets/css/invoice-setup.css')]:[]),
    ...(page==='twoStep'?[await stylesheet('assets/css/two-step.css')]:[]),
    ...(page==='photos'?[await stylesheet('assets/css/food-photos.css')]:[]),
+   ...(['menu','breakfast'].includes(page)?[await stylesheet('assets/css/menu-guide.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
    ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),
    ...(['bankSetup','invoiceSetup','aml'].includes(page)?[await stylesheet('assets/css/setup-guide.css')]:[]),
