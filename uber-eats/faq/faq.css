@@ -77,3 +77,15 @@ html{scroll-padding-top:72px}
 #none:not([hidden])~.back-search{display:none}
 .topic details:first-of-type{scroll-margin-top:56px}
 @media(max-width:760px){.topic details:first-of-type{scroll-margin-top:36px}}
+
+@media(min-width:761px){#question-41{scroll-margin-top:56px}}
+.topic details[open] .reply{padding-top:10px}
+.reply p+p{margin-top:10px}
+.reply strong{color:#114832}
+#question-40 .answer-actions,#question-41 .answer-actions,#question-16 .answer-actions{column-gap:16px}
+@media(max-width:760px){
+ .topic summary{text-wrap:balance}
+ #answers :is(#question-40,#question-41,#question-16,#question-29) .answer-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+ .answer-actions input{grid-column:1/-1;min-height:44px;font-size:16px}
+ #answers :is(#question-40,#question-41,#question-16,#question-29) .answer-actions a:not(.line-text){grid-column:1/-1;justify-content:space-between;border-bottom:1px solid var(--line)}
+}

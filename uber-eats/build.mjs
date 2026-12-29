@@ -105,6 +105,23 @@ if(new Set(pageKeys.map(k=>pages[k].slug)).size!==pageKeys.length)throw Error('D
 const routes=pageKeys.map(page=>({page})).concat(mod.exports.menuTopics.map(topic=>({page:'editing',topic})));
 for(const {page,topic} of routes){
  const data=topic?{...pages.editing,...topic}:pages[page], href=ORIGIN+url(page)+(topic?topic.id+'/':''), post=articles[page];
+ // The GitHub preview uses a standalone FAQ. Keep its native details,
+ // navigation and contact flow instead of writing the legacy React page over it.
+ if(page==='faq' && ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/'){
+   const file=join(data.slug,'index.html');
+   let standalone=await readFile(file,'utf8');
+   for(const asset of ['faq.css','faq.js']){
+     const prefix='./'+asset+'?v=';
+     const start=standalone.indexOf(prefix);
+     const end=standalone.indexOf('"',start);
+     if(start<0||end<0||!standalone.includes('id="faq-search"'))throw Error('Check standalone FAQ: '+asset);
+     const version=fingerprint(await readFile(join(data.slug,asset)));
+     standalone=standalone.slice(0,start)+prefix+version+standalone.slice(end);
+   }
+   await writeFile(file,standalone);
+   siteMap.push('  <url><loc>'+href+'</loc></url>');
+   continue;
+ }
  const markup=render(page,topic?.id);
  const preloads=markup.match(/^(?:<link [^>]+\/>)+/)?.[0]||'';
  const title=escape(data.title), description=escape(data.description);

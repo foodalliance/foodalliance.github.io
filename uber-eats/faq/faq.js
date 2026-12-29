@@ -96,11 +96,16 @@ dialog.onclick=e=>{
 };
 const aliases={37:"搬遷 搬店 遷址 換店面",38:"介紹朋友 推薦店家 推薦獎金 1000 家人開店 雲端廚房 轉介紹",2:"改價格 改價 修改價格 調價 改菜單價格",1:"抽成 多少錢 費率 成本 維護費",3:"借用 設備",6:"路邊攤 市場 夜市 餐車 早餐店",7:"忙不過來 一個人 營業時間",9:"申請多久 申請要多久 幾天 上架時間",10:"查進度 查詢進度 申請進度 申辦進度 查件 已送件 怎麼查進度 沒消息 已經送件 送件進度",11:"客服電話",13:"平板開通",14:"無統編 沒統編 沒有統一編號 個人戶",15:"籌備 試營運",16:"加盟 展店 第二家店 第二間店 開第二家 新增門市 加盟店 直營店 連鎖品牌 申請分店",18:"佣金 抽幾趴 抽多少",20:"解約 退租 停用 取消合作 違約金",22:"審核 退件 AML 洗錢防制",25:"賣光 缺貨 下架",26:"休假 放假 店休 關店",27:"忘記密碼 登不進去",28:"對帳 金額不對 少收到 入帳金額 少匯",36:"沒收到錢 未入帳 沒入帳 沒有入帳 沒收到款項 錢沒進來 沒收到款 沒收到匯款 雙週 雙周 匯款 收帳日 付款異常 撥款",29:"存摺 銀行",30:"統一編號",33:"歷史訂單",35:"登入後台 後台登入 網址 管理後台 登入商家後台"};
 Object.assign(aliases,{
-  1: aliases[1]+' 合作費用 手續費 上架費用 收費',
   10: aliases[10]+' 申請狀態 已申請 重填 重複申請',
-  16: aliases[16]+' 開分店 分店申請 分店申辦 加開分店',
   18: aliases[18]+' 外送抽成 自取抽成 趴數 %',
-  21:'填完表單 已填表 留電話',39:'盤店 換老闆 頂讓 換約'
+  1: aliases[1]+' 合作費用 手續費 上架費用 收費 申請費用 申辦費用 加入費用',
+  5:'菜單還沒好 尚無菜單 沒有菜單 交菜單',
+  15:aliases[15]+' 未開幕 開幕前',
+  16:aliases[16]+' 開分店 分店申請 分店申辦 加開分店 總部代辦 總部送件',
+  29:aliases[29]+' 換銀行 變更帳戶 更換帳戶 更換銀行帳戶',
+  40:'申請資料 申辦資料 申請文件 申辦文件 文件清單 證件 申請要準備什麼 要準備哪些文件 需要哪些資料 需要什麼資料 申辦流程 申請流程 開店流程 加入UberEats 申請UberEats 如何加入 需要準備什麼資料 申請要準備什麼資料 申辦要準備什麼 申請需要哪些資料 申請需要哪些文件 申請需要準備哪些資料 申請需要準備什麼',
+  41:'分店菜單 分店照片 沿用菜單 複製菜單 沿用照片 複製照片 分店複製菜單 分店沿用菜單',
+  21:'填完表單 已填表 已經填表 已填申請表 留電話',39:'盤店 換老闆 頂讓 換約'
 });
 const input=one('#faq-search');
 const choose=one('#choose');
@@ -108,10 +113,10 @@ const groups=[...document.querySelectorAll('.topic')];
 const tabs=[...document.querySelectorAll('[data-group]')];
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/統一編號/g,'統編')
   .replace(/臺/g,'台').replace(/沒有收到/g,'沒收到').replace(/[？?！!，、。\s]/g,'')
-  .replace(/帐号|帳戶號碼/g,'帳號');
+  .replace(/帐号|帳戶號碼/g,'帳號').replace(/申請條件|申辦資格/g,'申請資格');
 const questions=[...document.querySelectorAll('.topic details')].map(el=>({
   el, index:normalize([el.closest('.topic').querySelector('h2').textContent,
-    el.querySelector('summary').textContent, el.querySelector('p').textContent,
+    el.querySelector('summary').textContent, [...el.querySelectorAll('.reply p')].map(p=>p.textContent).join(' '),
     aliases[el.id.slice(9)]||''].join(' '))
 }));
 function filter(topic,query=''){
