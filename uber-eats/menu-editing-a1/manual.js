@@ -162,16 +162,17 @@ function scale(value){
  factor=Math.max(1,Math.min(value,4));
  const centerX=(pane.scrollLeft+pane.clientWidth/2)*factor/old;
  const centerY=(pane.scrollTop+pane.clientHeight/2)*factor/old;
- photo.style.width=(100*factor)+'%';
+ layer.style.width=(100*factor)+'%';
  one('#ratio').value=(factor*100)+'%';
  one('#larger').disabled=factor===4;
  one('#smaller').disabled=factor===1;
- pane.scrollTo(Math.max(centerX-pane.clientWidth/2,0),Math.max(centerY-pane.clientHeight/2,0));
+ if(!marks.hidden&&old===1) pane.scrollTo(0,0);
+ else pane.scrollTo(Math.max(centerX-pane.clientWidth/2,0),Math.max(centerY-pane.clientHeight/2,0));
 }
 for(const btn of document.querySelectorAll('.menu-photo')){
  btn.onclick=()=>{
   const img=btn.querySelector('img');
-  photo.src=img.src; photo.alt=img.alt;
+  marks.hidden=btn!==mapWindow;photo.src=img.src; photo.alt=img.alt;
   one('#caption').textContent=img.alt;
   one('#full').href=img.src;
   picture.showModal();scale(1);pane.scrollTo(0,0);one('#dismiss').focus();
@@ -183,6 +184,44 @@ one('#dismiss').onclick=()=>picture.close();
 picture.onclick=e=>{if(e.target===picture)picture.close()};
 document.documentElement.classList.add('enhanced');
 sync();queue();
+const mapWindow=one('#map-window'),plane=one('.map-plane');
+const points=[...plane.querySelectorAll('.pointer')];
+const legend=[...document.querySelectorAll('.legend-row')];
+const layer=document.createElement('div');
+layer.className='zoom-plane';
+photo.before(layer);
+layer.append(photo);
+const marks=one('.pins').cloneNode(true);
+layer.append(marks);
+let activeSpot=-1;
+function frameSpot(){
+ plane.removeAttribute('style');
+ if(activeSpot<0)return;
+ const point=points[activeSpot];
+ const x=parseFloat(point.style.getPropertyValue('--x'))/100;
+ const y=parseFloat(point.style.getPropertyValue('--y'))/100;
+ const width=mapWindow.clientWidth,height=mapWindow.clientHeight;
+ const size=Math.min(width*4.9,2270);
+ const left=Math.max(width-size,Math.min(0,width*.5-size*x));
+ const top=Math.max(height-size*791/1536,Math.min(0,height*.5-size*y*791/1536));
+ Object.assign(plane.style,{width:size+'px',left:left+'px',top:top+'px'});
+}
+function locate(i){
+ activeSpot=i;
+ mapWindow.classList.toggle('focused',i>=0);
+ points.forEach((p,j)=>p.classList.toggle('chosen',i===j));
+ legend.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ one('#reset-map').hidden=i<0;
+ one('#focus-note').textContent=i<0?'點選下方功能，放大對應位置':(i===0?'左側選單':'上方第 '+i+' 個分頁')+'・'+legend[i].querySelector('b').textContent;
+ frameSpot();
+ const box=mapWindow.getBoundingClientRect();
+ const edge=one('header').offsetHeight+10;
+ if(box.top<edge||box.bottom>innerHeight)mapWindow.scrollIntoView({block:'start'});
+}
+legend.forEach((b,i)=>b.onclick=()=>locate(activeSpot===i?-1:i));
+one('#reset-map').onclick=()=>{const old=activeSpot;locate(-1);legend[old]?.focus({preventScroll:true})};
+one('#view-full').onclick=()=>mapWindow.click();
+addEventListener('resize',frameSpot);
 document.addEventListener('click',e=>{
   const a=e.target.closest('a');
   const open=e.target.closest('button[data-open]');
