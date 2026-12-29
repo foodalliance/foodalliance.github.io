@@ -105,9 +105,9 @@ export const articles = {
   },
   lunchRush: {
     slug:'blog/lunch-rush', label:'午餐尖峰的接單安排', section:'blog', topic:'strategy', category:columnTopics.strategy,
-    title:'午餐尖峰怎麼兼顧內用和外送？先找出廚房最忙的一站｜餐飲商家專欄',
+    title:'午餐尖峰外送接單怎麼安排？單筆延遲、忙碌模式與暫停接單｜Uber Eats 商家專欄',
     headline:'午餐尖峰，怎麼兼顧現場和外送？',
-    description:'從出餐、裝盒到取餐，找出哪一步最容易塞單。用便當店的午餐時段，判斷何時精簡品項、延長備餐或暫停新訂單。',
+    description:'現場和 Uber Eats 外送單一起來，該延長單筆備餐時間、開啟忙碌模式，還是暫停接單？用便當店示範怎麼找出塞單原因，安排裝盒、取餐與午餐供應品項。',
     cover:'merchants/kitchen.webp',width:1220,height:915,published:'2026-12-14'
   },
   hotpot:{slug:'blog/hotpot-menu',label:'涮涮鍋套餐設定',section:'blog',topic:'menu',category:columnTopics.menu,title:'Uber Eats 火鍋套餐設定教學｜涮涮鍋肉品、菜盤、主食與湯底加價',headline:'涮涮鍋換牛肉，價格怎麼填？',description:'用 200 元個人鍋示範肉品、菜盤、主食與湯底必選設定。看懂換牛肉加 10 元與多一份牛肉加 90 元的差別，再用購物車核對小計。',cover:'dishes/hotpot.webp',width:1050,height:700,published:'2026-12-16'},
@@ -130,7 +130,7 @@ export const articles = {
   }
 } as const;
 export type Article = keyof typeof articles;
-export const updatedDates:Partial<Record<Article,string>>={breakfast:'2026-12-29',takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:'2026-12-29',combo:'2026-12-29',luwei:'2026-12-29',hotpot:'2026-12-29'};
+export const updatedDates:Partial<Record<Article,string>>={lunchRush:'2026-12-30',breakfast:'2026-12-29',takeover:'2026-12-21',storeInfo:'2026-12-19',signupContact:'2026-12-19',applicationTime:'2026-12-27',newBranch:'2026-12-27',merchantHelp:'2026-12-18',paymentTrace:'2026-12-24',bankChange:'2026-12-24',teaOptions:'2026-12-29',combo:'2026-12-29',luwei:'2026-12-29',hotpot:'2026-12-29'};
 export const articleKeys = (Object.keys(articles) as Article[]).sort((a,b)=>articles[b].published.localeCompare(articles[a].published));
 export const guidePosts=articleKeys.filter(key=>articles[key].section==='guides');
 export const columns=articleKeys.filter(key=>articles[key].section==='blog');

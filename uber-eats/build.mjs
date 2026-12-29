@@ -151,6 +151,7 @@ for(const {page,topic} of routes){
    ...(['menu','breakfast'].includes(page)?[await stylesheet('assets/css/menu-guide.css')]:[]),
    ...(['menu','combo','teaOptions','luwei','hotpot'].includes(page)?[await stylesheet('assets/css/menu-options.css')]:[]),
    ...(['luwei','hotpot'].includes(page)?[await stylesheet('assets/css/bowl-guide.css')]:[]),
+   ...(page==='lunchRush'?[await stylesheet('assets/css/lunch-rush.css')]:[]),
    ...(page==='join'?[await stylesheet('assets/css/join-mobile.css')]:[]),
    ...(page==='home'?[await stylesheet('assets/css/home.css')]:[]),
    ...(['bankSetup','invoiceSetup','aml'].includes(page)?[await stylesheet('assets/css/setup-guide.css')]:[]),
