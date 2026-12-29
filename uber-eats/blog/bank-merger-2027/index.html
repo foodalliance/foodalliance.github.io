@@ -31,19 +31,35 @@
 <link rel="stylesheet" href="./accounts.css?v=1">
 <script defer src="./accounts.js?v=1"></script>
 <style>
-#line.article-note{padding:28px 0 20px;background:#f3f8f4;border-top:1px solid #dfebe2;color:#435348;font-size:16px;line-height:1.75}
-#line.article-note .wrap{max-width:790px}
-#line.article-note h2{font-size:20px;line-height:1.4;color:#192e23;letter-spacing:0;margin:0 0 8px}
-#line.article-note p{margin:0;font-size:inherit;line-height:inherit}
-#line.article-note strong{color:#223b2a}
-.destinations{margin-top:17px;border-top:1px solid #d8e5dc;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding-top:12px}
-.destinations>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
-.destinations a{color:#00693c;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:800px){.destinations{grid-template-columns:1fr}.destinations>div{justify-content:space-between;gap:0 5px}#line.article-note{font-size:15px;padding:22px 0 14px}}
-@media(max-width:345px){.destinations>div{font-size:14px}}
-</style><style>
 .bank-safe svg{flex-shrink:0}.reading .bank-safe p{margin:5px 0 0;font-size:16px;line-height:1.7}
 .bank-safe b{color:#183f2e}.banktop .by{flex-wrap:wrap;row-gap:6px}
+</style><style>
+.by>span{font-weight:700;color:var(--g)}
+.banktop h1{font-size:clamp(24px,3.03vw,46px);text-wrap:balance}
+.cutoffs{display:flex;flex-wrap:wrap;gap:2px 24px;margin:7px 0;font-size:1.02em;color:#224934}
+.cutoffs strong{font-variant-numeric:tabular-nums;color:#00693a;margin-left:3px}
+.duo h3 span:first-child{color:#48584e}
+.duo h3 small{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.sources{gap:0 13px}
+.bank-guides svg:first-child{margin:0;color:#147147;flex:none}
+.bank-guides a{padding:8px 0;min-height:48px}
+.tools{padding:24px 0 16px}
+.resources .back{border:0;margin:0;padding:0}
+article .resources{padding:6px 0 12px}
+#footer #line{background:transparent;color:inherit;padding:0;overflow:visible}#footer #line :focus-visible{outline-color:var(--g)}
+@media(max-width:800px){
+ .banktop h1{font-size:clamp(22px,6.95vw,35px)}
+ .banktop>img{aspect-ratio:2;object-position:50% 29%}
+ .banktop{gap:20px}
+ .banktop .cross{margin:16px 0 0}
+ .cutoffs{gap:2px 16px}
+ .bank-guides{gap:0}
+ .bank-guides a+a{border-top:var(--rule)}
+ .banktop .pick a{font-size:16px;gap:5px;padding:8px 4px}
+ .duo h3 small{font-size:17px}
+ .sources{font-size:14px}.duo #kingstown .sources{display:grid;grid-template-columns:1fr 1fr}.compare h2{text-wrap:balance}
+}
+@media(max-width:365px){.banktop .pick a{font-size:15px}.cutoffs{font-size:15px;gap:0 12px}.duo h3{padding:16px}.duo h3 small{font-size:16px}}
 </style></head>
 
 <body id="home">
@@ -64,26 +80,26 @@
 <main id="primary">
 <noscript><div class="wrap" id="apply">請直接<a class="text" href="https://lin.ee/BhAYZtu">加 LINE 申辦新店</a> 或致電 <a class="text" href="tel:0921151220">0921-151-220</a>。</div></noscript>
 
-<article><div class="wrap mast banktop"><div><div class="by"><a href="#about-article">申辦專員整理</a><time datetime="2026-12-29">更新於 2026.12.29</time></div>
-<h1>銀行合併後，<br>收款帳號要換嗎？</h1>
-<p>用京城或新光銀行收取 Uber Eats 款項？請先向銀行查新帳號，再核對商家後台。<strong>資料不同，再請帳務客服協助變更。</strong></p>
+<article><div class="wrap mast banktop"><div><div class="by"><span>商家收款提醒</span><time datetime="2026-12-29">更新於 2026.12.29</time></div>
+<h1>銀行合併後，<br>Uber Eats 收款帳號要換嗎？</h1>
+<p>使用京城或新光銀行收款的店家，請先向銀行確認新帳號，再核對商家後台的收款資料。<strong>資料不同，再請帳務客服協助變更。</strong></p>
 <aside class="cross" id="service-hours"><b>2026/12/31 舊網銀及 App 停用時間</b>
-<p style="display:flex;flex-wrap:wrap;gap:0 16px"><a style="display:inline-flex;align-items:center;min-height:44px" href="https://bank.sinopac.com/sinopacBT/merge/merge/maintenance.html" target="_blank" rel="noopener noreferrer">京城銀行 15:00 ↗</a><a style="display:inline-flex;align-items:center;min-height:44px" href="https://mkp.taishinbank.com.tw/s/2026/merger/index.html?v=1" target="_blank" rel="noopener noreferrer">新光銀行 18:00 ↗</a></p>
-<p>如需查帳或下載明細，請提前完成。這是銀行服務異動，不代表 Uber Eats 停止撥款。</p></aside>
+<div class="cutoffs"><span>京城銀行 <strong>15:00</strong></span><span>新光銀行 <strong>18:00</strong></span></div>
+<p>如需查帳或下載明細，請提前完成。銀行服務異動不代表 Uber Eats 停止撥款。</p></aside>
 <div class="pick" role="navigation" aria-label="依原收款銀行查看">
-<a href="#kingstown">京城銀行 <span>↓</span></a><a href="#shinkong">新光銀行 <span>↓</span></a></div>
-<a class="quiet" href="#more">用其他銀行？查看常用教學 →</a></div><img src="/uber-eats/assets/images/hero/bank-merger.webp" width="1536" height="1024" alt="餐館老闆在櫃檯用平板核對存摺資料"></div>
+<a href="#kingstown">京城銀行異動 <span>↓</span></a><a href="#shinkong">新光銀行異動 <span>↓</span></a></div>
+</div><img src="/uber-eats/assets/images/hero/bank-merger.webp" width="1536" height="1024" alt="餐館老闆在櫃檯用平板核對存摺資料"></div>
 <div class="wrap compare"><h2>2027 年 1 月 1 日起，帳號怎麼變？</h2>
 <p>以下適用於一般台幣存款帳戶。虛擬帳號或其他特殊帳戶，請先向銀行確認。</p>
 <div class="duo"><section id="kingstown"><h3><span>京城銀行<small>054 · 12 碼</small></span><span aria-label="改為">→</span><span>永豐銀行<small>807 · 14 碼</small></span></h3>
  <div class="banknotes"><h4>去哪裡查新帳號？</h4>
- <p><b>2026/12/31 前（含當日）</b>　請在營業時間到京城銀行分行臨櫃查詢。京城個人網銀、企業網銀及行動銀行 App 於當日 15:00 終止服務。</p><p><b>2027 年起</b>　請到永豐銀行分行臨櫃查詢，並核對分行資料。</p>
+ <p><b>合併前</b>　請在營業時間到京城銀行分行臨櫃查詢。京城個人網銀、企業網銀及行動銀行 App 於 12/31 15:00 終止服務。</p><p><b>合併後</b>　請到永豐銀行分行臨櫃查詢，並核對分行資料。</p>
  <h4>舊帳號還能收款嗎？</h4><p>合併後一年內，永豐公告列出的臨櫃匯款及匯入款項，可用代號 807 搭配京城原 12 碼帳號轉入。網銀或行動銀行跨行轉帳請改用新帳號。</p></div>
- <div class="sources"><a href="https://bank.sinopac.com/sinopacBT/merge/merge/notice/announcement.html" target="_blank" rel="noopener noreferrer" aria-label="永豐銀行合併公告（另開分頁）">合併公告<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://bank.sinopac.com/sinopacBT/merge/merge/personal/personal-deposit.html" target="_blank" rel="noopener noreferrer" aria-label="永豐銀行個人戶說明（另開分頁）">個人戶說明<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://bank.sinopac.com/sinopacBT/merge/merge/corporate-customer/corporate-deposit.html" target="_blank" rel="noopener noreferrer" aria-label="永豐銀行企業戶說明（另開分頁）">企業戶說明<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></section><section id="shinkong"><h3><span>新光銀行<small>103 · 13 碼</small></span><span aria-label="改為">→</span><span>台新銀行<small>812 · 14 碼</small></span></h3>
+ <div class="sources"><a href="https://bank.sinopac.com/sinopacBT/merge/merge/notice/announcement.html" target="_blank" rel="noopener noreferrer" aria-label="永豐銀行合併公告（另開分頁）">銀行公告 ↗</a><a href="https://bank.sinopac.com/sinopacBT/merge/merge/maintenance.html" target="_blank" rel="noopener noreferrer">停用時間<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://bank.sinopac.com/sinopacBT/merge/merge/personal/personal-deposit.html" target="_blank" rel="noopener noreferrer" aria-label="永豐銀行個人戶說明（另開分頁）">個人戶說明<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://bank.sinopac.com/sinopacBT/merge/merge/corporate-customer/corporate-deposit.html" target="_blank" rel="noopener noreferrer" aria-label="永豐銀行企業戶說明（另開分頁）">企業戶說明<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></section><section id="shinkong"><h3><span>新光銀行<small>103 · 13 碼</small></span><span aria-label="改為">→</span><span>台新銀行<small>812 · 14 碼</small></span></h3>
  <div class="banknotes"><h4>去哪裡查新帳號？</h4>
  <p><b>2026/12/31 18:00 前</b>　新光網銀或行動銀行會員可先登入查詢。當日 18:00 起，新光官網、網銀及行動銀行 App 停止服務。</p><p><b>合併後</b>　待台新相關服務恢復後，可在台新網銀、行動銀行或 Richart App 的「新光專區」查詢。部分分行也會更名。</p>
  <h4>舊帳號還能收款嗎？</h4><p>台新公告列出的臨櫃匯款及票據交換所 ACH 媒體入扣帳，原則上會自動轉換帳號。其他交易請向銀行確認適用條件。</p></div>
- <div class="sources"><a href="https://mkp.taishinbank.com.tw/s/2026/merger/index.html" target="_blank" rel="noopener noreferrer" aria-label="台新銀行合併公告（另開分頁）">合併公告<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://mkp.taishinbank.com.tw/s/2026/merger/rights/rights-item2.html" target="_blank" rel="noopener noreferrer" aria-label="台新銀行帳號與轉帳說明（另開分頁）">帳號與轉帳說明<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></section></div></div><div class="wrap reading">
+ <div class="sources"><a href="https://mkp.taishinbank.com.tw/s/2026/merger/index.html" target="_blank" rel="noopener noreferrer" aria-label="台新銀行合併公告（另開分頁）">銀行公告 ↗</a><a href="https://mkp.taishinbank.com.tw/s/2026/merger/index.html?v=1" target="_blank" rel="noopener noreferrer">停用時間<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://mkp.taishinbank.com.tw/s/2026/merger/rights/rights-item2.html" target="_blank" rel="noopener noreferrer" aria-label="台新銀行帳號與轉帳說明（另開分頁）">帳號與轉帳說明<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></section></div></div><div class="wrap reading">
 <h2>舊帳號收到錢，還要核對嗎？</h2><p><strong>要。</strong>銀行可能協助轉入，但這不代表 Uber Eats 後台已經更新。單看一次入帳紀錄，也無法判斷下一筆撥款會用哪個帳號。</p><section class="bank-check"><div>
 <h2 id="check">收款資料核對清單</h2>
 <span role="status">已核對 0 / 3</span>
@@ -98,25 +114,17 @@
 <label><input type="checkbox">確認下一筆款項匯到哪裡</label><p>資料有差異，請先確認新帳號何時可收款，再和帳務客服確認變更時間。若已一致，留意下一期的實際入帳紀錄即可。</p>
 </div>
 <small>勾選只供本頁核對，不會送出變更申請。</small></section>
-<aside class="bank-safe"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><div><b>帳戶資料安全提醒</b><p>本站只提供教學，不會要求您填寫銀行帳號、密碼或驗證碼。變更收款帳戶請直接聯絡 Uber Eats 帳務客服，請勿將存摺照片傳給申辦專員。</p><p>若有人來電要求您提供驗證碼或操作 ATM，請掛斷後自行撥打銀行客服確認。</p></div></aside>
+<aside class="bank-safe"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><div><b>帳戶資料安全提醒</b><p>本站不收取銀行帳號、密碼或驗證碼。變更收款帳戶請直接聯絡 Uber Eats 帳務客服，請勿用 LINE 傳送存摺或驗證碼。</p></div></aside>
 <h2 id="change">資料不同，何時申請修改？</h2>
-<p>拿到新帳號後就能先詢問。請在信中寫明銀行通知的啟用日期，確認何時送件、本期款項會匯到哪個帳戶。方便接聽電話的時間與變更生效日是兩回事。</p><a class="bank-action" href="/uber-eats/blog/bank-change/#draft">查看帳務客服申請範本 <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p>寄出後留意核對電話，確認後台已更新，再依文件狀態<a href="/uber-eats/aml-documents/#upload">上傳新存摺封面</a>。若款項已撥出卻沒收到，請<a href="/uber-eats/blog/missing-payment/#sent">先查這筆匯款</a>，不必重寄變更申請。</p>
+<p>拿到新帳號後就能先詢問。請在信中寫明銀行通知的啟用日期，確認何時送件、本期款項會匯到哪個帳戶。信中填寫的回電時間不代表帳戶變更的生效日。</p><a class="bank-action" href="/uber-eats/blog/bank-change/#draft">查看帳務客服申請範本 <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p>寄出後留意核對電話，確認後台已更新，再依文件狀態<a href="/uber-eats/aml-documents/#upload">上傳新存摺封面</a>。若款項已撥出卻沒收到，請<a href="/uber-eats/blog/missing-payment/#sent">先查這筆匯款</a>，不必重寄變更申請。</p>
 </div>
-<div class="wrap tools"><h2 id="more">店裡常用的教學與工具</h2><div class="bank-guides">
-<a href="/uber-eats/blog/missing-payment/"><img src="/uber-eats/assets/images/backend/dashboard.png" width="941" height="744" alt="" loading="lazy"><span>查帳期與入帳金額</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="/uber-eats/aml-documents/"><img src="/uber-eats/assets/images/aml/preparation.webp" width="1600" height="900" alt="" loading="lazy"><span>確認存摺與驗證文件</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="/uber-eats/tools/"><img src="/uber-eats/assets/images/dishes/pork-set.webp" width="1050" height="700" alt="" loading="lazy"><span>調整餐點與封面照片</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
-</div></div><div class="wrap resources"><div class="useful"><a href="/uber-eats/blog/merchant-support/">聯絡商家客服</a><a href="/uber-eats/menu-editing/">自己修改菜單</a><a href="/uber-eats/blog/new-branch/">準備開分店</a></div>
- <div class="back"><a href="/uber-eats/blog/#service">← 回到客服與帳務</a><a href="/uber-eats/blog/#catalog">全部文章</a></div></div>
- </article><section id="line" class="article-note" aria-labelledby="about-article"><div class="wrap">
-<h2 id="about-article">關於本文</h2>
-<p>本文由 <strong>Uber Eats 官方授權通路合作夥伴</strong>「餐聯設備顧問企業社」的申辦專員整理。本站為合作夥伴自行建置的商家教學網站。</p>
-<div class="destinations"><div>訂單、帳務或設備問題<a href="/uber-eats/blog/merchant-support/">聯絡商家客服 →</a></div>
-<div>準備開新店或分店<a href="/uber-eats/getting-started/#process">了解申辦流程 →</a></div></div>
-</div></section></main><footer id="footer">
+<div class="wrap tools"><h2 id="more">相關收款教學</h2><div class="bank-guides"><a href="/uber-eats/blog/missing-payment/"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="16" height="16" rx="2"/><path d="M7 9h7M7 13h2"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></svg><span>查帳期與入帳金額</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="/uber-eats/blog/bank-change/"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m2 8 10-5 10 5v2H2zM5 13v5m5-5v5m4-5v5m5-5v5M2 21h20"/></svg><span>更換收款帳戶</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="/uber-eats/aml-documents/#bank"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5v5h5M8 14l3 3 5-6"/></svg><span>確認存摺與驗證文件</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></div>
+<div class="wrap resources"><div class="back"><a href="/uber-eats/blog/#service">← 回到客服與帳務</a><a href="/uber-eats/blog/#catalog">全部文章</a></div></div></article></main><footer id="footer">
 <div class="wrap">
-<div id="about"><div class="about-heading"><h2>關於本站</h2><a class="back-top" href="#home">回到頂端 ↑</a></div><p>本網站由 <strong>Uber Eats 官方授權通路合作夥伴</strong>「餐聯設備顧問企業社」建置與營運，協助平台招募新店與分店準備申請資料、建立菜單、安排餐點拍攝及確認上線進度。</p>
-<p>已合作店家的即時訂單問題，請<a href="/uber-eats/blog/merchant-support/"><strong>聯絡商家客服</strong></a>。</p>
+<div id="line"><div id="about"><div class="about-heading"><h2 id="about-article">關於本站</h2><a class="back-top" href="#home">回到頂端 ↑</a></div><p>本網站由 <strong>Uber Eats 官方授權通路合作夥伴</strong>「餐聯設備顧問企業社」建置與營運，協助平台招募新店與分店準備申請資料、建立菜單、安排餐點拍攝及確認上線進度。</p>
+<p>已合作店家若有訂單、帳務或設備問題，請<a href="/uber-eats/blog/merchant-support/"><strong>聯絡商家客服</strong></a>。</p>
 </div>
-<div class="footer-help"><a href="/uber-eats/blog/application-time/#stages">已送件？查看申請進度與詢問範本</a><a href="/uber-eats/blog/merchant-referral-bonus/">推薦店家獎勵辦法</a></div>
+</div><div class="footer-help"><a href="/uber-eats/blog/application-time/#stages">已送件？查看申請進度與詢問範本</a><a href="/uber-eats/blog/merchant-referral-bonus/">推薦店家獎勵辦法</a></div>
 <div class="footlinks" role="navigation" aria-label="頁尾導覽"><a href="/uber-eats/">申辦總覽</a><a href="/uber-eats/getting-started/">申辦指南</a><a href="/uber-eats/guides/">操作教學</a><a href="/uber-eats/blog/">商家專欄</a><a href="/uber-eats/blog/merchant-support/">聯絡客服</a><a href="/uber-eats/faq/">常見問題</a><a href="/uber-eats/tools/">照片大小調整</a><a href="/uber-eats/watermark-tool/">浮水印工具</a><a href="/uber-eats/file-converter/">轉檔工具</a></div>
 <div class="legal-mini"><div>© 2025 餐聯設備顧問企業社 <span>All Rights Reserved</span></div>
 <div><span>Uber Eats 合作通路夥伴</span><a href="/uber-eats/about/">網站說明</a><a href="/uber-eats/privacy-policy/">隱私權政策</a></div></div>

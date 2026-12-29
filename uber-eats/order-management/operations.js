@@ -71,7 +71,12 @@
      $('#image-title').textContent = title;
      img.alt = title + '原始截圖';
      img.src = original.currentSrc || original.src;
-     zoom.replaceChildren(img);
+     const annotated = trigger.querySelector('.marked');
+     if (annotated) {
+       const copy = annotated.cloneNode(true);
+       copy.querySelector('img').replaceWith(img);
+       zoom.replaceChildren(copy);
+     } else zoom.replaceChildren(img);
      $('.image-tools p').textContent = original.alt;
      dialog.showModal();
      magnify(false);
