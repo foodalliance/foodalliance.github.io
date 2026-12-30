@@ -204,7 +204,7 @@ function makeLessons():Lesson[]{
   <h3 id="limited-item">只有商業午餐限時供應</h3>
   <p>打開該餐點的「詳細資訊」，把供應時間限在午餐時段。若只在週五販售，就只選週五。餐點的時段要落在所屬菜單的供應時間內。</p>
   </More>
-  <p className="lesson-hint"><b>臨時休息一天</b>，到接單前台的<a href={url('operations','holiday')}>假日營業時間</a>設為「全日未營業」。今天提早收店可<a href={url('operations','busy')}>暫停接單</a>，免得改到下週的固定時段。</p>
+  <p className="lesson-hint"><b>臨時休息一天</b>，到接單前台的<a href={url('operations','holiday')}>假日營業時間</a>設為「全日未營業」。若已確定今天提早打烊或延後開店，也用假日營業時間調整當天接單時段。營業中臨時接不下新單才短暫<a href={url('operations','busy')}>暫停接單</a>，暫停期間會影響上線率。</p>
  </>},
  {id:'categories',level:'02',short:'類別',heading:'類別｜決定放在哪份菜單',body:<>
   <Route>類別 › 點現有類別或「＋新增類別」</Route>

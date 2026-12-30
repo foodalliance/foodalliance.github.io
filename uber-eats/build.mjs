@@ -108,19 +108,21 @@ const standalonePages=new Map([
  ['join',['guide','shop-examples']],
  ['applicationTime',['progress','stages']],
  ['newBranch',['branch','menu-differences']],
- ['signupContact',['contact','examples']]
+ ['signupContact',['contact','examples']],
+ ['operations',['operations','holiday',['operations.js']]],
+ ['editing',['manual','hours']]
 ]);
 for(const {page,topic} of routes){
  const data=topic?{...pages.editing,...topic}:pages[page], href=ORIGIN+url(page)+(topic?topic.id+'/':''), post=articles[page];
  // These GitHub preview pages use standalone HTML instead of React.
  // Keep their markup and refresh only their local asset fingerprints.
- const standalonePage=standalonePages.get(page);
+ const standalonePage=topic?undefined:standalonePages.get(page);
  if(standalonePage && ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/'){
    const file=join(data.slug,'index.html');
    let standalone=await readFile(file,'utf8');
-   const [assetStem,marker]=standalonePage;
+   const [assetStem,marker,assetFiles=[assetStem+'.css',assetStem+'.js']]=standalonePage;
    if(!standalone.includes('id="'+marker+'"'))throw Error('Check standalone markup: '+file);
-   for(const asset of [assetStem+'.css',assetStem+'.js']){
+   for(const asset of assetFiles){
      const prefix='./'+asset+'?v=';
      const start=standalone.indexOf(prefix);
      const end=standalone.indexOf('"',start);

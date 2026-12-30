@@ -47,6 +47,7 @@ const lessons:Lesson[]=[
    <h3>中午設了店休，晚上想開店？</h3>
    <p>準備好接單後，回到「假日營業時間」，找到<b>今天的日期</b>，點那一列最右側的「×」，<b>刪除今天的店休設定</b>，再按「儲存」。其他日期的店休設定保留即可。</p>
    <aside className="lesson-note"><Clock3 size={21}/><p><b>晚上能不能接單，還要看菜單。</b>回到前台，確認顯示「營業中」，再核對<a href="#hours">菜單供應時段</a>。如果店裡只有 10:00–14:00 的午餐菜單，晚上即使顯示營業中，客人也沒有餐點可選。</p></aside>
+   <p className="lesson-hint"><b>預計數個月無法接單？</b>需先辦理解約。新申辦店家請先聯絡原申辦專員，避免影響新店優惠。<a href={url('faq','question-20')}>查看長期停業與解約說明</a>。</p>
   </>},
  {id:'availability',short:'售完與恢復供應',heading:'餐點售完或補貨，怎麼改？',body:<>
    <p className="operation-path"><Utensils size={18}/>價目表<ChevronRight aria-label="接著選" size={15}/>找到餐點<ChevronRight aria-label="接著選" size={15}/><b>點右側供應狀態</b></p>
@@ -83,7 +84,8 @@ const lessons:Lesson[]=[
     </div>
     <div>
      <h3>接不下了，選「暫停」</h3>
-     <p>選擇要暫停多久，按「暫停接受新訂單」。確認畫面上方出現暫停提示，平板保持開機和連線。</p>
+     <p>營業時段臨時接不下新單才使用暫停，暫停期間會影響上線率。選擇要暫停多久，按「暫停接受新訂單」。確認畫面上方出現暫停提示，平板保持開機和連線。</p>
+     <p>已知幾天不能接單？請設定假日營業時間。<br/><a href="#holiday">看休假設定 →</a></p>
      <TutorialImage file={folder+'pause.jpg'} focus={[.5,.5]} caption="選擇暫停接單時間" alt="在選擇暫停時間的畫面勾選時長，再按下方暫停按鈕。範例選擇 30 分鐘。"/>
      <p><b>準備好接單了？</b>點畫面上方桃紅色提示，再按「恢復接單」，確認已回到「營業中」。</p>
     </div>

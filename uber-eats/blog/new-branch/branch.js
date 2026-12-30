@@ -102,7 +102,7 @@ const request=one('#menu-message blockquote');
 const initial=request.textContent;
 function buildRequest(){
   const list=[...changes.querySelectorAll('input:checked')].map(box=>'• '+box.value);
-  request.textContent=list.length?['您好，請協助將【原店名】的菜單複製到【新分店名】，並調整以下項目：',...list,'謝謝！'].join('\n'):initial;
+  request.textContent=list.length?['您好，我正在申請 Uber Eats 新分店。請協助將【原店名】的菜單複製到【新分店名】，並調整以下項目：',...list,'謝謝！'].join('\n'):initial;
   one('#menu-message .copy-note').textContent='';
 }
 changes.addEventListener('change',buildRequest);

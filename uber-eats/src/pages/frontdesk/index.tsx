@@ -48,10 +48,10 @@ const lessons:Lesson[]=[
    <dl className="status-list">
     <div><dt className="available">營業中</dt><dd>目前可接單。保持網路穩定、螢幕亮著、接單 App 在前景，並確認聽得到提示音。</dd></div>
     <div><dt className="unavailable">無法使用</dt><dd>新店可能還沒開通。確認後台待辦已完成，準備開賣時<a href="#activate">請客服確認開通狀態</a>。</dd></div>
-    <div><dt>已關閉</dt><dd>先比對現在和菜單的供應時段。若還沒到營業時間，等開店後再看。在時段內仍關閉，請檢查網路和門市設定。</dd></div>
-    <div><dt>暫停接單</dt><dd>確認店裡已能出餐，再依前台提示恢復接單。先前已接的訂單仍要處理。</dd></div>
+    <div><dt>已關閉</dt><dd>先確認今天是否已<a href={url('operations','holiday')}>設定休假</a>，再比對目前的菜單供應時段。若已到營業時間且沒有休假，請檢查網路和門市設定。</dd></div>
+    <div><dt>暫停接單</dt><dd>營業時段臨時無法接單才使用，暫停期間會影響上線率。確認可以出餐後，依前台提示恢復接單。先前已接的訂單仍要處理。</dd></div>
    </dl>
-   <p className="lesson-hint">還沒開幕可以先熟悉帳號和設定。若已顯示「營業中」卻無法出餐，請先<a href={url('operations','busy')}>暫停接單</a>，並核對<a href={url('operations','hours')}>平板上的營業時段</a>。</p>
+   <p className="lesson-hint">還沒開幕？請先通知原申辦專員。若已上線，請將確定無法接單的日期<a href={url('operations','holiday')}>設定為全天休息</a>。<br/><a href={url('applicationTime','opening-delay')}>看開幕延期通知範例 →</a></p>
   </>},
  {id:'first-order',short:'接第一筆訂單',heading:'第一筆訂單來了',body:<>
    <div className="lesson-split">
