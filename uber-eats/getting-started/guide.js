@@ -102,7 +102,11 @@ function selectCase(active){
     document.getElementById(btn.getAttribute('aria-controls')).hidden=!selected;
   }
 }
-switches.forEach(btn=>btn.onclick=()=>selectCase(btn));
+switches.forEach(btn=>btn.onclick=()=>{
+  const hash='#'+btn.getAttribute('aria-controls');
+  if(location.hash!==hash)history.pushState(null,'',hash);
+  selectCase(btn);
+});
 selectCase(switches[0]);
 document.querySelectorAll('.copy-draft').forEach(btn=>{
   const box=btn.closest('.case');
@@ -134,7 +138,13 @@ function reveal(hash){
   if(phase)phase.open=true;
   const panel=el.closest('.case');
   if(panel)selectCase(switches.find(btn=>btn.getAttribute('aria-controls')===panel.id));
-  requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
+  requestAnimationFrame(()=>{
+    if(hash!==location.hash)return;
+    if(el===panel){
+      one('.switches [aria-pressed="true"]').focus({preventScroll:true});
+      one('#shop-examples .tag').scrollIntoView({block:'start'});
+    }else el.scrollIntoView({block:'start'});
+  });
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('a');

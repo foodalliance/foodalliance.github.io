@@ -146,3 +146,20 @@ html{scroll-padding-top:94px}
 @media(max-width:359px){
  .step .consult-alt{font-size:14px}
 }
+.step:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:8px}
+.draft-links{display:flex;flex-wrap:wrap;column-gap:18px;margin-top:6px}
+#prepare .go,#case-3 .go{margin-top:4px}
+#case-3 .go{font-size:15px}
+#shop-examples .case h3{text-wrap:balance}
+#shop-examples .case textarea{field-sizing:content;min-height:8.6em}
+@media(max-width:760px){
+ .switches button{min-width:0;padding-inline:0}
+ .draft-links{column-gap:14px}
+ .case .inline-actions .action{padding-inline:8px}
+ .case .check li{line-height:1.65}
+}
+@media(max-width:359px){
+ .switches button{font-size:14px}
+ .draft-links{column-gap:12px}
+ .draft-links .go{gap:3px;font-size:14px}
+}

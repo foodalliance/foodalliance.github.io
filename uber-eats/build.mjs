@@ -105,6 +105,7 @@ if(new Set(pageKeys.map(k=>pages[k].slug)).size!==pageKeys.length)throw Error('D
 const routes=pageKeys.map(page=>({page})).concat(mod.exports.menuTopics.map(topic=>({page:'editing',topic})));
 const standalonePages=new Map([
  ['faq',['faq','faq-search']],
+ ['join',['guide','shop-examples']],
  ['applicationTime',['progress','stages']],
  ['newBranch',['branch','menu-differences']],
  ['signupContact',['contact','examples']]
