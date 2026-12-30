@@ -7,8 +7,16 @@ const content = one('#dc');
 const carousel = one('#voice-list');
 const mobile = matchMedia('(max-width:1020px)');
 
-function signal(event, intent) {
-  const data = intent ? { event, line_intent: intent } : { event };
+let dialogSource='direct';
+function placement(el){
+ if(!el) return 'direct';
+ if(el.closest('dialog')) return dialogSource;
+ if(el.closest('header')) return 'header';
+ if(el.closest('.hero')) return 'hero';
+ return el.closest('section[id]')?.id || 'other';
+}
+function signal(event,intent,source) {
+  const data={event,page_variant:'C2',cta_location:source || (event==='page_view'?'home':dialogSource),line_intent:intent||null};
   if (!window.dataLayer) window.dataLayer = [];
   if (typeof window.dataLayer.push === 'function') window.dataLayer.push(data);
 }
@@ -139,8 +147,18 @@ function addViewerControls(key, dish) {
 
 function callback() {
   const form = content.querySelector('form');
-  const text = content.querySelector('textarea');
-  const status = content.querySelector('[role=status]');
+  const ready = one('#ready');
+  const note = one('#callback-note');
+  const details = one('#callback-details');
+  const status = ready.querySelector('[role=status]');
+  const manual = one('#manual-copy');
+  const copy = one('#copy');
+  // A personal note belongs to this dialog. Never regenerate it from the four contact fields.
+  function resetCopy() {
+    status.textContent = '';
+    manual.value = '';
+    manual.hidden = true;
+  }
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fields = new FormData(form);
@@ -153,33 +171,56 @@ function callback() {
         return;
       }
     }
-    text.value = ['您好，想了解新店申辦，請專員方便時回電。',read('shop')+'（'+read('district')+'）','聯絡人：'+read('contact'),'手機：'+read('phone'),'方便接聽的時段：'+read('time')].join('\n');
+    details.textContent = [
+      read('shop')+'（'+read('district')+'）',
+      '聯絡人：'+read('contact'),
+      '手機：'+read('phone')
+    ].join('\n');
+    resetCopy();
     form.hidden = true;
-    one('#ready').hidden = false;
-    text.focus();
+    ready.hidden = false;
+    dialog.scrollTop = 0;
+    note.focus({preventScroll:true});
+    note.setSelectionRange(note.value.length,note.value.length);
   });
-  one('#copy').addEventListener('click', async () => {
+  one('#revise').onclick = () => {
+    ready.hidden = true;
+    form.hidden = false;
+    resetCopy();
+    dialog.scrollTop = 0;
+    form.querySelector('input').focus({preventScroll:true});
+  };
+  note.addEventListener('input',resetCopy);
+  const message = () => [note.value.trim() || note.defaultValue,details.textContent].join('\n');
+  copy.addEventListener('click', async () => {
+    const value = message();
+    const current = () => ready.isConnected && !ready.hidden && value === message();
     try {
-      await navigator.clipboard.writeText(text.value);
-      status.textContent = '已複製，請在 LINE 貼上並傳送給專員。';
+      await navigator.clipboard.writeText(value);
+      if (!current()) return;
+      resetCopy();
+      status.textContent = '已複製留言與聯絡資料，請在 LINE 貼上並傳送給專員。';
       signal('copy_callback_message');
     } catch {
-      text.focus();
-      text.select();
-      status.textContent = '請長按複製上方訊息，再貼到 LINE 傳送。';
+      if (!current()) return;
+      manual.value = value;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+      status.textContent = '請長按下方完整訊息複製，再貼到 LINE 傳送。';
     }
   });
 }
 function show(key) {
   const template = document.getElementById(key);
   if (!(template instanceof HTMLTemplateElement)) return;
-  const titles = { application:'填寫申請資料', callback:'請專員回電', proof:'LINE 好友人數', stock:'調整餐點供應狀態', hours:'營業時間設定' };
+  const titles = { callback:'請專員回電', proof:'LINE 好友人數', stock:'調整餐點供應狀態', hours:'午餐、晚餐分開接單', holiday:'指定日期全天休息' };
   clearTimeout(timer);
   content.classList.remove('read');
   dialog.onkeydown = null;
   const dish = key.startsWith('dish');
   const review = key.startsWith('review');
-  dialog.classList.toggle('wide', key === 'poster' || dish);
+  const op = ['stock','hours','holiday'].includes(key); dialog.classList.toggle('operation',op); dialog.classList.toggle('wide', key === 'poster' || dish || op);
   dialog.classList.toggle('chat', review);
   one('#dt').textContent = key === 'poster' ? '三則店家回饋' : dish ? '餐點示意圖' : titles[key] || '店家回饋';
   content.replaceChildren(template.content.cloneNode(true));
@@ -194,14 +235,13 @@ function show(key) {
   const image = content.querySelector('img');
   if (key === 'poster') preparePoster();
   if (review || dish) addViewerControls(key, dish);
-  if (image && key !== 'poster') {
-    const link = document.createElement('a');
-    link.href = image.src;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.className = 'enlarge';
-    link.textContent = '另開原圖放大 ↗';
-    image.after(link);
+  if(op) setupOperation(key,image);
+  else if (image && key !== 'poster') {
+    const link=document.createElement("button");
+    link.className='enlarge';
+    link.textContent='放大細節';
+    link.onclick=()=>{const big=image.classList.toggle('large-view');link.textContent=big?'顯示全圖':'放大細節'};
+    image.before(link);
   }
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -217,16 +257,50 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a');
   const b = e.target.closest('button');
   if ((!nav.contains(e.target) && !toggle.contains(e.target)) || a) menu(false);
-  if (a?.dataset.line) signal('click_line',a.dataset.line);
-  if (a?.protocol === 'tel:') signal('click_phone');
-  if (b?.dataset.open) show(b.dataset.open);
+  if (a?.dataset.line) signal('click_line',a.dataset.line,a.closest('#ready')?'callback':placement(a));
+  if (a?.dataset.form==='google') signal('click_google_form',null,placement(a));
+  if (a?.protocol === 'tel:') signal('click_phone',null,placement(a));
+  if (b?.dataset.open){dialogSource=placement(b);show(b.dataset.open);}
   if (b?.dataset.move) moveReview(Number(b.dataset.move));
   if (b?.dataset.step) moveSlide(plates,Number(b.dataset.step));
 });
 function anchor() {
-  if (location.hash === '#apply' && !dialog.open) show('callback');
+  if (location.hash === '#apply' && !dialog.open) {dialogSource='apply_anchor';show('callback');}
   const el = document.getElementById(location.hash.slice(1));
   if (el?.tagName === 'DETAILS') el.open = true;
 }
 addEventListener('hashchange',anchor);
 anchor();
+function setupOperation(key,image){
+  const info={
+   stock:['找到賣完的餐點，從右側的供應狀態選單調整。',[.84,.1]],
+   hours:['在「營業時段」選好日期，按「新增菜單供應時段」，分別填上午餐和晚餐的時間。',[.80,.52]],
+   holiday:['選「假日營業時間」，逐日新增休假日期，選「全天休息」（部分版本為「全日未營業」），再按「儲存」。',[.57,.06]]
+  };
+  const [tip,focusAt]=info[key];
+  const pane=document.createElement('div');
+  pane.className='op-frame';
+  pane.tabIndex=0;
+  pane.setAttribute('role','region');
+  pane.setAttribute('aria-label','設定截圖，放大後可捲動查看');
+  const help=document.createElement('p');help.textContent=tip;
+  const tools=document.createElement('div');tools.className='op-tools';
+  const hint=document.createElement('span');hint.textContent='畫面僅示範設定位置';
+  const zoom=document.createElement('button');zoom.type='button';zoom.textContent='放大細節';
+  zoom.setAttribute('aria-pressed','false');
+  function resize(){
+    const big=pane.classList.toggle('zoomed');
+    zoom.textContent=big?'顯示全圖':'放大細節';
+    zoom.setAttribute('aria-pressed',String(big));
+    hint.textContent=big?'可捲動查看細節':'畫面僅示範設定位置';
+    pane.scrollLeft=big?focusAt[0]*pane.scrollWidth-pane.clientWidth/2:0;
+    pane.scrollTop=big?focusAt[1]*pane.scrollHeight-pane.clientHeight/2:0;
+  }
+  zoom.addEventListener('click',resize);image.addEventListener('click',resize);
+  pane.append(image);tools.append(hint,zoom);content.replaceChildren(help,tools,pane);
+  const note=document.createElement('small');
+  note.className='op-warning';
+  const guidance={stock:'單品售完只要調整該品項，補貨後再恢復供應。',hours:'每週固定午休請分段設定營業時間。',holiday:'開幕延期先請原申辦專員確認上線時間。已上線且確定無法接單的日期，請預先設定休假。'};
+  note.textContent=guidance[key]+(key==='stock'?'':'營業中臨時無法接單時，才短暫使用「暫停接單」。暫停會影響上線率，已接的訂單仍須處理。');
+  content.append(note);
+}
