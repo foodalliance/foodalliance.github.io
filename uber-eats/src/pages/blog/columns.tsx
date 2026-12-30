@@ -1,5 +1,6 @@
 import {articles,image,url} from '../../site';
 import {OptionIndex,Handoff,Shot,TeaTrial} from './menu-options';
+import {LineLink} from '../../shared/contact';
 import {ShortArticle} from '../../shared/short-article';
 
 function Cover({page,alt}:{page:'teaOptions'|'lunchRush';alt:string}){
@@ -27,14 +28,14 @@ export function LunchRush(){
    <h2>每天中午都塞單，怎麼調整？</h2>
    <p>臨時來了團體訂單，忙完記得確認接單狀態。如果每到午餐都在等炸鍋，可以試著把耗時的餐點移到離峰，午餐保留能準時做完的品項。</p>
    <a className="rush-link" href={url('editing','hours')}>查看菜單與品項供應時段設定</a>
-   <aside className="rush-assist">
-    <h3>新店或分店正在準備菜單？</h3>
-    <p>把菜單和各時段能供應的品項交給承辦專員，由專員協助提交。例如「午餐只賣排骨便當，晚餐再加賣雞腿便當」。</p>
-    <a className="rush-link" href={url('menu','assist')}>看傳給申辦專員的 LINE 範例</a>
-   </aside>
    <h2>下次午餐，怎麼看有沒有改善？</h2>
    <p>挑最忙的 15 分鐘，記下<strong>最多積了幾張單、等最久的那張花了幾分鐘、有沒有漏餐</strong>。下週同一天、同一時段，如果來客量差不多，就只改一件事，例如把核單和裝盒分給兩人。</p>
    <p>如果積單變少、等待縮短，漏餐也沒增加，就保留這個分工。若出餐快了卻常漏拿第二袋，先回頭檢查袋數標記和取餐區。</p>
+   <aside className="rush-assist">
+    <h3>想幫新分店申請外送？</h3>
+    <p>告訴專員原店名、新分店地區和預計開幕日，了解加入 Uber Eats 的流程與所需資料。</p>
+    <LineLink intent="signup">加 LINE 申辦新分店</LineLink>
+   </aside>
   </div>
  </ShortArticle>
 }
