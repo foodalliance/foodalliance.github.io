@@ -10,7 +10,7 @@ function Cover({page,alt}:{page:'teaOptions'|'lunchRush';alt:string}){
 
 export function LunchRush(){
  return <ShortArticle page="lunchRush" headline={<>午餐尖峰，怎麼<br/>兼顧現場和外送？</>} visual={<Cover page="lunchRush" alt="便當店員在備餐檯前查看平板，桌上放著兩份便當"/>} lead={<>
-  <p>只有一筆來不及，先看能否延長這筆的備餐時間。忙碌模式和暫停接單都只影響新單，已接的單仍要出餐。</p>
+  <p>只有一筆來不及，先看能否延長這筆的備餐時間。忙碌模式和暫停接單只影響新單，已接的單仍要出餐。營業中暫停接單會影響上線率。</p>
   <div role="group" className="rush-choices" aria-label="依目前情況查看前台接單教學">
    <a href={url('operations','single-delay')}>只有一筆來不及<span>查看單筆加時</span></a>
    <a href={url('operations','busy')}>還能接，但要多等<span>看忙碌模式</span></a>

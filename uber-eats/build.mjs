@@ -116,6 +116,13 @@ for(const {page,topic} of routes){
  const data=topic?{...pages.editing,...topic}:pages[page], href=ORIGIN+url(page)+(topic?topic.id+'/':''), post=articles[page];
  // These GitHub preview pages use standalone HTML instead of React.
  // Keep their markup and refresh only their local asset fingerprints.
+ // The approved GitHub homepage is maintained directly, with its own navigation and dialogs.
+ if(page==='home' && ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/'){
+   const entry=await readFile('index.html','utf8');
+   if(!entry.includes('id="application-title"') || !entry.includes('assets/merchant-home/page.js')) throw Error('Missing standalone GitHub homepage');
+   siteMap.push('  <url><loc>'+href+'</loc></url>');
+   continue;
+ }
  const standalonePage=topic?undefined:standalonePages.get(page);
  if(standalonePage && ORIGIN==='https://foodalliance.github.io' && BASE==='/uber-eats/'){
    const file=join(data.slug,'index.html');

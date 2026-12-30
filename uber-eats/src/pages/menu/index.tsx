@@ -61,7 +61,7 @@ export default function MenuPage(actions:ActionProps){
     <div><h3>{item.title}</h3><p>{item.copy}</p><span>{item.link}<ArrowRight size={17} aria-hidden="true"/></span></div>
    </a>)}</div>
    <div className="plan-hours"><div><h3><Clock3 size={21} aria-hidden="true"/>午休兩小時，分段接單</h3>
-    <p>午餐結束後休息，晚餐再接單。臨時忙不過來，也能<a className="text-link" href={url('operations','busy')}>暫停接單</a>。</p></div>
+    <p>固定午休請分段設定。臨時忙不過來才用「<a className="text-link" href={url('operations','busy')}>暫停接單</a>」，營業中暫停會影響上線率。</p></div>
     <div className="plan-times"><span>午餐<b>11:00–14:00</b></span><span>晚餐<b>16:00–20:00</b></span></div>
    </div>
   </div></section>

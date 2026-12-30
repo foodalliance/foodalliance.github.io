@@ -364,7 +364,7 @@ export function Breakfast(){
    </div>
    <h3>明早試做一次，再決定上哪些品項</h3>
    <ul><li><b>吐司賣完</b>　同步檢查單點和套餐，蛋餅繼續賣。<a href={url('operations','availability')}>設定餐點售完</a></li>
-    <li><b>今天突然忙</b>　先處理手上的訂單，必要時<a href={url('operations','busy')}>暫停新單</a>。</li>
+    <li><b>今天突然忙</b>　先處理已接的訂單。臨時忙不過來才<a href={url('operations','busy')}>暫停新單</a>，營業中暫停會影響上線率。</li>
     <li><b>每天都在同一時段忙</b>　把費工的品項移到離峰，<a href={url('editing','hours')}>分開設定供應時段</a>。</li></ul>
   </section>
   <section id="first-menu">
