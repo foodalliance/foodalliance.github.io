@@ -10,7 +10,8 @@ import {brand,pages,articles,columnTopics,liveTopics,url,type Page} from '../sit
 type Entry=[page:Page,label:string,anchor?:string];
 const groups:{label:string;section:'join'|'guides'|'blog';links:Entry[]}[]=[
  {label:'申辦指南',section:'join',links:[
-   ['home','申辦總覽（首頁）'],['faq','申請資格與費用','new-shop'],['join','完整申辦流程','process'],
+   ['home','加入 Uber Eats 的優勢','why'],['home','新店申辦三步驟','steps'],
+   ['home','合作費用與優惠','fees'],['home','申辦總覽（首頁）'],['faq','申請資格與費用','new-shop'],['join','完整申辦流程','process'],
    ['join','提供申請資料','application'],['newBranch','新增分店申請']
  ]},
  {label:'操作教學',section:'guides',links:[
@@ -50,7 +51,7 @@ function ApplicationMenus({page}:{page:Page}){
     <a href={url('aml')} aria-current={page==='aml'?'page':undefined}>洗錢防制文件驗證</a>
    </div>
   </details>
-  <a href={url('applicationTime')} aria-current={page==='applicationTime'?'page':undefined}>查詢申請進度<ArrowRight aria-hidden="true" size={16}/></a>
+  <a href={url('applicationTime')} aria-current={page==='applicationTime'?'page':undefined}>申請進度說明<ArrowRight aria-hidden="true" size={16}/></a>
   <a href={url('signupContact')} aria-current={page==='signupContact'?'page':undefined}>聯絡申辦專員<ArrowRight aria-hidden="true" size={16}/></a>
  </>
 }
@@ -95,7 +96,7 @@ export function SiteHeader({page,topic}:{page:Page;topic?:string}){
        if(sibling!==item)sibling.removeAttribute('open');
      });
      if(item.matches('[name=guide-sections],[name=join-sections]')){
-       const panel=window.matchMedia('(max-width:860px)').matches?item.closest('#nav'):item.parentElement;
+       const panel=window.matchMedia('(max-width:1020px)').matches?item.closest('#nav'):item.parentElement;
        if(!panel)return;
        const frame=panel.getBoundingClientRect(), box=item.getBoundingClientRect();
        if(box.bottom>frame.bottom)panel.scrollTop+=Math.min(box.bottom-frame.bottom+6,box.top-frame.top);
@@ -110,7 +111,7 @@ export function SiteHeader({page,topic}:{page:Page;topic?:string}){
      if(current){current.open=false;current.querySelector('summary')?.focus()}
      else if(open){close();toggle.current?.focus()}
    };
-   const width=window.matchMedia('(max-width:860px)');
+   const width=window.matchMedia('(max-width:1020px)');
    width.addEventListener('change',close);
    document.addEventListener('pointerdown',away);
    document.addEventListener('focusin',away);
@@ -127,7 +128,7 @@ export function SiteHeader({page,topic}:{page:Page;topic?:string}){
   <div className="wrap header-content">
    <Logo/>
    <button type="button" className="icon-btn nav-toggle" aria-expanded={open} aria-label={open?'關閉選單':'開啟選單'} aria-controls="nav" ref={toggle} onClick={()=>open?close():setOpen(true)}>{open?<X/>:<Menu/>}</button>
-   <nav id="nav" aria-label="主要導覽" className={open?'open':''}>
+   <nav id="nav" aria-label="主要導覽" className={open?'td-nav open':'td-nav'}>
     {groups.map(g=><details key={g.section} name="site-nav" className={section===g.section?'current':''}>
      <summary>{g.label}<ChevronDown size={16} aria-hidden="true"/></summary>
      <div className="nav-links">

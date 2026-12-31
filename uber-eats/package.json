@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "tsc --noEmit && node build.mjs && node check.mjs",
-    "test": "node check.mjs"
+    "test": "node check.mjs",
+    "sync:nav": "node sync-navigation.mjs",
+    "check:nav": "tsc --noEmit && python3 check_shared_links.py"
   },
   "engines": {
     "node": ">=20.19"

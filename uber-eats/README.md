@@ -2,6 +2,12 @@
 
 網站根目錄為 `/uber-eats/`。每頁會預先產生完整 HTML，網址可直接分享、重新整理。網址與網站地圖使用 `src/site.ts`。主選單和相關連結由 `src/shared/navigation.tsx` 管理。
 
+## 同步首頁與分頁選單
+
+修改 `src/shared/navigation.tsx` 後執行 `npm run sync:nav`、`npm run check:nav`。只換導覽、共用樣式及腳本，保留個別調整的正文及 SEO 設定。需要 Node.js 20.19 以上及 Python 3.10 以上。舊版全站建置會重產部分個別調整過的頁面，請在獨立工作目錄測試，勿以它直接覆蓋網站。
+
+已安裝 Playwright 及 Chromium 時可用 `python3 check_shared_mobile.py` 測試手機及桌面。瀏覽器離線使用本機檔案，不傳送表單、不送出廣告事件。網站專用 Google 表單沿用 `src/shared/application-entry.tsx`。WordPress 的回電表單、正式網址、結構化資料及追蹤由正式環境整合，請勿在靜態測試站加入正式追蹤碼。
+
 ## 全站共用設定
 
 | 調整項目 | 修改來源 |
