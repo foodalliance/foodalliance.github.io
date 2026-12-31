@@ -1,3 +1,11 @@
+/* Self-hosted Latin face for the two words in the header only. See fonts/archivo-black-OFL.txt. */
+@font-face {
+  font-family:"TD Archivo Black";
+  src:url("fonts/archivo-black-latin.woff2") format("woff2");
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+}
 /* Same header for C2, individual guides and the WordPress block theme. */
 header:has(#nav.td-nav) {
   --td-brand:#007343; --td-ink:#14251e; --td-rule:#e5ede8;
@@ -13,8 +21,13 @@ header:has(#nav.td-nav) :is(.head,.header-content) {
 header:has(#nav.td-nav) :is(.brand,.follow,.header-cta,#toggle,.nav-toggle,#nav,#nav *){box-sizing:border-box}
 header:has(#nav.td-nav) a{text-decoration:none}
 header:has(#nav.td-nav) .brand{display:flex;align-items:center;gap:15px;font-weight:800;color:#080808;line-height:1;flex-shrink:0;white-space:nowrap}
-header:has(#nav.td-nav) .brand>span:first-child{font-size:30px;letter-spacing:-.065em;font-weight:850;color:#080808;line-height:1.12}
-header:has(#nav.td-nav) .brand>span:first-child :is(em,b){color:#06a348;font-style:normal;font-weight:850}
+header:has(#nav.td-nav) .brand>span:first-child{
+  font:normal 900 30px/1.12 "TD Archivo Black","Arial Black",Arial,sans-serif;
+  letter-spacing:-.055em;word-spacing:-.025em;-webkit-text-stroke:0;color:#080808;
+}
+header:has(#nav.td-nav) .brand>span:first-child :is(em,b){
+  color:#06a348;font:inherit;letter-spacing:inherit;word-spacing:inherit;-webkit-text-stroke:0;
+}
 header:has(#nav.td-nav) .brand :is(.brand-role),header:has(#nav.td-nav) .brand>b{margin:0;border-left:1px solid #c7d2cb;padding:0 0 0 15px;line-height:1.4;letter-spacing:0;font-size:16px;font-weight:700}
 header:has(#nav.td-nav) :is(.follow,.header-cta){
   display:inline-flex;justify-content:center;align-items:center;gap:7px; order:2;
@@ -56,7 +69,7 @@ header #nav.td-nav .nav-links details a svg{display:none}
 @media(max-width:1020px){
  header:has(#nav.td-nav) :is(.head,.header-content){min-height:58px;gap:4px}
  header:has(#nav.td-nav) .brand{gap:10px;margin-right:auto}
- header:has(#nav.td-nav) .brand>span:first-child{font-size:23px}
+ header:has(#nav.td-nav) .brand>span:first-child{font-size:clamp(20px,10vw - 17px,23px)}
  header:has(#nav.td-nav) .brand .brand-role,header:has(#nav.td-nav) .brand>b{padding-left:10px;font-size:14px}
  header:has(#nav.td-nav) :is(#toggle,.nav-toggle){display:grid;place-items:center;margin:0 -8px 0 1px}
  header:has(#nav.td-nav) :is(.follow,.header-cta){min-height:40px;padding:8px 13px;gap:5px;font-size:14px}
@@ -74,11 +87,10 @@ header #nav.td-nav .nav-links details a svg{display:none}
 }
 @media(max-width:365px){
  header:has(#nav.td-nav) .brand{gap:6px}
- header:has(#nav.td-nav) .brand>span:first-child{font-size:20px}
  header:has(#nav.td-nav) .brand .brand-role,header:has(#nav.td-nav) .brand>b{padding-left:6px;font-size:12px}
  header:has(#nav.td-nav) :is(.follow,.header-cta){padding:7px 9px;font-size:13px;gap:4px}
 }
-@media(max-width:316px){header:has(#nav.td-nav) .brand :is(.brand-role),header:has(#nav.td-nav) .brand>b{display:none}}
+@media(max-width:345px){header:has(#nav.td-nav) .brand :is(.brand-role),header:has(#nav.td-nav) .brand>b{display:none}}
 @media(prefers-reduced-motion:reduce){header #nav.td-nav *{transition:none!important}}
 /* The standalone header keeps a static icon. Match the open React toggle. */
 header:has(#nav.td-nav) #toggle[aria-expanded=true] svg{display:none}
