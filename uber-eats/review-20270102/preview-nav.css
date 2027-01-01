@@ -1,0 +1,127 @@
+/* Self-hosted Latin face for the two words in the header only. See fonts/archivo-black-OFL.txt. */
+@font-face {
+  font-family:"TD Archivo Black";
+  src:url("/uber-eats/assets/css/fonts/archivo-black-latin.woff2") format("woff2");
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+}
+/* Same header for C2, individual guides and the WordPress block theme. */
+header:has(#nav.td-nav) {
+  --td-brand:#007343; --td-ink:#14251e; --td-rule:#e5ede8;
+  position:sticky; top:var(--wp-admin--admin-bar--height,0px); z-index:45; width:100%;
+  max-width:none; background:#fff; border:0; border-bottom:1px solid var(--td-rule);
+  color:var(--td-ink); padding:0; margin:0; box-shadow:none; overflow:visible;
+  font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+header:has(#nav.td-nav) :is(.head,.header-content) {
+  width:min(90%,1320px); max-width:none; margin:auto; padding:0; position:relative;
+  display:flex; align-items:center; justify-content:space-between; min-height:74px; height:auto; gap:14px;
+}
+header:has(#nav.td-nav) :is(.brand,.follow,.header-cta,#toggle,.nav-toggle,#nav,#nav *){box-sizing:border-box}
+header:has(#nav.td-nav) a{text-decoration:none}
+header:has(#nav.td-nav) .brand{display:flex;align-items:center;gap:15px;font-weight:800;color:#080808;line-height:1;flex-shrink:0;white-space:nowrap}
+header:has(#nav.td-nav) .brand>span:first-child{
+  font:normal 900 30px/1.12 "TD Archivo Black","Arial Black",Arial,sans-serif;
+  letter-spacing:-.055em;word-spacing:-.025em;-webkit-text-stroke:0;color:#080808;
+}
+header:has(#nav.td-nav) .brand>span:first-child :is(em,b){
+  color:#06a348;font:inherit;letter-spacing:inherit;word-spacing:inherit;-webkit-text-stroke:0;
+}
+header:has(#nav.td-nav) .brand :is(.brand-role),header:has(#nav.td-nav) .brand>b{margin:0;border-left:1px solid #c7d2cb;padding:0 0 0 15px;line-height:1.4;letter-spacing:0;font-size:16px;font-weight:700}
+header:has(#nav.td-nav) :is(.follow,.header-cta){
+  display:inline-flex;justify-content:center;align-items:center;gap:7px; order:2;
+  border-radius:40px;background:var(--td-brand);--line-ink:var(--td-brand);
+  color:white;font-weight:700;line-height:1.25;font-size:16px;white-space:nowrap;
+  flex:none;min-height:45px;padding:9px 19px;border:0;margin:0;
+}
+header:has(#nav.td-nav) :is(.follow,.header-cta) .line-icon{width:21px;height:21px}
+header:has(#nav.td-nav) :is(#toggle,.nav-toggle){
+  order:3;display:none;flex:none; width:44px;height:44px;padding:0;color:var(--td-ink);background:none;border:0;border-radius:50%;cursor:pointer;
+}
+header:has(#nav.td-nav) :is(#toggle,.nav-toggle)[aria-expanded=true]{background:#eef6ef;color:var(--td-brand)}
+header:has(#nav.td-nav) :is(a,summary,button):focus-visible{outline:3px solid #16834d;outline-offset:-2px}
+header #nav.td-nav{order:1;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.1vw,36px);margin:auto;color:var(--td-ink);line-height:1.5}
+header #nav.td-nav details{position:relative;margin:0;padding:0;border:0;background:transparent}
+header #nav.td-nav :is(a,summary){display:flex;align-items:center;justify-content:space-between;gap:9px;cursor:pointer;border:0;margin:0;line-height:1.5;min-height:46px;color:var(--td-ink);font:inherit;font-size:16px;letter-spacing:0;font-weight:650;list-style:none;background:none;padding:10px 0;white-space:nowrap}
+header #nav.td-nav summary::-webkit-details-marker{display:none}
+header #nav.td-nav :is(svg,a:after,summary:before){display:none}
+header #nav.td-nav summary:after{display:block;content:'';width:7px;height:7px;flex:none;position:static;margin:-4px 4px 0 2px;background:none;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+header #nav.td-nav details[open]>summary:after{margin-top:3px;transform:rotate(225deg)}
+header #nav.td-nav :is(.current>summary,details[open]>summary,a:hover,summary:hover,a[aria-current=page]){color:var(--td-brand)}
+header #nav.td-nav .nav-links{
+  position:absolute;top:100%;left:-19px;width:288px;margin:0;padding:9px;
+  max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain;
+  background:white;box-shadow:0 12px 38px #12342120;border:1px solid var(--td-rule);border-radius:15px;
+}
+header #nav.td-nav .nav-links :is(a,summary){padding:10px 13px;min-height:44px;white-space:normal;font-size:15.5px;font-weight:550;line-height:1.5;border-radius:8px}
+header #nav.td-nav .nav-links summary{font-weight:700}
+header #nav.td-nav .nav-links :is(a:hover,a:focus-visible,a[aria-current=page],details[open]>summary){background:#ebf6ee;color:var(--td-brand)}
+header #nav.td-nav .nav-links details>div{padding:0 0 0 6px;margin:4px 0 6px 13px;border:0;border-left:2px solid #c6e4d2;background:transparent}
+header #nav.td-nav .nav-links details a{justify-content:flex-start;gap:8px}
+header #nav.td-nav .nav-links details a svg{display:none}
+@media(min-width:1021px) and (max-width:1180px){
+ header #nav.td-nav{gap:13px}
+ header #nav.td-nav>details>summary,header #nav.td-nav>a{font-size:14px}
+ header:has(#nav.td-nav) .brand>span:first-child{font-size:25px}
+ header:has(#nav.td-nav) :is(.follow,.header-cta){padding-inline:14px;font-size:15px}
+}
+@media(max-width:1020px){
+ header:has(#nav.td-nav) :is(.head,.header-content){min-height:58px;gap:4px}
+ header:has(#nav.td-nav) .brand{gap:10px;margin-right:auto}
+ header:has(#nav.td-nav) .brand>span:first-child{font-size:clamp(20px,10vw - 17px,23px)}
+ header:has(#nav.td-nav) .brand .brand-role,header:has(#nav.td-nav) .brand>b{padding-left:10px;font-size:14px}
+ header:has(#nav.td-nav) :is(#toggle,.nav-toggle){display:grid;place-items:center;margin:0 -8px 0 1px}
+ header:has(#nav.td-nav) :is(.follow,.header-cta){min-height:40px;padding:8px 13px;gap:5px;font-size:14px}
+ header:has(#nav.td-nav) :is(.follow,.header-cta) .line-icon{width:18px;height:18px}
+ header #nav.td-nav:not(.open){display:none}
+ header #nav.td-nav.open{display:block;position:absolute;top:100%;inset-inline:-5.5556%;width:auto;max-width:none;
+  background:#fff;margin:0;padding:5px 5.5556% max(18px,env(safe-area-inset-bottom));z-index:2;
+  overflow:auto;overscroll-behavior:contain;max-height:calc(100vh - 82px);
+  max-height:calc(100dvh - 82px - var(--wp-admin--admin-bar--height,0px));
+  border:0;border-top:1px solid var(--td-rule);border-radius:0 0 16px 16px;box-shadow:0 16px 30px #112c201f;}
+ header #nav.td-nav>details>summary,header #nav.td-nav>a{min-height:51px;font-size:16px;padding:12px 4px;border-bottom:1px solid var(--td-rule);font-weight:700}
+ header #nav.td-nav .nav-links{display:block;position:static;max-height:none;width:100%;overflow:visible;border:0;padding:6px 7px;margin:0;
+  background:#f5f8f5;box-shadow:none;border-radius:0 0 12px 12px}
+ header #nav.td-nav .nav-links :is(a,summary){font-size:15.5px;min-height:45px;padding:10px}
+}
+@media(max-width:365px){
+ header:has(#nav.td-nav) .brand{gap:6px}
+ header:has(#nav.td-nav) .brand .brand-role,header:has(#nav.td-nav) .brand>b{padding-left:6px;font-size:12px}
+ header:has(#nav.td-nav) :is(.follow,.header-cta){padding:7px 9px;font-size:13px;gap:4px}
+}
+@media(max-width:345px){header:has(#nav.td-nav) .brand :is(.brand-role),header:has(#nav.td-nav) .brand>b{display:none}}
+@media(prefers-reduced-motion:reduce){header #nav.td-nav *{transition:none!important}}
+/* The standalone header keeps a static icon. Match the open React toggle. */
+header:has(#nav.td-nav) #toggle[aria-expanded=true] svg{display:none}
+header:has(#nav.td-nav) #toggle[aria-expanded=true]::before,header:has(#nav.td-nav) #toggle[aria-expanded=true]::after{
+ content:"";grid-area:1/1;display:block;position:static;width:20px;height:2px;background:currentColor;transform:rotate(45deg);border:0;
+}
+header:has(#nav.td-nav) #toggle[aria-expanded=true]::after{transform:rotate(-45deg)}
+
+/* 2027-01 – persistent return route from every guide. */
+header #nav.td-nav>a.join-home{color:var(--td-brand);font-weight:750;justify-content:flex-start}
+header #nav.td-nav>a.join-home:before{content:"";display:inline-block;width:18px;height:18px;flex-shrink:0;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10L12 2l9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+header #nav.td-nav .nav-links :is(a,summary){min-height:46px}
+header #nav.td-nav .nav-links details>div{padding-left:9px;border-left:2px solid #9fceb4}
+header #nav.td-nav .nav-links details[open]>summary{color:var(--td-brand)}
+header #nav.td-nav .nav-links details a{font-size:15px}
+@media(min-width:1021px) and (max-width:1320px){
+ header #nav.td-nav{gap:clamp(10px,1.2vw,16px)}
+ header #nav.td-nav>a.join-home:before{display:none}
+ header #nav.td-nav>details>summary,header #nav.td-nav>a{font-size:clamp(14px,1.25vw,16px);gap:5px}
+ header:has(#nav.td-nav) :is(.head,.header-content){gap:9px;width:94%}
+}
+@media(min-width:1021px) and (max-width:1120px){
+ header:has(#nav.td-nav) .brand{gap:8px}
+ header:has(#nav.td-nav) .brand>b,header:has(#nav.td-nav) .brand .brand-role{padding-left:8px;font-size:14px}
+}
+@media(max-width:1020px){
+ header #nav.td-nav.open{padding-top:11px}
+ header #nav.td-nav>a.join-home{border:0;background:#eaf6ee;border-radius:10px;padding:11px 14px;margin-bottom:4px;gap:10px}
+ header #nav.td-nav>details>summary:after{width:16px;height:16px;border:0;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:none;margin:0 6px}
+ header #nav.td-nav>details[open]>summary:after{background-size:100% 2px,0 0;margin:0 6px;transform:none}
+ header #nav.td-nav .nav-links details>div{margin:2px 0 7px 16px}
+ header #nav.td-nav .nav-links details a{padding:9px 8px}
+ header #nav.td-nav .nav-links{background:#f6f9f6}
+}

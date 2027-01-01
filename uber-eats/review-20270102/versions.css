@@ -1,0 +1,12 @@
+.edition-strip,.edition-shelf{width:min(90%,1000px);margin:0 auto;box-sizing:border-box;line-height:1.65;font-family:-apple-system,BlinkMacSystemFont,"Microsoft JhengHei",sans-serif}
+.edition-strip{display:flex;align-items:center;justify-content:space-between;font-size:.938rem;color:#51695c;padding:5px 0}
+.edition-strip a,.edition-shelf a{display:inline-flex;min-height:44px;align-items:center;color:#006842;text-decoration:underline;text-underline-offset:5px;font-weight:750}
+.edition-shelf{padding:26px clamp(20px,4vw,42px) 20px;margin:24px auto 30px;border-radius:15px;background:#eff7f1;color:#132a21}
+.edition-shelf>span{display:block;color:#006842;font-weight:700;font-size:.92rem}
+.edition-shelf h2{margin:7px auto;font-size:clamp(1.35rem,2.2vw,1.68rem);font-weight:820;color:#173a29;text-align:left;line-height:1.5}
+.edition-shelf p{margin:7px 0;font-size:1.075rem;color:#304b3e}
+.edition-shelf>div{display:flex;gap:0 28px;flex-wrap:wrap;align-items:center}
+.edition-shelf a{font-size:1rem}
+.cross#service-hours details{margin:12px 0 0}
+.cross#service-hours summary{font-size:.96rem;color:#006746;cursor:pointer}
+@media(max-width:410px){.edition-strip{font-size:.84rem}.edition-shelf{padding-top:18px}}
